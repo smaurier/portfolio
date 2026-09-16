@@ -443,6 +443,8 @@ meme compilation, mesuree deux fois, a rendu 162 puis 254 images sur la
 meme fenetre a Memoire. Cette machine ne peut pas trancher. F1d reste
 ouvert, et c'est sur un vrai telephone que ca se verra (V3).
 
+## 0 septies. (section retiree du depot public)
+
 ## 0 quinquies. L'os a ronger : ce que chaque mecanique peut encore donner (13/09)
 
 Registre complet : `docs/da/mecaniques-du-site.md` (douze familles, six
