@@ -6,7 +6,10 @@ import { ESLint } from "eslint";
 // plusieurs fichiers en parallele. Les 5 s par defaut ont expire deux fois
 // le 21/09. Un delai large ici ne cache rien : ces tests ne mesurent pas un
 // temps, ils verifient qu'une regle existe.
-vi.setConfig({ testTimeout: 30_000 });
+// 07/12/2026 : 30 s ont expire deux fois de suite au hook de poussee, sur le
+// poste pro charge par un autre processus (46 s puis 37 s pour ce premier
+// lintText). Meme raison qu'au 21/09, meme reponse : le delai s'elargit.
+vi.setConfig({ testTimeout: 120_000 });
 
 /**
  * LES REGLES DU HARNAIS, PROUVEES SUR DES EXTRAITS (tranche A).
