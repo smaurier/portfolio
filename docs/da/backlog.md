@@ -1,0 +1,213 @@
+# Backlog Nahual
+
+**Le backlog unique du site, depuis le 07/12/2026.** Il remplace
+`backlog-soty.md` (gardé en archive, rien n'y est effacé), les décisions en
+attente de `plan-execution.md`, et les idées parquées des notes privées.
+
+Il réunit trois sources :
+- l'audit du 07/12/2026 (captures du site en ligne, lecture du dépôt, sources
+  relues, panel de trois experts et d'un contradicteur) ;
+- l'ancien backlog, **ré-analysé item par item** le 07/12 : chaque verdict est
+  prouvé par un commit ou un `fichier:ligne`, pas par le texte qui le
+  décrivait ;
+- les décisions et idées laissées en attente depuis septembre.
+
+## Comment le lire
+
+**La prio dit quand, pas combien c'est important.**
+
+| Prio | Sens |
+|---|---|
+| **P0** | Ce mois-ci : le site dit faux, ou il casse pour quelqu'un. |
+| **P1** | La route jusqu'à l'amatl : lumière, VRAM, filet, accessibilité à l'oreille, barre et truelle. |
+| **P2** | La candidature de novembre 2027 : l'amatl, la bascule, la cuisson, les scans, le Sud. |
+| **P3** | Si le temps le permet. Un P3 a le droit de mourir. |
+
+Statuts : **à faire**, **en cours**, **fait** (avec sa preuve), **attend une
+décision** (laquelle), **à vérifier** (rien n'est affirmé avant).
+
+Trois règles :
+1. **Une session = une chose, et une capture que Sylvain regarde à la fin**
+   (règle en tête du `CLAUDE.md`). Chaque P0 et P1 dit ce qu'on regarde.
+2. **Rien ne se cuit avant que l'amatl ait fixé les positions** (objection du
+   contradicteur du panel, retenue) : lumière et AO cuites, scans, attendent K4.
+3. **Les prios sont datées du 07/12/2026.** On refait le tri à chaque
+   changement de phase, au plus tard quand l'amatl existe.
+
+---
+
+## P0 · ce mois-ci
+
+| id | Quoi | Statut | Ce qu'on regarde à la fin |
+|---|---|---|---|
+| S1 | Neuf strates : le compte vient du Codex Vaticanus A seul, plus « selon Sahagún » | fait, PR #51 fusionnée (`1fb4d49`) | les textes du Nord en anglais |
+| S2 | Le cempasúchil, fleur des ofrendas d'aujourd'hui, plus « pont vers Mictlán » | fait, PR #51 fusionnée (`1fb4d49`) | le voile et le Nord |
+| S3 | Mictlampa n'est plus « le lieu du repos » (Florence III f. 26v : « complete disappearance ») | fait, PR #51 fusionnée (`1fb4d49`) | la description du Nord |
+| S4 | Temiminaloyan : « criblé de flèches », plus de « mains invisibles » | fait, PR #51 fusionnée (`1fb4d49`) | le Codex du Nord |
+| S5 | Est : Teotihuacan à Sahagún (VII), les dards à la Leyenda de los Soles | fait, PR #51 fusionnée (`1fb4d49`) | le Codex de l'Est |
+| S6 | Ouest : la litière de plumes de quetzal passe dans « notre lecture » | fait, PR #51 fusionnée (`1fb4d49`) | le Codex de l'Ouest |
+| S7 | Ouest : rouge et mauve deviennent la cendre et le corail revendiqués | fait, PR #51 fusionnée (`1fb4d49`) | les descriptions du Centre et de l'Ouest |
+| H1 | **Promouvoir `dev` en production** : 14 commits d'avance au 07/12, dont un correctif d'alertes de sécurité (`1b2ce3e`) et les sources | à faire (barre de perf sur la tour, ou `--no-verify` sur go pour la sécurité) | nahual.fr en anglais, les trois corrections du Nord |
+
+## P1 · la route jusqu'à l'amatl
+
+Dans l'ordre. Les décisions d'abord, parce qu'elles commandent la lumière.
+
+### 1. Avant de toucher à la lumière
+
+| id | Quoi | Statut | Ce qu'on regarde |
+|---|---|---|---|
+| F5 | **Trancher la face du silence** : convention du web (clair) ou choix mythologique. Une ligne, `theme.ts:107`. Aujourd'hui le silence donne le clair, la face la moins travaillée | attend une décision | |
+| F4 | Revue de DA de la face claire, page par page : le monde a été composé la nuit | attend une décision (après F5) | 5 captures en face jour |
+| F2 | Références de régression visuelle des **deux** faces. Celles d'avant le 13/09 ne gardent plus rien (`regression-visuelle.spec.ts:68` n'épingle que la nuit). Absorbe RV et Q4 | à faire | le rapport de régression vert sur 5 pages × 2 faces |
+| DA-6 | Les dosages de la partition du Centre : 11 captures jamais regardées | attend une décision | les 11 captures |
+| DA-rouge | Playwright rouge depuis la PR #12 (28/10), jamais re-vérifié | à vérifier, sur la tour, 30 min au plus | `.last-run.json` |
+
+### 2. La lumière (rien de cuit)
+
+| id | Quoi | Statut | Ce qu'on regarde |
+|---|---|---|---|
+| L1 | Courbe tonale : ACES (défaut de r3f, jamais réglé) remplacé par Neutral ou AgX (three 0.185), ou la LUT maison ; exposition par ambiance | à faire | 10 captures avant et après, 5 directions × 2 faces, mobile |
+| L2 | Lumière d'environnement par direction : 5 PMREM cuits (`scripts/bake-pmrem.mjs` le fait déjà pour le Nord), une lumière d'hémisphère, 1 ou 2 lumières dynamiques en moins | à faire | les mêmes 10 captures |
+| L3 | Le Sud dit « Tu entres dans le midi » et montre une nuit étoilée : midi lisible dans les deux faces. Piste : le miroir change la source (soleil ou torche, *tezcatl ocotl tlauilli*, Florence X f. 11r), pas l'heure. Absorbe X11 | attend une décision (le sens du miroir) | le Sud en face nuit |
+| L4 | Les cempasúchil sortent gris-blanc au Centre (ACES blanchit les orangés). Absorbe PH2 | à faire, avec L1 | le Centre sur mobile |
+| L5 | Le cerf illisible sur mobile, « vert plastique » au Centre. Absorbe PH3 | à faire, avec L1 et L2 | le Centre sur Pixel 7 |
+
+### 3. La VRAM
+
+| id | Quoi | Statut | Ce qu'on regarde |
+|---|---|---|---|
+| R1 | La patine maison en **une passe** (courbe, grain animé faible, halation chaude, vignette) à la place de DOF, bloom mip, aberration et HueSat. Post de 389 Mo vers ~60-100 Mo à dpr 2, ordre de grandeur à mesurer. Absorbe X10 | à faire | les 10 captures, et la VRAM relevée sur la tour |
+| R2 | MSAA 4 retiré (jusqu'à 478 Mo de tampons à dpr 2) : SMAA dans la passe, ou rien à dpr ≥ 1,5 ; dpr plafonné à 1,75 | à faire, avec R1 | idem |
+| FG2 | Les textures fuient encore (~3 par tour, cliquet à 10), cause jamais trouvée | à faire, avec R1 | le compteur de textures sur dix tours |
+
+### 4. Le filet et les paliers
+
+| id | Quoi | Statut | Ce qu'on regarde |
+|---|---|---|---|
+| R4 | `webglcontextlost` et `ErrorBoundary` autour du Canvas : repli vers la parole (le mode récit) aujourd'hui, vers l'amatl demain. Le repli automatique **ne s'écrit jamais** dans le localStorage, le focus ne bouge pas, un statut bref l'annonce une fois | à faire | la scène tuée à la main (`WEBGL_lose_context`) et le repli |
+| R5 | Le contexte WebGL de détection (`couche.ts:95`) jamais libéré ; `data-couche` posé mais lu par personne | à faire, avec R4 | |
+| R3 | Paliers à hystérésis avec `PerformanceMonitor` (drei) : 3 crans (pleine, sobre, éco), descendre après 2 s au-dessus de 25 ms, remonter après 10 s sous 14 ms, un cran par 10 s au plus. Remplace le saut unique et mémorisé à vie de `detection-perf-faible.ts`. Absorbe X5, F1d, DA-B2b | à faire | la sonde qui voit la bascule, sur deux vraies machines faibles |
+| P4 | Mesure réelle sur nahual.fr, après H1 | à faire | |
+
+Budget visé par palier (avis du panel, à confirmer par la mesure) : pleine dpr
+1,75, moins de 150 appels, moins de 150 k triangles, VRAM sous 250 Mo ; sobre
+dpr 1,25, moins de 100 appels, sous 150 Mo ; éco dpr 1, moins de 60 appels,
+sous 80 Mo ; l'amatl sous 20 Mo.
+
+### 5. L'accessibilité, à l'oreille
+
+Méthode : grille de scénarios, Sylvain écoute d'abord et écrit sa prédiction,
+puis le banc NVDA rejoue. `manuel.ps1 -Url https://nahual.fr/fr` marche tel
+quel ; `pas.ps1` attend un paramètre `-Url`.
+
+| id | Quoi | Critère | Statut | Ce qu'on regarde |
+|---|---|---|---|---|
+| AU6 | La grille NVDA + Firefox (8 scénarios) et VoiceOver iOS + Safari (4), au format de 88907. Absorbe A2 et l'audit RGAA du site | #D286 | à faire | la grille remplie, avant et après |
+| AU1 | Les 5 points de la boussole sont des `<button>` qui ouvrent une page : des liens (le `CardinalLink` existe). Cibles de 18 px (15 px sur Pixel 7) vers 24 px. Absorbe DA-24 | 7.1, #D267 ; WCAG 2.5.8 | à faire après écoute | N1, V2 |
+| AU2 | Le miroir porte `aria-pressed` **et** un nom qui change : un seul signal | 7.1, #D272 | à faire après écoute | N2 |
+| AU3 | Le bouton du menu mobile est hors du `<nav>` | 9.2, #D156 | à faire après écoute | N3, V3 |
+| AU4 | La permission du gyroscope part au premier `touchend`, n'importe où (`orbit-camera.tsx:234`) : un bouton explicite | #D193 | à faire après écoute | V1 |
+| AU5 | « Copier le lien » : un message de statut « Lien copié » | 7.5 | à vérifier à l'écoute | N5 |
+| AU7 | Mode récit : les cartes sous le titre sont vides au chargement (capture du 07/12) | 12.x | à vérifier à l'œil | N6 |
+| AU8 | Mouvement réduit : la capture montre la scène noire, alors que le harnais exige « le mouvement réduit montre tout ». Absorbe PE-RM (trois options posées, non tranchées) | 13.8 | attend une décision | la scène sous mouvement réduit |
+| S10 | Mots nahuatl affichés sans `lang="nah"` : `cempoalxochitl` (voile), bientôt `amatl` | 8.7 | à vérifier | |
+| S11 | « Le cerf est ton nahual, l'essence animale que les sources anciennes appellent le tonal » (description du Centre, lue par les lecteurs d'écran) : *nahualli* et *tonalli* ne sont pas la même notion chez López Austin | | à vérifier avant d'affirmer | |
+
+### 6. La barre et la truelle
+
+| id | Quoi | Statut | Ce qu'on regarde |
+|---|---|---|---|
+| K1 | La barre de gauche de 8 icônes à 4 + la truelle, décidé le 02/11 et jamais fait. Sur mobile la colonne couvre la moitié de l'écran. Absorbe PH4 | à faire | la barre sur mobile |
+| K2 | La truelle en `<input type="range">` natif (#D285 : le slider sur mesure est un motif à risque ; le natif expose le même rôle) : `min=0 max=2 step=1`, `aria-valuetext`, horizontal, appliqué au relâchement, clic direct sur chaque cran. Repli si VoiceOver déçoit : un `radiogroup` | attend une décision (natif ou radiogroup) | N7, V4 |
+| K3 | Focus et annonce au changement de couche (tâche T3 du plan) | à faire | N7 |
+
+## P2 · la candidature
+
+| id | Quoi | Statut |
+|---|---|---|
+| K4 | **L'amatl** : densités des *sceneDescriptions* égalisées, puis la matrice, puis les 5 planches (tâche T4). Moins de 50 Ko de SVG par planche ; la fibre en une image, jamais un filtre SVG animé ; le trait par `stroke-dashoffset`, les aplats en fondu ; sous mouvement réduit, l'état final | à faire, premier du P2 |
+| K5 | La bascule A→B et la libération du contexte WebGL (tâche T5) | à faire |
+| K6 | La clôture des trois couches (tâche T6) ; la mue d'or (IP4) en candidate | attend une décision |
+| IP4 | La mue d'or, le Feu Nouveau en 52 s, comme fin de parcours (déjà citée dans `foyer.ts` et `sound-design.tsx`). ⚠ Ne jamais écrire la date du prochain Feu Nouveau comme un fait : elle est disputée | attend une décision |
+| R8 | Lumière et AO cuites sur le décor fixe (2e UV), ombre de contact cuite. Absorbe V1. **Après K4** | à faire |
+| R9 | Photogrammétrie : la pierre gravée et une feuille d'amate (qui sert aussi de matière à la couche 2D). Deux pièces au plus, après la lumière | à faire |
+| L6 | Nord : montagnes en aplats gris, deux plaques blanches qui se lisent comme des erreurs | à faire, après L2 |
+| L7 | Assets cartoon (nopal, cactus Quaternius) à côté du cerf et de la pierre : sortir, ou passer sous la patine. Croise IP10 | à faire |
+| R6 | Ménage : `flowers-quaternius.glb` orphelin (364 Ko), `hummingbird-poly.glb` non compressé (227 Ko), poids faux dans les commentaires (`direction-assets.ts:22-24`, `persistent-scene.tsx:277`), commentaire périmé `grain-amate.tsx:28` | à faire |
+| R7 | KTX2 (bloqué faute de `toktx`), décodage meshopt en worker, SVG du voile de 160 Ko. Absorbe T10, X13, V2 | à faire |
+| R10 | Les modèles des autres directions (816 Ko) téléchargés dès l'accueil : préchargement voulu, à confirmer qu'il se retient en connexion dégradée | à vérifier |
+| R11 | 13 avertissements eslint déjà présents : 11 allocations dans `useFrame`, 2 états React pilotés par la boucle | à faire |
+| DA-xol | L'apparition de Xolotl au Nord coûte 41 ms GPU (`xolotl-apparition.spec.ts:36` en `fixme`) ; cause probable : cible de rendu à la première utilisation | à faire, avec R1 |
+| S8 | Nord : le livre III est relu pour la route (07/12) ; reste le détail de chaque palier. Absorbe X12 et M1 | à faire |
+| S9 | Faire descendre les éléments sourcés, direction par direction : *mazatl* et les jours des Cihuateteo, le soleil rouge qui se balance (VII f. 2v), les guerriers colibris (III f. 29r), la route complète du Nord, *atezcatl*, la fête vivante. Absorbe O8 | à faire |
+| S12 | Le gardien de l'Ouest : « Ouest · Ehecatl » dans la boussole (l'Ouest est la région de Quetzalcoatl dans les sources), les Cihuateteo dans la page | attend une décision |
+| S13 | L'étymologie « vingt fleurs » de *cempoalxochitl* : à vérifier dans Molina ou Karttunen | à vérifier |
+| DA-1 | Le Sud et ses colibris : le brainstorm du 21/09 reste ouvert (le passage du colibri est livré) | à faire |
+| DA-2 | La pose au repos par direction (`pose-au-repos.md`), après le Sud. Croise L3 | à faire |
+| DA-4 | La partition du Centre, étape 5 (docs) : branche locale `docs/etape5-partition-centre` | à faire |
+| DA-5 | La partition des pages écho (spec du 10/10) | à faire |
+| O5 | Une vidéo avec le son, sur Projets ou dans le making-of : utile au dossier de candidature | à faire |
+| N3 | Le README : version anglaise et relecture | à faire |
+| PE-pan | Six blocs sous 4,5:1 sur les panneaux translucides (`4a688a9` n'en couvre que trois) | à vérifier |
+| PE-D3 | Le chapitrage du Nord et l'acte de sortie | attend une décision |
+| PE-G1 | La relecture du contenu | attend une décision |
+
+## P3 · si le temps le permet
+
+| id | Quoi | Statut |
+|---|---|---|
+| O3 | Le retour d'un visiteur connu : dire depuis quand | à faire |
+| O4 | La phrase du jour | à faire |
+| O6 | Le geste du don de la veille, trop discret | attend une décision |
+| O7 | La contemplation, introuvable : la lier à la veille ou au Codex | à faire |
+| N2 | Le rôle de Xolotl par direction (`xolotl-role.md`, absent) | à faire |
+| M5 | Faire lire les cantares par une voix : voix et droits à trouver | attend une décision |
+| I2 | Un geste caché par direction | à faire |
+| IP6 | Une couche sonore préhispanique : synthèse ou enregistrement. Absorbe I1 et PE-son | attend une décision |
+| P3 | WebGPU + TSL : la branche `webgpu` reste garée, à ne pas supprimer. Le panel ne la veut pas avant le reste : rien ne change à l'image | attend une décision |
+| DA-3 | Xolotl payé (swap de modèle) | attend une décision |
+| X8 | La descente de caméra des danseuses de l'Ouest | attend une décision |
+| IP1 | Les quatre arbres cardinaux, les quatre à la fois (GLB dans `d602ad4`) | à faire |
+| IP2 | Les attributs de Xiuhtecuhtli (diadème, pectoral, oiseau au front) | à faire |
+| IP5 | Le recinto sagrado de Tenochtitlan, chapitre 2 : après la soumission | à faire |
+| IP7 | Le letterbox au reveal du voile (risque de contredire « le sens et la forme ») | à faire |
+| IP10 | Les alebrijes : artisanat moderne, pas de la mythologie ancienne, à dire comme tel. Croise L7 | à faire |
+| PH1 | Est : une bande de ciel noir à l'arrivée | à vérifier |
+
+---
+
+## L'ancien backlog, item par item (verdicts du 07/12/2026)
+
+Vérifiés par `git log` et `grep` sur `dev` à `691ccc1`, sans rendu. « Texte
+seul » : le backlog le disait fait, aucune trace isolable dans le code.
+
+**Fait** : T1 et T2 (`29468c3`), T3 (`transitions.spec.ts`), T4
+(`direction-intent.ts`), T5 (`09dfe73`), T6 (texte seul), T7 et T8
+(`1271a2d`), T9 (PMREM cuite, `1271a2d`), X1, X3 et X4 (`39833ae`), X2
+(`bc16944`), X6 (`fr.json:26`), X7 (`39833ae`, écoute de Sylvain non
+confirmée), X9 (`xolotl-rim.ts`), X14 (`not-found.tsx`), X15 (`39833ae`), D1
+(`miroir.spec.ts`), D2 (`veille.tsx:77`, `848478d`), D3 (vérifié faux, rien à
+changer), D4 (`xolotl-spawn.ts`), D5 (`heure-du-lieu.ts`, `og-partage.ts`,
+rendu non vérifié), F1a (texte seul), F1b et F1c (`b322a0f`), F1e
+(`157aa0b`), F1f (`ajouts-scene.ts`), MAT (`matieres.spec.ts`), FG1
+(`531c81e`), ST (`fr.json:677`), O1 (`360d5d4`), O2 (`22079a9`), MF1 à MF4
+(`miroir.spec.ts`, `reflet.ts`), V3, N1, N3 (`d71c0b9`, reste l'anglais en
+P2), C1 (`docs/da/plans/`), C2 (`journey-cues.ts`), C3 (= T1), M2
+(`fr.json:433-441`), M4 (`cantares.ts`, relecture de Sylvain non confirmée),
+P1 (= T1), P2 (`6e61d58`), P2b (texte seul), Q1 à Q3, A1
+(`pause-du-mouvement.spec.ts`), A3 (`clavier.spec.ts`), I3 (`fr.json:782`,
+`README.md:39`), F1 (`grain-amate.tsx:158-167`), F3
+(`accessibilite-axe.spec.ts:67`), lot H de plan-execution (`43d82ae`,
+`b6ed417`, `29468c3`, `6e61d58`, `1b37b45`, `8394028`), échelle typo
+(`globals.css:11-15`), maïs en courbe (`bb2f30e`).
+
+**Obsolète** : M3 (une règle permanente, pas un item), mesure téléphone en USB
+de plan-execution (remplacée par V3 et R3), `focalLength` du DOF (plus utilisé,
+et R1 retire le DOF), l'audit SOTY global (remplacé par les audits du 13/09 et
+du 07/12), les serpents du voile (voile refondu le 22/09).
+
+**Fusionné** : T10, X13 et V2 dans R7 · X5, F1d et DA-B2b dans R3 · X10 dans
+R1 · X11 dans L3 · X12 et M1 dans S8 · RV et Q4 dans F2 · O8 dans S9 · V1
+dans R8 · A2 et l'audit RGAA complet dans AU6 · I1 et PE-son dans IP6 · PE-RM
+dans AU8 · PH2 dans L4 · PH3 dans L5 · PH4 dans K1 · DA-24 dans AU1.
