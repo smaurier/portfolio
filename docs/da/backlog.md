@@ -58,8 +58,8 @@ Dans l'ordre. Les décisions d'abord, parce qu'elles commandent la lumière.
 
 | id | Quoi | Statut | Ce qu'on regarde |
 |---|---|---|---|
-| F5 | **Trancher la face du silence** : convention du web (clair) ou choix mythologique. Une ligne, `theme.ts:107`. Aujourd'hui le silence donne le clair, la face la moins travaillée | attend une décision | |
-| F4 | Revue de DA de la face claire, page par page : le monde a été composé la nuit | attend une décision (après F5) | 5 captures en face jour |
+| F5 | **La face du silence** : Sylvain, le 07/12, « On garde la convention du web ». `light` répond aussi au visiteur qui n'a rien choisi, le site ne peut pas le distinguer de celui qui a choisi le clair : une face mythologique du silence passerait outre un choix explicite. Raison écrite dans `theme.ts`, en tête | fait, 07/12 | |
+| F4 | **Porter l'amate au niveau de la nuit**, page par page : le monde a été composé la nuit, et la plupart des visiteurs (système en clair) arrivent sur l'amate. Conséquence directe de F5 | à faire, ton œil page par page | 5 captures en face jour, mobile et bureau |
 | F2 | Références de régression visuelle des **deux** faces. Celles d'avant le 13/09 ne gardent plus rien (`regression-visuelle.spec.ts:68` n'épingle que la nuit). Absorbe RV et Q4 | à faire | le rapport de régression vert sur 5 pages × 2 faces |
 | DA-6 | Les dosages de la partition du Centre : 11 captures jamais regardées | attend une décision | les 11 captures |
 | DA-rouge | Playwright rouge depuis la PR #12 (28/10), jamais re-vérifié | à vérifier, sur la tour, 30 min au plus | `.last-run.json` |
