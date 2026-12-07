@@ -59,7 +59,8 @@
       "@types/react": "19.2.18",
       "sharp": "0.35.5",
       "source-map-js": "1.2.2",
-      "brace-expansion@<1.1.21": ">=1.1.21 <2"
+      "brace-expansion@<1.1.21": ">=1.1.21 <2",
+      "cross-spawn@<7.1.1": ">=7.1.1 <8"
     },
     "onlyBuiltDependencies": [
       "@parcel/watcher",
