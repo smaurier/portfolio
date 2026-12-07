@@ -33,7 +33,7 @@ describe("le reflet : la scene dans le miroir", () => {
     const fog = { r: 0, g: 25, b: 16 };
     expect(refletFogColor(fog, 0)).toEqual(fog);
     expect(refletFogRange({ near: 10, far: 34 }, 0)).toEqual({ near: 10, far: 34 });
-    expect(refletLight(0)).toEqual({ ambientScale: 1, directionalScale: 1, paperMix: 0 });
+    expect(refletLight(0)).toEqual({ ambientScale: 1, directionalScale: 1, paperMix: 0, hearthScale: 1 });
     expect(refletGrade(NEUTRAL_GRADE, 0)).toEqual(NEUTRAL_GRADE);
     expect(refletStarOpacity(0)).toBe(1);
   });
@@ -57,6 +57,20 @@ describe("le reflet : la scene dans le miroir", () => {
     expect(l.ambientScale).toBe(REFLET.ambient);
     expect(l.directionalScale).toBe(REFLET.directional);
     expect(l.paperMix).toBe(REFLET.ambientPaper);
+  });
+
+  it("a plein reflet, le foyer ne brule pas le papier (F4a, 07/12/2026)", () => {
+    // Le foyer du Centre est une lumiere ponctuelle a 0,9 du sol. A pleine
+    // intensite sur le sol clair du reflet, elle saturait en une tache rouge
+    // (3,5 % de rouge sature au centre de l'image). Mesure sur le site en
+    // ligne : plus aucun rouge sature des un facteur 0,3. En plein jour, un
+    // feu n'eclaire presque rien autour de lui.
+    const l = refletLight(1);
+    expect(l.hearthScale).toBeCloseTo(REFLET.hearth, 10);
+    expect(REFLET.hearth).toBeGreaterThan(0);
+    expect(REFLET.hearth).toBeLessThan(0.3);
+    // La nuit, le foyer reste entier : c'est la source du theatre.
+    expect(refletLight(0).hearthScale).toBe(1);
   });
 
   it("le grade du reflet se compose PAR-DESSUS celui de la direction", () => {

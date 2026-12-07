@@ -8,6 +8,8 @@ import { brazierPositions, COPAL, COPAL_DIRECTIONS, copalIntensity, puffPose } f
 import { presenceParmi } from "@/lib/presence-direction";
 import { brazierGlow } from "@/lib/foyer";
 import { foyerStore } from "./foyer-store";
+import { refletLight } from "@/lib/reflet";
+import { refletStore } from "./reflet-store";
 import { persistentLights } from "./persistent-lights";
 import { DIRECTION_COLOR_VIVID } from "./direction-colors";
 import { frostStore } from "./frost-store";
@@ -127,8 +129,9 @@ export default function CopalBraziers() {
     if (hearth && direction === "jade") {
       hearth.position.set(0, HEARTH_LIGHT_Y, 0);
       const pulse = sceneRefs?.reducedMotionRef.current ? 1 : 0.92 + 0.08 * Math.sin(state.clock.elapsedTime * 5.3);
-      // La nuit mobile (04/10) : voir lib/nuit-mobile.
-      hearth.intensity = HEARTH_LIGHT * intensity * pulse * nuitMobileStore.ambiant;
+      // La nuit mobile (04/10) : voir lib/nuit-mobile. Le reflet (07/12,
+      // F4a) : sur le papier, le foyer ne brule pas (lib/reflet, REFLET.hearth).
+      hearth.intensity = HEARTH_LIGHT * intensity * pulse * nuitMobileStore.ambiant * refletLight(refletStore.k).hearthScale;
     }
     if (!root.visible) return;
     // La fumee prend un peu la teinte de la direction, sans la trahir.
