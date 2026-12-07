@@ -1,5 +1,9 @@
 # Backlog SOTY, par axe
 
+> **ARCHIVE depuis le 07/12/2026.** Le backlog vivant est `backlog.md`.
+> Chaque item de ce fichier y a recu un verdict prouve (fait, obsolete,
+> fusionne, ou garde avec une prio). Rien n'est efface ici.
+
 **Ecrit le 11/09/2026 au soir**, a la demande de Sylvain : un axe
 d'amelioration concret pour chacun des huit points de la revue du 11/09
 (`soty-etat.md`), plus le ralentissement des transitions qu'il a vu.

@@ -8,6 +8,10 @@ le Mictlan) n'est pas faite (M1 du backlog : le site du Getty est une
 application, pas une page ; lecture a faire dans un navigateur, par Sylvain
 ou en session).
 
+**Mis a jour le 07/12/2026** : le livre III est relu pour le parcours (voir
+« Le livre III, relu » en fin de fichier). M1 est leve pour la route ; il
+reste ouvert pour le detail de chaque palier.
+
 ## Vocabulaire tenu par le site
 
 - **Teyolia** : ce qui, de la personne, voyage vers le Mictlan apres la mort
@@ -44,3 +48,34 @@ gardant.
 
 Le choix complet et les variantes ecartees : `cantares-choix.md` ; le texte
 vit dans `src/lib/cantares.ts`.
+
+## Le livre III, relu (07/12/2026)
+
+Folios du Codex de Florence, traduction Anderson et Dibble, lus sur
+https://florentinecodex.getty.edu/book/3 :
+
+- **La route dure quatre ans**, et finit dans les neuf lieux des morts sur
+  « complete disappearance » ; en espagnol, « se acababan y fenecian los
+  defunctos » (f. 26v). Le Mictlan n'est donc pas « le lieu du repos » : cette
+  formule venait de la vulgarisation, retiree du site le 07/12.
+- **L'eau pour la route** : « Here is wherewith thou wilt travel » (f. 25r).
+- **Le vent d'obsidienne** (*itzehecaian*) : on brulait avec le mort ses
+  affaires pour qu'il s'en fasse un abri contre « the obsidian-bladed
+  winds » (f. 25v).
+- **Le chien** : le mort cherche un chien qui le reconnait ; le blanc et le
+  noir se derobent, seul le jaune le fait traverser le fleuve
+  (*chicunaoapan*, f. 26r-26v). Sahagun ne nomme pas ce chien : l'appeler
+  Xolotl est notre lecture, et le texte public le dit.
+- **Sahagun nomme quatre lieux** : les montagnes qui se rencontrent,
+  *itzehecaian*, *chicunaoapan* et *chicunauhmictlan* (f. 25v-26v). Chez lui,
+  la grande traversee avec les chiens vient A LA FIN.
+- **Le compte a neuf strates vient du Codex Vaticanus A (Rios)**, avec l'eau
+  en PREMIER. Noms des paliers d'apres les gloses de Bierhorst (1990), Seler
+  et Hassig : 1 Apanohuayan, 2 Tepetl imonamiquiyan, 3 Itztepetl,
+  4 Itzehecayan, 5 Pancuecuetlacayan, 6 Temiminaloyan (« shot with arrows » :
+  les « mains invisibles » sont de la vulgarisation, retirees du site),
+  7 Teyollocualoyan, 8 Izmictlan Apochcalocan, 9 Chicunamictlan.
+- **Le cempasuchil** : aucune attestation prehispanique de la fleur comme
+  guide des morts dans ce corpus. La seule mention primaire est une liste de
+  vivres du Tlalocan (f. 28r). Le texte public la presente desormais comme la
+  fleur des ofrendas d'aujourd'hui, une pratique vivante.
