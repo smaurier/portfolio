@@ -5,6 +5,7 @@ import { useMemo, useRef, type MutableRefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useCurrentDirection } from "./use-current-direction";
 import { milpaPose, milpaRing } from "@/lib/milpa-frost";
+import { milpaEchelle } from "@/lib/milpa-pousse";
 import { addShaderModifier } from "./shader-patch";
 import { frostAt, frostStore } from "./frost-store";
 import { useGLTF } from "@react-three/drei";
@@ -156,7 +157,10 @@ function MilpaStalk({
       // (cf docs/da/est-sources.md).
       const frost = east && frostStore.active ? frostAt(x, z) : 0;
       const pose = milpaPose(scrollGrowth, frost, east);
-      groupRef.current.scale.set(1, Math.max(0.001, pose.growth), 1);
+      // LE MAIS DEBOUT (07/12, L4) : hors de l'Est, la pousse part d'un jeune
+      // plant debout au lieu d'une etoile a plat (lib/milpa-pousse).
+      const echelle = milpaEchelle(pose.growth, east);
+      groupRef.current.scale.set(echelle.xz, Math.max(0.001, echelle.y), echelle.xz);
       // LA FLEXION N'EST PLUS UNE ROTATION DE GROUPE (18/09). Elle l'etait,
       // et le plant basculait alors d'un bloc autour de sa base : une perche,
       // exactement le mot de Sylvain. Elle passe maintenant par la courbure
