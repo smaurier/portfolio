@@ -60,7 +60,7 @@ Dans l'ordre. Les décisions d'abord, parce qu'elles commandent la lumière.
 |---|---|---|---|
 | F5 | **La face du silence** : Sylvain, le 07/12, « On garde la convention du web ». `light` répond aussi au visiteur qui n'a rien choisi, le site ne peut pas le distinguer de celui qui a choisi le clair : une face mythologique du silence passerait outre un choix explicite. Raison écrite dans `theme.ts`, en tête | fait, 07/12 | |
 | F4 | **Porter l'amate au niveau de la nuit**, page par page : le monde a été composé la nuit, et la plupart des visiteurs (système en clair) arrivent sur l'amate. Conséquence directe de F5. Revue faite le 07/12 sur 10 captures (`Downloads/nahual-f4-face-jour`), chaque constat validé par Sylvain : il devient F4a à F4f ci-dessous. ⭐ Surprise de la revue : **de jour, le cerf se lit mieux que de nuit** (Centre, Sud, Ouest, Nord) ; la lisibilité à remonter est d'abord celle de la nuit (L5) | revue faite, items ouverts | |
-| F4a | **Centre : la tache rouge saturée sous le cerf**, en face jour. Sylvain : « c'est très mauvais ». Source à départager en coupant un par un : la lumière ponctuelle de braise (`persistent-lights.ts`, `EMBER_COLOR`), les fumées teintées braise (`copal-braziers.tsx:64`), l'anneau de feu qui finit en rouge sombre (`piedra-ring-fire.tsx`). Pas l'ambiance du Centre (`center-xiuhtecuhtli.tsx`, verte et orange) | à faire, **premier du bloc lumière** | le Centre en face jour, bureau et mobile, sans tache |
+| F4a | **Centre : la tache rouge saturée sous le cerf**, en face jour. Sylvain : « c'est très mauvais ». **Cause trouvée** en éteignant chaque candidat sur la scène en ligne (sonde `__THREE_DEVTOOLS__`) : le foyer, lumière ponctuelle d'intensité 40 à 0,9 du sol (`copal-braziers.tsx`), qui brûlait le sol clair (3,51 % de rouge saturé au centre, 0 % sans lui). **Corrigé** : `REFLET.hearth = 0,15` dans `lib/reflet.ts`, appliqué par `refletLight(k).hearthScale` ; seuil mesuré à 0,3, la nuit inchangée (testé). Build local : 0 % de rouge saturé de jour comme de nuit. Effets de bord visibles : les cempasúchil perdent le jaune qu'ils tenaient de la braise (voir L4), la fumée de copal se voit en gris | fait, à valider à l'œil (`F4a-avant-apres.jpg`) | le Centre en face jour, bureau et mobile, sans tache |
 | F4b | **Est : la glace est identique dans les deux faces.** Décidé le 07/12 (même règle que L3) : la face claire montre le gel en plein jour, la face sombre le gel de nuit | décidé, à faire avec le bloc lumière | l'Est dans les deux faces, côte à côte |
 | F4c | **Sud : le soleil de midi ne se ressemble pas** : disque violet flou sur bureau, grande lueur jaune avec une silhouette noire d'oiseau sur mobile ; une tache de fumée noire au sol. Croise L3 | à faire, avec L3 | le Sud, bureau et mobile, même soleil |
 | F4d | **Ouest : la meilleure atmosphère du site en face jour** (brume, cendre, herbe orangée), à garder comme référence ; le cactus cartoon à fleur rouge la casse (L7) | à garder, L7 à faire | |
@@ -72,12 +72,17 @@ Dans l'ordre. Les décisions d'abord, parce qu'elles commandent la lumière.
 
 ### 2. La lumière (rien de cuit)
 
+**Règle de Sylvain, 07/12 : « on ne doit pas avoir de lumières brûlées ».** Aucune
+zone saturée ou écrêtée, dans aucune face, sur aucune page. Chaque passe de ce
+bloc se mesure : rouge saturé et blanc écrêté au centre de l'image, avant et
+après. Le soleil du Sud sur mobile (F4c) est le prochain cas visible.
+
 | id | Quoi | Statut | Ce qu'on regarde |
 |---|---|---|---|
 | L1 | Courbe tonale : ACES (défaut de r3f, jamais réglé) remplacé par Neutral ou AgX (three 0.185), ou la LUT maison ; exposition par ambiance | à faire | 10 captures avant et après, 5 directions × 2 faces, mobile |
 | L2 | Lumière d'environnement par direction : 5 PMREM cuits (`scripts/bake-pmrem.mjs` le fait déjà pour le Nord), une lumière d'hémisphère, 1 ou 2 lumières dynamiques en moins | à faire | les mêmes 10 captures |
 | L3 | **Le miroir suit le mode de l'utilisateur, à la lettre** (Sylvain, 07/12 : « Je veux respecter absolument le dark ou light mode de l'utilisateur »). Face sombre = la nuit dans toutes les directions, face claire = le jour. Conséquence : les lignes de seuil qui nomment une heure (le Sud, « Tu entres dans le midi ») reçoivent une version nuit, à écrire avec Sylvain (sa voix). La piste « le miroir change la source, soleil ou torche » est écartée. Absorbe X11 | décidé le 07/12, à faire (texte avec Sylvain) | le Sud dans les deux faces, texte et image d'accord |
-| L4 | Les cempasúchil sortent gris-blanc au Centre en face nuit (ACES blanchit les orangés ; en face jour, ils sont jaunes ; constat validé le 07/12). Absorbe PH2 | à faire, avec L1 | le Centre sur mobile |
+| L4 | **Les cempasúchil n'ont pas leur couleur** : gris-blanc au Centre en face nuit (ACES blanchit les orangés), et depuis F4a vert sombre en face jour, puisque leur jaune venait de la braise qui brûlait. La fleur doit être orangée par sa propre matière, pas par une lumière. Absorbe PH2 | à faire, **prochain du bloc lumière** | le Centre dans les deux faces, bureau et mobile |
 | L5 | Le cerf illisible sur mobile en face nuit, « vert plastique » au Centre (constat validé le 07/12 ; de jour il se lit bien). Absorbe PH3 | à faire, avec L1 et L2 | le Centre sur Pixel 7 |
 
 ### 3. La VRAM

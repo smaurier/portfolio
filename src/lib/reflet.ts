@@ -63,6 +63,16 @@ export const REFLET = {
   saturation: 0,
   vignetteAdd: -0.3,
   bloomScale: 0.45,
+  /** LE FOYER NE BRULE PAS LE PAPIER (07/12/2026, F4a du backlog). Le foyer
+   * du Centre est une lumiere ponctuelle a 0,9 du sol (copal-braziers.tsx).
+   * La nuit, sur un sol sombre, c'est la lueur du theatre. Dans le reflet,
+   * sur le sol clair, elle saturait en une tache rouge sous le cerf : 3,5 %
+   * de rouge sature au centre de l'image, plus aucun des un facteur 0,3
+   * (mesure sur le site en ligne). Sylvain : « c'est tres mauvais » et « on
+   * ne doit pas avoir de lumieres brulees ». En plein jour, un feu n'eclaire
+   * presque rien autour de lui : 0,15, deux fois sous le seuil, garde une
+   * braise visible. */
+  hearth: 0.15,
 } as const;
 
 export function refletK(theme: Theme): number {
@@ -89,11 +99,12 @@ export function refletFogRange(range: FogRange, k: number): FogRange {
   return { near: range.near * lerp(1, REFLET.fogNear, k), far: range.far * lerp(1, REFLET.fogFar, k) };
 }
 
-export function refletLight(k: number): { ambientScale: number; directionalScale: number; paperMix: number } {
+export function refletLight(k: number): { ambientScale: number; directionalScale: number; paperMix: number; hearthScale: number } {
   return {
     ambientScale: lerp(1, REFLET.ambient, k),
     directionalScale: lerp(1, REFLET.directional, k),
     paperMix: REFLET.ambientPaper * k,
+    hearthScale: lerp(1, REFLET.hearth, k),
   };
 }
 
