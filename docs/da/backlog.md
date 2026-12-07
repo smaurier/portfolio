@@ -47,7 +47,8 @@ Trois règles :
 | S5 | Est : Teotihuacan à Sahagún (VII), les dards à la Leyenda de los Soles | fait, PR #51 fusionnée (`1fb4d49`) | le Codex de l'Est |
 | S6 | Ouest : la litière de plumes de quetzal passe dans « notre lecture » | fait, PR #51 fusionnée (`1fb4d49`) | le Codex de l'Ouest |
 | S7 | Ouest : rouge et mauve deviennent la cendre et le corail revendiqués | fait, PR #51 fusionnée (`1fb4d49`) | les descriptions du Centre et de l'Ouest |
-| H1 | **Promouvoir `dev` en production** : 14 commits d'avance au 07/12, dont un correctif d'alertes de sécurité (`1b2ce3e`) et les sources | à faire (barre de perf sur la tour, ou `--no-verify` sur go pour la sécurité) | nahual.fr en anglais, les trois corrections du Nord |
+| H1 | **Promouvoir `dev` en production** : les sources, les alertes Dependabot (`1b2ce3e`) et `cross-spawn` 7.1.2 (PR #53, trois avis Windows trouvés par `pnpm run securite` le jour même) | fait, PR #54, `main` `7cffc5c` le 07/12. Barre de perf non jouée (poste chargé, correctifs de sécurité : décision de Sylvain). Vérifié en ligne, user-agent humain : `/fr`, `/en`, `/es`, `/en/codex` en `data-foyer: done`, 3 canvas, aucune erreur | le Codex anglais : « complete disappearance » en ligne, plus de « invisible hands » |
+| H2 | Sur le poste pro, le `pnpm install` du 07/12 a monté Playwright en 1.65, qui attend Chromium 1254 (non installé) : `pnpm exec playwright install chromium` avant le prochain lot e2e | à faire | |
 
 ## P1 · la route jusqu'à l'amatl
 
