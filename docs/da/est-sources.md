@@ -26,6 +26,11 @@ Idee forte retenue dans les fiches de scene (05/09) : LES DARDS DE L'AUBE.
 - Le soleil se leve mais NE BOUGE PAS : il brule tout. Les dieux se
   sacrifient et Ehecatl, le vent, le pousse enfin sur sa route.
   https://en.wikipedia.org/wiki/Nanahuatzin (cite Sahagun)
+- **Verifie le 07/12/2026, en partie** : le soleil se leve rouge et « he kept
+  swaying from side to side » (Codex de Florence VII, f. 2v) ; la lune
+  « hath died » (meme folio). Les dieux qui regardent vers l'Est restent NON
+  confirmes. Le texte public attribue desormais Teotihuacan a Sahagun
+  (livre VII) et les dards a la Leyenda de los Soles, comme ce fichier.
 - Details a VERIFIER sur le texte (Getty, livre VII, certificat en erreur
   le 06/09 ; relire https://florentinecodex.getty.edu/book/7) : les dieux
   s'agenouillent et regardent dans toutes les directions pour deviner ou

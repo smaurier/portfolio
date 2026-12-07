@@ -50,6 +50,10 @@ point cardinal que l'on n'a pas vraiment travaille »).
 - Tous les 52 ans, le **xiuhmolpilli**, la ligature des annees : tous les
   feux eteints, puis le feu neuf fore sur la poitrine d'un sacrifie au
   sommet du **Huixachtecatl** (Iztapalapa), et porte de foyer en foyer.
+  Precise le 07/12/2026 : Sahagun alterne SUR et DANS selon le moment du
+  rite (livre VII, ch. IX a XI, ed. Bustamante 1829) : le baton a feu pose
+  sur la poitrine du captif, puis la poitrine ouverte, puis le feu fait dans
+  la poitrine. Le captif de 1507 se nomme Xiuhtlamin.
   Derniere ceremonie : 1507, sous Motecuhzoma II.
 - On guettait **Tianquiztli**, « le marche » (les Pleiades) : quand elles
   atteignaient le zenith a minuit, le monde continuait. Puis venait

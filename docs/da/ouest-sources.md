@@ -77,9 +77,15 @@ verifies le 06/09/2026 (fetch ou requete API) sauf mention contraire.
 
 - Xolotl = Venus en ETOILE DU SOIR, jumeau canin de Quetzalcoatl (Venus
   etoile du matin). L'un annonce le lever, l'autre le coucher ; Xolotl
-  guide le soleil dans l'inframonde chaque nuit et le protege. Sources
+  guide le soleil dans l'inframonde chaque nuit et le protege. ~~Sources
   primaires citees : Codex Borgia, Codex Chimalpopoca, Borbonicus, Codex de
-  Florence. https://en.wikipedia.org/wiki/Xolotl
+  Florence.~~ https://en.wikipedia.org/wiki/Xolotl
+- **Corrige le 07/12/2026** : la liste de « sources primaires » venait de
+  Wikipedia. Xolotl Venus du soir est l'interpretation MAJORITAIRE
+  (Milbrath), contestee par Sprajc et Taube : pas un consensus. Le role de
+  psychopompe n'est atteste qu'en litterature secondaire ; Sahagun (Codex de
+  Florence III, f. 26r-26v) parle d'un petit chien jaune qui fait traverser
+  le fleuve, sans le nommer. Le site le dit comme une lecture.
 - Les Mexica savaient que l'etoile du matin et l'etoile du soir sont le
   meme astre.
 - ASTRONOMIE REELLE : en septembre 2026 Venus est etoile du soir, plus
@@ -111,9 +117,9 @@ verifies le 06/09/2026 (fetch ou requete API) sauf mention contraire.
 
 ## Complement 06/09 : ce que portent et font les Cihuateteo (verifie)
 
-- Litiere : « elles portaient le soleil dans une litiere de plumes de quetzal » (Sahagun, Codex de Florence, livre VI). Rendu : la litiere de plumes avec la lueur du soleil.
+- ~~Litiere : « elles portaient le soleil dans une litiere de plumes de quetzal » (Sahagun, Codex de Florence, livre VI).~~ **Non confirme (07/12/2026)** : le detail est apparu dans un resume de recherche et aucun folio relu ne le donne (meme reserve dans `cihuateteo-entree-sortie.md`). Le texte public le range desormais dans « notre lecture ». Rendu : la litiere de plumes avec la lueur du soleil.
 - Carrefours : on leur deposait des papiers (amatetehuitl) et des offrandes (tamales, mais grille, pains en forme de papillon et d'eclair). Rendu : papiers au sol au carrefour.
-- Papillons : les ames des femmes mortes en couches reviennent en papillons (livre III). Rendu : papillons qui s'echappent d'elles.
+- ~~Papillons : les ames des femmes mortes en couches reviennent en papillons (livre III).~~ **Faux (07/12/2026)** : Codex de Florence III, appendice, f. 29r, ce sont les GUERRIERS qui, apres quatre ans, deviennent colibris, loriots et papillons. Les donner aux Cihuateteo est notre lecture, et le texte public le dit deja. Rendu : papillons qui s'echappent d'elles.
 - Aspect (Primeros Memoriales) : visage peint a la chaux, boucles d'oreilles en or, sandales blanches. Sculptures (Met 00.5.30, MNA) : assises sur les talons, bras leves aux cotes de la poitrine, mains en griffes, cheveux defaits, jupe unie a ceinture nouee (ceinture-serpent sur certaines), poitrine nue.
 - Rendu des vetements (06/09) : la jupe (cueitl) unie et longue simulee en bandes de tissu depuis la ceinture, noire ; le pantalon du modele Quaternius est masque. Le haut a manches du modele reste une licence (une silhouette noire), pas une reconstitution.
 - Danse : aucune source ne decrit une danse des Cihuateteo ; les bras leves aux cotes des sculptures inspirent la pose. Licence assumee.

@@ -12,8 +12,9 @@ import { useCurrentDirection } from "./use-current-direction";
 import { useSceneRefs } from "./scene-refs-context";
 
 /**
- * ObsidianArrows (02/09, Nord). Temiminaloyan, 7e strate du Mictlan : "ou
- * l'on tire des fleches sur les gens", par des mains invisibles. Ici un
+ * ObsidianArrows (02/09, Nord). Temiminaloyan, 6e strate du Mictlan dans le
+ * Codex Vaticanus A : "ou l'on est crible de fleches" (Bierhorst : "shot with
+ * arrows" ; les mains invisibles venaient de la vulgarisation). Ici un
  * evenement de PROFONDEUR : au-dela de 60 % de scroll (on descend les
  * niveaux), une volee de fleches tombe du ciel toutes les ~9 s, se plante
  * dans le bassin autour du cerf (jamais sur lui, cf lib/obsidian-wind.ts),
