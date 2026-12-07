@@ -59,7 +59,13 @@ Dans l'ordre. Les décisions d'abord, parce qu'elles commandent la lumière.
 | id | Quoi | Statut | Ce qu'on regarde |
 |---|---|---|---|
 | F5 | **La face du silence** : Sylvain, le 07/12, « On garde la convention du web ». `light` répond aussi au visiteur qui n'a rien choisi, le site ne peut pas le distinguer de celui qui a choisi le clair : une face mythologique du silence passerait outre un choix explicite. Raison écrite dans `theme.ts`, en tête | fait, 07/12 | |
-| F4 | **Porter l'amate au niveau de la nuit**, page par page : le monde a été composé la nuit, et la plupart des visiteurs (système en clair) arrivent sur l'amate. Conséquence directe de F5 | à faire, ton œil page par page | 5 captures en face jour, mobile et bureau |
+| F4 | **Porter l'amate au niveau de la nuit**, page par page : le monde a été composé la nuit, et la plupart des visiteurs (système en clair) arrivent sur l'amate. Conséquence directe de F5. Revue faite le 07/12 sur 10 captures (`Downloads/nahual-f4-face-jour`), chaque constat validé par Sylvain : il devient F4a à F4f ci-dessous. ⭐ Surprise de la revue : **de jour, le cerf se lit mieux que de nuit** (Centre, Sud, Ouest, Nord) ; la lisibilité à remonter est d'abord celle de la nuit (L5) | revue faite, items ouverts | |
+| F4a | **Centre : la tache rouge saturée sous le cerf**, en face jour. Sylvain : « c'est très mauvais ». Source à départager en coupant un par un : la lumière ponctuelle de braise (`persistent-lights.ts`, `EMBER_COLOR`), les fumées teintées braise (`copal-braziers.tsx:64`), l'anneau de feu qui finit en rouge sombre (`piedra-ring-fire.tsx`). Pas l'ambiance du Centre (`center-xiuhtecuhtli.tsx`, verte et orange) | à faire, **premier du bloc lumière** | le Centre en face jour, bureau et mobile, sans tache |
+| F4b | **Est : la glace est identique dans les deux faces** ; le miroir ne change rien à l'Est. Décider ce que devient l'aube gelée en face jour | attend une décision (DA) | l'Est dans les deux faces, côte à côte |
+| F4c | **Sud : le soleil de midi ne se ressemble pas** : disque violet flou sur bureau, grande lueur jaune avec une silhouette noire d'oiseau sur mobile ; une tache de fumée noire au sol. Croise L3 | à faire, avec L3 | le Sud, bureau et mobile, même soleil |
+| F4d | **Ouest : la meilleure atmosphère du site en face jour** (brume, cendre, herbe orangée), à garder comme référence ; le cactus cartoon à fleur rouge la casse (L7) | à garder, L7 à faire | |
+| F4e | **Nord : les montagnes restent des aplats gris** en face jour aussi (L6) ; le cerf sombre sur sol clair avec Xolotl et les fleurs orangées est une image forte, à garder | L6 à faire | |
+| F4f | **Deux captures sans interface** : l'Est sur mobile (ni en-tête, ni barre, ni texte), le Nord sur bureau (ni en-tête, ni barre, ni boussole). Instant voulu (silence au climax de la partition) ou défaut : à départager | à vérifier | l'Est sur mobile et le Nord sur bureau, à l'arrivée et 5 s après |
 | F2 | Références de régression visuelle des **deux** faces. Celles d'avant le 13/09 ne gardent plus rien (`regression-visuelle.spec.ts:68` n'épingle que la nuit). Absorbe RV et Q4 | à faire | le rapport de régression vert sur 5 pages × 2 faces |
 | DA-6 | Les dosages de la partition du Centre : 11 captures jamais regardées | attend une décision | les 11 captures |
 | DA-rouge | Playwright rouge depuis la PR #12 (28/10), jamais re-vérifié | à vérifier, sur la tour, 30 min au plus | `.last-run.json` |
@@ -70,9 +76,9 @@ Dans l'ordre. Les décisions d'abord, parce qu'elles commandent la lumière.
 |---|---|---|---|
 | L1 | Courbe tonale : ACES (défaut de r3f, jamais réglé) remplacé par Neutral ou AgX (three 0.185), ou la LUT maison ; exposition par ambiance | à faire | 10 captures avant et après, 5 directions × 2 faces, mobile |
 | L2 | Lumière d'environnement par direction : 5 PMREM cuits (`scripts/bake-pmrem.mjs` le fait déjà pour le Nord), une lumière d'hémisphère, 1 ou 2 lumières dynamiques en moins | à faire | les mêmes 10 captures |
-| L3 | Le Sud dit « Tu entres dans le midi » et montre une nuit étoilée : midi lisible dans les deux faces. Piste : le miroir change la source (soleil ou torche, *tezcatl ocotl tlauilli*, Florence X f. 11r), pas l'heure. Absorbe X11 | attend une décision (le sens du miroir) | le Sud en face nuit |
-| L4 | Les cempasúchil sortent gris-blanc au Centre (ACES blanchit les orangés). Absorbe PH2 | à faire, avec L1 | le Centre sur mobile |
-| L5 | Le cerf illisible sur mobile, « vert plastique » au Centre. Absorbe PH3 | à faire, avec L1 et L2 | le Centre sur Pixel 7 |
+| L3 | Le Sud dit « Tu entres dans le midi » et montre une nuit étoilée (constat validé par Sylvain le 07/12) : midi lisible dans les deux faces. Piste : le miroir change la source (soleil ou torche, *tezcatl ocotl tlauilli*, Florence X f. 11r), pas l'heure. Absorbe X11 | attend une décision (le sens du miroir) | le Sud en face nuit |
+| L4 | Les cempasúchil sortent gris-blanc au Centre en face nuit (ACES blanchit les orangés ; en face jour, ils sont jaunes ; constat validé le 07/12). Absorbe PH2 | à faire, avec L1 | le Centre sur mobile |
+| L5 | Le cerf illisible sur mobile en face nuit, « vert plastique » au Centre (constat validé le 07/12 ; de jour il se lit bien). Absorbe PH3 | à faire, avec L1 et L2 | le Centre sur Pixel 7 |
 
 ### 3. La VRAM
 
@@ -110,8 +116,8 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | AU3 | Le bouton du menu mobile est hors du `<nav>` | 9.2, #D156 | à faire après écoute | N3, V3 |
 | AU4 | La permission du gyroscope part au premier `touchend`, n'importe où (`orbit-camera.tsx:234`) : un bouton explicite | #D193 | à faire après écoute | V1 |
 | AU5 | « Copier le lien » : un message de statut « Lien copié » | 7.5 | à vérifier à l'écoute | N5 |
-| AU7 | Mode récit : les cartes sous le titre sont vides au chargement (capture du 07/12) | 12.x | à vérifier à l'œil | N6 |
-| AU8 | Mouvement réduit : la capture montre la scène noire, alors que le harnais exige « le mouvement réduit montre tout ». Absorbe PE-RM (trois options posées, non tranchées) | 13.8 | attend une décision | la scène sous mouvement réduit |
+| AU7 | Mode récit : les cartes sous le titre sont vides au chargement (capture du 07/12, constat validé par Sylvain) | 12.x | à faire | N6 |
+| AU8 | Mouvement réduit : la capture montre la scène noire (constat validé par Sylvain le 07/12), alors que le harnais exige « le mouvement réduit montre tout ». Absorbe PE-RM (trois options posées, non tranchées) | 13.8 | attend une décision | la scène sous mouvement réduit |
 | S10 | Mots nahuatl affichés sans `lang="nah"` : `cempoalxochitl` (voile), bientôt `amatl` | 8.7 | à vérifier | |
 | S11 | « Le cerf est ton nahual, l'essence animale que les sources anciennes appellent le tonal » (description du Centre, lue par les lecteurs d'écran) : *nahualli* et *tonalli* ne sont pas la même notion chez López Austin | | à vérifier avant d'affirmer | |
 
