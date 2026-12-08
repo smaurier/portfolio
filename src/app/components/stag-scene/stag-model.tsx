@@ -24,6 +24,7 @@ import SpiritParticles from "./spirit-particles";
 import { CARDINAL_VECTORS, useCardinalTransition } from "./cardinal-transition-context";
 import { useSceneRefs } from "./scene-refs-context";
 import { tezcatlStore } from "./tezcatl-store";
+import { poserPelage } from "@/lib/cerf-pelage";
 
 // Nom de l'os tête dans le rig Quaternius (GLB inspecté le 21/08, cf memory
 // project-nahual-da : chaîne Neck1→Neck2→Neck3→Head→Stag_Horns/Head_end).
@@ -127,17 +128,15 @@ export default function StagModel({
   // Scratch réutilisé d'une frame à l'autre (pas d'allocation dans la boucle
   // de rendu) : même principe que les scratch de head-look.ts.
   const cameraWorldPos = useMemo(() => new Vector3(), []);
-  // useMemo plutôt qu'un ref réassigné dans un effet : eslint-plugin-react-
-  // hooks (compilateur React 19) refuse de muter une valeur affectée
-  // dans/à partir d'un effet : useMemo garde le tableau d'uniforms stable
-  // par référence (recalculé seulement si `scene` change), et useFrame
-  // ci-dessous mute juste leurs `.value`, le seul moyen d'animer un uniform
-  // Three.js par frame.
+  // useMemo plutôt qu'un ref réassigné dans un effet : eslint-plugin-react-hooks
+  // (compilateur React 19) refuse de muter une valeur affectée dans/à partir d'un
+  // effet : useMemo garde le tableau d'uniforms stable par référence (recalculé
+  // seulement si `scene` change), et useFrame ci-dessous mute juste leurs `.value`,
+  // le seul moyen d'animer un uniform Three.js par frame.
   const rimUniforms: RimLightUniforms[] = useMemo(() => {
-    // Les bois (Stag_Horns, statiques) partagent Material.001 avec une maille
-    // skinnee : three alterne alors le programme (skinning on/off) a chaque
-    // image (profil 06/09 : getParameters 9 %). Un clone pour les bois,
-    // AVANT le patch du lisere pour qu'il soit patche aussi.
+    // Les bois (Stag_Horns, statiques) partagent Material.001 avec une maille skinnee :
+    // three alterne alors le programme (skinning on/off) a chaque image (profil 06/09 :
+    // getParameters 9 %). Un clone pour les bois, AVANT le patch du lisere.
     const skinnedMaterials = new Set<Material>();
     scene.traverse((o) => {
       const m = o as Mesh;
@@ -147,6 +146,7 @@ export default function StagModel({
       const m = o as Mesh;
       if (m.isMesh && !(m as unknown as { isSkinnedMesh?: boolean }).isSkinnedMesh && m.material && !Array.isArray(m.material) && skinnedMaterials.has(m.material)) m.material = m.material.clone();
     });
+    poserPelage(skinnedMaterials); // un pelage, pas du metal (08/12, L2 et L5)
     return applyRimLight(scene);
   }, [scene]);
   // Nord (02/09) : cerf noir (crossfade) + gestes varies (clips alternes

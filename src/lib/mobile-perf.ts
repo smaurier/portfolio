@@ -30,7 +30,7 @@ const DESKTOP_DPR_CAP = 2;
 export type PerfProfile = {
   /** Plafond passé à la prop `dpr` du Canvas r3f (`dpr={[1, dprCap]}`). */
   dprCap: number;
-  /** Post-processing (Bloom/ChromaticAberration/Vignette) : le coût le plus
+  /** Post-processing (Bloom/Vignette/patine) : le coût le plus
    * concentré de la scène après le DPR : EffectComposer refait tourner un
    * pass plein écran par effet, désactivé sous le seuil mobile plutôt que
    * réglé plus léger (pas de valeur intermédiaire connue qui vaille le

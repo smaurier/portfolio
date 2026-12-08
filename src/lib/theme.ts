@@ -33,11 +33,14 @@
  * l'absence de preference (Media Queries niveau 5) : le blanc sort tout
  * seul, sans qu'on ait a l'ecrire nulle part.
  *
- * CE QUI RESTE OUVERT : choisir la face de l'absence de preference pour
- * une raison mythologique plutot que par convention du web. Sylvain :
- * « nous on pourrait choisir en fonction de notre mythologie. A
- * reflechir. » Le jour ou ce choix se prend, il se prend ICI, dans
- * `faceInitiale`, et nulle part ailleurs.
+ * TRANCHE LE 07/12/2026 (F5 du backlog), par Sylvain : « On garde la
+ * convention du web ». La question ouverte le 16/09 etait de choisir la face
+ * de l'absence de preference pour une raison mythologique. Elle n'a pas de
+ * prise : `light` repond aussi bien au visiteur qui n'a rien choisi qu'a
+ * celui qui a choisi le clair, le site ne peut pas les distinguer. Toute
+ * face mythologique du silence passerait donc outre un choix explicite, et
+ * remettrait le « design par defaut » refuse le 16/09. Le travail qui reste
+ * n'est pas ici : c'est de porter l'amate au niveau de la nuit (F4).
  */
 export type Theme = "dark" | "light";
 
