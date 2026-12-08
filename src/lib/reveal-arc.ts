@@ -227,88 +227,38 @@ export function getHeadTurnAmount(progress: number): number {
 export const ARC_MIN_VIEWPORTS = 2;
 
 /**
- * Hauteur de scroll que couvre l'arc, en pixels : toute la page, moins la
- * fenetre de sortie, et jamais moins que le plancher.
+ * Hauteur de scroll que couvre l'arc, en pixels : TOUTE la page, et jamais
+ * moins que le plancher.
+ *
+ * LA FIN SUR L'IMAGE (08/12, E2, choix de Sylvain sur planche). Le pied de
+ * page est sorti du flux, la page finit sur l'image. L'acte de sortie (F2,
+ * 10/09 : la camera montait et le cadre se fermait pendant que le pied de
+ * page arrivait) n'avait plus rien a accompagner, et il eloignait le regard
+ * du climax au moment ou l'on doit pouvoir s'y arreter : il est retire.
+ * L'intention du 10/09 (« que l'on voie toute la scene ») tient autrement :
+ * l'image finale, scene seule, est tenue tant qu'on reste en bas.
  *
  * `maxScroll` est REQUIS et non optionnel, et c'est une decision : optionnel,
  * un appelant oublie serait retombe en silence sur l'ancienne longueur, vert
  * par accident. Requis, c'est `tsc` qui tient l'oracle a notre place.
  *
  * Une page non mesurable (`NaN`, infinie, pas encore mesuree) retombe sur le
- * plancher : c'est exactement le comportement d'avant ce design, donc le cas
- * degrade est le cas connu.
- *
- * (`EXIT_SCROLL_VIEWPORTS` est declare plus bas, avec l'acte de sortie qu'il
- * decrit : la lecture se fait a l'appel, jamais a l'evaluation du module.)
+ * plancher.
  */
 export function arcScrollHeight(viewportHeight: number, maxScroll: number): number {
   if (!Number.isFinite(viewportHeight) || viewportHeight <= 0) return 0;
   const plancher = viewportHeight * ARC_MIN_VIEWPORTS;
   if (!Number.isFinite(maxScroll)) return plancher;
-  return Math.max(plancher, maxScroll - viewportHeight * EXIT_SCROLL_VIEWPORTS);
+  return Math.max(plancher, maxScroll);
 }
 
 /**
  * Le progres de l'arc pour une position de scroll donnee, borne a [0, 1].
- *
- * L'INVARIANT QUE CA FABRIQUE : l'arc finit exactement la ou la sortie
- * commence, sur toute page dont le defilement depasse deux fenetres. Le
- * debut de la sortie est `max(arcScrollHeight, maxScroll - 0,55 vh)` et les
- * deux termes sont la meme expression des deux cotes du seuil, donc les
- * bornes coincident. Ce design ne deplace pas la sortie d'un pixel : il
- * supprime la zone morte qui la precedait. Mesuree le 20/09 avant
- * correction, elle valait 5,77 fenetres sur Memoire.
+ * Il n'atteint 1 qu'en bas de la page : la derniere image est le climax.
  */
 export function arcProgress(scrollY: number, viewportHeight: number, maxScroll: number): number {
   const height = arcScrollHeight(viewportHeight, maxScroll);
   if (height <= 0) return 0;
   if (!Number.isFinite(scrollY)) return 0;
   return clampProgress(scrollY / height);
-}
-
-/**
- * L'ACTE DE SORTIE (F2, lot 5 du panel du 08/09, arbitrage de Sylvain :
- * « les deux », raccourcir le flux ET ecrire un vrai depart).
- *
- * Mesure du 10/09 : l'arc se terminait a 63,5 % du defilement de la page,
- * et le tiers restant, plus d'un ecran, se faisait sur une image FIGEE. Le
- * panel avait nomme le piege d'avance : le climax zenithal du Centre y
- * serait tombe aux deux tiers de la page que le jury charge en premier.
- *
- * Ce qui suit l'arc n'est donc plus du vide : le cadre se resserre, la
- * camera prend de la hauteur, le cadre se ferme. La fenetre s'arrete AVANT
- * le bas de page, pour que le pied de page se lise sur une scene deja
- * partie et non pendant le geste.
- *
- * Sa LONGUEUR vient d'une intention de Sylvain, precisee le 10/09 : « je
- * voulais que l'on voie toute la scene meme avec le texte, c'est pour ca
- * que j'ai rajoute autant a la fin ». C'est pour ca qu'elle fait plus d'une
- * demi-hauteur d'ecran et non le minimum : il doit rester un moment ou la
- * scene se voit seule, sans texte par-dessus. Ce qui a change, c'est qu'on
- * n'y regarde plus une image morte.
- */
-export const EXIT_SCROLL_VIEWPORTS = 0.55;
-
-/**
- * Le progres de l'acte de sortie.
- *
- * Il est ancre sur le BAS DE LA PAGE et non sur la fin de l'arc, et c'est
- * une mesure qui l'a impose : les pages n'ont pas du tout la meme longueur.
- * L'accueil offre 2119 px de defilement, ou l'arc en occupe 75 % ; Memoire
- * en offre 4466, ou l'arc n'en occupe que 36 %. Une sortie calee sur la fin
- * de l'arc s'y serait jouee au tiers de la page, camera qui monte et cadre
- * qui se ferme pendant qu'on lit encore.
- *
- * Ancre en bas, l'acte tombe toujours la ou il veut dire quelque chose : la
- * fenetre finale, celle ou le texte a fini de defiler et ou la scene se voit
- * seule. Il ne peut jamais commencer avant la fin de l'arc, meme sur une
- * page courte.
- */
-export function exitProgress(scrollY: number, viewportHeight: number, maxScroll: number): number {
-  if (!Number.isFinite(scrollY) || !Number.isFinite(maxScroll)) return 0;
-  const fenetre = viewportHeight * EXIT_SCROLL_VIEWPORTS;
-  if (fenetre <= 0) return 0;
-  const debut = Math.max(arcScrollHeight(viewportHeight, maxScroll), maxScroll - fenetre);
-  if (maxScroll <= debut) return 0;
-  return clampProgress((scrollY - debut) / (maxScroll - debut));
 }

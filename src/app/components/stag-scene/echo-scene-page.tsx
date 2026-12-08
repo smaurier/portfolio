@@ -55,9 +55,9 @@ export default function EchoScenePage({
       /* LA CLOTURE DANS LE FLUX (13/09, X1 et X4 de l'audit). Passee en
          calque fixe, la cloture des pages echo se posait sur les cartes
          de contenu, qui vivent dans la meme colonne (capture Pixel 7,
-         Memoire a 50 %). Sur ces pages, l'acte de sortie est le DERNIER
+         Memoire a 50 %). Sur ces pages, la cloture est le DERNIER
          bloc du contenu, apres le chant : il ne recouvre rien, il se lit
-         en dernier, et le pied de page le suit. Le Centre, sans colonne de
+         en dernier, et la bande la suit (08/12). Le Centre, sans colonne de
          contenu, garde son panneau fixe (stag-scene.tsx). */
       closureInFlow={({ progressRef, reducedMotionRef }) => (
         <PageClosure
