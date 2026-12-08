@@ -3,12 +3,14 @@ import { NEUTRAL_GRADE } from "./direction-grade";
 import {
   REFLET,
   REFLET_PAPER,
+  REFLET_SOL,
   approachReflet,
   refletFogColor,
   refletFogRange,
   refletGrade,
   refletK,
   refletLight,
+  refletSol,
   refletStarOpacity,
 } from "./reflet";
 
@@ -33,7 +35,7 @@ describe("le reflet : la scene dans le miroir", () => {
     const fog = { r: 0, g: 25, b: 16 };
     expect(refletFogColor(fog, 0)).toEqual(fog);
     expect(refletFogRange({ near: 10, far: 34 }, 0)).toEqual({ near: 10, far: 34 });
-    expect(refletLight(0)).toEqual({ ambientScale: 1, directionalScale: 1, paperMix: 0 });
+    expect(refletLight(0)).toEqual({ ambientScale: 1, directionalScale: 1, paperMix: 0, hearthScale: 1 });
     expect(refletGrade(NEUTRAL_GRADE, 0)).toEqual(NEUTRAL_GRADE);
     expect(refletStarOpacity(0)).toBe(1);
   });
@@ -57,6 +59,44 @@ describe("le reflet : la scene dans le miroir", () => {
     expect(l.ambientScale).toBe(REFLET.ambient);
     expect(l.directionalScale).toBe(REFLET.directional);
     expect(l.paperMix).toBe(REFLET.ambientPaper);
+  });
+
+  it("a plein reflet, le foyer ne brule pas le papier (F4a, 07/12/2026)", () => {
+    // Le foyer du Centre est une lumiere ponctuelle a 0,9 du sol. A pleine
+    // intensite sur le sol clair du reflet, elle saturait en une tache rouge
+    // (3,5 % de rouge sature au centre de l'image). Mesure sur le site en
+    // ligne : plus aucun rouge sature des un facteur 0,3. En plein jour, un
+    // feu n'eclaire presque rien autour de lui.
+    const l = refletLight(1);
+    expect(l.hearthScale).toBeCloseTo(REFLET.hearth, 10);
+    expect(REFLET.hearth).toBeGreaterThanOrEqual(0);
+    expect(REFLET.hearth).toBeLessThan(0.3);
+    // LE SOL PROCHE DU TELEPHONE (08/12) : a 0,15, plus de rouge sature au
+    // bureau, mais sur mobile la camera voit plus de sol proche et il restait
+    // un voile brun-rouge (22 % du bas de l'ecran, 8,5 % a 0,05, 2,8 % sans
+    // foyer). Dosage choisi par Sylvain : 0,05 au plus.
+    expect(REFLET.hearth).toBeLessThanOrEqual(0.05);
+    // LE SOL S'ECLAIRCIT LE JOUR (08/12, F4h) : sur un sol de terre moyenne,
+    // meme 0,05 mettait un halo orange-rouge autour du cerf sur mobile.
+    // Decision de Sylvain : le foyer n'eclaire plus du tout en face claire ;
+    // les braises restent visibles par leurs propres sprites.
+    expect(REFLET.hearth).toBe(0);
+    // La nuit, le foyer reste entier : c'est la source du theatre.
+    expect(refletLight(0).hearthScale).toBe(1);
+  });
+
+  it("le sol suit la face : brun-noir la nuit, terre moyenne le jour (F4h, 08/12/2026)", () => {
+    // Le sol du Centre etait brun presque noir dans les deux faces : de jour,
+    // une bande sombre occupait le bas de l'ecran mobile (58 % de pixels
+    // sombres), prise d'abord pour de la fumee. Teinte de jour choisie par
+    // Sylvain sur quatre essais appliques en direct.
+    expect(refletSol(0)).toEqual(REFLET_SOL.nuit);
+    expect(REFLET_SOL.nuit).toEqual({ r: 0x24, g: 0x1d, b: 0x14 });
+    expect(refletSol(1)).toEqual(REFLET_SOL.jour);
+    expect(REFLET_SOL.jour).toEqual({ r: 0x8b, g: 0x7a, b: 0x60 });
+    const lum = (c: { r: number; g: number; b: number }) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+    expect(lum(refletSol(0.5))).toBeGreaterThan(lum(REFLET_SOL.nuit));
+    expect(lum(refletSol(0.5))).toBeLessThan(lum(REFLET_SOL.jour));
   });
 
   it("le grade du reflet se compose PAR-DESSUS celui de la direction", () => {

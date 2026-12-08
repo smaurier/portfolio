@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { PlaneGeometry, type Group } from "three";
+import { useFrame } from "@react-three/fiber";
+import { PlaneGeometry, SRGBColorSpace, type Group, type MeshStandardMaterial } from "three";
 import { freezeDecor } from "@/lib/freeze-decor";
+import { refletSol } from "@/lib/reflet";
 import { getTerrainHeight } from "@/lib/terrain-height";
+import { refletStore } from "./reflet-store";
 import { useLibereAuDemontage } from "./use-libere";
 
 /**
@@ -86,10 +89,22 @@ export default function Ground() {
     if (racineRef.current) freezeDecor(racineRef.current);
   }, []);
 
+  // LE SOL SUIT LA FACE (08/12, F4h) : brun-noir la nuit, terre moyenne le
+  // jour (lib/reflet, refletSol). Rien n'est ecrit si k n'a pas bouge.
+  const solRef = useRef<MeshStandardMaterial>(null);
+  const kRef = useRef(-1);
+  useFrame(() => {
+    const k = refletStore.k;
+    if (!solRef.current || k === kRef.current) return;
+    kRef.current = k;
+    const c = refletSol(k);
+    solRef.current.color.setRGB(c.r / 255, c.g / 255, c.b / 255, SRGBColorSpace);
+  });
+
   return (
     <group ref={racineRef}>
       <mesh name="ground" geometry={geometry} position={[0, -0.005, 0]} receiveShadow>
-        <meshStandardMaterial color={GROUND_COLOR} flatShading />
+        <meshStandardMaterial ref={solRef} color={GROUND_COLOR} flatShading />
       </mesh>
       {/* Contact shadow (28/08 retour Sylvain "c'est quoi le cercle
           noir sous le cerf" : trop marque). Remplace disc noir opaque
