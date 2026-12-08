@@ -2,8 +2,9 @@
 
 import { useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Bloom, ChromaticAberration, DepthOfField, EffectComposer, EffectGroup, HueSaturation, Vignette } from "@react-three/postprocessing";
-import { BlendFunction } from "postprocessing";
+import { Bloom, ChromaticAberration, DepthOfField, EffectComposer, EffectGroup, HueSaturation, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { BlendFunction, type ToneMappingMode } from "postprocessing";
+import { COURBE_EFFET, courbeOpaciteBureau } from "@/lib/courbe-tonale";
 import { approachGrade, getGradeRig, type GradeRig } from "@/lib/direction-grade";
 import { refletGrade } from "@/lib/reflet";
 import { SONDE } from "@/lib/sonde";
@@ -124,6 +125,7 @@ export default function PostFX() {
   const dofRef = useRef<{ bokehScale: number } | null>(null);
   const vignetteRef = useRef<{ darkness: number } | null>(null);
   const hueSatRef = useRef<{ saturation: number } | null>(null);
+  const courbeRef = useRef<{ blendMode: { opacity: { value: number } } } | null>(null);
   const transition = useCardinalTransition();
   const refs = useSceneRefs();
   const direction = useCurrentDirection();
@@ -145,6 +147,11 @@ export default function PostFX() {
     const grade = refletGrade(gradeRef.current, refletStore.k);
     if (hueSatRef.current) {
       hueSatRef.current.saturation = grade.saturation;
+    }
+    // La courbe du bureau s'efface en face jour (08/12, L1, lib/courbe-tonale).
+    if (courbeRef.current) {
+      const o = courbeOpaciteBureau(refletStore.k);
+      if (courbeRef.current.blendMode.opacity.value !== o) courbeRef.current.blendMode.opacity.value = o;
     }
 
     // Vignette breathing scroll (28/08 boite outil D) : vignette
@@ -342,6 +349,13 @@ export default function PostFX() {
           useFrame selon la direction (0 partout sauf Nord -0.15,
           leçon Coco : l'air rabat les couleurs). Non-convolution :
           fusionne sans risque dans la passe Bloom/CA/Vignette. */}
+      {/* LA COURBE TONALE (08/12, L1) : la chaine force NoToneMapping sur le
+          moteur, la courbe se pose donc ICI, apres les effets HDR (flou,
+          bloom, aberration) et avant les reglages en sortie (teinte,
+          vignette). Meme courbe que le moteur en eco : lib/courbe-tonale.
+          En melange NORMAL, pas SRC (son defaut) : SRC ignore l'opacite
+          (`return src;`), et l'opacite fait s'effacer la courbe en face jour. */}
+      {COURBE_EFFET !== null && <ToneMapping ref={courbeRef as never} mode={COURBE_EFFET as ToneMappingMode} blendFunction={BlendFunction.NORMAL} />}
       <HueSaturation ref={hueSatRef as never} saturation={0} />
       <Vignette ref={vignetteRef as never} eskil={false} offset={0.25} darkness={0.85} blendFunction={BlendFunction.NORMAL} />
     </EffectComposer>
