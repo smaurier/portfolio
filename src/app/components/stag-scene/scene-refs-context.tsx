@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
-import { arcProgress, arcScrollHeight, exitProgress } from "@/lib/reveal-arc";
+import { arcProgress, arcScrollHeight } from "@/lib/reveal-arc";
 import { getPerfProfile, type PerfProfile } from "@/lib/mobile-perf";
 import { getSceneControls, hydrateSceneControls, subscribeSceneControls } from "../scene-controls-store";
 import { shouldReduceMotion } from "@/lib/reduced-motion";
@@ -49,12 +49,6 @@ export type SceneRefs = {
   // FaceAFacePin composant via GSAP ScrollTrigger scrub. Consommé par
   // PostFX (bloom boost) + OrbitCamera (dolly + fov).
   pinProgressRef: MutableRefObject<number>;
-  // L'ACTE DE SORTIE (10/09, F2) : 0..1 sur la fenetre courte QUI SUIT
-  // l'arc. Avant, ce defilement-la etait mort : mesure du 10/09, l'arc
-  // finissait a 63,5 % de la page et le tiers restant se faisait sur une
-  // image figee. Lu par OrbitCamera (le cadre se resserre, la camera prend
-  // de la hauteur) et PostFX (le cadre se ferme).
-  exitRef: MutableRefObject<number>;
 };
 
 const SceneRefsContext = createContext<SceneRefs | null>(null);
@@ -64,7 +58,6 @@ export function SceneRefsProvider({ children }: { children: ReactNode }) {
   const reducedMotionRef = useRef(false);
   const noticedRef = useRef(false);
   const pinProgressRef = useRef(0);
-  const exitRef = useRef(0);
   const [viewportWidth, setViewportWidth] = useState(0);
   // Mode eco (05/09, controles de scene) : profil de rendu leger force.
   const [eco, setEco] = useState(false);
@@ -145,16 +138,13 @@ export function SceneRefsProvider({ children }: { children: ReactNode }) {
 
     function handleScroll() {
       if (reducedMotionRef.current) return;
-      // UNE SEULE LECTURE DE MISE EN PAGE POUR LES DEUX (20/09). L'arc et la
-      // sortie comptent desormais sur la meme page, donc ils lisent la meme
-      // valeur au meme endroit -- et il y en a moins qu'avant, pas plus.
-      // Gratuit ici : un ecouteur `scroll` s'execute quand la mise en page
-      // est deja a jour, contrairement a un rappel d'image (oracle
-      // `lectures-de-mise-en-page`, 16/09).
+      // UNE SEULE LECTURE DE MISE EN PAGE (20/09). Gratuit ici : un ecouteur
+      // `scroll` s'execute quand la mise en page est deja a jour,
+      // contrairement a un rappel d'image (oracle `lectures-de-mise-en-page`,
+      // 16/09).
       const vh = window.innerHeight;
       const maxScroll = document.documentElement.scrollHeight - vh;
       progressRef.current = arcProgress(window.scrollY, vh, maxScroll);
-      exitRef.current = exitProgress(window.scrollY, vh, maxScroll);
       poserArcH(vh, maxScroll);
     }
 
@@ -164,14 +154,13 @@ export function SceneRefsProvider({ children }: { children: ReactNode }) {
     // de la fenetre, et rien ne defile forcement apres.
     window.addEventListener("resize", handleScroll, { passive: true });
 
-    // SONDE DE L'ARC (20/09). L'oracle « l'arc finit ou la sortie
-    // commence » doit lire ce que le site TIENT, pas recalculer la regle de
+    // SONDE DE L'ARC (20/09). L'oracle « la fin de l'arc est le bas de la
+    // page » doit lire ce que le site TIENT, pas recalculer la regle de
     // son cote : un oracle qui refait le calcul ne garde que lui-meme. Meme
     // motif que __nahualFoyer / __nahualFrost / __nahualCihuateteo. On
     // expose les refs, pas leurs valeurs, pour que la lecture soit vivante.
     (window as unknown as { __nahualArc?: unknown }).__nahualArc = {
       progress: progressRef,
-      exit: exitRef,
       // La longueur de l'arc de CETTE page, calculee par la fonction du site
       // et pas par une copie cote test : c'est ce qui permet aux sept
       // rebasages du 20/09 de viser « 80 % de l'arc » au lieu de « 1,6
@@ -190,7 +179,7 @@ export function SceneRefsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<SceneRefs>(
-    () => ({ progressRef, noticedRef, reducedMotionRef, perfProfile, pinProgressRef, exitRef }),
+    () => ({ progressRef, noticedRef, reducedMotionRef, perfProfile, pinProgressRef }),
     [perfProfile],
   );
 
