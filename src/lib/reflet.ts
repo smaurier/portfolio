@@ -76,8 +76,12 @@ export const REFLET = {
    * rouge sature, mais sur mobile la camera voit plus de sol proche : un
    * voile brun-rouge en couvrait encore 22 % du bas de l'ecran (8,5 % a 0,05,
    * 2,8 % sans foyer : le sol lui-meme). Dosage choisi par Sylvain sur trois
-   * images. Les braises restent visibles par leurs propres sprites. */
-  hearth: 0.05,
+   * images. Les braises restent visibles par leurs propres sprites.
+   *
+   * 0 LE 08/12 (F4h). Le sol de jour s'eclaircit (REFLET_SOL) ; sur une terre
+   * moyenne, meme 0,05 mettait un halo orange-rouge autour du cerf sur
+   * mobile. Sylvain : le foyer n'eclaire plus en face claire. */
+  hearth: 0,
 } as const;
 
 export function refletK(theme: Theme): number {
@@ -164,4 +168,23 @@ export function refletSkyMix(k: number): number {
 export const INK_BODIES = { sun: "#b8862a", moon: "#6b6f86", venus: "#3a3550" } as const;
 export function bodiesInInk(k: number): boolean {
   return k >= 0.5;
+}
+
+/** LE SOL SUIT LA FACE (08/12/2026, F4h du backlog). Le sol du Centre
+ * (ground.tsx) etait brun presque noir dans les deux faces. De jour, une bande
+ * sombre occupait le bas de l'ecran mobile, ou la camera voit beaucoup de sol
+ * proche (58 % de pixels sombres) ; l'audit l'avait d'abord prise pour de la
+ * fumee. La nuit garde son brun-noir ; le jour prend une terre moyenne,
+ * choisie par Sylvain sur quatre essais appliques en direct. Un sol plus clair
+ * renvoyait la lumiere du foyer en orange : d'ou REFLET.hearth = 0. */
+export const REFLET_SOL: { nuit: ColorRgb255; jour: ColorRgb255 } = {
+  nuit: { r: 0x24, g: 0x1d, b: 0x14 },
+  jour: { r: 0x8b, g: 0x7a, b: 0x60 },
+};
+
+export function refletSol(k: number): ColorRgb255 {
+  const t = Math.min(1, Math.max(0, k));
+  if (t === 0) return REFLET_SOL.nuit;
+  if (t === 1) return REFLET_SOL.jour;
+  return { r: lerp(REFLET_SOL.nuit.r, REFLET_SOL.jour.r, t), g: lerp(REFLET_SOL.nuit.g, REFLET_SOL.jour.g, t), b: lerp(REFLET_SOL.nuit.b, REFLET_SOL.jour.b, t) };
 }
