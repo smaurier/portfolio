@@ -22,6 +22,7 @@ import { useReadingMode } from "@/lib/reading-mode-context";
 import XolotlCompanion from "./xolotl-companion";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
 import EhecatlWind from "./ehecatl-wind";
+import { COURBE_MOTEUR } from "@/lib/courbe-tonale";
 import styles from "./scene-stage.module.css";
 
 /**
@@ -221,6 +222,12 @@ export default function PersistentScene() {
           const drapeauTest = new URLSearchParams(window.location.search).has("shaders-prod");
           const shadersProd = process.env.NODE_ENV === "production" || drapeauTest;
           if (shadersProd) state.gl.debug.checkShaderErrors = false;
+          // LA COURBE TONALE (08/12, L1) : r3f pose ACES une seule fois, a la
+          // creation ; on la remplace ici par la courbe du site
+          // (lib/courbe-tonale). Sur bureau la chaine d'effets la met de cote
+          // et pose la meme courbe en effet ; elle la rend en se demontant
+          // (passage en eco).
+          state.gl.toneMapping = COURBE_MOTEUR;
           const w = window as unknown as { __nahualScene?: unknown; __nahualR3f?: unknown };
           if (SONDE) w.__nahualScene = state.scene;
           // La barre de performance (03/10) mesure la VRAIE production, sans
