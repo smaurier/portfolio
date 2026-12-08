@@ -1,4 +1,4 @@
-import { MeshStandardMaterial, Vector2, type Material, type Object3D } from "three";
+import { MeshStandardMaterial, Vector2, Vector3, type Material, type Object3D } from "three";
 import { createFrostState, type FrostState } from "@/lib/frost";
 import { addShaderModifier } from "./shader-patch";
 
@@ -41,6 +41,11 @@ export const frostUniforms = {
   uSweep: { value: -999 },
   /** Direction horizontale du balayage, normalisee. */
   uSweepAxis: { value: new Vector2(1, 0) },
+  /** LE GEL EN PLEIN JOUR (08/12, F4b) : le coeur de la glace et la teinte de
+   * ce qui passe au travers suivent la face (lib/givre-reflet). Valeurs de
+   * depart = la nuit, exactement les anciennes constantes du shader. */
+  uFrostDeep: { value: new Vector3(0.14, 0.32, 0.6) },
+  uFrostThrough: { value: new Vector3(0.55, 0.72, 1.0) },
 };
 
 // Lecture et pilotage externes (verifications Playwright, console) : sans ca,
@@ -111,6 +116,8 @@ export function applyFrost(root: Object3D): void {
         shader.uniforms.uSweep = frostUniforms.uSweep;
         shader.uniforms.uSweepAxis = frostUniforms.uSweepAxis;
         shader.uniforms.uSweepSoft = { value: FROST_SWEEP_SOFT };
+        shader.uniforms.uFrostDeep = frostUniforms.uFrostDeep;
+        shader.uniforms.uFrostThrough = frostUniforms.uFrostThrough;
         shader.vertexShader = shader.vertexShader
           .replace("#include <common>", "#include <common>\n varying vec3 vFrostW;\n varying vec3 vFrostN;")
           .replace(
@@ -133,6 +140,8 @@ export function applyFrost(root: Object3D): void {
              uniform float uSweep;
              uniform vec2 uSweepAxis;
              uniform float uSweepSoft;
+             uniform vec3 uFrostDeep;
+             uniform vec3 uFrostThrough;
              varying vec3 vFrostW;
              varying vec3 vFrostN;
              ${FROST_GLSL}`,
@@ -184,9 +193,10 @@ export function applyFrost(root: Object3D): void {
                float gDist = length(cameraPosition - vFrostW);
                float spark = pow(frostNoise(vFrostW * 24.0), 7.0)
                  * smoothstep(20.0, 5.0, gDist);
-               vec3 glass = mix(vec3(0.14, 0.32, 0.6), vec3(0.9, 0.96, 1.0), gFres);
+               // Coeur et teinte suivent la face (08/12, F4b, lib/givre-reflet).
+               vec3 glass = mix(uFrostDeep, vec3(0.9, 0.96, 1.0), gFres);
                // La couleur d'origine reste lisible dans l'epaisseur, teintee bleu.
-               vec3 through = gl_FragColor.rgb * vec3(0.55, 0.72, 1.0);
+               vec3 through = gl_FragColor.rgb * uFrostThrough;
                vec3 iced = glass * (0.5 + 0.5 * gFres) + through * 0.45 + vec3(spark);
                gl_FragColor.rgb = mix(gl_FragColor.rgb, iced, gFrost);
                gl_FragColor.a = mix(gl_FragColor.a, uFrostAlpha + (1.0 - uFrostAlpha) * gFres, gFrost);
