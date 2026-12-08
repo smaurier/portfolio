@@ -48,8 +48,27 @@ Trois règles :
 | S6 | Ouest : la litière de plumes de quetzal passe dans « notre lecture » | fait, PR #51 fusionnée (`1fb4d49`) | le Codex de l'Ouest |
 | S7 | Ouest : rouge et mauve deviennent la cendre et le corail revendiqués | fait, PR #51 fusionnée (`1fb4d49`) | les descriptions du Centre et de l'Ouest |
 | H1 | **Promouvoir `dev` en production** : les sources, les alertes Dependabot (`1b2ce3e`) et `cross-spawn` 7.1.2 (PR #53, trois avis Windows trouvés par `pnpm run securite` le jour même) | fait, PR #54, `main` `7cffc5c` le 07/12. Barre de perf non jouée (poste chargé, correctifs de sécurité : décision de Sylvain). Vérifié en ligne, user-agent humain : `/fr`, `/en`, `/es`, `/en/codex` en `data-foyer: done`, 3 canvas, aucune erreur | le Codex anglais : « complete disappearance » en ligne, plus de « invisible hands » |
-| H2 | Sur le poste pro, le `pnpm install` du 07/12 a monté Playwright en 1.65, qui attend Chromium 1254 (non installé) : `pnpm exec playwright install chromium` avant le prochain lot e2e | à faire | |
-| H3 | **Promouvoir `dev` en production le 08/12** (une poussée sur `main` par jour, déjà faite le 07/12) : porte F4a (la tache rouge du Centre) et les décisions du jour | à faire | le Centre en face jour sur nahual.fr, sans tache |
+| H2 | Sur le poste pro, le `pnpm install` du 07/12 a monté Playwright en 1.65, qui attend Chromium 1254 (non installé) : `pnpm exec playwright install chromium` avant le prochain lot e2e | fait le 08/12 : Chromium 1254 installé (accord de Sylvain), la barre `pnpm run perf` tourne de nouveau | |
+| H3 | **Promouvoir `dev` en production le 08/12** (une poussée sur `main` par jour, déjà faite le 07/12) : porte F4a (la tache rouge du Centre) et les décisions du jour | fait le 08/12 à 12h50 : PR #63 fusionnée (`5f6a5b5`), 39 commits, barre `perf-bureau` verte 7/7 lancée à la main avant (une fusion GitHub ne passe pas par le crochet) | le Centre en face jour sur nahual.fr, sans tache |
+
+## P0 · l'ergonomie mobile (ouverte le 08/12)
+
+Le constat de Sylvain, sur son téléphone, le site en ligne (08/12) : « ce qui m'a le plus gêné c'est comment naviguer, on ne sait pas. Et même quand on sait, le scroll n'est pas intuitif. La colonne est aussi très chiante » ; « le footer ne devrait pas venir comme ça. On devrait aussi avoir une sorte de climax et pouvoir s'arrêter dessus ». La scène, elle, était fluide.
+
+Relevé du même jour (Pixel 7, production) : 19 liens et boutons visibles en haut de l'accueil, quatre façons de naviguer qui ne se parlent pas (le menu, la boussole, la colonne, le pied de page), la colonne d'outils à 394 px sur 839 (47 % de la hauteur, dix icônes sans libellé), 3 557 px à défiler sur l'accueil, et le pied de page qui recouvre la scène juste après « IV · Les chemins ». Planche : `nav-mobile-parcours.jpg`. Chaque ticket passe au lecteur d'écran (NVDA, VoiceOver) avant d'être clos.
+
+Ordre recommandé : E0, puis E1 et E2 ensemble (la colonne vertébrale), puis E4, puis E6 ; E3, E5 et E7 ensuite.
+
+| id | Quoi | Statut | Ce qu'on regarde à la fin |
+|---|---|---|---|
+| E0 | **Le logo de l'écran de présentation suit la face** : foncé sur clair, clair sur foncé. Cause trouvée : le logo du voile est un SVG blanc jamais inversé (le voile était noir ; depuis le miroir du 13/09 il est papier en face claire, la Piedra a reçu son inversion ce jour-là, pas le logo) | à faire | le voile, dans les deux faces |
+| E1 | **Le climax comme point d'arrêt, au Centre** : le défilement mène à « IV · Les chemins » (le cerf entier, la colonne, le maïs lumineux) et s'y arrête. C'est là que les quatre directions sont offertes comme vrais choix (le texte dit déjà « À toi de choisir ») : la fin de la page devient la navigation. Mécanique à choisir sur planche (butée, aimantation du défilement) | à faire, avec E2 | le Centre sur Pixel 7 et sur bureau, la fin de l'arc |
+| E2 | **Le pied de page ne vient plus « comme ça »** : il ne recouvre plus la scène en fin de défilement. Où il va, à choisir sur planche (dans le menu, derrière un geste délibéré après le climax, une bande discrète) | à faire, avec E1 | la fin de chaque page |
+| E3 | Le même climax-arrêt sur les quatre pages écho : chacune finit sur son image et propose la suite | à faire, après E1 | les cinq directions |
+| E4 | **La colonne d'outils dans un tiroir** : un seul bouton « Outils », libellé ; le son et le mode récit restent visibles ; dans le tiroir, chaque outil a son nom | à faire | l'accueil sur Pixel 7, la hauteur libérée |
+| E5 | **Le défilement lisible** : une invitation à défiler, une jauge (où j'en suis, quand ça finit), les chapitres I à IV comme étapes | à faire, après E1 | le Centre, un visiteur qui n'a jamais vu le site |
+| E6 | **Le test avec des gens** : un protocole (trois tâches : trouver les projets, écrire à Sylvain, aller au Nord ; trois à cinq personnes qui ne connaissent pas le site ; sur téléphone ; on observe sans aider), passé par Sylvain, avant et après | à faire | la grille remplie |
+| E7 | Le modèle de navigation, choisi sur maquettes après E6 : A « le codex » (chapitres, suivant / précédent, la boussole en sommaire), B « la boussole » (barre basse des cinq directions), C « les repères » (on garde le modèle, on ajoute ce qui manque) | à décider, après E6 | les maquettes, puis le site |
 
 ## P1 · la route jusqu'à l'amatl
 
