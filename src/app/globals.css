@@ -1237,6 +1237,13 @@ html[data-footer-in-view="true"] [data-scene-controls]:not(:focus-within) {
   pointer-events: none;
   transition: opacity 0.25s ease, visibility 0s linear 0.25s;
 }
+/* Le menu ouvert a l'ecran pour lui seul (08/12, panel de visiteurs : la
+   colonne et la boussole passaient devant le dialogue modal). */
+html:has(#mobile-menu-panel) [data-scene-controls] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 /* Telephone, droit ou couche (900 px : un Pixel 7 couche fait 839 px). */
 @media (max-width: 900px) {
   /* La colonne se retire quand on descend (dock-sentinel, 13/09, X3) et
