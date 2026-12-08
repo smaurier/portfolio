@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Bloom, EffectComposer, EffectGroup, HueSaturation, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, EffectComposer, EffectGroup, HueSaturation, SMAA, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { BlendFunction, type ToneMappingMode } from "postprocessing";
 import { COURBE_EFFET, courbeOpaciteBureau } from "@/lib/courbe-tonale";
+import { anticrenelage, lireModeAnticrenelage } from "@/lib/anticrenelage";
 import { approachGrade, getGradeRig, type GradeRig } from "@/lib/direction-grade";
 import { refletGrade } from "@/lib/reflet";
 import { SONDE } from "@/lib/sonde";
@@ -92,14 +93,16 @@ const BLOOM_BURST_ADD = 0.8;
  * quand il en fournit. Le gain est le plus gros la ou la memoire l'est
  * aussi.
  */
-const DENSITE_SANS_MSAA = 2;
+// REMPLACEE le 08/12 (R2) : SMAA sous la densite 2 au lieu du MSAA 4, rien a
+// partir de 2 (lib/anticrenelage). A densite 1,5, le MSAA tenait 308 Mo.
 
 export default function PostFX() {
   // `gl.getPixelRatio()` et non `window.devicePixelRatio` : c'est la densite
   // REELLE de la toile, celle que le plafond du profil de qualite a decidee
   // (dpr={[1, dprCap]}), pas celle de l'ecran.
   const densite = useThree((s) => s.gl.getPixelRatio());
-  const echantillons = densite >= DENSITE_SANS_MSAA ? 0 : 4;
+  // R2 (lib/anticrenelage) ; `?aa=` ne joue que dans un build de sonde.
+  const aa = anticrenelage(densite, SONDE && typeof window !== "undefined" ? lireModeAnticrenelage(new URLSearchParams(window.location.search).get("aa")) : null);
   const bloomRef = useRef<{ intensity: number } | null>(null);
   const vignetteRef = useRef<{ darkness: number } | null>(null);
   const hueSatRef = useRef<{ saturation: number } | null>(null);
@@ -190,7 +193,12 @@ export default function PostFX() {
   });
 
   return (
-    <EffectComposer multisampling={echantillons}>
+    <EffectComposer multisampling={aa.echantillons}>
+      {aa.smaa && (
+        <EffectGroup>
+          <SMAA />
+        </EffectGroup>
+      )}
       {/* OllinShockwave (29/08) : onde de pression au pointerdown user,
           signature nahua "tremblement d'Ollin". En premier de la
           chaine : deforme la scene rendue AVANT le bloom, effet
