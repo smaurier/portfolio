@@ -36,3 +36,12 @@ export function forceLavis(k: number): number {
   const t = Math.min(1, Math.max(0, k));
   return t * t * (3 - 2 * t);
 }
+
+/**
+ * LA PASSE LEGERE DU MOBILE (08/12/2026, R1c) : le lavis la ou la chaine
+ * d'effets n'existe pas (telephone), jamais en eco, en face jour seulement ;
+ * la nuit, le rendu reste direct. Voir lavis-leger.tsx.
+ */
+export function lavisLeger(profil: { postFx: boolean }, eco: boolean, k: number): boolean {
+  return !profil.postFx && !eco && forceLavis(k) > 0.001;
+}
