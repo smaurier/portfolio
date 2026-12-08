@@ -70,9 +70,14 @@ export const REFLET = {
    * de rouge sature au centre de l'image, plus aucun des un facteur 0,3
    * (mesure sur le site en ligne). Sylvain : « c'est tres mauvais » et « on
    * ne doit pas avoir de lumieres brulees ». En plein jour, un feu n'eclaire
-   * presque rien autour de lui : 0,15, deux fois sous le seuil, garde une
-   * braise visible. */
-  hearth: 0.15,
+   * presque rien autour de lui.
+   *
+   * 0,15 LE 07/12, PUIS 0,05 LE 08/12. A 0,15 le bureau n'avait plus de
+   * rouge sature, mais sur mobile la camera voit plus de sol proche : un
+   * voile brun-rouge en couvrait encore 22 % du bas de l'ecran (8,5 % a 0,05,
+   * 2,8 % sans foyer : le sol lui-meme). Dosage choisi par Sylvain sur trois
+   * images. Les braises restent visibles par leurs propres sprites. */
+  hearth: 0.05,
 } as const;
 
 export function refletK(theme: Theme): number {

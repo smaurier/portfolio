@@ -69,6 +69,11 @@ describe("le reflet : la scene dans le miroir", () => {
     expect(l.hearthScale).toBeCloseTo(REFLET.hearth, 10);
     expect(REFLET.hearth).toBeGreaterThan(0);
     expect(REFLET.hearth).toBeLessThan(0.3);
+    // LE SOL PROCHE DU TELEPHONE (08/12) : a 0,15, plus de rouge sature au
+    // bureau, mais sur mobile la camera voit plus de sol proche et il restait
+    // un voile brun-rouge (22 % du bas de l'ecran, 8,5 % a 0,05, 2,8 % sans
+    // foyer). Dosage choisi par Sylvain : 0,05 au plus.
+    expect(REFLET.hearth).toBeLessThanOrEqual(0.05);
     // La nuit, le foyer reste entier : c'est la source du theatre.
     expect(refletLight(0).hearthScale).toBe(1);
   });
