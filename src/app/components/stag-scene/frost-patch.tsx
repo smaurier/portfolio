@@ -6,6 +6,8 @@ import { useGLTF } from "@react-three/drei";
 import type { Mesh, MeshStandardMaterial } from "three";
 import { applyFrost, frostUniforms } from "./frost-store";
 import { MATERIAL_SWEEP_EVERY, addShaderModifier } from "./shader-patch";
+import { givreCouleurs } from "@/lib/givre-reflet";
+import { refletStore } from "./reflet-store";
 
 const STAG_PATH = "/models/stag.glb";
 
@@ -29,6 +31,10 @@ export default function FrostPatch() {
 
   useFrame(() => {
     if (sweepRef.current++ % MATERIAL_SWEEP_EVERY === 0) applyFrost(scene);
+    // LE GEL EN PLEIN JOUR (08/12, F4b) : le coeur de la glace suit la face.
+    const givre = givreCouleurs(refletStore.k);
+    frostUniforms.uFrostDeep.value.set(givre.profond[0], givre.profond[1], givre.profond[2]);
+    frostUniforms.uFrostThrough.value.set(givre.traverse[0], givre.traverse[1], givre.traverse[2]);
     if (!glassRef.current) {
       glassRef.current = true;
       applyFrost(stagScene);
