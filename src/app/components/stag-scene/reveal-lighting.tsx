@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Color, SRGBColorSpace, type AmbientLight, type DirectionalLight, type Fog, type Object3D, type PointLight, type SpotLight } from "three";
+import { Color, SRGBColorSpace, type DirectionalLight, type HemisphereLight, type Fog, type Object3D, type PointLight, type SpotLight } from "three";
 import { EMBER_COLOR, EMBER_DISTANCE, freezeShadow, persistentLights, thawShadow } from "./persistent-lights";
 import {
   getAmbientIntensity,
@@ -31,6 +31,7 @@ import { nuitMobileStore } from "./nuit-mobile-store";
 import { poserArc } from "./arc-store";
 import { poserFondu } from "@/lib/presence-direction";
 import { getSceneControls } from "../scene-controls-store";
+import { poserHemisphere } from "@/lib/hemisphere";
 
 /**
  * Lumière (+ brouillard, depuis le 20/08) de l'arc de reveal (palier 1, cf
@@ -55,7 +56,7 @@ export default function RevealLighting({
   fogTint?: ColorRgb;
   climaxRimColor?: string;
 }) {
-  const ambientRef = useRef<AmbientLight>(null);
+  const ambientRef = useRef<HemisphereLight>(null);
   const directionalRef = useRef<DirectionalLight>(null);
   const fogRef = useRef<Fog>(null);
   // Les lumieres persistantes (11/09, voir persistent-lights) : montees ici
@@ -219,16 +220,15 @@ export default function RevealLighting({
     rigColorScratch.set(rig.color);
     if (ambientRef.current) {
       ambientRef.current.intensity = getAmbientIntensity(p) * rig.ambientScale * reflet.ambientScale * nuitMobileStore.ambiant;
-      // Tint ambient 65% (28/08 recalibré après boost raté à 100% :
-      // trop d'ambient teinté coloriait le cerf ENTIER uniformément
-      // via l'éclairage global, contradictoire avec l'objectif "cerf
-      // sobre témoin"). 65% laisse assez de lumière blanche
-      // résiduelle pour que les matériaux gardent leurs couleurs
-      // natives, cardinal se lit dans les tons moyens.
+      // Tint ambient 65% (28/08 recalibré après boost raté à 100% : trop d'ambient
+      // teinté coloriait le cerf ENTIER uniformément via l'éclairage global,
+      // contradictoire avec l'objectif "cerf sobre témoin"). 65% laisse assez de
+      // lumière blanche résiduelle pour que les matériaux gardent leurs couleurs
+      // natives, cardinal se lit dans les tons moyens. Base de l'hémisphère (L2).
       ambientColorScratch.copy(whiteColor).lerp(cardinalColor, blend * 0.15);
       // Dans le miroir, l'ambiante prend la teinte du papier.
       if (reflet.paperMix > 0) ambientColorScratch.lerp(paperColor, reflet.paperMix);
-      ambientRef.current.color.copy(ambientColorScratch);
+      poserHemisphere(ambientColorScratch, refletStore.k, ambientRef.current.color, ambientRef.current.groundColor);
     }
     if (directionalRef.current) {
       // arrivalGlow : la lueur du puits s'intensifie a l'arrivee au
@@ -344,7 +344,7 @@ export default function RevealLighting({
        * doit jamais assombrir la scène proche, seulement l'horizon :
        * inchangé depuis stag-scene.tsx, seule la couleur bouge désormais. */}
       <fog ref={fogRef} attach="fog" args={["#000000", 10, 34]} />
-      <ambientLight ref={ambientRef} />
+      <hemisphereLight ref={ambientRef} position={[0, 1, 0]} />
       {/* Ombres (05/09) : projetees au Sud seulement (castShadow pilote par
        * useFrame), frustum ortho sur la scene proche (le cerf, la Piedra,
        * les epines).
