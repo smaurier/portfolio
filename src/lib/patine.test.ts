@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LAVIS, forceLavis } from "./patine";
+import { LAVIS, forceLavis, lavisLeger } from "./patine";
 
 describe("le lavis florentin ne vit qu'en face jour", () => {
   it("laisse la nuit intacte", () => {
@@ -26,5 +26,26 @@ describe("le lavis florentin ne vit qu'en face jour", () => {
       expect(v).toBeGreaterThan(0);
       expect(v).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+describe("la passe legere porte le lavis la ou la chaine d'effets n'existe pas", () => {
+  const MOBILE = { postFx: false };
+  const BUREAU = { postFx: true };
+
+  it("vit sur mobile en face jour", () => {
+    expect(lavisLeger(MOBILE, false, 1)).toBe(true);
+  });
+
+  it("se tait la nuit : le rendu reste direct", () => {
+    expect(lavisLeger(MOBILE, false, 0)).toBe(false);
+  });
+
+  it("jamais en eco", () => {
+    expect(lavisLeger(MOBILE, true, 1)).toBe(false);
+  });
+
+  it("jamais sur le bureau, ou la passe de patine le porte deja", () => {
+    expect(lavisLeger(BUREAU, false, 1)).toBe(false);
   });
 });
