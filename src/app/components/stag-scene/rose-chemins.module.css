@@ -1,0 +1,117 @@
+/* LA ROSE DES CHEMINS (08/12, E1). Un calque fixe sur toute la fenetre :
+   le nom du Centre en haut, les quatre directions autour du cerf, qui tient
+   le milieu de l'image finale (l'arc cadre le cerf au centre a p = 1).
+   Seuls les liens attrapent le pointeur ; le pilote de fenetre pose
+   pointer-events sur le calque, d'ou le !important. */
+.rose {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none !important;
+}
+
+.centre {
+  position: absolute;
+  top: calc(var(--header-height) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--ink);
+  text-shadow: 0 0 8px rgba(var(--panel-rgb), 0.95), 0 0 16px rgba(var(--panel-rgb), 0.8);
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.haut,
+.bas,
+.gauche,
+.droite {
+  position: absolute;
+}
+/* L'Est sous le nom du Centre, au-dessus des bois ; l'Ouest au-dessus de la
+   bande mesuree ; le Nord et le Sud a mi-hauteur. A gauche, 64 px laissent
+   la place a la colonne d'outils du telephone quand elle revient. */
+.haut {
+  top: calc(var(--header-height) + 52px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.bas {
+  bottom: calc(var(--bande-h, 0px) + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+.gauche {
+  top: 50%;
+  left: 64px;
+  transform: translateY(-50%);
+}
+.droite {
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+}
+/* Au bureau, le cerf est plus petit dans un cadre large : le Nord et le Sud
+   se rapprochent de lui au lieu de fuir vers les bords. */
+@media (min-width: 901px) {
+  .gauche {
+    left: 26%;
+  }
+  .droite {
+    right: 26%;
+  }
+}
+
+/* Une cible de 44 px, le nom souligne : le panel ne savait pas que c'etait
+   touchable (Jean), et les points etaient petits sous le doigt (Ines). */
+.chemin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 6px 10px;
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.point {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--couleur);
+  box-shadow: 0 0 10px var(--couleur), 0 0 2px var(--couleur);
+}
+
+.nom {
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-shadow: 0 0 6px rgba(var(--panel-rgb), 0.95), 0 0 12px rgba(var(--panel-rgb), 0.8);
+}
+
+/* Mouvement reduit : cachee tant que le bas de la page n'est pas atteint
+   (rose-chemins.tsx). Le pilote de fenetre pose opacite et visibilite en
+   style, d'ou le !important. */
+.rose[data-reduit="true"] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+:global(html[data-fin-atteinte="true"]) .rose[data-reduit="true"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+}

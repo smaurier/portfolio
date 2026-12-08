@@ -71,7 +71,8 @@ async function clotureEtBande(page: Page) {
     return {
       visible: c.checkVisibility({ visibilityProperty: true }),
       opacite: o,
-      chevauchement: Math.max(0, c.getBoundingClientRect().bottom - f.getBoundingClientRect().top),
+      // Le bas de ce qui est ECRIT (la rose est un calque plein ecran, 08/12).
+      chevauchement: Math.max(0, Math.max(...[...c.querySelectorAll("a, p, h2")].map((e) => e.getBoundingClientRect().bottom)) - f.getBoundingClientRect().top),
     };
   });
 }
