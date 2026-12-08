@@ -166,7 +166,7 @@
     "auditCard": {
       "title": "RGAA accessibility audit",
       "text": "RGAA/WCAG compliance audits with directly implementable recommendations. I deliver the fix code, not just a report.",
-      "note": "Certification in progress (access42 exam, October 23, 2026), not yet obtained."
+      "note": "RGAA certification in preparation, not yet obtained."
     },
     "cta": "Let's talk about your project →"
   },
@@ -213,7 +213,7 @@
           },
           {
             "title": "Next steps",
-            "text": "Once the RGAA certification is validated (access42 exam October 23, 2026), Nuada can move from showcase site to real tool: partial audit automation via axe-core in CI, before/after comparator on pull request, public library of reusable accessible patterns."
+            "text": "Once the RGAA certification is obtained, Nuada can move from showcase site to real tool: partial audit automation via axe-core in CI, before/after comparator on pull request, public library of reusable accessible patterns."
           }
         ]
       }
@@ -515,7 +515,7 @@
     },
     "human": {
       "title": "Who writes",
-      "text": "Sylvain Maurier, senior frontend developer based in Lyon. Ten years shipping interfaces (React, Next.js, Vue, React Native), an ongoing specialization in digital accessibility (RGAA, certification exam October 23, 2026). A simple thread: accessibility is coded, not just audited. PDF reports don't change the world, fix code does."
+      "text": "Sylvain Maurier, senior frontend developer based in Lyon. Ten years shipping interfaces (React, Next.js, Vue, React Native), an ongoing specialization in digital accessibility (RGAA, certification in preparation). A simple thread: accessibility is coded, not just audited. PDF reports don't change the world, fix code does."
     },
     "family": {
       "title": "The family that inhabits this site",
@@ -783,7 +783,7 @@
       },
       {
         "title": "How this statement was prepared",
-        "text": "Statement prepared on 28 August 2026, updated on 15 September 2026, on the basis of a self-assessment.\n\nTechnologies: HTML, CSS, JavaScript, WebGL. Tools: axe-core, Playwright. Test environment: Chromium and WebKit, on desktop and on emulated mobile. Pages tested: the home page, the four directions, the Codex, the site map, this page. Three languages.\n\nAn external audit is planned after the RGAA certification is obtained, in October 2026."
+        "text": "Statement prepared on 28 August 2026, updated on 15 September 2026, on the basis of a self-assessment.\n\nTechnologies: HTML, CSS, JavaScript, WebGL. Tools: axe-core, Playwright. Test environment: Chromium and WebKit, on desktop and on emulated mobile. Pages tested: the home page, the four directions, the Codex, the site map, this page. Three languages.\n\nAn external audit is planned after the RGAA certification is obtained."
       },
       {
         "title": "Feedback and contact",
