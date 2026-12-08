@@ -14,6 +14,8 @@ import type { Dictionary, Locale } from "../../../dictionaries";
 
 export type HomeContent = {
   heroTitle: string;
+  /** Qui, et quoi (08/12, E8) : la ligne de seuil de l'accueil. */
+  heroLigne: string;
   heroCta: string;
   aboutTitle: string;
   aboutText: string;
@@ -40,7 +42,6 @@ export default function StagScene({
   home,
   locale,
   closure,
-  seuil,
   servicesHref,
   sceneDescription,
   cantar,
@@ -50,8 +51,6 @@ export default function StagScene({
   closure: Dictionary["closure"];
   /** Le chant du Centre (M4) : textes communs et libelle « nouvelle fenetre ». */
   cantar: { texts: CantarTexts; newWindow: string };
-  /** La ligne de seuil du Centre, en tete du bloc visible (N1). */
-  seuil?: string;
   servicesHref: string;
   /** Conserve pour compat call-site (page.js passe encore contactHref).
    * Laisse en place le 11/10 (partition du texte) : aboutText, aboutTitle,
@@ -80,6 +79,7 @@ export default function StagScene({
           <div className="sr-only">
             <p>{renderWithNahuatl(sceneDescription)}</p>
             <h1>{renderWithNahuatl(home.heroTitle)}</h1>
+            <p>{home.heroLigne}</p>
             <section aria-label="Recit du cerf, trois chapitres">
               <ol>
                 {home.chapters.map((chapter, i) => (
@@ -98,10 +98,11 @@ export default function StagScene({
             {/* Le hero tient en titre + ligne de seuil + appel (11/10, partition du
                 texte) : le paragraphe sur Mazatl est parti, le Codex (totem,
                 tonalpohualli) en disait deja chaque mot. C'etait deja le cas sur
-                telephone depuis le 04/10 ; le bureau rejoint. */}
+                telephone depuis le 04/10 ; le bureau rejoint. Depuis le 08/12 (E8),
+                la ligne de seuil dit qui et quoi, sur telephone aussi. */}
             <div aria-hidden="true">
               <RevealText as="h1" text={home.heroTitle} delayPerWord={50} pilote="fenetre" />
-              {seuil ? <p className="seuilTete">{seuil}</p> : null}
+              <p className="seuilTete">{home.heroLigne}</p>
             </div>
             <div className={overlayStyles.links}>
               <CardinalLink href={servicesHref} className={overlayStyles.cta}>
