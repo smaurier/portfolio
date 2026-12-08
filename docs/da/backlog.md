@@ -65,7 +65,7 @@ Mesure du 08/12 (Pixel 7, local) : le pied de page (788 px, une colonne) entre �
 - Quatre sur cinq n'apprennent jamais le métier de Sylvain (« Nahual · studio de création » ne dit ni qui ni quoi) : E8.
 - Rien n'indique qu'on peut défiler ni combien il reste (quatre sur quatre) ; la colonne et la boussole passaient devant le menu ouvert (quatre sur quatre, corrigé par E9) ; les trois boutons d'entrée du voile font hésiter (quatre sur quatre).
 
-Ordre recommandé : E8 (choix de Sylvain, avant E1), puis E1 et E2 ensemble (la colonne vertébrale), puis E4, puis E6 ; E3, E5, E7 et E10 à E13 ensuite.
+Ordre recommandé : E8 fait ; E1 et E2 ensemble (la colonne vertébrale), puis E4, puis E6 ; E3, E5, E7 et E10 à E13 ensuite.
 
 | id | Quoi | Statut | Ce qu'on regarde à la fin |
 |---|---|---|---|
@@ -77,12 +77,13 @@ Ordre recommandé : E8 (choix de Sylvain, avant E1), puis E1 et E2 ensemble (la 
 | E5 | **Le défilement lisible** : une invitation à défiler, une jauge (où j'en suis, quand ça finit), les chapitres I à IV comme étapes. Le panel le confirme (quatre sur quatre : rien n'indique qu'on peut défiler) ; et pendant la descente sur téléphone, plus rien à toucher : la boussole et la colonne se retirent, « Découvrir mon travail » s'efface | à faire, après E1 | le Centre, un visiteur qui n'a jamais vu le site |
 | E6 | **Le test avec des gens** : un protocole (trois tâches : trouver les projets, écrire à Sylvain, aller au Nord ; trois à cinq personnes qui ne connaissent pas le site ; sur téléphone ; on observe sans aider), passé par Sylvain, avant et après | à faire | la grille remplie |
 | E7 | Le modèle de navigation, choisi sur maquettes après E6 : A « le codex » (chapitres, suivant / précédent, la boussole en sommaire), B « la boussole » (barre basse des cinq directions), C « les repères » (on garde le modèle, on ajoute ce qui manque) | à décider, après E6 | les maquettes, puis le site |
-| E8 | **Qui, et quoi, dès l'accueil** : quatre visiteurs sur cinq n'apprennent jamais que Sylvain est développeur front (« Nahual · studio de création » ne dit ni qui ni quoi ; Karim : « une fable qui ne dit ni qui ni quoi »). Une ligne de sens sous le titre, écrite avec Sylvain sur planche. Prioritaire (choix de Sylvain, 08/12) | à faire, en premier | l'accueil, premier écran, deux faces |
+| E8 | **Qui, et quoi, dès l'accueil** : quatre visiteurs sur cinq n'apprennent jamais que Sylvain est développeur front (« Nahual · studio de création » ne dit ni qui ni quoi ; Karim : « une fable qui ne dit ni qui ni quoi »). Une ligne de sens sous le titre, écrite avec Sylvain sur planche. Prioritaire (choix de Sylvain, 08/12). Choisie sur deux planches (A à D, puis trois fusions de B et C) : « Tu entres chez Sylvain Maurier. Ici, je crée des sites web pour tout le monde, et j'audite ceux des autres. » Sur l'accueil elle prend la place de la ligne de seuil (`home.heroLigne` ; `seuils.jade` sert aussi au Codex et aux pages légales), sur téléphone aussi. À surveiller : sur téléphone, la carte monte sur le corps du cerf (la tête reste dégagée), le compromis que la règle du 04/10 évitait | fait le 08/12 (#80), oracle `hero-qui-quoi.spec.ts` vu rouge | l'accueil, premier écran, deux faces |
 | E9 | Le menu ouvert à l'écran pour lui seul : la colonne et la boussole (z 9200) passaient devant le dialogue (z 150) | fait le 08/12 (#77), oracle `menu-mobile.spec.ts` vu rouge | le menu ouvert sur Pixel 7 |
 | E10 | Les trois boutons d'entrée du voile (« avec le son », « sans le son », « ENTRER » grisé) font hésiter les quatre voyants | à faire | le voile |
 | E11 | Le mot « Menu » à côté de ☰ : Jean ne sait pas ce que veulent dire les trois barres | à faire | l'en-tête sur téléphone |
 | E12 | « Découvrir mon travail » mène aux services, Claire et Patrick attendaient des réalisations : le libellé ou la cible | à faire, avec E8 | l'accueil |
 | E13 | Lecteur d'écran (Karim) : quatre régions de statut vides et une alerte vide ; un curseur de volume seul en fin de page (le bouton du son disparaît) ; les chapitres numérotés I, II, IV (le III, « Un silence », retiré) que Claire relève aussi à l'œil | à faire | l'arbre d'accessibilité de l'accueil, NVDA et VoiceOver |
+| E14 | Trouvés en passant E8, corrigés le jour même : douze phrases (Services, Nuada, Codex, déclaration d'accessibilité, en fr/en/es) annonçaient encore l'examen du 23 octobre 2026, réécrites « en préparation » sans date (choix de Sylvain ; #79, oracle `certification-texte.test.ts`) ; les liens de langue montraient « FR » et s'annonçaient « Français » (WCAG 2.5.3), la suite axe était rouge sur les cinq pages (#81) | fait le 08/12 | Services, Codex ; axe vert |
 
 ## P1 · la route jusqu'à l'amatl
 
