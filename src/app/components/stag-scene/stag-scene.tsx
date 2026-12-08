@@ -7,7 +7,7 @@ import Cantar, { type CantarTexts } from "../cantar";
 import CardinalLink from "./cardinal-link";
 import BlocEnFlux from "./bloc-en-flux";
 import FadingBlock from "./fading-block";
-import PageClosure from "./page-closure";
+import RoseChemins, { type NomsDesChemins } from "./rose-chemins";
 import SceneStage from "./scene-stage";
 import overlayStyles from "./scene-text-overlay.module.css";
 import type { Dictionary, Locale } from "../../../dictionaries";
@@ -17,6 +17,8 @@ export type HomeContent = {
   /** Qui, et quoi (08/12, E8) : la ligne de seuil de l'accueil. */
   heroLigne: string;
   heroCta: string;
+  /** Le nom de la rose des chemins pour le lecteur d'ecran (08/12, E1). */
+  roseLabel: string;
   aboutTitle: string;
   aboutText: string;
   githubCta: string;
@@ -42,6 +44,7 @@ export default function StagScene({
   home,
   locale,
   closure,
+  nav,
   servicesHref,
   sceneDescription,
   cantar,
@@ -49,6 +52,8 @@ export default function StagScene({
   home: HomeContent;
   locale: Locale;
   closure: Dictionary["closure"];
+  /** Les noms des quatre pages, pour la rose des chemins. */
+  nav: NomsDesChemins;
   /** Le chant du Centre (M4) : textes communs et libelle « nouvelle fenetre ». */
   cantar: { texts: CantarTexts; newWindow: string };
   servicesHref: string;
@@ -129,20 +134,18 @@ export default function StagScene({
         </>
       )}
       closure={({ progressRef, reducedMotionRef }) => (
-        /* LA SORTIE DU CENTRE (09/09). Son texte existait depuis le debut
-           dans page-closure.tsx (entree `jade` : « Le nombril du monde.
-           D'ou partent les chemins »), mais le composant n'etait monte que
-           par les quatre pages echo : la page la plus vue du site n'avait
-           jamais eu de fin. En prime, cliquer ce lien declenche le voyage
-           cardinal complet (NepantlaFrame, swingAzimuth), que le Centre
-           n'avait pas non plus. */
-        <PageClosure
-          directionKey="jade"
+        /* LA SORTIE DU CENTRE (09/09), devenue la rose des chemins (08/12,
+           E1) : un seul chemin, l'Est, la ou le chapitre IV promet « A toi
+           de choisir ». Chaque lien declenche le voyage cardinal complet
+           (NepantlaFrame, swingAzimuth). */
+        <RoseChemins
           locale={locale}
-          closure={closure.jade}
+          centre={closure.jade.cardinal}
+          label={home.roseLabel}
+          noms={nav}
+          fenetre={PARTITION_CENTRE.cloture}
           progressRef={progressRef}
           reducedMotionRef={reducedMotionRef}
-          fenetre={PARTITION_CENTRE.cloture}
         />
       )}
     >

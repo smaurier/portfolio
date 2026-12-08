@@ -1173,6 +1173,14 @@ body.reading-mode [data-scene-overlay] {
 [data-scene-controls] {
   transition: opacity 0.25s ease, visibility 0s linear 0s;
 }
+/* En bas de l'accueil, la pile de texte cede la place a la rose des chemins
+   (08/12, E1 ; pose par rose-chemins.tsx). Sans effet visible quand l'arc
+   bouge (la partition ne laisse alors parler que la rose) ; en mouvement
+   reduit, ou toute la pile est a l'ecran, c'est ce qui degage le cerf. */
+html[data-fin-atteinte="true"] [data-scene-overlay] {
+  opacity: 0;
+  pointer-events: none;
+}
 /* Le menu ouvert a l'ecran pour lui seul (08/12, panel de visiteurs : la
    colonne et la boussole passaient devant le dialogue modal). */
 html:has(#mobile-menu-panel) [data-scene-controls] {
