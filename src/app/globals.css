@@ -921,78 +921,43 @@ body.nahual-lab-reveal .ctaButton {
   }
 }
 
-/* Footer exhaustif (28/08 retour Sylvain) — 4 colonnes + bottom row.
-   Position relative (plus fixed) : le footer devient un vrai bas de
-   page avec contenu long, revele en fin de scroll apres le sanctuaire
-   100vh du canvas. Overrides --footer-height dans main padding.
-   margin-top : 80vh le 28/08 sur retour Sylvain ("rajoute un peu de
-   scroll bas de page pour faire apparaitre le footer"), un espace
-   transparent qui laisse le cerf visible en phase climax avant que le
-   footer arrive. RAMENE A 30vh le 10/09 (F2, lot 5 du panel,
-   arbitrage "les deux").
-
-   L'INTENTION derriere ces 80vh, precisee par Sylvain le 10/09 : « je
-   voulais que l'on voie toute la scene meme avec le texte, c'est pour
-   ca que j'ai rajoute autant a la fin ». Elle est juste et elle est
-   gardee : il reste une fenetre ou la scene se voit SEULE, sans texte
-   par-dessus. Ce qui ne marchait pas est qu'on y regardait une image
-   FIGEE (mesure du 10/09 : l'arc finissait a 63,5 % du defilement, le
-   tiers restant ne bougeait plus). La fenetre est donc raccourcie juste
-   ce qu'il faut, et surtout REMPLIE : l'acte de sortie la couvre d'un
-   bout a l'autre (reveal-arc, EXIT_SCROLL_VIEWPORTS). */
+/* LA BANDE (08/12, E2, « la fin sur l'image »). Le pied de page de quatre
+   colonnes, et sa marge de 30vh, sont partis : la page finit sur l'image,
+   la bande se pose dessous sans la recouvrir. Fond plein (et non un
+   degrade) pour que l'encre garde ses 4,5:1 sur n'importe quelle image.
+   Lignes de 24 px : chaque lien reste une cible de 24 px (WCAG 2.5.8). */
 .siteFooter {
   position: relative;
-  padding: 48px 6vw 24px;
-  margin-top: 30vh;
+  padding: 10px 6vw calc(12px + env(safe-area-inset-bottom, 0px));
   background: rgba(var(--panel-deep-rgb), 0.92);
   backdrop-filter: blur(12px);
   color: var(--ink);
-  font-size: var(--t-corps);
+  font-size: var(--t-petit);
+  text-align: center;
   border-top: 1px solid rgba(var(--ink-rgb), 0.12);
   z-index: 50;
 }
 
-.footerCols {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
-  max-width: 1200px;
-  margin: 0 auto 32px;
-}
-
-/* h2 et non h3 (11/09, axe heading-order) : sous le h1 de la page, les
-   colonnes du pied de page sont le niveau suivant, pas celui d'apres. */
-.footerCol h2 {
-  font-size: var(--t-petit);
-  letter-spacing: var(--interlettre-caps);
-  text-transform: uppercase;
-  /* Jeton et non litteral (13/09, audit axe) : #00c078 en dur tombait a
-     1,9:1 sur le pied de page clair, sur les dix pages du site. */
-  color: var(--accent-text);
-  font-weight: 600;
-  margin: 0 0 14px;
-}
-
-.footerCol ul {
+.footerLiens {
   list-style: none;
+  max-width: 900px;
+  margin: 0 auto;
   padding: 0;
-  margin: 0;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 18px;
 }
 
-.footerCol li {
-  font-size: var(--t-corps);
-  opacity: 0.85;
+.footerLiens li {
+  line-height: 24px;
 }
 
 .footerBottom {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-top: 20px;
-  border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+  max-width: 900px;
+  margin: 2px auto 0;
   font-size: var(--t-petit);
+  line-height: 24px;
   /* Plus d'opacite du tout (13/09, audit axe, deuxieme passe) : a 0,55
      l'encre tombait a 3,8:1 sur le papier, et une opacite de bloc DELAVE
      aussi ses enfants, donc l'annee mexica restait a 3,7:1 malgre sa
@@ -1052,8 +1017,8 @@ body.nahual-lab-reveal .ctaButton {
       couleur obsidienne violet (couleur de Xolotl, direction Nord).
       body.xolotl-codex-read retire l'empreinte via :not().
       Slug ES "codice" (sans accent), FR/EN "codex". */
-body.xolotl-witnessed:not(.xolotl-codex-read) .footerCol a[href*="codex"]::after,
-body.xolotl-witnessed:not(.xolotl-codex-read) .footerCol a[href*="codice"]::after {
+body.xolotl-witnessed:not(.xolotl-codex-read) .footerLiens a[href*="codex"]::after,
+body.xolotl-witnessed:not(.xolotl-codex-read) .footerLiens a[href*="codice"]::after {
   content: "";
   display: inline-block;
   width: 0.9em;
@@ -1157,18 +1122,6 @@ html[data-nav-nowhere="obsidienne"] .compass [data-compass-direction="obsidienne
   }
 }
 
-@media (max-width: 767px) {
-  .footerCols {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
-  }
-}
-@media (max-width: 480px) {
-  .footerCols {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-}
 /* Focus rings a11y (28/08 task #49). Signature palette cardinale :
    focus visible avec anneau jade sur tous les elements focusables.
    :focus-visible seulement (souris ne montre pas) — clavier + shortcut. */
@@ -1217,25 +1170,8 @@ body.reading-mode [data-scene-overlay] {
   opacity: 1 !important;
 }
 
-/* Le pied de page est la vraie fin (13/09, X4) : quand il entre dans le
-   cadre, le calque de texte fixe s'efface (la cloture fait de meme dans
-   scene-stage.module.css), et sur telephone la colonne de boutons aussi,
-   parce qu'elle recouvrait les liens du pied. */
-html[data-footer-in-view="true"] [data-scene-overlay] {
-  opacity: 0;
-  pointer-events: none;
-}
-/* Le pied de page est la vraie fin, a toute largeur (13/09, X4) : la
-   colonne de boutons recouvrait ses liens (« NAVIGATION » sous le mode
-   recit, capture a 92 %). */
 [data-scene-controls] {
   transition: opacity 0.25s ease, visibility 0s linear 0s;
-}
-html[data-footer-in-view="true"] [data-scene-controls]:not(:focus-within) {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
 }
 /* Le menu ouvert a l'ecran pour lui seul (08/12, panel de visiteurs : la
    colonne et la boussole passaient devant le dialogue modal). */
@@ -2009,12 +1945,6 @@ body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
   padding: 0;
   margin: 0 0 1rem;
 }
-html[data-footer-in-view="true"] .seuilTete[data-seuil-tete="fixe"] {
-  opacity: 0 !important;
-}
-/* Telephone etroit (13/09) : le hero de l'accueil ne tient plus en hauteur
-   avec la ligne de seuil, et son titre montait sous le bouton du menu
-   (mesure : 553 px2 sur un Galaxy S9+). La ligne du voyage l'annonce deja. */
 /* La ligne de seuil de l'accueil, masquee sur telephone du 04/10 au 08/12 :
    depuis E8 elle dit qui et quoi, et le panel de visiteurs montrait que
    c'est sur telephone qu'il manquait le plus. */

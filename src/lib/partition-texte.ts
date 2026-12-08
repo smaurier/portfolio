@@ -27,8 +27,8 @@
  * Deux cas de bord qui sont des intentions : une fenetre qui commence a 0
  * n'a pas d'entree (le hero est la quand on arrive, avant tout
  * defilement) ; une fenetre qui finit a 1 ne sort jamais (la cloture reste
- * posee pendant l'acte de sortie, le dernier 0,55 vh hors arc, ou le
- * progres de l'arc vaut 1).
+ * posee en bas de la page, ou le progres de l'arc vaut 1 : la fin sur
+ * l'image, 08/12).
  *
  * Seule la cloture est exemptee de TENUE_MIN (0,04 d'arc sans sortie :
  * 3,4 %) ; le hero, lui, tient 8,5 % et la regle s'applique.
