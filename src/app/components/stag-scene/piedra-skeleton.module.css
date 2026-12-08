@@ -776,15 +776,14 @@
   pointer-events: none;
 }
 
-/* Icone tête de cerf — le SVG source a `fill="#fff"` sur ses paths
-   (verified 31/08 en inspectant le fichier). Sur fond noir du voile,
-   pas de filter necessaire, le blanc est deja lisible. Le header
-   utilise filter:invert(1) en theme light (pour rendre le SVG noir
-   sur fond clair) et filter:none en dark ; nous, on garde toujours
-   blanc tant que le voile est en fond noir. Quand le voile deviendra
-   themee, il faudra ajouter une condition themee similaire. */
+/* Icone tête de cerf : le SVG est blanc en dur. Sur la face claire, le
+   voile est en papier (13/09) : on l'inverse comme le logo du header,
+   qui prend sa place a la levee du voile (08/12, E0). */
 .logoIcon {
   transform: scale(0.6);
+}
+:global(html[data-theme="light"]) .logoIcon {
+  filter: invert(1);
 }
 
 /* Delais RELATIFS a 0 (moment ou data-reveal-done apparait). Le logo
