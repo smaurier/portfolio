@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Bloom, ChromaticAberration, DepthOfField, EffectComposer, EffectGroup, HueSaturation, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { Bloom, EffectComposer, EffectGroup, HueSaturation, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { BlendFunction, type ToneMappingMode } from "postprocessing";
 import { COURBE_EFFET, courbeOpaciteBureau } from "@/lib/courbe-tonale";
 import { approachGrade, getGradeRig, type GradeRig } from "@/lib/direction-grade";
@@ -10,11 +10,9 @@ import { refletGrade } from "@/lib/reflet";
 import { SONDE } from "@/lib/sonde";
 import { refletStore } from "./reflet-store";
 import { veilleStore } from "./veille-store";
-import { columnRise, zenithBlend } from "@/lib/zenith-arc";
 import { useCardinalTransition } from "./cardinal-transition-context";
 import { useAtmosphereHour } from "./use-atmosphere-hour";
 import { useSceneRefs } from "./scene-refs-context";
-import { useCurrentDirection } from "./use-current-direction";
 import OllinShockwave from "./ollin-shockwave";
 import NepantlaBlur from "./nepantla-blur";
 import XiuhcoatlHeat from "./xiuhcoatl-heat";
@@ -37,12 +35,11 @@ import Patine from "./patine";
  * - Vignette : assombrit les bords, recentre l'œil sur le sujet : le
  *   levier le plus simple pour une lecture "cinématographique" plutôt que
  *   "capture d'écran d'un moteur 3D".
- * - ChromaticAberration : décalage minime, juste assez pour casser le
- *   rendu "trop propre"/synthétique par défaut d'un rendu WebGL sans
- *   grain : pas un effet de lentille appuyé.
+ * - ChromaticAberration et profondeur de champ : RETIREES le 08/12 (R1b),
+ *   voir LA CHAINE ALLEGEE plus bas.
  *
  * Phase C cinématographie (28/08) : pendant le burst de transition
- * cardinale, Bloom.intensity + ChromaticAberration.offset boostés en
+ * cardinale, Bloom.intensity boosté (l'aberration aussi, jusqu'au 08/12) en
  * bell curve. Signal cinéma renforcé synchro avec dolly caméra + FOV
  * shift (OrbitCamera) + head-look cerf (StagModel). Rester dans les
  * ordres de grandeur "sobres" (bloom max ~1.4, CA max ~0.002) : le
@@ -51,41 +48,23 @@ import Patine from "./patine";
 
 const BLOOM_BASE = 0.6;
 const BLOOM_BURST_ADD = 0.8;
-const CA_BASE = 0.0006;
-const CA_BURST_ADD = 0.0012;
 
 /**
- * LA PROFONDEUR DE CHAMP (28/08, refaite le 10/09).
+ * LA CHAINE ALLEGEE (08/12/2026, R1b du backlog).
  *
- * Ce qui ne marchait pas : `focusDistance` et `focusRange` sont en UNITES
- * MONDE dans postprocessing 6.39 (le shader du cercle de confusion fait
- * `distance - focusDistance` sur une distance de vue, pas sur une
- * profondeur normalisée). On passait 0,03 et 0,06 : le plan de netteté
- * était à trois centimètres de la caméra et la plage de netteté faisait six
- * centimètres. Tant que le bokeh restait à zéro, personne ne le voyait ;
- * mais pendant un passage cardinal, où il montait à 3, TOUT le cadre
- * partait dans le flou, cerf compris. Le commentaire promettait un focus
- * rack, le shader rendait un flou plat.
+ * La profondeur de champ (28/08, refaite le 10/09) et l'aberration
+ * chromatique (08/09) sont RETIREES. Juge par Sylvain sur planche, l'horloge
+ * arretee, les cinq directions de nuit : au repos, l'image sans elles est
+ * identique (luminance et hautes lumieres au centieme pres). Ce qu'on perd :
+ * le « focus rack » qui montait en cloche pendant un passage cardinal ; le
+ * flou de file Nepantla reste. Ce qu'on gagne, mesure a densite 2 sur
+ * Projets : 416 -> 235 Mo de memoire graphique (Centre : 405 -> 225), et les passes
+ * les plus lourdes de la chaine (cercle de confusion, flous proche et
+ * lointain en pleine resolution).
  *
- * Ce qu'on fait maintenant : la mise au point suit une CIBLE, l'origine du
- * décor à hauteur de regard, et l'effet recalcule la distance à chaque
- * image depuis la position réelle de la caméra. Toutes les pages sont
- * bâties autour de cette origine (le cerf, le bassin, la Piedra, le
- * carrefour) : une seule cible suffit, il n'y a pas de table par direction
- * à tenir.
- *
- * La plage de netteté (12 u) couvre l'avant-plan et toute la prairie
- * (rayon 16 u) ; ce qui part dans le flou, ce sont les montagnes et le
- * ciel, là où l'oeil n'a rien à lire. Le bokeh de repos reste discret :
- * c'est une signature, pas un effet.
+ * Le bloom RESTE : sans lui, le climax du Centre s'eteint (le mais perd sa
+ * lueur, la luminance tombe de 62 a 59).
  */
-const DOF_TARGET_Y = 1; // getOrbitCameraTarget().y : la ligne de regard
-// Stable entre les rendus : l'effet garde la reference et recalcule la
-// distance a chaque image depuis la camera.
-const DOF_TARGET: [number, number, number] = [0, DOF_TARGET_Y, 0];
-const DOF_FOCUS_RANGE = 12;
-const DOF_BASE_BOKEH = 1.4;
-const DOF_BURST_BOKEH = 3.0;
 
 /**
  * LE MULTI-ECHANTILLONNAGE SUIT LA DENSITE DE L'ECRAN (16/09).
@@ -122,19 +101,20 @@ export default function PostFX() {
   const densite = useThree((s) => s.gl.getPixelRatio());
   const echantillons = densite >= DENSITE_SANS_MSAA ? 0 : 4;
   const bloomRef = useRef<{ intensity: number } | null>(null);
-  const caRef = useRef<{ offset: { x: number; y: number } } | null>(null);
-  const dofRef = useRef<{ bokehScale: number } | null>(null);
   const vignetteRef = useRef<{ darkness: number } | null>(null);
   const hueSatRef = useRef<{ saturation: number } | null>(null);
   const courbeRef = useRef<{ blendMode: { opacity: { value: number } } } | null>(null);
   const transition = useCardinalTransition();
   const refs = useSceneRefs();
-  const direction = useCurrentDirection();
   // Grade sur l'heure atmospherique (03/09 etage 3 Nepantla) : pendant
   // un passage cardinal, le grade traverse les heures intermediaires
   // du voyage du soleil, meme cadence de lissage que fog et rig.
   const hour = useAtmosphereHour();
   const gradeRef = useRef<GradeRig>({ ...getGradeRig(hour) });
+  // SONDE DES EFFETS (08/12, R1b) : agir sur un effet en direct pour juger ce qu'il apporte.
+  useEffect(() => {
+    if (SONDE) (window as unknown as { __nahualPost?: unknown }).__nahualPost = { get bloom() { return bloomRef.current; } };
+  }, []);
 
   useFrame(() => {
     // Grade par direction : snap si prefers-reduced-motion (meme
@@ -207,33 +187,14 @@ export default function PostFX() {
       // rien ne brille chez les morts sauf les lames).
       bloomRef.current.intensity = (BLOOM_BASE + bell * BLOOM_BURST_ADD + audioLevel * 0.6 + pinLevel * 1.5) * grade.bloomScale;
     }
-    if (caRef.current) {
-      const offset = CA_BASE + bell * CA_BURST_ADD;
-      caRef.current.offset.x = offset;
-      caRef.current.offset.y = offset;
-    }
-    if (dofRef.current) {
-      // Au repos, le bokeh de base ; pendant un passage cardinal il monte
-      // en cloche. Le sujet reste net parce que la mise au point est sur
-      // lui : c'est ce qui fait un focus rack et non un flou plat.
-      // Au zenith du Centre, le flou s'eteint (11/09) : la Voie lactee est a
-      // l'infini, hors du champ net centre sur le cerf ; avec le flou, ses
-      // etoiles devenaient des taches (lib/zenith-arc.zenithBlend).
-      // Au Centre, le flou s'eteint a mesure que la colonne se leve (11/09,
-      // Sylvain : « une belle image et pas floue ») : cerf, colonne,
-      // montagnes et etoiles nets ensemble au climax.
-      const net = direction === "jade" && refs ? Math.max(zenithBlend(refs.progressRef.current), columnRise(refs.progressRef.current)) : 0;
-      // La veille (13/09) : la contemplation adoucit le flou hors du sujet.
-      dofRef.current.bokehScale = (DOF_BASE_BOKEH + bell * DOF_BURST_BOKEH) * (1 - net) * (1 + 0.5 * veilleStore.k);
-    }
   });
 
   return (
     <EffectComposer multisampling={echantillons}>
       {/* OllinShockwave (29/08) : onde de pression au pointerdown user,
           signature nahua "tremblement d'Ollin". En premier de la
-          chaine : deforme la scene rendue AVANT DOF/bloom/CA, effet
-          plus organique (le bokeh et le bloom prennent la distortion
+          chaine : deforme la scene rendue AVANT le bloom, effet
+          plus organique (le bloom prend la distortion
           en compte). Skip si prefers-reduced-motion ou reading-mode.
 
           EffectGroup OBLIGATOIRE (01/09) : @react-three/postprocessing
@@ -250,7 +211,7 @@ export default function PostFX() {
       </EffectGroup>
       {/* Flou de file Nepantla (03/09 etage 2b) : pan blur horizontal
           pendant le voyage cardinal, net sur le cerf, intensite =
-          vitesse de l'orbite. AVANT DOF/bloom : le bloom eclaire
+          vitesse de l'orbite. AVANT le bloom : le bloom eclaire
           l'image deja filee (physique d'un vrai pano rapide).
           EffectGroup obligatoire : 8 taps = convolution, interdit de
           fusionner avec Ollin qui transforme les UV (lecon 01/09). */}
@@ -264,16 +225,8 @@ export default function PostFX() {
       <EffectGroup>
         <XiuhcoatlHeat />
       </EffectGroup>
-      {/* DOF en second : les autres effets (bloom, CA) s'appliquent
-          par-dessus le rendu focus-racké. Focus fixe sur ~cerf.
-          bokehScale animé par useFrame ci-dessus. */}
-      <DepthOfField
-        ref={dofRef as never}
-        target={DOF_TARGET}
-        focusRange={DOF_FOCUS_RANGE}
-        bokehScale={DOF_BASE_BOKEH}
-      />
-      {/* CE QUE LA CHAINE D'EFFETS COUTE, ET LES DEUX IMPASSES (16/09).
+      {/* CE QUE LA CHAINE D'EFFETS COUTE, ET LES DEUX IMPASSES (16/09). Releve
+       * d'AVANT le retrait de la profondeur de champ (voir LA CHAINE ALLEGEE).
        *
        * Mesure sur Projets, ecran de bureau a densite 2, en interceptant
        * `createTexture` et en lisant le FORMAT INTERNE de chaque cible au
@@ -322,34 +275,10 @@ export default function PostFX() {
         luminanceSmoothing={0.3}
         mipmapBlur
       />
-      {/* Aberration chromatique MODULEE PAR LE RAYON (08/09). Sans le
-          drapeau `radialModulation`, qui vaut `false` par defaut dans
-          postprocessing 6.39.4, le shader installe fait
-          `ra = texture(inputBuffer, uv + shift)` avec un shift CONSTANT sur
-          tout l'ecran, centre compris : ce n'est pas le comportement d'un
-          objectif, c'est un decalage R/B uniforme. Au zoom 1:1 en
-          production, chaque brin d'herbe sortait magenta d'un cote et cyan
-          de l'autre, et les traits graves de la Piedra pareil : lu comme un
-          artefact de compression, sur les cinq scenes.
-
-          Avec le drapeau, le shader calcule
-          `d = max(distance(uv, centre) * 2 - modulationOffset, 0)` puis
-          `mix(uv, uv + shift, d)` : d vaut 0 au centre, 1 au bord median,
-          1,41 dans les coins. `modulationOffset` est donc le RAYON PROPRE :
-          en dessous, aucun decalage. A 0,6, le centre du cadre est net, il
-          reste 40 % du decalage au bord median et 81 % dans les coins, la
-          ou un objectif le produit vraiment. L'intensite (`offset`) ne
-          change pas, seule sa repartition. Cout GPU nul. */}
-      <ChromaticAberration
-        ref={caRef as never}
-        offset={[CA_BASE, CA_BASE]}
-        radialModulation
-        modulationOffset={0.6}
-      />
       {/* Grade directionnel (01/09 etage 3) : saturation animee par
           useFrame selon la direction (0 partout sauf Nord -0.15,
           leçon Coco : l'air rabat les couleurs). Non-convolution :
-          fusionne sans risque dans la passe Bloom/CA/Vignette. */}
+          fusionne sans risque dans la passe Bloom/Vignette. */}
       {/* LA COURBE TONALE (08/12, L1) : la chaine force NoToneMapping sur le
           moteur, la courbe se pose donc ICI, apres les effets HDR (flou,
           bloom, aberration) et avant les reglages en sortie (teinte,
