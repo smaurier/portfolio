@@ -166,7 +166,7 @@
     "auditCard": {
       "title": "Audit accessibilité RGAA",
       "text": "Audit de conformité RGAA/WCAG avec recommandations directement implémentables. Je livre le code de correction, pas seulement un rapport.",
-      "note": "Spécialisation en cours de certification (examen access42, 23 octobre 2026), pas encore obtenue."
+      "note": "Certification RGAA en préparation, pas encore obtenue."
     },
     "cta": "Discutons de ton projet →"
   },
@@ -213,7 +213,7 @@
           },
           {
             "title": "Les prochaines étapes",
-            "text": "Une fois la certification RGAA validée (examen access42 le 23 octobre 2026), Nuada peut passer d'un site vitrine à un vrai outil : automatisation partielle des audits via axe-core dans le CI, comparateur avant/après sur pull request, base publique de patterns accessibles réutilisables."
+            "text": "Une fois la certification RGAA obtenue, Nuada peut passer d'un site vitrine à un vrai outil : automatisation partielle des audits via axe-core dans le CI, comparateur avant/après sur pull request, base publique de patterns accessibles réutilisables."
           }
         ]
       }
@@ -515,7 +515,7 @@
     },
     "human": {
       "title": "Qui écrit",
-      "text": "Sylvain Maurier, développeur frontend senior installé à Lyon. Dix ans à builder des interfaces (React, Next.js, Vue, React Native), une spécialisation en cours sur l'accessibilité numérique (RGAA, certification examen 23 octobre 2026). Un fil rouge simple : l'accessibilité se code, elle ne s'audite pas seulement. Les rapports PDF ne changent pas le monde, le code de correction si."
+      "text": "Sylvain Maurier, développeur frontend senior installé à Lyon. Dix ans à builder des interfaces (React, Next.js, Vue, React Native), une spécialisation en cours sur l'accessibilité numérique (RGAA, certification en préparation). Un fil rouge simple : l'accessibilité se code, elle ne s'audite pas seulement. Les rapports PDF ne changent pas le monde, le code de correction si."
     },
     "family": {
       "title": "La famille qui habite ce site",
@@ -783,7 +783,7 @@
       },
       {
         "title": "Établissement de cette déclaration",
-        "text": "Déclaration établie le 28 août 2026, mise à jour le 15 septembre 2026, sur la base d'une auto-évaluation.\n\nTechnologies : HTML, CSS, JavaScript, WebGL. Outils : axe-core, Playwright. Environnement de test : Chromium et WebKit, sur ordinateur et sur téléphone émulé. Pages testées : l'accueil, les quatre directions, le Codex, le plan du site, cette page. Trois langues.\n\nUn audit externe est planifié après l'obtention de la certification RGAA, en octobre 2026."
+        "text": "Déclaration établie le 28 août 2026, mise à jour le 15 septembre 2026, sur la base d'une auto-évaluation.\n\nTechnologies : HTML, CSS, JavaScript, WebGL. Outils : axe-core, Playwright. Environnement de test : Chromium et WebKit, sur ordinateur et sur téléphone émulé. Pages testées : l'accueil, les quatre directions, le Codex, le plan du site, cette page. Trois langues.\n\nUn audit externe est prévu après l'obtention de la certification RGAA."
       },
       {
         "title": "Retour et contact",

@@ -166,7 +166,7 @@
     "auditCard": {
       "title": "Auditoría de accesibilidad RGAA",
       "text": "Auditoría de conformidad RGAA/WCAG con recomendaciones directamente implementables. Entrego el código de corrección, no solo un informe.",
-      "note": "Certificación en curso (examen access42, 23 de octubre de 2026), aún no obtenida."
+      "note": "Certificación RGAA en preparación, aún no obtenida."
     },
     "cta": "Hablemos de tu proyecto →"
   },
@@ -213,7 +213,7 @@
           },
           {
             "title": "Las próximas etapas",
-            "text": "Una vez validada la certificación RGAA (examen de access42 el 23 de octubre de 2026), Nuada puede pasar de sitio de presentación a herramienta real: automatización parcial de las auditorías con axe-core en la integración continua, comparador antes/después en cada pull request, base pública de patrones accesibles reutilizables."
+            "text": "Una vez obtenida la certificación RGAA, Nuada puede pasar de sitio de presentación a herramienta real: automatización parcial de las auditorías con axe-core en la integración continua, comparador antes/después en cada pull request, base pública de patrones accesibles reutilizables."
           }
         ]
       }
@@ -515,7 +515,7 @@
     },
     "human": {
       "title": "Quién escribe",
-      "text": "Sylvain Maurier, desarrollador frontend senior instalado en Lyon. Diez años construyendo interfaces (React, Next.js, Vue, React Native), una especialización en curso en accesibilidad digital (RGAA, examen de certificación 23 de octubre de 2026). Un hilo simple: la accesibilidad se programa, no solo se audita. Los informes PDF no cambian el mundo, el código de corrección sí."
+      "text": "Sylvain Maurier, desarrollador frontend senior instalado en Lyon. Diez años construyendo interfaces (React, Next.js, Vue, React Native), una especialización en curso en accesibilidad digital (RGAA, certificación en preparación). Un hilo simple: la accesibilidad se programa, no solo se audita. Los informes PDF no cambian el mundo, el código de corrección sí."
     },
     "family": {
       "title": "La familia que habita este sitio",
@@ -783,7 +783,7 @@
       },
       {
         "title": "Elaboración de esta declaración",
-        "text": "Declaración elaborada el 28 de agosto de 2026, actualizada el 15 de septiembre de 2026, sobre la base de una autoevaluación.\n\nTecnologías: HTML, CSS, JavaScript, WebGL. Herramientas: axe-core, Playwright. Entorno de prueba: Chromium y WebKit, en ordenador y en móvil emulado. Páginas probadas: la portada, las cuatro direcciones, el Códice, el mapa del sitio, esta página. Tres idiomas.\n\nUna auditoría externa está prevista tras la obtención de la certificación RGAA, en octubre de 2026."
+        "text": "Declaración elaborada el 28 de agosto de 2026, actualizada el 15 de septiembre de 2026, sobre la base de una autoevaluación.\n\nTecnologías: HTML, CSS, JavaScript, WebGL. Herramientas: axe-core, Playwright. Entorno de prueba: Chromium y WebKit, en ordenador y en móvil emulado. Páginas probadas: la portada, las cuatro direcciones, el Códice, el mapa del sitio, esta página. Tres idiomas.\n\nUna auditoría externa está prevista tras la obtención de la certificación RGAA."
       },
       {
         "title": "Retroalimentación y contacto",
