@@ -12,6 +12,8 @@ import { getPageKeyFromSlug, getPath } from "../../lib/routes";
 import { useFocusTrap } from "../../lib/use-focus-trap";
 
 const locales: Locale[] = ["fr", "en", "es"];
+/* Lu apres le code visible (« FR Français ») : le nom accessible contient le
+   libelle affiche (WCAG 2.5.3, axe label-content-name-mismatch, 08/12). */
 const langNames: Record<Locale, string> = {
   fr: "Français",
   en: "English",
@@ -92,11 +94,10 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
                 href={hrefFor(l)}
                 hrefLang={l}
                 lang={l}
-                aria-label={langNames[l]}
                 aria-current={l === locale ? "true" : undefined}
                 className={l === locale ? "langActive" : undefined}
               >
-                {l.toUpperCase()}
+                {l.toUpperCase()}<span className="sr-only"> {langNames[l]}</span>
               </Link>
             </li>
           ))}
@@ -198,11 +199,10 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
                   href={hrefFor(l)}
                   hrefLang={l}
                   lang={l}
-                  aria-label={langNames[l]}
                   aria-current={l === locale ? "true" : undefined}
                   onClick={close}
                 >
-                  {l.toUpperCase()}
+                  {l.toUpperCase()}<span className="sr-only"> {langNames[l]}</span>
                 </Link>
               </li>
             ))}
