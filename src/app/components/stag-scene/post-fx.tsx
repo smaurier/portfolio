@@ -18,6 +18,7 @@ import { useCurrentDirection } from "./use-current-direction";
 import OllinShockwave from "./ollin-shockwave";
 import NepantlaBlur from "./nepantla-blur";
 import XiuhcoatlHeat from "./xiuhcoatl-heat";
+import Patine from "./patine";
 
 /**
  * Post-processing : retour de Sylvain le 18/08, après audit comparé à des
@@ -358,6 +359,11 @@ export default function PostFX() {
       {COURBE_EFFET !== null && <ToneMapping ref={courbeRef as never} mode={COURBE_EFFET as ToneMappingMode} blendFunction={BlendFunction.NORMAL} />}
       <HueSaturation ref={hueSatRef as never} saturation={0} />
       <Vignette ref={vignetteRef as never} eskil={false} offset={0.25} darkness={0.85} blendFunction={BlendFunction.NORMAL} />
+      {/* LA PATINE (08/12, R1a) : le lavis florentin de la face jour, sur
+          l'image finie. Elle lit ses voisins (convolution) : son groupe. */}
+      <EffectGroup>
+        <Patine />
+      </EffectGroup>
     </EffectComposer>
   );
 }
