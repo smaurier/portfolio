@@ -38,7 +38,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 0 6vw calc(var(--footer-height, 65px) + 48px);
+  /* Au-dessus de la bande, mesuree (08/12, E2, components/bande-hauteur). */
+  padding: 0 6vw calc(var(--bande-h, 0px) + 24px);
   pointer-events: none;
 }
 
@@ -60,18 +61,3 @@
   }
 }
 
-/* LE PIED DE PAGE EST LA VRAIE FIN (13/09, X4). Les calques fixes (texte,
-   cloture) cedaient la place en passant SOUS le pied de page qui defile
-   par-dessus : on lisait un panneau coupe. Quand le pied entre dans le
-   cadre (html[data-footer-in-view], pose par footer-sentinel), ils
-   s'effacent. */
-.closureSlot {
-  transition: opacity 0.4s ease;
-}
-:global(html[data-footer-in-view="true"]) .closureSlot {
-  opacity: 0;
-  pointer-events: none;
-}
-:global(html[data-footer-in-view="true"]) .closureSlot > * {
-  pointer-events: none;
-}

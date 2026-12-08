@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EXIT_SCROLL_VIEWPORTS, arcProgress, arcScrollHeight, exitProgress, getAmbientIntensity, getDirectionalIntensity, getFogColor, getHeadTurnAmount, getIdleClipName, getMilpaGrowth, getNavEmphasis, getRevealFloor, getRevealPhase } from "./reveal-arc";
+import { arcProgress, arcScrollHeight, getAmbientIntensity, getDirectionalIntensity, getFogColor, getHeadTurnAmount, getIdleClipName, getMilpaGrowth, getNavEmphasis, getRevealFloor, getRevealPhase } from "./reveal-arc";
 
 /** "#rrggbb" -> {r,g,b} pour comparer numériquement plutôt que sur une
  * chaîne exacte (fragile face à l'arrondi). */
@@ -231,24 +231,23 @@ describe("getMilpaGrowth", () => {
  */
 const H = 800; // une fenetre
 const PLANCHER = H * 2; // 1600
-const SORTIE = H * EXIT_SCROLL_VIEWPORTS; // 440
 
-describe("arcScrollHeight : l'arc dure la page, moins la sortie", () => {
-  it("sur une page longue, l'arc vaut la page moins la fenetre de sortie", () => {
-    expect(arcScrollHeight(H, 5000)).toBe(5000 - SORTIE);
-    expect(arcScrollHeight(H, 12_000)).toBe(12_000 - SORTIE);
+/**
+ * LA FIN SUR L'IMAGE (08/12, E2). Le pied de page est sorti du flux : la page
+ * finit sur l'image, et l'acte de sortie (la camera qui partait pendant que
+ * le pied de page montait) n'a plus rien a accompagner. L'arc va donc
+ * jusqu'au bas de la page : la derniere image est le climax, tenu tant qu'on
+ * reste en bas.
+ */
+describe("arcScrollHeight : l'arc dure toute la page", () => {
+  it("sur une page longue, l'arc vaut toute la page", () => {
+    expect(arcScrollHeight(H, 5000)).toBe(5000);
+    expect(arcScrollHeight(H, 12_000)).toBe(12_000);
   });
 
   it("sur une page courte, c'est le plancher de deux fenetres qui tient", () => {
     expect(arcScrollHeight(H, 1000)).toBe(PLANCHER);
     expect(arcScrollHeight(H, 0)).toBe(PLANCHER);
-  });
-
-  it("reproduit la valeur d'AUJOURD'HUI au point de bascule", () => {
-    // 2,55 fenetres de defilement : la page ou les deux regles se croisent.
-    // En dessous, rien ne change pour personne.
-    expect(arcScrollHeight(H, H * 2.55)).toBeCloseTo(PLANCHER, 10);
-    expect(arcScrollHeight(H, H * 2.5)).toBe(PLANCHER);
   });
 
   it("une page non mesurable retombe sur le plancher, jamais sur NaN", () => {
@@ -265,23 +264,15 @@ describe("arcScrollHeight : l'arc dure la page, moins la sortie", () => {
 });
 
 describe("arcProgress : une seule source de progres", () => {
-  it("vaut 0 en haut de page et 1 au bout de l'arc reel", () => {
+  it("vaut 0 en haut de page, 1 en bas, et 0,5 au milieu", () => {
     expect(arcProgress(0, H, 5000)).toBe(0);
-    expect(arcProgress(5000 - SORTIE, H, 5000)).toBe(1);
-    expect(arcProgress((5000 - SORTIE) / 2, H, 5000)).toBeCloseTo(0.5, 5);
+    expect(arcProgress(5000, H, 5000)).toBe(1);
+    expect(arcProgress(2500, H, 5000)).toBeCloseTo(0.5, 5);
   });
 
-  it("sur une page courte, garde exactement le comportement d'avant", () => {
-    expect(arcProgress(PLANCHER, H, 1000)).toBe(1);
-    expect(arcProgress(H, H, 1000)).toBeCloseTo(0.5, 5);
-  });
-
-  it("reste borne : la scene tient sa pose finale sous le pied de page", () => {
+  it("reste borne, et ne rend jamais NaN", () => {
     expect(arcProgress(99_000, H, 5000)).toBe(1);
     expect(arcProgress(-100, H, 5000)).toBe(0);
-  });
-
-  it("ne rend jamais NaN, quelle que soit la mesure manquante", () => {
     expect(arcProgress(400, 0, 5000)).toBe(0);
     expect(arcProgress(400, Number.NaN, 5000)).toBe(0);
     expect(arcProgress(Number.NaN, H, 5000)).toBe(0);
@@ -289,35 +280,13 @@ describe("arcProgress : une seule source de progres", () => {
   });
 });
 
-describe("l'invariant : l'arc finit ou la sortie commence", () => {
-  // La seule promesse propre a ce design, et celle que l'oracle e2e
-  // `arc-et-sortie.spec.ts` va chercher dans le vrai site. Ici on la tient
-  // sur la formule, la ou elle se demontre au lieu de se mesurer.
-  it("sur toute page qui depasse le plancher, les deux bornes coincident", () => {
-    for (const max of [2100, 3000, 4466, 6046, 20_000]) {
-      const finDeLArc = arcScrollHeight(H, max);
-      expect(arcProgress(finDeLArc, H, max), `page de ${max}`).toBe(1);
-      expect(exitProgress(finDeLArc, H, max), `page de ${max}`).toBe(0);
-      expect(exitProgress(finDeLArc + 1, H, max), `page de ${max}`).toBeGreaterThan(0);
-    }
-  });
-
-  it("sous le plancher, les deux bornes valent le plancher des deux cotes", () => {
-    const max = H * 2.2;
-    expect(arcScrollHeight(H, max)).toBe(PLANCHER);
-    expect(exitProgress(PLANCHER - 1, H, max)).toBe(0);
-  });
-
-  it("exitProgress ne change de valeur sur AUCUNE page", () => {
-    // Verifie a la main le 20/09 puis fige ici : le debut de la sortie est
-    // `max(arcScrollHeight, maxScroll - 0,55 vh)`, et les deux termes sont
-    // la meme expression des deux cotes du seuil. Ce design ne deplace donc
-    // pas la sortie d'un pixel -- il supprime ce qui la precedait.
-    for (const max of [1000, 2040, 3000, 6046]) {
-      const debutAttendu = Math.max(PLANCHER, max - SORTIE);
-      if (max <= debutAttendu) continue;
-      expect(exitProgress(debutAttendu, H, max), `page de ${max}`).toBe(0);
-      expect(exitProgress(max, H, max), `page de ${max}`).toBeCloseTo(1, 12);
+describe("l'invariant : la fin de l'arc est le bas de la page", () => {
+  // La promesse de E2, que l'oracle e2e `fin-sur-l-image.spec.ts` va chercher
+  // dans le vrai site. Ici on la tient sur la formule.
+  it("sur toute page qui depasse le plancher, l'image finale n'arrive qu'en bas", () => {
+    for (const max of [PLANCHER, 2100, 3000, 4466, 6046, 20_000]) {
+      expect(arcProgress(max, H, max), `page de ${max}`).toBe(1);
+      expect(arcProgress(max - 1, H, max), `page de ${max}`).toBeLessThan(1);
     }
   });
 });

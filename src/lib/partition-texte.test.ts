@@ -114,7 +114,7 @@ describe("etatBloc : la grammaire d'apparition", () => {
     expect(etatBloc(0, PARTITION_CENTRE.hero)).toEqual({ opacite: 1, phase: "tenue", avancement: 0 });
   });
 
-  it("une fenetre qui finit a 1 ne sort jamais : la cloture reste posee pendant l'acte de sortie", () => {
+  it("une fenetre qui finit a 1 ne sort jamais : la cloture reste posee jusqu'au bas de la page", () => {
     expect(etatBloc(1, PARTITION_CENTRE.cloture)).toEqual({ opacite: 1, phase: "tenue", avancement: 1 });
     expect(etatBloc(2, PARTITION_CENTRE.cloture).opacite).toBe(1);
   });
@@ -133,7 +133,7 @@ describe("la partition du Centre : un seul bloc a la fois", () => {
       const visibles = Object.values(PARTITION_CENTRE).filter((f) => etatBloc(p, f).opacite > 0).length;
       expect(visibles, `a p=${p.toFixed(3)}`).toBeLessThanOrEqual(1);
     }
-    // Au-dela de l'arc (l'acte de sortie, progres borne a 1) : la cloture seule.
+    // En bas de page (progres borne a 1) : la cloture seule.
     expect(Object.values(PARTITION_CENTRE).filter((f) => etatBloc(2, f).opacite > 0).length).toBe(1);
   });
 

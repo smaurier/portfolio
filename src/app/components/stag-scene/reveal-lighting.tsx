@@ -378,10 +378,9 @@ export default function RevealLighting({
         shadow-bias={0}
         shadow-normalBias={0.03}
       />
-      {/* Les lumieres persistantes (11/09) : le projecteur du serpent (Sud,
-       * pilote par XiuhcoatlCompanion), le rayon de soleil (Est, SunBeam),
-       * la braise de Xolotl (Nord). Intensite zero hors de leur direction :
-       * le jeu de lumieres ne change jamais, les programmes non plus. */}
+      {/* Lumieres persistantes (11/09) : serpent (Sud), soleil (Est), braise de Xolotl (Nord) ;
+       * intensite zero hors de leur direction, les programmes ne changent pas. Flou VSM a 10 comme
+       * la lumiere principale (08/12) : la variante a 8 compilait en plein geste, a la frappe. */}
       <spotLight
         ref={serpentRef}
         color="#ff7a1a"
@@ -391,6 +390,7 @@ export default function RevealLighting({
         angle={1.05}
         penumbra={0.7}
         shadow-mapSize={[512, 512]}
+        shadow-blurSamples={10}
         shadow-bias={-0.0005}
         shadow-normalBias={0.05}
         shadow-camera-near={0.5}
