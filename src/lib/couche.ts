@@ -87,10 +87,14 @@ export function coucheInitiale(stocke: string | null | undefined, contexte: Couc
  * lisant l'attribut rendu dans un vrai navigateur sous chaque condition
  * (sept cas, vus rouges avant que ce script existe).
  *
+ * R5 (09/12) : le contexte WebGL cree pour la detection est LIBERE aussitot
+ * (`WEBGL_lose_context`) : il restait vivant, un contexte de plus quand le
+ * navigateur en limite le nombre. Le vrai script est execute par couche.test.
+ *
  * Elle est dans la lib et non dans le layout parce que ce dernier est au
  * plafond du cliquet de lignes -- meme parade que CSS_SANS_JAVASCRIPT le
  * 28/10.
  */
 export const SCRIPT_COUCHE_AVANT_PAINT = `
-try{var c=localStorage.getItem(${JSON.stringify(COUCHE_STORAGE_KEY)});var g=false;try{var cv=document.createElement("canvas");g=!!(cv.getContext("webgl2")||cv.getContext("webgl"));}catch(e){}var cn=navigator.connection,d=!!cn&&(!!cn.saveData||cn.effectiveType==="slow-2g"||cn.effectiveType==="2g"),r=matchMedia("(prefers-reduced-motion: reduce)").matches,v=c==="scene"||c==="amatl"||c==="parole"?c:null,o=v&&!(v==="scene"&&!g)?v:(!g||r||d?"amatl":"scene");document.documentElement.setAttribute("data-couche",o);}catch(e){document.documentElement.setAttribute("data-couche","amatl");}
+try{var c=localStorage.getItem(${JSON.stringify(COUCHE_STORAGE_KEY)});var g=false;try{var cv=document.createElement("canvas"),cx=cv.getContext("webgl2")||cv.getContext("webgl");g=!!cx;var lx=cx&&cx.getExtension("WEBGL_lose_context");lx&&lx.loseContext();}catch(e){}var cn=navigator.connection,d=!!cn&&(!!cn.saveData||cn.effectiveType==="slow-2g"||cn.effectiveType==="2g"),r=matchMedia("(prefers-reduced-motion: reduce)").matches,v=c==="scene"||c==="amatl"||c==="parole"?c:null,o=v&&!(v==="scene"&&!g)?v:(!g||r||d?"amatl":"scene");document.documentElement.setAttribute("data-couche",o);}catch(e){document.documentElement.setAttribute("data-couche","amatl");}
 `;

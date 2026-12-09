@@ -88,6 +88,7 @@
         "veille": "Te quedaste cincuenta y dos segundos sin hacer nada, y el mundo respondió."
       }
     },
+    "repliScene": "La escena 3D se ha interrumpido: el modo lectura toma el relevo.",
     "readingMode": {
       "on": "Activar el modo lectura accesible",
       "off": "Desactivar el modo lectura accesible"

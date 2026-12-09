@@ -88,6 +88,7 @@
         "veille": "You stayed fifty-two seconds without doing anything, and the world answered."
       }
     },
+    "repliScene": "The 3D scene stopped: the reading mode takes over.",
     "readingMode": {
       "on": "Enable accessible reading mode",
       "off": "Disable accessible reading mode"
