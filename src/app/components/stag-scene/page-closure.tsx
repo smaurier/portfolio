@@ -79,7 +79,7 @@ export default function PageClosure({
    *  fenetre (les pages echo, en flux) : getNavEmphasis, comme avant. */
   fenetre?: Fenetre;
 }) {
-  const rootRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
   const nextKey = NEXT_KEY[directionKey];
   const nextHref = nextKey ? getPath(locale, nextKey) : `/${locale}`;
 
@@ -122,31 +122,31 @@ export default function PageClosure({
     "--closure-accent": DIRECTION_ACCENT_COMPLEMENTARY[directionKey],
   } as CSSProperties;
 
-  // aria-hidden + tabIndex=-1 sur CTA (29/08 chantier a11y). Le bloc
-  // est monte hors main via SceneStage.overlay, ordre DOM avant le
-  // <main> reel : sans ce masquage, les SR annoncent le h2 cardinal
-  // + le lien "prochain" AVANT le vrai h1 de la page (hierarchie
-  // brisee, confusion pedagogique). Equivalent fonctionnel garanti
-  // via la boussole cardinale (nav aria-label="Boussole cardinale",
-  // 5 boutons labelles + boussole detaillee) et la nav du header
-  // (nav aria-label a fixer, en cours). Reste 100% visible et
-  // cliquable pour utilisateurs souris.
+  // UNE NAVIGATION NOMMEE, ATTEIGNABLE (09/12, E3). Du 29/08 au 09/12, ce
+  // bloc etait aria-hidden et son lien hors de la tabulation : il se
+  // montait alors AVANT le <main>, et un lecteur d'ecran l'annoncait
+  // avant le vrai titre de la page. Depuis le 13/09 il vient APRES (la
+  // cloture dans le flux) : le masquage ne protegeait plus rien et
+  // cachait un lien visible au clavier et au lecteur d'ecran. Il est
+  // nomme par sa direction, comme la rose de l'accueil ; l'espace
+  // garde dans chaque mot fait lire « Est · Tlahuizcalpan », pas
+  // « Est·Tlahuizcalpan » (la marge entre les mots est un gap).
   return (
-    <div ref={rootRef} className={styles.closure} style={style} aria-hidden="true" data-bloc={fenetre ? "cloture" : undefined}>
+    <nav ref={rootRef} className={styles.closure} style={style} aria-label={closure.cardinal} data-bloc={fenetre ? "cloture" : undefined}>
       <h2 className={styles.title}>
         {cardinalWords.map((word, i) => (
           <span key={i} className={styles.word}>
-            {word}
+            {i < cardinalWords.length - 1 ? `${word} ` : word}
           </span>
         ))}
       </h2>
       <div className={styles.underline} />
-      <CardinalLink href={nextHref} className={styles.cta} tabIndex={-1}>
+      <CardinalLink href={nextHref} className={styles.cta}>
         {closure.nextLabel}
         <span className={styles.arrow} aria-hidden>
           {nextKey ? "→" : "↺"}
         </span>
       </CardinalLink>
-    </div>
+    </nav>
   );
 }

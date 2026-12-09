@@ -34,23 +34,19 @@
      getNavEmphasis > 0.05. */
   opacity: 0;
   transition: opacity 0.4s ease-out;
-  /* Gradient direction subtle : le fond respire la teinte cardinale
-     sans virer aplat, backdrop-blur fait le reste pour la lisibilité. */
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--closure-color) 12%, rgba(var(--panel-closure-rgb), 0.5)),
-      color-mix(in srgb, var(--closure-color) 3%, rgba(var(--panel-closure-rgb), 0.55))
-    );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: var(--ink-warm);
+  /* LA SUITE A NU (09/12, E3, choix de Sylvain sur planche : B). Plus de
+     carte : elle cachait le bas de l'image finale (les jambes du cerf, la
+     Piedra, les Cihuateteo). Le nom et le lien se posent sur l'image avec
+     le halo des noms de la rose, comme la fin de l'accueil. */
+  color: var(--ink);
   pointer-events: auto;
+  --halo-cloture: 0 0 6px rgba(var(--panel-rgb), 0.95), 0 0 12px rgba(var(--panel-rgb), 0.85), 0 0 22px rgba(var(--panel-rgb), 0.6);
 }
 
-/* Border 1px cardinale en gradient — se trace au reveal via clip-path
-   qui s'ouvre gauche→droite (400ms), signature codex qui se déroule. */
+/* Le cadre 1px cardinal qui se tracait au reveal est parti avec la carte
+   (09/12, E3) : sans fond, il dessinait une carte vide sur l'image. */
 .closure::before {
+  display: none;
   content: "";
   position: absolute;
   inset: 0;
@@ -100,7 +96,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.35em;
-  color: var(--ink-warm);
+  color: var(--ink);
+  text-shadow: var(--halo-cloture);
 }
 
 .word {
@@ -142,26 +139,27 @@
   transform: scaleX(1);
 }
 
-/* CTA — pill avec border cardinal + fond glass, chevron animé au hover. */
+/* Le lien de la suite (09/12, E3) : souligne comme les noms de la rose, sur
+   le meme halo, sans pilule. Le rembourrage garde une cible de 44 px. */
 .cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 20px;
-  border: 1px solid color-mix(in srgb, var(--closure-color) 50%, rgba(var(--ink-warm-rgb), 0.5));
-  border-radius: 999px;
-  color: var(--ink-warm);
+  min-height: 44px;
+  padding: 10px 4px;
+  color: var(--ink);
   font-weight: 600;
   font-size: var(--t-corps);
-  text-decoration: none;
-  background: color-mix(in srgb, var(--closure-color) 8%, transparent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-shadow: var(--halo-cloture);
   opacity: 0;
   transform: translateY(6px);
   transition:
     opacity 0.5s ease-out 0.8s,
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.8s,
-    background 0.25s,
-    border-color 0.25s;
+    text-decoration-thickness 0.2s;
 }
 
 .revealed .cta {
@@ -169,10 +167,16 @@
   transform: translateY(0);
 }
 
+/* Atteignable au clavier depuis le 09/12 : son anneau de focus. */
+.cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .cta:hover {
-    background: color-mix(in srgb, var(--closure-color) 30%, transparent);
-    border-color: color-mix(in srgb, var(--closure-color) 80%, transparent);
+    text-decoration-thickness: 2px;
   }
 
   .cta:hover .arrow {
