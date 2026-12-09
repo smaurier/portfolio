@@ -30,6 +30,8 @@ test("un appareil qui rend des images lentes bascule seul sur le mode eco", asyn
   const eco = await page.evaluate(() => window.localStorage.getItem("nahual-eco"));
   expect(eco, "le mode eco doit etre ecrit dans le stockage").toBe("1");
 
+  // Les outils dorment dans un tiroir depuis le 09/12 (E4) : on l'ouvre.
+  await page.getByRole("button", { name: "Outils" }).click();
   const bouton = page.getByRole("button", { name: "Quitter le mode éco" });
   await expect(bouton).toHaveAttribute("aria-pressed", "true");
 });
