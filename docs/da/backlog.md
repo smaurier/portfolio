@@ -143,7 +143,7 @@ après. Le soleil du Sud sur mobile (F4c) est le prochain cas visible.
 |---|---|---|---|
 | R4 | `webglcontextlost` et `ErrorBoundary` autour du Canvas : repli vers la parole (le mode récit) aujourd'hui, vers l'amatl demain. Le repli automatique **ne s'écrit jamais** dans le localStorage, le focus ne bouge pas, un statut bref l'annonce une fois | **fait le 09/12** (`lib/repli-scene`, `filet-de-scene.tsx`, `repli-scene.spec`) : contexte perdu ou erreur au montage, le mode récit prend le relais ; le repli ne s’écrit jamais (la visite suivante retente la scène), le focus ne bouge pas, un statut l’annonce une fois (fr, en, es) | la scène tuée à la main (`WEBGL_lose_context`) et le repli |
 | R5 | Le contexte WebGL de détection (`couche.ts:95`) jamais libéré ; `data-couche` posé mais lu par personne | **fait le 09/12** : le contexte de détection est libéré aussitôt (`WEBGL_lose_context`), vérifié en exécutant le vrai script dans `couche.test` ; `data-couche` reste lu par personne jusqu’à l’amatl (K4) | |
-| R3 | Paliers à hystérésis avec `PerformanceMonitor` (drei) : 3 crans (pleine, sobre, éco), descendre après 2 s au-dessus de 25 ms, remonter après 10 s sous 14 ms, un cran par 10 s au plus. Remplace le saut unique et mémorisé à vie de `detection-perf-faible.ts`. Absorbe X5, F1d, DA-B2b | à faire | la sonde qui voit la bascule, sur deux vraies machines faibles |
+| R3 | Paliers à hystérésis avec `PerformanceMonitor` (drei) : 3 crans (pleine, sobre, éco), descendre après 2 s au-dessus de 25 ms, remonter après 10 s sous 14 ms, un cran par 10 s au plus. Remplace le saut unique et mémorisé à vie de `detection-perf-faible.ts`. Absorbe X5, F1d, DA-B2b | à faire ; **deux trous relevés le 09/12** (page de décisions) : « sous 14 ms » est impossible à mesurer à 60 Hz (l’écart entre images ne descend pas sous 16,7 ms), et le palier sobre n’est pas défini (proposé : résolution plafonnée à 1) | la sonde qui voit la bascule, sur deux vraies machines faibles |
 | P4 | Mesure réelle sur nahual.fr, après H1 | à faire | |
 
 Budget visé par palier (avis du panel, à confirmer par la mesure) : pleine dpr
@@ -219,7 +219,7 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | O4 | La phrase du jour | à faire |
 | O6 | Le geste du don de la veille, trop discret | attend une décision |
 | O7 | La contemplation, introuvable : la lier à la veille ou au Codex | à faire |
-| N2 | Le rôle de Xolotl par direction (`xolotl-role.md`, absent) | à faire |
+| N2 | Le rôle de Xolotl par direction (`xolotl-role.md`, absent) | **état des lieux posé le 09/12** (`docs/da/xolotl-role.md` : où il passe, son geste, ce que les sources permettent, trois questions) ; le rôle lui-même reste à écrire par Sylvain |
 | M5 | Faire lire les cantares par une voix : voix et droits à trouver | attend une décision |
 | I2 | Un geste caché par direction | à faire |
 | IP6 | Une couche sonore préhispanique : synthèse ou enregistrement. Absorbe I1 et PE-son | attend une décision |
