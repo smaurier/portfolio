@@ -26,8 +26,8 @@ const PATIENCE_ENTRE_ETAPES_MS = 90;
  *
  * Il est cuit une seule fois, dans un temps mort du navigateur, et
  * seulement si la face claire est demandee : un visiteur qui reste dans la
- * nuit ne paie rien. La tuile fait 192 pixels, repetee ; la couture ne se
- * est rendue sans couture (bakeAmateGrainSeamless, teste).
+ * nuit ne paie rien. La tuile fait 192 pixels, repetee sans couture
+ * (bakeAmateGrainSeamless, teste).
  * Le resultat est pose en variable CSS sur <html>, et c'est la feuille de
  * style qui decide ou il s'applique.
  */
