@@ -10,6 +10,7 @@ import { setConsoleFunction, VSMShadowMap } from "three";
 import { deriveFogTint, readDirectionAccentColor, readDirectionColor } from "./direction-colors";
 import SceneContent from "./scene-content";
 import ShaderWarmup from "./shader-warmup";
+import { RenduFixe } from "./rendu-fixe";
 import NuitMobile from "./nuit-mobile";
 import LavisLeger from "./lavis-leger";
 import { useSceneRefs } from "./scene-refs-context";
@@ -297,6 +298,10 @@ export default function PersistentScene() {
         {/* La chauffe des shaders (11/09, deuxieme tentative) : compile pendant
             le voile ce qui, sinon, se compilerait au milieu d'un geste. */}
         <ShaderWarmup />
+        {/* L'image fixe du mouvement reduit et de la pause (09/12, AU8) :
+            le canvas « a la demande » cessait de rendre avant que la scene
+            soit posee, l'ecran restait vide. */}
+        <RenduFixe frameloop={frameloop} />
         <NuitMobile />
         {/* Le lavis de face jour sans chaine d'effets (R1c, lavis-leger). */}
         {!refs.perfProfile.postFx && <LavisLeger />}
