@@ -61,6 +61,10 @@ for (const [nom, appareil] of [["telephone", PIXEL_7], ["bureau", BUREAU_1440]] 
         });
         expect(carte, `${chemin} : plus de carte sur l'image`).toEqual({ fond: false, flou: false, cadre: false });
 
+        // S10 (RGAA 8.7) : le nom nahuatl de la direction est balise comme tel,
+        // depuis que la cloture est lue (09/12).
+        await expect(cloture.locator('h2 [lang="nah"]'), `${chemin} : le nom nahuatl porte sa langue`).toHaveCount(1);
+
         const lien = cloture.getByRole("link", { name: suite });
         await expect(lien, `${chemin} : la suite est visible`).toBeVisible();
         const style = await lien.evaluate((a) => ({ souligne: getComputedStyle(a).textDecorationLine.includes("underline"), tab: a.tabIndex }));
