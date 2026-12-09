@@ -3,6 +3,7 @@
 import { useEffect, useRef, type CSSProperties, type MutableRefObject } from "react";
 import CardinalLink from "./cardinal-link";
 import { getNavEmphasis } from "@/lib/reveal-arc";
+import { renderWithNahuatl } from "@/lib/nahuatl";
 import { etatBloc, type Fenetre } from "@/lib/partition-texte";
 import { getPath, type PageKey } from "@/lib/routes";
 import type { Dictionary, Locale } from "../../../dictionaries";
@@ -130,13 +131,14 @@ export default function PageClosure({
   // cachait un lien visible au clavier et au lecteur d'ecran. Il est
   // nomme par sa direction, comme la rose de l'accueil ; l'espace
   // garde dans chaque mot fait lire « Est · Tlahuizcalpan », pas
-  // « Est·Tlahuizcalpan » (la marge entre les mots est un gap).
+  // « Est·Tlahuizcalpan » (la marge entre les mots est un gap). Le nom
+  // nahuatl porte sa langue (S10, RGAA 8.7), comme partout ailleurs.
   return (
     <nav ref={rootRef} className={styles.closure} style={style} aria-label={closure.cardinal} data-bloc={fenetre ? "cloture" : undefined}>
       <h2 className={styles.title}>
         {cardinalWords.map((word, i) => (
           <span key={i} className={styles.word}>
-            {i < cardinalWords.length - 1 ? `${word} ` : word}
+            {renderWithNahuatl(i < cardinalWords.length - 1 ? `${word} ` : word)}
           </span>
         ))}
       </h2>
