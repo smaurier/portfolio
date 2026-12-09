@@ -3,8 +3,10 @@
 import { useEffect, useRef, type CSSProperties, type MutableRefObject } from "react";
 import CardinalLink from "./cardinal-link";
 import { usePiloteFenetre } from "./use-pilote-fenetre";
+import { useDepliage } from "./use-depliage";
 import { DIRECTION_COLOR_VIVID } from "./direction-colors";
 import { ROSE } from "@/lib/rose-chemins";
+import { ORDRE_DU_SOLEIL } from "@/lib/depliage";
 import type { Fenetre } from "@/lib/partition-texte";
 import { getPath, type PageKey } from "@/lib/routes";
 import type { Locale } from "../../../dictionaries";
@@ -47,7 +49,11 @@ export default function RoseChemins({
   reducedMotionRef: MutableRefObject<boolean>;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const volantsRef = useRef<HTMLDivElement>(null);
   usePiloteFenetre(ref, fenetre, progressRef, reducedMotionRef, { masquer: false, actif: true });
+  // La boussole se deplie (09/12, tranche 3) : ses quatre points viennent
+  // se poser ici, dans la course du soleil (lib/depliage).
+  useDepliage(ref, volantsRef, fenetre, progressRef, reducedMotionRef);
 
   // LE MOUVEMENT REDUIT (08/12). L'arc ne bouge pas, toute la pile de texte
   // est a l'ecran : la rose attend le bas de la page (la bande a moitie
@@ -79,26 +85,39 @@ export default function RoseChemins({
     };
   }, []);
   return (
-    <div ref={ref} className={styles.rose} data-bloc="cloture">
-      <p className={styles.centre} aria-hidden="true">
-        {centre}
-      </p>
-      <nav aria-label={label} data-rose="">
-        <ul className={styles.liste}>
-          {ROSE.map((chemin) => (
-            <li key={chemin.page} className={styles[chemin.emplacement]}>
-              <CardinalLink href={getPath(locale, chemin.page)} className={styles.chemin}>
-                <span
-                  className={styles.point}
-                  style={{ "--couleur": DIRECTION_COLOR_VIVID[chemin.direction] } as CSSProperties}
-                  aria-hidden="true"
-                />
-                <span className={styles.nom}>{noms[NOM[chemin.page] ?? "services"]}</span>
-              </CardinalLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
+    <>
+      <div ref={ref} className={styles.rose} data-bloc="cloture">
+        <p className={styles.centre} aria-hidden="true">
+          {centre}
+        </p>
+        <nav aria-label={label} data-rose="">
+          <ul className={styles.liste}>
+            {ROSE.map((chemin) => (
+              <li key={chemin.page} className={styles[chemin.emplacement]}>
+                <CardinalLink href={getPath(locale, chemin.page)} className={styles.chemin}>
+                  <span
+                    className={styles.point}
+                    data-point={chemin.direction}
+                    style={{ "--couleur": DIRECTION_COLOR_VIVID[chemin.direction] } as CSSProperties}
+                    aria-hidden="true"
+                  />
+                  <span className={styles.nom} data-nom={chemin.direction}>{noms[NOM[chemin.page] ?? "services"]}</span>
+                </CardinalLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div ref={volantsRef} className={styles.volants} aria-hidden="true">
+        {ORDRE_DU_SOLEIL.map((direction) => (
+          <span
+            key={direction}
+            className={styles.volant}
+            data-volant={direction}
+            style={{ "--couleur": DIRECTION_COLOR_VIVID[direction] } as CSSProperties}
+          />
+        ))}
+      </div>
+    </>
   );
 }

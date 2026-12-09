@@ -115,3 +115,29 @@
   opacity: 1 !important;
   visibility: visible !important;
 }
+
+/* LE DEPLIAGE DE LA BOUSSOLE (09/12, E1 tranche 3). Les quatre points qui
+   sortent de la boussole volent dans leur propre calque, hors de la rose :
+   le repli se voit pendant que la rose s'efface. Au-dessus de la boussole,
+   dont ils partent. Position et taille posees par use-depliage ; un volant
+   fait la taille du point de la rose, et part a l'echelle de celui de la
+   boussole. */
+.volants {
+  position: fixed;
+  inset: 0;
+  z-index: 9300;
+  pointer-events: none;
+}
+.volant {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--couleur);
+  box-shadow: 0 0 10px var(--couleur), 0 0 2px var(--couleur);
+  opacity: 0;
+  will-change: transform;
+}
