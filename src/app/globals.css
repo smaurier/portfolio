@@ -215,12 +215,21 @@ main {
   gap: 24px;
 }
 
-/* Focus programmatique apres nav SPA (RouteAnnouncer deplace le focus
-   vers <main> pour RGAA 12.8) : pas de ring visible. Le main a
+/* Focus programmatique apres nav SPA (route-focus.tsx deplace le focus
+   vers le titre, ou <main>, pour RGAA 12.8) : pas de ring visible. Le main a
    tabindex="-1" donc n'est jamais atteignable par Tab clavier —
    focus purement programmatique, aucun signal visuel necessaire.
    L'utilisateur clavier voit deja la nouvelle page via son scroll,
-   l'utilisateur SR entend l'annonce aria-live. */
+   l'utilisateur SR entend le titre focalise. */
+
+/* L'annonce de Next.js se tait (09/12, E13). Son App Router pousse le titre
+   du document dans une alerte assertive a chaque navigation ; le focus pose
+   sur le titre le dit deja (route-focus.tsx). Mesure en ligne : « Services »
+   entendu trois fois, l'alerte coupant la ligne de seuil, et une alerte vide
+   dans l'arbre au chargement. Cache, son contenu n'est plus expose. */
+next-route-announcer {
+  display: none;
+}
 main:focus {
   outline: none;
   /* header/footer sont en position:fixed (palier 2 DA Nahual, cf
