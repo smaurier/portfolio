@@ -1,0 +1,41 @@
+import { test, expect, devices } from "@playwright/test";
+
+/**
+ * LE REPLI DE LA SCENE (09/12, R4). Quand le contexte WebGL se perd (pilote
+ * qui plante, memoire saturee, onglet longtemps en fond sur un telephone),
+ * la scene tombe : la page passe au mode recit, le contenu reste. Le repli
+ * ne s'ecrit jamais, le focus ne bouge pas, un statut bref l'annonce une fois.
+ *
+ * On tue la scene a la main : `WEBGL_lose_context.loseContext()` sur le
+ * contexte de la scene, exactement ce que le navigateur fait quand il le
+ * reprend.
+ */
+const { defaultBrowserType: _d, ...BUREAU } = devices["Desktop Chrome"];
+void _d;
+
+test.use({ ...BUREAU, viewport: { width: 1280, height: 800 } });
+
+test("la scene tombe : le recit prend le relais, sans memoire, sans voler le focus, et le dit", async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto("/fr?shaders-prod&veille=off");
+  await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 150_000 });
+  await page.waitForTimeout(1500);
+
+  // Un element qui reste en mode recit (les commandes de scene, elles, s'en vont avec la scene).
+  const logo = page.getByRole("link", { name: /Retour à l'accueil/ });
+  await logo.focus();
+  await page.evaluate(() => {
+    const gl = (window as unknown as { __nahualR3f: { gl: { getContext: () => WebGLRenderingContext } } }).__nahualR3f.gl.getContext();
+    gl.getExtension("WEBGL_lose_context")!.loseContext();
+  });
+
+  await expect(page.locator("body"), "le recit prend le relais").toHaveClass(/reading-mode/, { timeout: 5000 });
+  await expect(page.getByRole("status").filter({ hasText: "le récit prend le relais" }), "un statut l'annonce").toHaveCount(1);
+  expect(await page.evaluate(() => window.localStorage.getItem("nahual-reading-mode")), "le repli ne s'ecrit pas").not.toBe("1");
+  await expect(logo, "le focus n'a pas bouge").toBeFocused();
+
+  // La visite suivante retente la scene.
+  await page.reload();
+  await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 150_000 });
+  await expect(page.locator("body")).not.toHaveClass(/reading-mode/);
+});
