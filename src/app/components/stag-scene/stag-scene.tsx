@@ -23,7 +23,10 @@ export type HomeContent = {
   aboutText: string;
   githubCta: string;
   contactCta: string;
-  chapters: { kicker: string; line: string }[];
+  /** Le nom de la liste des chapitres pour le lecteur d'ecran (09/12, E13). */
+  chaptersLabel: string;
+  /** Un chapitre sans phrase est un silence nomme : le III, titre nu (09/12, E13). */
+  chapters: { kicker: string; line?: string }[];
 };
 
 /**
@@ -31,14 +34,15 @@ export type HomeContent = {
  * sont partagés (cf scene-stage.tsx, scene-content.tsx) ; cette page
  * n'apporte que son overlay HTML propre : chaque bloc de texte dans sa
  * fenetre de la partition du Centre (lib/partition-texte, 11/10) : hero a
- * l'arrivee, I, le chant, II, un silence au climax, IV, la cloture. Les
+ * l'arrivee, I, le chant, II, III qui nomme le silence, le silence du
+ * climax, IV, la cloture. Les
  * pages écho (Services/Projets/Contact/Mémoire) suivent la
  * même structure, chacune avec son propre overlay HTML (cf memory
  * project-nahual-da, décision du 25/08 : plus de fenêtre 320×320, tout
  * le site partage la même scène plein écran).
  */
-/** Les trois chapitres gardes (I, II, IV), dans l'ordre du dictionnaire. */
-const CHAPITRES: readonly BlocCentre[] = ["chapitre-0", "chapitre-1", "chapitre-2"];
+/** Les quatre chapitres (I, II, III titre seul, IV), dans l'ordre du dictionnaire. */
+const CHAPITRES: readonly BlocCentre[] = ["chapitre-0", "chapitre-1", "chapitre-2", "chapitre-3"];
 
 export default function StagScene({
   home,
@@ -85,11 +89,12 @@ export default function StagScene({
             <p>{renderWithNahuatl(sceneDescription)}</p>
             <h1>{renderWithNahuatl(home.heroTitle)}</h1>
             <p>{home.heroLigne}</p>
-            <section aria-label="Recit du cerf, trois chapitres">
+            <section aria-label={home.chaptersLabel}>
               <ol>
                 {home.chapters.map((chapter, i) => (
                   <li key={i}>
-                    <strong>{chapter.kicker}</strong> · {renderWithNahuatl(chapter.line)}
+                    <strong>{chapter.kicker}</strong>
+                    {chapter.line ? <> · {renderWithNahuatl(chapter.line)}</> : null}
                   </li>
                 ))}
               </ol>
@@ -115,17 +120,21 @@ export default function StagScene({
               </CardinalLink>
             </div>
           </FadingBlock>
-          {/* Chapitres narratifs scroll-driven (28/08 task #63), trois depuis le
-              11/10, chacun dans sa fenetre de la partition. aria-hidden :
-              contenu equivalent deja dans le sr-only ci-dessus. */}
+          {/* Chapitres narratifs scroll-driven (28/08 task #63), chacun dans sa
+              fenetre de la partition. aria-hidden : contenu equivalent deja
+              dans le sr-only ci-dessus. Un chapitre sans phrase (le III) est
+              un titre nu, sans carte : il nomme le silence (09/12, E13). */}
           {home.chapters.map((chapter, i) => {
             const nom = CHAPITRES[i];
             if (!nom) return null;
+            const titreSeul = !chapter.line;
             return (
               <FadingBlock key={nom} progressRef={progressRef} reducedMotionRef={reducedMotionRef} fenetre={PARTITION_CENTRE[nom]} nom={nom}>
-                <div aria-hidden="true" className={overlayStyles.chapter}>
+                <div aria-hidden="true" className={titreSeul ? overlayStyles.chapterTitreSeul : overlayStyles.chapter}>
                   <RevealText as="p" className={overlayStyles.chapterKicker} text={chapter.kicker} delayPerWord={30} pilote="fenetre" />
-                  <RevealText as="p" className={overlayStyles.chapterLine} text={chapter.line} delayPerWord={35} pilote="fenetre" />
+                  {chapter.line ? (
+                    <RevealText as="p" className={overlayStyles.chapterLine} text={chapter.line} delayPerWord={35} pilote="fenetre" />
+                  ) : null}
                 </div>
               </FadingBlock>
             );

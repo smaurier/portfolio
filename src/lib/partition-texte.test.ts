@@ -5,6 +5,7 @@ import {
   PART_SORTIE,
   SILENCES_CENTRE,
   TENUE_MIN,
+  TITRES_SEULS_CENTRE,
   etatBloc,
   partitionValide,
   tenueDe,
@@ -25,7 +26,7 @@ describe("partitionValide : la regle d'une partition", () => {
   const sansTenueCloture = { ignorerTenue: ["cloture"] };
 
   it("accepte la partition du Centre", () => {
-    expect(partitionValide(PARTITION_CENTRE, SILENCES_CENTRE, { ignorerTenue: ["cloture"] })).toEqual([]);
+    expect(partitionValide(PARTITION_CENTRE, SILENCES_CENTRE, { ignorerTenue: ["cloture", ...TITRES_SEULS_CENTRE] })).toEqual([]);
   });
 
   it("refuse deux fenetres qui se chevauchent", () => {
@@ -65,15 +66,29 @@ describe("partitionValide : la regle d'une partition", () => {
     }
   });
 
-  it("sur le Centre, chaque tenue vaut au moins 8 % de l'arc, cloture mise a part", () => {
+  it("sur le Centre, chaque tenue vaut au moins 8 % de l'arc, cloture et titre seul mis a part", () => {
     for (const [nom, f] of Object.entries(PARTITION_CENTRE)) {
-      if (nom === "cloture") continue;
+      if (nom === "cloture" || (TITRES_SEULS_CENTRE as readonly string[]).includes(nom)) continue;
       expect(tenueDe(f), nom).toBeGreaterThanOrEqual(TENUE_MIN);
     }
   });
 
   it("le climax 0,75 du Centre est dans un silence", () => {
     expect(SILENCES_CENTRE.some((s) => s.debut <= 0.75 && 0.75 <= s.fin)).toBe(true);
+  });
+
+  it("le silence se nomme juste avant le climax : III, titre seul, entre II et le silence (09/12, E13)", () => {
+    // Sylvain, sur la planche : « nommer le silence », le titre nu. Le panel
+    // lisait « I, II, IV » comme une erreur. Le III tient sa fenetre entre
+    // II et le silence du climax ; il ne porte que trois mots, d'ou
+    // l'exemption de tenue, comme la cloture.
+    expect(TITRES_SEULS_CENTRE).toEqual(["chapitre-2"]);
+    const iii = PARTITION_CENTRE["chapitre-2"];
+    const silence = SILENCES_CENTRE.find((s) => s.debut <= 0.75 && 0.75 <= s.fin)!;
+    expect(iii.debut, "apres II").toBeGreaterThan(PARTITION_CENTRE["chapitre-1"].fin);
+    expect(iii.fin, "avant le silence du climax").toBeLessThan(silence.debut);
+    expect(PARTITION_CENTRE["chapitre-3"].debut, "IV apres le silence").toBeGreaterThan(silence.fin);
+    expect(tenueDe(iii), "lisible quand meme : au moins 4 % de l'arc").toBeGreaterThanOrEqual(0.04);
   });
 });
 
