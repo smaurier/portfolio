@@ -15,7 +15,11 @@ export default defineConfig({
   timeout: 60_000,
   reporter: "list",
   use: {
-    baseURL: "http://localhost:3000",
+    // E2E_BASE_URL (09/12) : rejouer un test contre une construction de
+    // production (next start, ou le site en ligne). L'ordre des feuilles de
+    // style y differe du serveur de developpement : le calque des etincelles
+    // volantes captait le pointeur en production seulement.
+    baseURL: process.env.E2E_BASE_URL ?? "http://localhost:3000",
     trace: "on-first-retry",
     /**
      * ANGLE sur d3d11 (08/09). Sans ces drapeaux, Chromium sous Windows
