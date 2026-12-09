@@ -227,3 +227,15 @@
   border-color: rgba(var(--accent-rgb), 0.6);
   background: rgba(var(--panel-rgb), 0.95);
 }
+
+/* LE DEPLIAGE (09/12, E1 tranche 3). Quand la rose se deplie a la fin de
+   l'accueil, les quatre points sortent de la boussole (use-depliage) : leur
+   place s'y eteint, il n'en reste qu'une trace, et le Centre, ou l'on est.
+   Ils s'y rallument au retour. Pas de transition : le point volant part du
+   meme pixel au meme instant. Au clavier, le point revient sous le focus. */
+:global(html[data-sortis~="dore"]) .dot[data-compass-direction="dore"]:not(:focus-visible)::before,
+:global(html[data-sortis~="turquoise"]) .dot[data-compass-direction="turquoise"]:not(:focus-visible)::before,
+:global(html[data-sortis~="cendre"]) .dot[data-compass-direction="cendre"]:not(:focus-visible)::before,
+:global(html[data-sortis~="obsidienne"]) .dot[data-compass-direction="obsidienne"]:not(:focus-visible)::before {
+  opacity: 0.15;
+}

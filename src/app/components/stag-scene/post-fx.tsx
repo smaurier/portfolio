@@ -145,14 +145,10 @@ export default function PostFX() {
     // directionnel s'ajoute par-dessus (Nord : cadre ferme).
     if (vignetteRef.current && refs) {
       const p = refs.progressRef.current;
-      // L'acte de sortie (10/09, F2) : le cadre se ferme sur la fenetre qui
-      // suit l'arc. C'est le « fondu » de l'arbitrage du 08/09, obtenu avec
-      // la vignette qui existe deja plutot qu'avec un voile de plus.
-      const sortie = refs.exitRef.current;
       // Le don de la veille (13/09) : au bout de 52 secondes, le cadre
       // s'ouvre encore, lentement. C'est tout ce qu'on voit ; le reste est
       // dans le son et dans le carnet.
-      vignetteRef.current.darkness = 0.9 - p * 0.25 + grade.vignetteAdd + sortie * 0.3 - veilleStore.don * 0.16;
+      vignetteRef.current.darkness = 0.9 - p * 0.25 + grade.vignetteAdd - veilleStore.don * 0.16;
       // SONDE DU CADRE (16/09, chantier des passages). Meme motif que la
       // sonde de l'encre : une marche de luminance au commit de la route
       // restait inexpliquee alors que lumieres, brouillard, camera et
@@ -162,7 +158,6 @@ export default function PostFX() {
         (window as unknown as { __nahualCadre?: unknown }).__nahualCadre = {
           vignette: vignetteRef.current.darkness,
           arc: p,
-          sortie,
           vignetteAdd: grade.vignetteAdd,
           saturation: grade.saturation,
           bloomScale: grade.bloomScale,

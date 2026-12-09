@@ -74,7 +74,7 @@ export default function PageClosure({
   progressRef: MutableRefObject<number>;
   reducedMotionRef: MutableRefObject<boolean>;
   /** LA FENETRE DU CENTRE (11/10, partition du texte) : la cloture du calque
-   *  fixe se revele sur [0,96, 1] et reste posee pendant l'acte de sortie
+   *  fixe se revele sur [0,96, 1] et reste posee jusqu'au bas de la page
    *  (une fenetre qui finit a 1 ne sort jamais, lib/partition-texte). Sans
    *  fenetre (les pages echo, en flux) : getNavEmphasis, comme avant. */
   fenetre?: Fenetre;
