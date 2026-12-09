@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COUCHE_STORAGE_KEY, coucheInitiale, coucheParDefaut, parseStoredCouche, type CoucheContexte } from "./couche";
+import { COUCHE_STORAGE_KEY, SCRIPT_COUCHE_AVANT_PAINT, coucheInitiale, coucheParDefaut, parseStoredCouche, type CoucheContexte } from "./couche";
 
 /**
  * LA COUCHE D'OUVERTURE (02/11) : la scene si la machine suit, l'amatl
@@ -78,5 +78,52 @@ describe("la couche a l'ouverture : le choix memorise face a la machine", () => 
   it("une valeur de stockage abimee se traite comme une absence, jamais comme une erreur", () => {
     expect(coucheInitiale("3d", SUIT)).toBe("scene");
     expect(coucheInitiale("", { ...SUIT, prefersReducedMotion: true })).toBe("amatl");
+  });
+});
+
+/**
+ * R5 (09/12) : LE CONTEXTE DE DETECTION SE LIBERE. Le script d'avant le
+ * premier paint cree un contexte WebGL pour savoir si la machine en a un, et
+ * le laissait vivre : un contexte de plus, alors que le navigateur en limite
+ * le nombre et que la scene en ouvre un a son tour. On execute ici le VRAI
+ * script, dans un faux navigateur qui note ce qu'on lui demande.
+ */
+describe("le script d'avant le premier paint", () => {
+  function executer(webgl: boolean) {
+    const appels: string[] = [];
+    const contexte = webgl
+      ? {
+          getExtension: (nom: string) => (nom === "WEBGL_lose_context" ? { loseContext: () => appels.push("loseContext") } : null),
+        }
+      : null;
+    const attributs: Record<string, string> = {};
+    const faux = {
+      localStorage: { getItem: () => null },
+      document: {
+        createElement: () => ({ getContext: (type: string) => (appels.push(`getContext:${type}`), contexte) }),
+        documentElement: { setAttribute: (k: string, v: string) => (attributs[k] = v) },
+      },
+      navigator: {},
+      matchMedia: () => ({ matches: false }),
+    };
+    new Function("localStorage", "document", "navigator", "matchMedia", SCRIPT_COUCHE_AVANT_PAINT)(
+      faux.localStorage,
+      faux.document,
+      faux.navigator,
+      faux.matchMedia,
+    );
+    return { appels, couche: attributs["data-couche"] };
+  }
+
+  it("libere le contexte WebGL qu'il a cree pour detecter, et choisit toujours la scene", () => {
+    const { appels, couche } = executer(true);
+    expect(appels).toContain("loseContext");
+    expect(couche).toBe("scene");
+  });
+
+  it("sans WebGL, ne libere rien et choisit l'amatl", () => {
+    const { appels, couche } = executer(false);
+    expect(appels).not.toContain("loseContext");
+    expect(couche).toBe("amatl");
   });
 });

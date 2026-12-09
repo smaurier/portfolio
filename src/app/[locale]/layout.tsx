@@ -347,7 +347,7 @@ export default async function LocaleLayout({
             au niveau layout (survit aux navigations SPA), sinon la
             transition serait cassée par le mount de la nouvelle page
             avant que le burst finisse. */}
-        <ReadingModeProvider>
+        <ReadingModeProvider annonceRepli={dict.common.repliScene}>
         <SceneRefsProvider>
         <CardinalTransitionProvider>
           {/* Skip nav a11y (28/08 task #49) : premier element focusable,
