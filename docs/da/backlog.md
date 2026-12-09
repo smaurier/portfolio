@@ -165,16 +165,16 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | AU3 | Le bouton du menu mobile est hors du `<nav>` | 9.2, #D156 | à faire après écoute | N3, V3 |
 | AU4 | La permission du gyroscope part au premier `touchend`, n'importe où (`orbit-camera.tsx:234`) : un bouton explicite | #D193 | à faire après écoute | V1 |
 | AU5 | « Copier le lien » : un message de statut « Lien copié » | 7.5 | à vérifier à l'écoute | N5 |
-| AU7 | Mode récit : les cartes sous le titre sont vides au chargement (capture du 07/12, constat validé par Sylvain) | 12.x | à faire | N6 |
+| AU7 | Mode récit : les cartes sous le titre sont vides au chargement (capture du 07/12, constat validé par Sylvain) | 12.x | **plus reproduit le 09/12** : en mode récit, les cartes de l'accueil, de Services et de Projets sont pleines au chargement (Pixel 7, face sombre) ; sans doute réglé par la partition et les chapitres | N6 |
 | AU8 | **Mouvement réduit : la scène est vide dans les deux faces**, ni cerf ni décor (revérifié le 07/12 avec `emulateMedia` avant la navigation : `matchMedia` vrai ; constat validé par Sylvain). Contredit la ligne 5 du harnais. Décidé le 07/12 : **en attendant l'amatl**, une image fixe de la scène avec le cerf, rendue à l'arrivée et quand le défilement se pose ; **ensuite**, l'amatl en couche par défaut sous mouvement réduit (voir K4). Absorbe PE-RM | 13.8 | décidé, à faire | la scène sous mouvement réduit, dans les deux faces, avec le cerf |
-| S10 | Mots nahuatl affichés sans `lang="nah"` : `cempoalxochitl` (voile), bientôt `amatl` | 8.7 | à vérifier | |
+| S10 | Mots nahuatl affichés sans `lang="nah"` : `cempoalxochitl` (voile), bientôt `amatl` | 8.7 | **fait le 09/12** : la phrase du voile portait déjà `lang="nah"` ; relevé sur six pages, seuls manquaient les noms nahuatl des clôtures (exposées aux lecteurs d'écran par E3), balisés comme ailleurs (`fin-des-pages-echo.spec`) | |
 | S11 | « Le cerf est ton nahual, l'essence animale que les sources anciennes appellent le tonal » (description du Centre, lue par les lecteurs d'écran) : *nahualli* et *tonalli* ne sont pas la même notion chez López Austin | | à vérifier avant d'affirmer | |
 
 ### 6. La barre et la truelle
 
 | id | Quoi | Statut | Ce qu'on regarde |
 |---|---|---|---|
-| K1 | La barre de gauche de 8 icônes à 4 + la truelle, décidé le 02/11 et jamais fait. Sur mobile la colonne couvre la moitié de l'écran. Absorbe PH4 | à faire | la barre sur mobile |
+| K1 | La barre de gauche de 8 icônes à 4 + la truelle, décidé le 02/11 et jamais fait. Sur mobile la colonne couvre la moitié de l'écran. Absorbe PH4 | **absorbé par E4 le 09/12** (le tiroir des outils) | la barre sur mobile |
 | K2 | **La truelle en `<input type="range">` natif**, décidé par Sylvain le 07/12 (#D285 : le slider sur mesure est un motif à risque ; le natif expose le rôle slider de la décision du 02/11) : `min=0 max=2 step=1`, `aria-valuetext`, horizontal, appliqué au relâchement, clic direct sur chaque cran, `touch-action: none` sur la poignée seulement. Repli si VoiceOver déçoit : un `radiogroup` | décidé, à faire | N7, V4 |
 | K3 | Focus et annonce au changement de couche (tâche T3 du plan) | à faire | N7 |
 
