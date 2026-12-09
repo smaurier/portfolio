@@ -170,6 +170,8 @@ export default function HuitzilinBirds() {
       const mesh = new Mesh(src.geometry, makeMaterial(base, uniforms));
       mesh.frustumCulled = false;
       mesh.userData.uniforms = uniforms;
+      mesh.userData.prevPos = new Vector3();
+      mesh.userData.aPrev = false;
       mesh.userData.scale = BASE_SCALE * sp.scale;
       const halo = new Sprite(haloMaterial.clone());
       halo.scale.setScalar(HALO_SCALE);
@@ -312,14 +314,15 @@ export default function HuitzilinBirds() {
       // local -> monde) et la vitesse ; > 0 = il vole bec devant. Lu par
       // Playwright via window.__huitzilinForward, sans cout notable.
       if (typeof window !== "undefined" && s.mode === "dart") {
-        const prev = mesh.userData.prevPos as Vector3 | undefined;
-        if (prev) {
+        const prev = mesh.userData.prevPos as Vector3;
+        if (mesh.userData.aPrev) {
           const fwd = scratch.fwd.set(0, 0, 1).applyQuaternion(mesh.quaternion);
           const vel = scratch.vel.copy(mesh.position).sub(prev);
           const dbg = ((window as unknown as { __huitzilinForward?: number[] }).__huitzilinForward ??= []);
           dbg[i] = vel.lengthSq() > 1e-8 ? fwd.dot(vel.normalize()) : 0;
         }
-        mesh.userData.prevPos = (prev ?? new Vector3()).copy(mesh.position);
+        prev.copy(mesh.position);
+        mesh.userData.aPrev = true;
       }
       const u = mesh.userData.uniforms as BirdUniforms;
       u.uTime.value = state.clock.elapsedTime;
