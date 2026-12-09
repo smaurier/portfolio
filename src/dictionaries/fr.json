@@ -816,7 +816,7 @@
       },
       {
         "title": "Ce que le serveur compte",
-        "text": "On compte combien de gens arrivent, pas qui ils sont. Le serveur tient un total quotidien de trois choses : le domaine d'où tu arrives si tu as suivi un lien, ton pays, et la page sur laquelle tu atterris. Rien n'est posé dans la page pour ça : aucun script, aucun cookie. Ce qui n'est jamais enregistré : ton adresse IP, un identifiant quel qu'il soit, ton parcours d'une page à l'autre, et aucune distinction entre deux personnes. Ce sont des pages vues, pas des visiteurs. On veut seulement savoir si un site qui parle de nous nous envoie des lecteurs."
+        "text": "On compte combien de gens arrivent, pas qui ils sont. Le serveur tient un total quotidien de trois choses : le domaine d'où tu arrives si tu as suivi un lien, ton pays, et la page sur laquelle tu atterris. Les robots qui se présentent comme tels (moteurs de recherche, robots d'IA, aperçus de liens) sont comptés à part, sous le seul nom qu'ils se donnent. Rien n'est posé dans la page pour ça : aucun script, aucun cookie. Ce qui n'est jamais enregistré : ton adresse IP, un identifiant quel qu'il soit, ton parcours d'une page à l'autre, et aucune distinction entre deux personnes. Ce sont des pages vues, pas des visiteurs. On veut seulement savoir si un site qui parle de nous nous envoie des lecteurs."
       },
       {
         "title": "Cookies et traceurs",

@@ -816,7 +816,7 @@
       },
       {
         "title": "What the server counts",
-        "text": "We count how many people arrive, not who they are. The server keeps a daily total of three things: the domain you came from if you followed a link, your country, and the page you land on. Nothing is placed in the page to do this: no script, no cookie. What is never recorded: your IP address, any identifier whatsoever, your path from one page to the next, and any distinction between two people. These are page views, not visitors. We only want to know whether a site that mentions us actually sends us readers."
+        "text": "We count how many people arrive, not who they are. The server keeps a daily total of three things: the domain you came from if you followed a link, your country, and the page you land on. Robots that announce themselves as such (search engines, AI crawlers, link previews) are counted separately, under the name they give themselves and nothing else. Nothing is placed in the page to do this: no script, no cookie. What is never recorded: your IP address, any identifier whatsoever, your path from one page to the next, and any distinction between two people. These are page views, not visitors. We only want to know whether a site that mentions us actually sends us readers."
       },
       {
         "title": "Cookies and trackers",
