@@ -11,6 +11,7 @@ import { deriveFogTint, readDirectionAccentColor, readDirectionColor } from "./d
 import SceneContent from "./scene-content";
 import ShaderWarmup from "./shader-warmup";
 import { RenduFixe } from "./rendu-fixe";
+import { FiletDeScene } from "./filet-de-scene";
 import NuitMobile from "./nuit-mobile";
 import LavisLeger from "./lavis-leger";
 import { useSceneRefs } from "./scene-refs-context";
@@ -206,6 +207,8 @@ export default function PersistentScene() {
     // (common.sceneDescriptions). Rien de focalisable ne vit ici : les
     // commandes sont dans le rail, hors de la scene.
     <div className={styles.stage} data-direction={direction} aria-hidden="true">
+      {/* R4 (09/12) : une scene qui tombe passe la main au mode recit. */}
+      <FiletDeScene onErreur={readingMode.replier}>
       <Canvas
         // Sonde de dev (05/09) : la scene three exposee pour Playwright
         // (diagnostics visuels), jamais en production.
@@ -230,6 +233,9 @@ export default function PersistentScene() {
           // et pose la meme courbe en effet ; elle la rend en se demontant
           // (passage en eco).
           state.gl.toneMapping = COURBE_MOTEUR;
+          // R4 (09/12) : le contexte perdu (pilote, memoire, onglet repris
+          // par le systeme) passe la main au mode recit, une fois.
+          state.gl.domElement.addEventListener("webglcontextlost", () => readingMode.replier(), { once: true });
           const w = window as unknown as { __nahualScene?: unknown; __nahualR3f?: unknown };
           if (SONDE) w.__nahualScene = state.scene;
           // La barre de performance (03/10) mesure la VRAIE production, sans
@@ -311,6 +317,7 @@ export default function PersistentScene() {
           </Suspense>
         )}
       </Canvas>
+      </FiletDeScene>
     </div>
   );
 }
