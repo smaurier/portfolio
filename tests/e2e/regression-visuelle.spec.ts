@@ -24,7 +24,7 @@ import { test, expect } from "@playwright/test";
  * Creer ou mettre a jour les references, apres avoir REGARDE les differences :
  *   VISUEL=1 pnpm exec playwright test tests/e2e/regression-visuelle.spec.ts --update-snapshots
  */
-test.skip(!process.env.VISUEL, "regression visuelle sur demande seulement (VISUEL=1) : bruit de 2 a 13 % mesure le 11/09");
+test.skip(!process.env.VISUEL, "regression visuelle sur demande seulement (VISUEL=1) : les references sont propres a chaque machine (non versionnees)");
 /**
  * LE THEME EST EPINGLE (20/09), ET C'EST UN DEFAUT DE TEST CORRIGE.
  *
@@ -64,29 +64,49 @@ test.skip(!process.env.VISUEL, "regression visuelle sur demande seulement (VISUE
  * Les trois sont regenerees le 20/09 sur cette explication-la, pas sur un
  * `--update-snapshots` a l'aveugle.
  */
-test.use({
-  contextOptions: { reducedMotion: "reduce", colorScheme: "dark" },
-  viewport: { width: 1280, height: 720 },
-});
-
+/**
+ * LES DEUX FACES, SUR L'IMAGE FIXE (09/12, F2). Le clair a ses references
+ * depuis ce jour-la. Et la suite n'attend plus au jugé : sous mouvement
+ * reduit, la scene compose une image fixe (lib/rendu-fixe, AU8) et le dit
+ * par `data-rendu-fixe="pose"` ; on photographie apres. C'est l'« etat de
+ * scene reellement fige » que Q4 attendait.
+ *
+ * MESURE DU 09/12, deux passages a la suite sur cette machine : 7 captures
+ * sur 20 identiques au pixel, 11 a moins de 0,1 %, le pire a 1,6 % (Memoire
+ * en face claire : le cerf et les eclats d'obsidienne). Le bruit qui reste
+ * vient de l'instant fige, pris sur l'horloge a la premiere composition :
+ * il n'est pas le meme d'un passage a l'autre. D'ou 3 % tolérés, le double
+ * du pire bruit, au lieu de 20 : un panneau qui glisse, une matiere qui perd
+ * sa couleur se voient desormais. Vu rouge le meme jour (une reference de
+ * nuit remplacee par celle de jour : echec). VISUEL_TOLERANCE=0 pour
+ * remesurer le bruit.
+ */
+const TOLERANCE = Number(process.env.VISUEL_TOLERANCE ?? 0.03);
 const PAGES = ["fr", "fr/services", "fr/projets", "fr/contact", "fr/memoire"];
 const ETAPES = [0.35, 0.8];
 
-for (const chemin of PAGES) {
-  for (const f of ETAPES) {
-    test(`/${chemin} a ${Math.round(f * 100)} % de l'arc ressemble a sa reference`, async ({ page }) => {
-      test.setTimeout(150_000);
-      await page.goto("/" + chemin + "?shaders-prod");
-      await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90_000 });
-      await page.waitForTimeout(2500);
-      await page.evaluate((f) => window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) * f), f);
-      await page.waitForTimeout(2500);
-      await expect(page).toHaveScreenshot(`${chemin.replace("/", "-")}-${Math.round(f * 100)}.png`, {
-        maxDiffPixelRatio: 0.2,
-        threshold: 0.3,
-        animations: "disabled",
-        caret: "hide",
-      });
+for (const face of ["dark", "light"] as const) {
+  test.describe(`face ${face}`, () => {
+    test.use({
+      contextOptions: { reducedMotion: "reduce", colorScheme: face },
+      viewport: { width: 1280, height: 720 },
     });
-  }
+    for (const chemin of PAGES) {
+      for (const f of ETAPES) {
+        test(`/${chemin} a ${Math.round(f * 100)} % de l'arc ressemble a sa reference`, async ({ page }) => {
+          test.setTimeout(150_000);
+          await page.goto("/" + chemin + "?shaders-prod&veille=off");
+          await page.waitForFunction(() => document.documentElement.getAttribute("data-rendu-fixe") === "pose", null, { timeout: 120_000 });
+          await page.evaluate((f) => window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) * f), f);
+          await page.waitForTimeout(2500);
+          await expect(page).toHaveScreenshot(`${face}-${chemin.replace("/", "-")}-${Math.round(f * 100)}.png`, {
+            maxDiffPixelRatio: TOLERANCE,
+            threshold: 0.3,
+            animations: "disabled",
+            caret: "hide",
+          });
+        });
+      }
+    }
+  });
 }
