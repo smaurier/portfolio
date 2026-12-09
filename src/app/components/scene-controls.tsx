@@ -12,6 +12,7 @@ import { isShortcutsEnabled, subscribeShortcuts } from "@/lib/shortcuts";
 import { useReadingMode } from "../../lib/reading-mode-context";
 import { getSceneControls, hydrateSceneControls, setSceneControls, subscribeSceneControls, type SceneControlsState } from "./scene-controls-store";
 import TracesPanel, { type TracesLabels } from "./traces-panel";
+import { OutilsTiroir, type BoutonOutil } from "./outils-tiroir";
 
 /**
  * SceneControls (05/09). Le bloc de controles de l'experience, au-dessus
@@ -37,6 +38,8 @@ import TracesPanel, { type TracesLabels } from "./traces-panel";
 export type SceneControlsLabels = {
   /** Le nom du landmark du rail (11/09, axe). */
   landmark: string;
+  /** Le bouton du tiroir des outils (09/12, E4). */
+  tools: string;
   textHide: string;
   textShow: string;
   fullscreenOn: string;
@@ -310,7 +313,7 @@ export default function SceneControls({ labels, traces, locale }: { labels: Scen
 
   if (readingMode.active) return null;
 
-  const buttons: { action: SceneAction | "traces"; pressed: boolean | null; label: string; icon: React.ReactNode }[] = [
+  const buttons: BoutonOutil[] = [
     {
       action: "text",
       pressed: state.sceneOnly,
@@ -409,19 +412,7 @@ export default function SceneControls({ labels, traces, locale }: { labels: Scen
   return (
     <>
       <div className={styles.cluster} role="region" aria-label={labels.landmark} data-scene-controls="">
-        {buttons.map((b) => (
-          <button
-            key={b.action}
-            type="button"
-            className={styles.button}
-            onClick={() => (b.action === "traces" ? setTracesOpen(true) : act(b.action))}
-            aria-label={b.label}
-            title={b.label}
-            aria-pressed={b.pressed === null ? undefined : b.pressed}
-          >
-            {b.icon}
-          </button>
-        ))}
+        <OutilsTiroir libelle={labels.tools} outils={buttons} onActiver={(a) => (a === "traces" ? setTracesOpen(true) : act(a))} />
       </div>
       {toast && (
         <div className={styles.toast} role="status">

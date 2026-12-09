@@ -66,7 +66,8 @@
       "traces": "Lo que la escena te ha mostrado",
       "tenochtitlanClock": "Son las {time} en Tenochtitlan",
       "tenochtitlanNight": "Son las {time} en Tenochtitlan, es de noche",
-      "landmark": "Controles de la escena"
+      "landmark": "Controles de la escena",
+      "tools": "Herramientas"
     },
     "traces": {
       "title": "Lo que la escena te ha mostrado",
