@@ -87,15 +87,34 @@
   pointer-events: auto;
 }
 
+/* Le point garde sa boite de 14 px ; l'etincelle s'y dessine centree et
+   deborde (etincelle.tsx). Le nom passe devant la pointe du rayon du bas. */
 .point {
+  position: relative;
   width: 14px;
   height: 14px;
-  border-radius: 50%;
-  background: var(--couleur);
-  box-shadow: 0 0 10px var(--couleur), 0 0 2px var(--couleur);
+}
+
+.etincelle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  overflow: visible;
+  pointer-events: none;
+}
+.halo,
+.rayons {
+  transform-origin: 0 0;
+}
+.halo {
+  opacity: 0.55;
 }
 
 .nom {
+  position: relative;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: underline;
@@ -135,9 +154,43 @@
   width: 14px;
   height: 14px;
   margin: -7px 0 0 -7px;
+  opacity: 0;
+  will-change: transform;
+}
+
+/* LES ETINCELLES DU FOYER (09/12, lib/etincelle). Le point quitte la
+   boussole en braise, s'allume en passant sur le cerf (data-allume, pose par
+   use-depliage) et se pose en etincelle ; au repli, il s'eteint au meme
+   endroit. */
+.braise {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background: var(--couleur);
   box-shadow: 0 0 10px var(--couleur), 0 0 2px var(--couleur);
+  transition: opacity 0.12s linear;
+}
+.volant .etincelle {
   opacity: 0;
-  will-change: transform;
+  transition: opacity 0.12s linear;
+}
+.volant[data-allume] .braise {
+  opacity: 0;
+}
+.volant[data-allume] .etincelle {
+  opacity: 1;
+}
+.volant[data-allume] .rayons {
+  animation: naitre 0.35s ease-out;
+}
+@keyframes naitre {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
