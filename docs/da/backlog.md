@@ -191,7 +191,7 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | L6 | Nord : montagnes en aplats gris, deux plaques blanches qui se lisent comme des erreurs | **non retrouvé le 09/12** (Mémoire, bureau et téléphone, deux faces, arrivée et trois paliers de défilement) ; question posée à Sylvain : où les a-t-il vues |
 | L7 | Assets cartoon (nopal, cactus Quaternius) à côté du cerf et de la pierre : sortir, ou passer sous la patine. Croise IP10 | à faire |
 | R6 | Ménage : `flowers-quaternius.glb` orphelin (364 Ko), `hummingbird-poly.glb` non compressé (227 Ko), poids faux dans les commentaires (`direction-assets.ts:22-24`, `persistent-scene.tsx:277`), commentaire périmé `grain-amate.tsx:28` | **fait le 09/12** : l’orphelin supprimé (372 Ko), les poids réels remis (Xolotl 73 Ko et non 1,9 Mo, Cihuateotl 417 Ko, Xiuhcoatl 185 Ko : la compression du 10/09), le commentaire de `grain-amate` réparé. Le colibri : `pnpm models` garde l’original (13 % de gain, sous son seuil de 50 %) ; son poids est sa texture peinte, il rejoint R7 |
-| R7 | KTX2 (bloqué faute de `toktx`), décodage meshopt en worker, SVG du voile de 160 Ko. Absorbe T10, X13, V2 | à faire |
+| R7 | KTX2 (bloqué faute de `toktx`), décodage meshopt en worker, SVG du voile de 160 Ko. Absorbe T10, X13, V2 | à faire ; **le SVG du voile mesuré le 09/12** : 164 Ko bruts mais 48,6 Ko sur le fil (brotli, Netlify), un nettoyage sans perte ne gagne que 2 % : le gain passerait par une simplification des tracés, avec perte, à juger à l’œil. Il est revalidé à chaque visite (`max-age=0`, comme toutes les images) |
 | R10 | Les modèles des autres directions (816 Ko) téléchargés dès l'accueil : préchargement voulu, à confirmer qu'il se retient en connexion dégradée | **vérifié le 09/12** (`prelecture-connexion.spec`) : en connexion normale l’accueil précharge les autres directions (le test le voit) ; en économie de données comme en 2G, il n’en précharge aucun. Le test reste en garde-fou |
 | R11 | 13 avertissements eslint déjà présents : 11 allocations dans `useFrame`, 2 états React pilotés par la boucle | **fait le 09/12, sauf 2** : de 13 avertissements à 2. Les 11 allocations sortent de la boucle (l’herbe allouait une couleur à chaque image sur toutes les pages, les dards de l’Est deux vecteurs par image), une directive morte retirée ; cliquets abaissés (`lint-baseline`, et `grass.tsx` repasse sous 400 lignes). Restent les 2 états de Xiuhcoatl et Xolotl : ce sont des montages et démontages rares, conformes à la loi de la frontière, que le lint ne sait pas distinguer ; les sortir de la boucle oblige à refaire le déclenchement du Sud, réparé le 09/09 pour une saccade. Laissés, gelés par le cliquet |
 | DA-xol | L'apparition de Xolotl au Nord coûte 41 ms GPU (`xolotl-apparition.spec.ts:36` en `fixme`) ; cause probable : cible de rendu à la première utilisation | à faire, avec R1 |
@@ -205,7 +205,7 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | DA-5 | La partition des pages écho (spec du 10/10) | à faire |
 | O5 | Une vidéo avec le son, sur Projets ou dans le making-of : utile au dossier de candidature | à faire |
 | N3 | Le README : version anglaise et relecture | à faire |
-| PH2 | Nord : des cempasúchil en taches saturées (plan-execution, phase H). Fusionné à tort dans L4 le 07/12, sur une erreur d'identification : rendu à lui-même | à vérifier |
+| PH2 | Nord : des cempasúchil en taches saturées (plan-execution, phase H). Fusionné à tort dans L4 le 07/12, sur une erreur d'identification : rendu à lui-même | **retrouvé le 09/12** : les fleurs du chemin (`cempasuchil-path`) se lisent en taches orange vif dans les deux faces. Options sur la page de décisions (reco : moins saturées, cœur plus sombre) |
 | PE-pan | Six blocs sous 4,5:1 sur les panneaux translucides (`4a688a9` n'en couvre que trois) | à vérifier |
 | PE-D3 | Le chapitrage du Nord et l'acte de sortie | attend une décision |
 | PE-G1 | La relecture du contenu | attend une décision |
@@ -231,7 +231,7 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | IP5 | Le recinto sagrado de Tenochtitlan, chapitre 2 : après la soumission | à faire |
 | IP7 | Le letterbox au reveal du voile (risque de contredire « le sens et la forme ») | à faire |
 | IP10 | Les alebrijes : artisanat moderne, pas de la mythologie ancienne, à dire comme tel. Croise L7 | à faire |
-| PH1 | Est : une bande de ciel noir à l'arrivée | à vérifier |
+| PH1 | Est : une bande de ciel noir à l'arrivée | **retrouvé le 09/12** : en face sombre, le ciel de l’Est est un aplat noir (ni étoile ni dégradé ; le Centre a la Voie lactée, le Sud les 400 étoiles) ; la face claire est saine. Options sur la page de décisions (reco : l’étoile du matin seule, déjà calculée par `morningStarDirection`, et un liseré d’aube) |
 
 ---
 
