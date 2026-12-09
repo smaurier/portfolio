@@ -38,7 +38,9 @@ async function ratioBordureVsFond(page: Page, selecteur: string): Promise<number
 
 const CIBLES = [
   { nom: "bouton son", selecteur: 'button[aria-label*="son" i]' },
-  { nom: "bouton controles de scene (photo)", selecteur: 'button[aria-label*="Photo de la scène"]' },
+  // Depuis le 09/12 (E4), les outils dorment dans un tiroir : le controle de
+  // scene toujours a l'ecran, c'est le bouton qui l'ouvre.
+  { nom: "bouton controles de scene (outils)", selecteur: 'button[aria-controls][aria-expanded]' },
   { nom: "boussole cardinale", selecteur: 'nav[aria-label*="oussole"], nav[aria-label*="ompass"], nav[aria-label*="rújula"]' },
 ];
 

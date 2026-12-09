@@ -1,15 +1,124 @@
-/* Controles de scene (05/09) : une colonne de boutons ronds au-dessus du
-   bouton son (coin bas gauche), meme langage que sound-design.module.css :
-   opacite basse au repos, visibles au survol et au focus. */
+/* Controles de scene (05/09) : au-dessus du bouton son (coin bas gauche),
+   meme langage que sound-design.module.css. Depuis le 09/12 (E4), plus de
+   colonne : le bouton « Outils » ouvre un tiroir ou chaque outil porte son
+   nom (outils-tiroir.tsx), « Figer » reste a cote. */
 
 .cluster {
+  /* La hauteur du bas des commandes : le tiroir en deduit la sienne. */
+  --bas-commandes: calc(3rem + 52px);
   position: fixed;
-  bottom: calc(3rem + 52px);
+  bottom: var(--bas-commandes);
   left: 2rem;
   z-index: 9200;
+}
+
+/* « Figer » AU-DESSUS d'« Outils », pas a cote (09/12) : a cote, il sortait
+   du couloir de l'ancienne colonne et recouvrait le chant de Memoire au
+   bureau (controls-overlap). Le tiroir monte au-dessus des deux. */
+.tiroirRacine {
+  position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
+  align-items: flex-start;
   gap: 8px;
+}
+
+/* Le bouton « Outils » : la pilule, meme bordure contrastee que les ronds
+   (WCAG 1.4.11), et son nom ecrit. */
+.outils {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 12px;
+  border-radius: 22px;
+  border: 1px solid rgba(var(--ink-rgb), 0.6);
+  background: rgba(var(--panel-rgb), 0.65);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.85;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.outils:hover,
+.outils:focus-visible,
+.outils[aria-expanded="true"] {
+  opacity: 1;
+  border-color: rgba(var(--accent-rgb), 0.6);
+  background: rgba(var(--panel-rgb), 0.9);
+}
+.outils svg,
+.ligne svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Le tiroir monte au-dessus du bouton. Sa hauteur ne depasse jamais ce qui
+   reste entre l'en-tete et lui (telephone couche : 412 px) ; au-dela, il
+   defile en lui-meme. */
+.tiroir {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  min-width: 240px;
+  max-width: calc(100vw - 2rem);
+  /* 96 px : « Outils » et « Figer » empiles, et l'espace entre eux. */
+  max-height: calc(100dvh - var(--header-height, 0px) - var(--bas-commandes) - var(--bande-poussee, 0px) - 96px - 24px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--ink-rgb), 0.18);
+  background: rgba(var(--panel-rgb), 0.94);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.tiroir[hidden] {
+  display: none;
+}
+.tiroir li + li {
+  border-top: 1px solid rgba(var(--ink-rgb), 0.08);
+}
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+}
+.ligne:hover,
+.ligne:focus-visible {
+  background: rgba(var(--accent-rgb), 0.12);
+}
+.ligne:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.ligne[aria-pressed="true"] {
+  color: var(--direction-color, var(--accent));
+  font-weight: 600;
 }
 
 .button {
@@ -137,9 +246,13 @@
     /* 1,2rem de base (celle du bouton son et de la boussole) + la hauteur
        du bouton son + 8 px de respiration : meme calcul que le 3rem + 52px
        de l'ordinateur. */
-    bottom: calc(1.2rem + 52px);
+    --bas-commandes: calc(1.2rem + 52px);
     left: 1rem;
-    gap: 6px;
+  }
+  .outils {
+    background: rgba(var(--panel-rgb), 0.75);
+    border-color: rgba(var(--accent-rgb), 0.4);
+    opacity: 1;
   }
   .button {
     /* 44 px et non 48 (08/09). Le +4 px datait du 28/08, avec le fond dense
@@ -167,22 +280,13 @@
    « le contenu est-il consultable quelle que soit l'orientation ».
    On resserre donc sur la HAUTEUR et non sur la largeur : 58 + 308 + 24
    = 390 px, il reste 22 px de marge. Verifie par
-   tests/e2e/controls-overlap.spec.ts, cas « Pixel 7 paysage ». */
+   tests/e2e/controls-overlap.spec.ts, cas « Pixel 7 paysage ».
+   Depuis le tiroir (09/12, E4), plus de colonne a faire tenir : les boutons
+   gardent leurs 44 px, seul le bas se resserre ; le tiroir, lui, borne sa
+   hauteur et defile en lui-meme (outils-tiroir.spec, telephone couche). */
 @media (max-height: 500px) {
-  /* Huit commandes en colonne (11/09, la pause) : a 44 px elles debordaient
-     du cadre en paysage sur Pixel 7 (412 px de haut). A 36 px, toujours
-     au-dessus de la cible minimale de 24 px, la colonne tient. */
-  .button {
-    width: 36px;
-    height: 36px;
-  }
-  .button svg {
-    width: 16px;
-    height: 16px;
-  }
   .cluster {
-    bottom: calc(8px + 50px);
-    gap: 4px;
+    --bas-commandes: calc(8px + 50px);
   }
 }
 
