@@ -143,6 +143,7 @@
     "aboutText": "Nahual, el estudio, aplica la misma lógica a la web: transformar una idea en un sitio real. ¿La prueba de que funcionó? Que funciona para todos.\n\nSylvain Maurier, desarrollador frontend senior, 10 años de experiencia (React, Next.js, Vue/Nuxt, React Native). Especializado en accesibilidad digital (RGAA/WCAG), con una convicción simple: la accesibilidad se programa, no solo se audita.",
     "githubCta": "Ver mi código en GitHub →",
     "contactCta": "Contactarme",
+    "chaptersLabel": "El relato del ciervo, cuatro capítulos",
     "chapters": [
       {
         "kicker": "I · La aproximación",
@@ -151,6 +152,9 @@
       {
         "kicker": "II · La mirada",
         "line": "El ciervo te ha notado. No huye · espera."
+      },
+      {
+        "kicker": "III · Cara a cara"
       },
       {
         "kicker": "IV · Los caminos",

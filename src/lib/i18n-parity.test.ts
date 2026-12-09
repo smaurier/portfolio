@@ -98,15 +98,20 @@ describe("i18n : les trois dictionnaires ont les memes cles", () => {
     }
   });
 
-  it("le Centre raconte trois chapitres, I, II et IV", () => {
-    // 11/10, partition du texte : III « Un silence. » est dit par le silence
-    // lui-meme, V « L'Ollin » par la cloture qui est deja le depart.
+  it("le Centre raconte quatre chapitres, et le III est un silence nomme, sans phrase", () => {
+    // 11/10, partition du texte : III « Un silence. » etait dit par le silence
+    // lui-meme, V « L'Ollin » par la cloture qui est deja le depart. 09/12
+    // (E13, panel de visiteurs : « I, II, IV » lu comme une erreur) : Sylvain
+    // nomme le silence, le III revient en titre seul, sans phrase.
     const chapitresPartition = Object.keys(PARTITION_CENTRE).filter((k) => k.startsWith("chapitre-")).length;
     for (const loc of ["fr", "en", "es"] as const) {
       expect(dicos[loc].get("home.chapters[0].kicker"), loc).toMatch(/^I /);
       expect(dicos[loc].get("home.chapters[1].kicker"), loc).toMatch(/^II /);
-      expect(dicos[loc].get("home.chapters[2].kicker"), loc).toMatch(/^IV /);
-      expect(dicos[loc].has("home.chapters[3].kicker"), loc).toBe(false);
+      expect(dicos[loc].get("home.chapters[2].kicker"), loc).toMatch(/^III /);
+      expect(dicos[loc].has("home.chapters[2].line"), `${loc} : le III n'a pas de phrase`).toBe(false);
+      expect(dicos[loc].get("home.chapters[3].kicker"), loc).toMatch(/^IV /);
+      expect(dicos[loc].has("home.chapters[4].kicker"), loc).toBe(false);
+      expect(dicos[loc].get("home.chaptersLabel"), `${loc} : la liste lue dit quatre chapitres`).toMatch(/quatre|four|cuatro/);
       expect(dicos[loc].has(`home.chapters[${chapitresPartition}].kicker`), `${loc} : autant de chapitres que de fenetres dans la partition`).toBe(false);
       expect(dicos[loc].has(`home.chapters[${chapitresPartition - 1}].kicker`), loc).toBe(true);
       expect(dicos[loc].has("home.heroText"), `${loc} : le paragraphe du hero est parti`).toBe(false);
