@@ -8,16 +8,15 @@ import type { DirectionKey } from "./stag-scene/direction-colors";
 
 /**
  * Live region cardinale (29/08 chantier a11y "SR enrichi"). Complete
- * le RouteAnnouncer generique (qui annonce le titre de la page) avec
+ * le titre de la page (dit par le focus, route-focus.tsx) avec
  * une couche narrative-mytho : a chaque changement de direction
  * cardinale, annonce le nom nahuatl du gardien + son role symbolique.
  *
  * "Vous vous dirigez vers l'Est. Tonatiuh, le soleil levant, eclaire
  * la voie."
  *
- * NVDA/JAWS/VoiceOver lisent les 2 regions aria-live en sequence
- * (queue polite) : titre court d'abord ("Services"), puis annonce
- * riche cardinale. L'utilisateur SR recoit le meme dispositif
+ * Le lecteur d'ecran lit le titre focalise ("Services"), puis cette
+ * annonce riche cardinale (queue polite). L'utilisateur SR recoit le meme dispositif
  * immersif que l'utilisateur voyant recoit via les couleurs +
  * View Transitions.
  *
@@ -47,8 +46,8 @@ export default function CardinalAnnouncer({
     previousDirRef.current = direction;
 
     const timer = window.setTimeout(() => {
-      // Meme pattern reset-puis-set que RouteAnnouncer : garantit
-      // que aria-live re-declenche meme si le message est identique.
+      // Reset puis set : garantit que aria-live re-declenche meme si le
+      // message est identique.
       setMessage("");
       window.setTimeout(() => setMessage(dict[direction]), 50);
     }, 350);
