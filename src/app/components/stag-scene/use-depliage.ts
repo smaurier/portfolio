@@ -2,8 +2,10 @@
 
 import { useEffect, type MutableRefObject, type RefObject } from "react";
 import { ORDRE_DU_SOLEIL, avancer, cibleDepliage, nomLeve, pointEnVol, volDuPoint } from "@/lib/depliage";
+import { allumee } from "@/lib/etincelle";
 import { etatBloc, type Fenetre } from "@/lib/partition-texte";
 import type { FlyingDirection, ScreenPoint } from "@/lib/foyer";
+import { vaciller } from "./etincelle";
 
 type Trajet = { depart: ScreenPoint; arrivee: ScreenPoint; tailleDepart: number; tailleArrivee: number };
 type Geometrie = { centre: ScreenPoint; trajets: Record<FlyingDirection, Trajet> };
@@ -34,6 +36,7 @@ export function useDepliage(
     const racine = document.documentElement;
     let d = 0;
     let ecrit = -1;
+    const poses = new Set<FlyingDirection>();
     let dernier = performance.now();
     let image = 0;
 
@@ -71,10 +74,20 @@ export function useDepliage(
         const point = rose.querySelector<HTMLElement>(`[data-point="${dir}"]`);
         const nom = rose.querySelector<HTMLElement>(`[data-nom="${dir}"]`);
         const volant = volants.querySelector<HTMLElement>(`[data-volant="${dir}"]`);
-        if (point) point.style.opacity = v >= 1 ? "1" : "0";
+        const pose = v >= 1;
+        if (point) point.style.opacity = pose ? "1" : "0";
+        // Posee, l'etincelle vacille (lib/etincelle) ; pas d'emblee en
+        // mouvement reduit, ou la rose est deja la.
+        if (pose && !poses.has(dir) && !reduit) vaciller(point, reduit);
+        if (pose) poses.add(dir);
+        else poses.delete(dir);
         if (nom) nom.style.opacity = String(nomLeve(d, dir));
         if (!reduit && v > 0) sortis.push(dir);
         if (!volant) continue;
+        // Braise au depart, etincelle passe le cerf ; au repli, elle s'y eteint.
+        const allume = !reduit && allumee(v);
+        if (allume && volant.dataset.allume === undefined) volant.dataset.allume = "";
+        else if (!allume && volant.dataset.allume !== undefined) delete volant.dataset.allume;
         if (reduit || v <= 0 || v >= 1) {
           volant.style.opacity = "0";
           continue;

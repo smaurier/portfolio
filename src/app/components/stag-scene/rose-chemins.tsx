@@ -4,6 +4,7 @@ import { useEffect, useRef, type CSSProperties, type MutableRefObject } from "re
 import CardinalLink from "./cardinal-link";
 import { usePiloteFenetre } from "./use-pilote-fenetre";
 import { useDepliage } from "./use-depliage";
+import { Etincelle, vaciller } from "./etincelle";
 import { DIRECTION_COLOR_VIVID } from "./direction-colors";
 import { ROSE } from "@/lib/rose-chemins";
 import { ORDRE_DU_SOLEIL } from "@/lib/depliage";
@@ -71,6 +72,25 @@ export default function RoseChemins({
     image = requestAnimationFrame(recopier);
     return () => cancelAnimationFrame(image);
   }, [reducedMotionRef]);
+  // Le survol ou le focus clavier d'un chemin ranime son etincelle : le
+  // signe que c'est touchable (lib/etincelle).
+  useEffect(() => {
+    const rose = ref.current;
+    if (!rose) return;
+    const ranimer = (e: Event) => {
+      const lien = e.target instanceof Element ? e.target.closest("a") : null;
+      if (!lien || !rose.contains(lien)) return;
+      if (e instanceof PointerEvent && e.relatedTarget instanceof Node && lien.contains(e.relatedTarget)) return;
+      if (e.type === "focusin" && !lien.matches(":focus-visible")) return;
+      vaciller(lien.querySelector("[data-point]"), reducedMotionRef.current);
+    };
+    rose.addEventListener("pointerover", ranimer);
+    rose.addEventListener("focusin", ranimer);
+    return () => {
+      rose.removeEventListener("pointerover", ranimer);
+      rose.removeEventListener("focusin", ranimer);
+    };
+  }, [reducedMotionRef]);
   useEffect(() => {
     const bande = document.querySelector("footer.siteFooter");
     if (!bande) return;
@@ -95,12 +115,9 @@ export default function RoseChemins({
             {ROSE.map((chemin) => (
               <li key={chemin.page} className={styles[chemin.emplacement]}>
                 <CardinalLink href={getPath(locale, chemin.page)} className={styles.chemin}>
-                  <span
-                    className={styles.point}
-                    data-point={chemin.direction}
-                    style={{ "--couleur": DIRECTION_COLOR_VIVID[chemin.direction] } as CSSProperties}
-                    aria-hidden="true"
-                  />
+                  <span className={styles.point} data-point={chemin.direction} aria-hidden="true">
+                    <Etincelle couleur={DIRECTION_COLOR_VIVID[chemin.direction]} />
+                  </span>
                   <span className={styles.nom} data-nom={chemin.direction}>{noms[NOM[chemin.page] ?? "services"]}</span>
                 </CardinalLink>
               </li>
@@ -115,7 +132,10 @@ export default function RoseChemins({
             className={styles.volant}
             data-volant={direction}
             style={{ "--couleur": DIRECTION_COLOR_VIVID[direction] } as CSSProperties}
-          />
+          >
+            <span className={styles.braise} />
+            <Etincelle couleur={DIRECTION_COLOR_VIVID[direction]} />
+          </span>
         ))}
       </div>
     </>
