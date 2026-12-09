@@ -109,7 +109,9 @@ test.describe("mouvement reduit", () => {
     const s0 = await empreinte(page);
     await page.waitForTimeout(2500);
     const silence = Math.max(0, partChangee(s0, await empreinte(page)));
-    await page.locator("button[aria-label*='Contemplation']").click();
+    // Les outils dorment dans un tiroir depuis le 09/12 (E4) : on l'ouvre.
+    await page.getByRole("button", { name: "Outils" }).click();
+    await page.getByRole("button", { name: /^Contemplation/ }).click();
     // Le temps que le frameloop reparte et que la scene se pose sur
     // l'heure vraie de Tenochtitlan avant de derouler le jour.
     await page.waitForTimeout(3000);
