@@ -24,8 +24,11 @@
   justify-content: center;
   padding: 0;
   opacity: 0.85;
-  transition: opacity 0.25s ease, border-color 0.25s ease,
-              background 0.25s ease;
+  /* Pas de bordure dans la transition (09/12, E13) : c'est l'anneau de
+     focus, il doit etre la des la touche, comme celui du mode recit. La
+     regle globale `[data-scene-controls]` l'ecrasait jusqu'ici ; depuis
+     qu'elle porte sur tout le dock, ce choix est dit ici. */
+  transition: opacity 0.25s ease, background 0.25s ease;
   backdrop-filter: blur(8px);
 }
 
