@@ -190,7 +190,7 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | R9 | Photogrammétrie : la pierre gravée et une feuille d'amate (qui sert aussi de matière à la couche 2D). Deux pièces au plus, après la lumière | à faire |
 | L6 | Nord : montagnes en aplats gris, deux plaques blanches qui se lisent comme des erreurs | à faire, après L2 |
 | L7 | Assets cartoon (nopal, cactus Quaternius) à côté du cerf et de la pierre : sortir, ou passer sous la patine. Croise IP10 | à faire |
-| R6 | Ménage : `flowers-quaternius.glb` orphelin (364 Ko), `hummingbird-poly.glb` non compressé (227 Ko), poids faux dans les commentaires (`direction-assets.ts:22-24`, `persistent-scene.tsx:277`), commentaire périmé `grain-amate.tsx:28` | à faire |
+| R6 | Ménage : `flowers-quaternius.glb` orphelin (364 Ko), `hummingbird-poly.glb` non compressé (227 Ko), poids faux dans les commentaires (`direction-assets.ts:22-24`, `persistent-scene.tsx:277`), commentaire périmé `grain-amate.tsx:28` | **fait le 09/12** : l’orphelin supprimé (372 Ko), les poids réels remis (Xolotl 73 Ko et non 1,9 Mo, Cihuateotl 417 Ko, Xiuhcoatl 185 Ko : la compression du 10/09), le commentaire de `grain-amate` réparé. Le colibri : `pnpm models` garde l’original (13 % de gain, sous son seuil de 50 %) ; son poids est sa texture peinte, il rejoint R7 |
 | R7 | KTX2 (bloqué faute de `toktx`), décodage meshopt en worker, SVG du voile de 160 Ko. Absorbe T10, X13, V2 | à faire |
 | R10 | Les modèles des autres directions (816 Ko) téléchargés dès l'accueil : préchargement voulu, à confirmer qu'il se retient en connexion dégradée | à vérifier |
 | R11 | 13 avertissements eslint déjà présents : 11 allocations dans `useFrame`, 2 états React pilotés par la boucle | à faire |

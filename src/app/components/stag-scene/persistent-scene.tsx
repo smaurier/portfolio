@@ -289,7 +289,7 @@ export default function PersistentScene() {
             15% pages écho, 40% Mémoire (Nord), 0% home. Traverse
             fugitivement en fond ~18s. Voir codex.xolotl. */}
         {/* Xolotl : Ouest (etoile du soir) et Nord (son royaume) seulement.
-            Son modele pese 1,9 Mo : le monter partout le faisait telecharger
+            Son modele pesait 1,9 Mo (73 Ko depuis le 10/09) : le monter partout le faisait telecharger
             sur l'accueil (mesure du 08/09). */}
         <MountForDirection is={["cendre", "obsidienne"]}>
           <XolotlCompanion />
