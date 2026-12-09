@@ -2651,3 +2651,18 @@ html[data-defile][data-theme="light"] .header {
     transition: opacity 0.45s ease;
   }
 }
+
+/* LE SILENCE NOMME, SANS CARTE (09/12, E13, choix de Sylvain : le titre nu).
+   Les deux faces donnent une matiere a tout bloc et tout chapitre de scene
+   (`[class*="block"]`, `[class*="chapter"]` ci-dessus : papier, grain et
+   ombre le jour, pierre polie la nuit). Le III, titre seul, n'en porte
+   aucune, ni son bloc. !important : ces regles de face ont la meme
+   priorite, et l'ordre des feuilles ne doit pas decider (cf. le calque des
+   etincelles volantes, 09/12). partition-centre.spec le garde. */
+[data-scene-overlay] [data-bloc]:has(> [class*="chapterTitreSeul"]),
+[data-scene-overlay] [class*="chapterTitreSeul"] {
+  background: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

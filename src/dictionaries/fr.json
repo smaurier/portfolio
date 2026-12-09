@@ -143,6 +143,7 @@
     "aboutText": "Nahual, le studio, applique la même logique au web : transformer une idée en un site bien réel. La preuve que ça a marché ? Il fonctionne pour tout le monde.\n\nSylvain Maurier, développeur frontend senior, 10 ans d'expérience (React, Next.js, Vue/Nuxt, React Native). Spécialisé en accessibilité numérique (RGAA), avec une conviction simple : l'accessibilité se code, pas seulement s'audite.",
     "githubCta": "Voir mon code sur GitHub →",
     "contactCta": "Me contacter",
+    "chaptersLabel": "Récit du cerf, quatre chapitres",
     "chapters": [
       {
         "kicker": "I · L'approche",
@@ -151,6 +152,9 @@
       {
         "kicker": "II · Le regard",
         "line": "Le cerf t'a remarqué. Il ne fuit pas · il attend."
+      },
+      {
+        "kicker": "III · Face à face"
       },
       {
         "kicker": "IV · Les chemins",
