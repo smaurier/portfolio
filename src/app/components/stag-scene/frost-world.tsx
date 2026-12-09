@@ -6,15 +6,13 @@ import { useFrame } from "@react-three/fiber";
 import { useGLTF, useTexture } from "@react-three/drei";
 import { AdditiveBlending, Bone, BoxGeometry, BufferAttribute, BufferGeometry, CircleGeometry, Color, ConeGeometry, CylinderGeometry, DoubleSide, Euler, Group, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, Points, PointsMaterial, Quaternion, SkinnedMesh, Sprite, SpriteMaterial, Vector3 } from "three";
 import { initShard, stepShard, type Shard } from "@/lib/shards";
-import { beamAxis, eastSunDirection, morningStarDirection } from "@/lib/est-arc";
+import { EST_ARC, beamAxis, eastSunDirection, morningStarDirection } from "@/lib/est-arc";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { isMorningStar } from "@/lib/venus";
 import { decideSpawn } from "@/lib/xolotl-spawn";
-import { FROST } from "@/lib/frost";
-import { EST_ARC } from "@/lib/est-arc";
+import { FROST, createFrostState, frostStep } from "@/lib/frost";
 import { terrainHeightWorld } from "./cardinal-orientation";
 import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
-import { createFrostState, frostStep } from "@/lib/frost";
 import { FROST_SWEEP_RANGE, applyFrost, frostStore, frostUniforms } from "./frost-store";
 import { addShaderModifier } from "./shader-patch";
 import { useCurrentDirection } from "./use-current-direction";
@@ -335,6 +333,8 @@ export default function FrostWorld() {
   const dartFrom = useMemo(() => new Vector3(), []);
   const dartTo = useMemo(() => new Vector3(), []);
   const dartDir = useMemo(() => new Vector3(), []);
+  /** L'axe propre d'un dard, en lecture seule. */
+  const axeDard = useMemo(() => new Vector3(0, 0, 1), []);
   const explodedRef = useRef(false);
   const explodedAtRef = useRef(0);
   const tmpMatrix = useMemo(() => new Matrix4(), []);
@@ -513,7 +513,7 @@ export default function FrostWorld() {
           dartTo.set(cam.x + sun.x * SKY_RADIUS, cam.y + sun.y * SKY_RADIUS + 0.4, cam.z + sun.z * SKY_RADIUS);
           tmpPos.lerpVectors(dartFrom, dartTo, k);
           dartDir.subVectors(dartTo, dartFrom).normalize();
-          tmpQuat.setFromUnitVectors(new Vector3(0, 0, 1), dartDir);
+          tmpQuat.setFromUnitVectors(axeDard, dartDir);
           tmpMatrix.compose(tmpPos, tmpQuat, tmpScale.set(1, 1, 2.2));
           dartMesh.setMatrixAt(n++, tmpMatrix);
         }
@@ -528,7 +528,7 @@ export default function FrostWorld() {
         dartFrom.set(ax.x * DART_LAUNCH, ax.y * DART_LAUNCH, ax.z * DART_LAUNCH);
         tmpPos.lerpVectors(dartFrom, dartTo, k * k);
         dartDir.subVectors(dartTo, dartFrom).normalize();
-        tmpQuat.setFromUnitVectors(new Vector3(0, 0, 1), dartDir);
+        tmpQuat.setFromUnitVectors(axeDard, dartDir);
         // Il s'ETIRE en approchant, il ne s'EPAISSIT plus : la section reste
         // constante, seule la longueur suit (07/09).
         const near = 1 + 1.5 * (1 - k);

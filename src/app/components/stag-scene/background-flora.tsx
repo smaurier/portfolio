@@ -4,6 +4,11 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import { Box3, Vector3, type Object3D } from "three";
+
+/** Brouillons du recadrage (usage synchrone, partages entre instances). */
+const BOITE = new Box3();
+const TAILLE = new Vector3();
+const CENTRE = new Vector3();
 import { generateRingPlacements, type FloraPlacement } from "@/lib/flora-placement";
 import { getTerrainHeight } from "@/lib/terrain-height";
 import { mergeByMaterial } from "@/lib/merge-meshes";
@@ -124,11 +129,11 @@ export function useNormalizedClone(path: string, targetHeight: number): Object3D
   // déjà réellement attaché au graphe de scène Three.js au moment du calcul.
   useFrame(() => {
     if (normalizedRef.current) return;
-    const box = new Box3().setFromObject(clone);
-    const size = box.getSize(new Vector3());
+    const box = BOITE.setFromObject(clone);
+    const size = box.getSize(TAILLE);
     if (size.y <= 0) return; // géométrie pas encore prête, on retente au frame suivant
 
-    const center = box.getCenter(new Vector3());
+    const center = box.getCenter(CENTRE);
     const scale = targetHeight / size.y;
     clone.scale.setScalar(scale);
     clone.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);

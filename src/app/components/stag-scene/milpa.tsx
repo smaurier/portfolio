@@ -10,6 +10,11 @@ import { addShaderModifier } from "./shader-patch";
 import { frostAt, frostStore } from "./frost-store";
 import { useGLTF } from "@react-three/drei";
 import { Box3, Vector3, type Group, type Material, type Mesh } from "three";
+
+/** Brouillons du recadrage (usage synchrone, partages entre les tiges). */
+const BOITE = new Box3();
+const TAILLE = new Vector3();
+const CENTRE = new Vector3();
 import { getMilpaGrowth } from "@/lib/reveal-arc";
 
 const MODEL_PATH = "/models/corn.glb";
@@ -115,11 +120,11 @@ function MilpaStalk({
     // qu'useEffect : cf background-flora.tsx pour le bug de timing que ça
     // évite avec plusieurs clones du même GLB caché.
     if (!normalizedRef.current) {
-      const box = new Box3().setFromObject(clone);
-      const size = box.getSize(new Vector3());
+      const box = BOITE.setFromObject(clone);
+      const size = box.getSize(TAILLE);
       if (size.y > 0) {
         const scale = TARGET_HEIGHT / size.y;
-        const center = box.getCenter(new Vector3());
+        const center = box.getCenter(CENTRE);
         clone.scale.setScalar(scale);
         clone.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
         // La courbure travaille dans l'espace du modele, pas dans le notre :
