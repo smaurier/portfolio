@@ -21,6 +21,7 @@ import Header from "../components/header";
 import SkipNav from "../components/skip-nav";
 import SmoothScroll from "../components/smooth-scroll";
 import FooterAztecYear from "../components/footer-aztec-year";
+import BandeHauteur from "../components/bande-hauteur";
 import { formatFooterAztecYear } from "../../lib/footer-aztec-year";
 import { renderWithNahuatl } from "../../lib/nahuatl";
 import { ReadingModeProvider } from "../../lib/reading-mode-context";
@@ -28,7 +29,6 @@ import PiedraSkeleton from "../components/stag-scene/piedra-skeleton";
 import { CardinalTransitionProvider } from "../components/stag-scene/cardinal-transition-context";
 import NepantlaFrame from "../components/stag-scene/nepantla-frame";
 import SeuilLine from "../components/seuil-line";
-import FooterSentinel from "../components/footer-sentinel";
 import DockSentinel from "../components/dock-sentinel";
 import DefilementSentinel from "../components/defilement-sentinel";
 import ChantSentinel from "../components/chant-sentinel";
@@ -384,8 +384,6 @@ export default async function LocaleLayout({
           <NepantlaFrame>{children}</NepantlaFrame>
           {/* La ligne de seuil du voyage cardinal (11/09, N1) : message de statut. */}
           <SeuilLine seuils={dict.common.seuils} />
-          {/* Le pied de page est la vraie fin (13/09) : les calques fixes s'effacent quand il entre. */}
-          <FooterSentinel />
           <DockSentinel />
           {/* Le bandeau se ferme des qu'on defile (14/09). */}
           <DefilementSentinel />
@@ -397,94 +395,41 @@ export default async function LocaleLayout({
           <Veille />
           {/* Le grain du papier, sur la face claire seulement (13/09). */}
           <GrainAmate />
-          {/* Footer exhaustif (28/08 retour Sylvain) : 4 colonnes :
-              Navigation, Ressources, Légal, Contact. Bottom row : ©
-              + baseline localisée. */}
+          {/* LA BANDE (08/12, E2, choix de Sylvain sur planche : « la fin sur
+              l'image »). Le pied de page de quatre colonnes recouvrait la
+              scene sur telephone (788 px, il entrait au milieu du chapitre IV
+              et masquait la cloture). Il devient une bande fine : la page finit
+              sur l'image. Restent ici, au meme endroit sur toutes les pages
+              (RGAA 12.1 et 12.2) : la declaration d'accessibilite, les
+              mentions, la confidentialite, le plan du site, le Codex, les
+              credits et le courriel. La navigation vit dans l'en-tete et le
+              menu, LinkedIn et GitHub aussi. */}
           <footer className="siteFooter">
-            <div className="footerCols">
-              <div className="footerCol">
-                <h2>{dict.common.footer.navigation}</h2>
-                <ul>
-                  <li><CardinalLink href={`/${locale}`} className="footerLink">{dict.common.nav.home}</CardinalLink></li>
-                  <li><CardinalLink href={getPath(locale, "memoire")} className="footerLink">{dict.common.nav.memoire}</CardinalLink></li>
-                  <li><CardinalLink href={getPath(locale, "services")} className="footerLink">{dict.common.nav.services}</CardinalLink></li>
-                  <li><CardinalLink href={getPath(locale, "projets")} className="footerLink">{dict.common.nav.projects}</CardinalLink></li>
-                  <li><CardinalLink href={getPath(locale, "contact")} className="footerLink">{dict.common.nav.contact}</CardinalLink></li>
-                </ul>
-              </div>
-              <div className="footerCol">
-                <h2>{dict.common.footer.resources}</h2>
-                <ul>
-                  <li><CardinalLink href={getPath(locale, "codex")} className="footerLink">{dict.common.nav.codex}</CardinalLink></li>
-                  <li><CardinalLink href={getPath(locale, "credits")} className="footerLink">{dict.common.footer.credits}</CardinalLink></li>
-                  <li><CardinalLink href={getPath(locale, "planDuSite")} className="footerLink">{dict.common.footer.planDuSite}</CardinalLink></li>
-                </ul>
-              </div>
-              <div className="footerCol">
-                <h2>{dict.common.footer.legal}</h2>
-                <ul>
-                  <li><CardinalLink href={getPath(locale, "mentionsLegales")} className="footerLink">{dict.common.footer.mentionsLegales}</CardinalLink></li>
-                  <li><CardinalLink href={getPath(locale, "accessibilite")} className="footerLink">{dict.common.footer.accessibilite}</CardinalLink></li>
-                  <li><CardinalLink href={getPath(locale, "confidentialite")} className="footerLink">{dict.common.footer.confidentialite}</CardinalLink></li>
-                </ul>
-              </div>
-              <div className="footerCol">
-                <h2>{dict.common.footer.contactCol}</h2>
-                <ul>
-                  <li>
-                    <a
-                      href={AUTHOR_LINKEDIN}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="footerLink"
-                      aria-label={`${dict.common.footer.linkedin} de ${AUTHOR_NAME} (${locale === "fr" ? "nouvelle fenêtre" : locale === "en" ? "new window" : "nueva ventana"})`}
-                    >
-                      {dict.common.footer.linkedin}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={AUTHOR_GITHUB}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="footerLink"
-                      aria-label={`${dict.common.footer.github} de ${AUTHOR_NAME} (${locale === "fr" ? "nouvelle fenêtre" : locale === "en" ? "new window" : "nueva ventana"})`}
-                    >
-                      {dict.common.footer.github}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={`mailto:${AUTHOR_EMAIL}`}
-                      className="footerLink"
-                      aria-label={`${dict.common.footer.email} : ${AUTHOR_EMAIL}`}
-                    >
-                      {dict.common.footer.email}
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
+            <ul className="footerLiens">
+              <li><CardinalLink href={getPath(locale, "accessibilite")} className="footerLink">{dict.common.footer.accessibilite}</CardinalLink></li>
+              <li><CardinalLink href={getPath(locale, "mentionsLegales")} className="footerLink">{dict.common.footer.mentionsLegales}</CardinalLink></li>
+              <li><CardinalLink href={getPath(locale, "confidentialite")} className="footerLink">{dict.common.footer.confidentialite}</CardinalLink></li>
+              <li><CardinalLink href={getPath(locale, "planDuSite")} className="footerLink">{dict.common.footer.planDuSite}</CardinalLink></li>
+              <li><CardinalLink href={getPath(locale, "codex")} className="footerLink">{dict.common.nav.codex}</CardinalLink></li>
+              <li><CardinalLink href={getPath(locale, "credits")} className="footerLink">{dict.common.footer.credits}</CardinalLink></li>
+              <li><a href={"mailto:" + AUTHOR_EMAIL} className="footerLink">{AUTHOR_EMAIL}</a></li>
+            </ul>
             {/* XolotlWitnessMessage (29/08 easter egg) : apparait
                 seulement si user a vu Xolotl passer + n'a pas encore
-                visite le Codex depuis. Positionne entre les cols et
-                le copyright (retour Sylvain 29/08 : plus visible
-                qu'apres la ligne credit). Renvoi discret italique. */}
+                visite le Codex depuis. Renvoi discret italique. */}
             <XolotlWitnessMessage message={dict.common.xolotlSeen} locale={locale} />
             <div className="footerBottom">
               {/* Signature date rituelle (29/08, corrigee 04/09) : annee
                   gregorienne + porteur d'annee mexica, par le paquet
                   aztec-year (sorti du site, smaurier/aztec-year) :
                   correlation standard 1519 = 1 Acatl, 1521 = 3 Calli,
-                  bascule le 13 fevrier. L'ancienne lib locale posait
-                  1519 = 2 Acatl et affichait 2 Tochtli pour 2026 : c'est
-                  1 Tochtli. Le nom nahuatl est wrappe lang=nah via
-                  renderWithNahuatl. Calcule au rendu : le footer est
-                  dynamique, rien a faire d'une annee sur l'autre. */}
+                  bascule le 13 fevrier. Le nom nahuatl est wrappe lang=nah
+                  via renderWithNahuatl. Calcule au rendu. */}
               © {new Date().getFullYear()} NAHUAL Studio · Sylvain Maurier
               <span className="footerAztec"> · <FooterAztecYear locale={locale} initial={formatFooterAztecYear(locale)} /></span>
             </div>
           </footer>
+          <BandeHauteur />
           {/* Curseur custom (28/08 task #47) : point cardinal + ring
               qui suit, morph cardinal au survol des liens nav
               (data-cardinal-direction), magnetic attraction sur CTAs

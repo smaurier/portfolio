@@ -7,14 +7,18 @@ import Cantar, { type CantarTexts } from "../cantar";
 import CardinalLink from "./cardinal-link";
 import BlocEnFlux from "./bloc-en-flux";
 import FadingBlock from "./fading-block";
-import PageClosure from "./page-closure";
+import RoseChemins, { type NomsDesChemins } from "./rose-chemins";
 import SceneStage from "./scene-stage";
 import overlayStyles from "./scene-text-overlay.module.css";
 import type { Dictionary, Locale } from "../../../dictionaries";
 
 export type HomeContent = {
   heroTitle: string;
+  /** Qui, et quoi (08/12, E8) : la ligne de seuil de l'accueil. */
+  heroLigne: string;
   heroCta: string;
+  /** Le nom de la rose des chemins pour le lecteur d'ecran (08/12, E1). */
+  roseLabel: string;
   aboutTitle: string;
   aboutText: string;
   githubCta: string;
@@ -40,7 +44,7 @@ export default function StagScene({
   home,
   locale,
   closure,
-  seuil,
+  nav,
   servicesHref,
   sceneDescription,
   cantar,
@@ -48,10 +52,10 @@ export default function StagScene({
   home: HomeContent;
   locale: Locale;
   closure: Dictionary["closure"];
+  /** Les noms des quatre pages, pour la rose des chemins. */
+  nav: NomsDesChemins;
   /** Le chant du Centre (M4) : textes communs et libelle « nouvelle fenetre ». */
   cantar: { texts: CantarTexts; newWindow: string };
-  /** La ligne de seuil du Centre, en tete du bloc visible (N1). */
-  seuil?: string;
   servicesHref: string;
   /** Conserve pour compat call-site (page.js passe encore contactHref).
    * Laisse en place le 11/10 (partition du texte) : aboutText, aboutTitle,
@@ -80,6 +84,7 @@ export default function StagScene({
           <div className="sr-only">
             <p>{renderWithNahuatl(sceneDescription)}</p>
             <h1>{renderWithNahuatl(home.heroTitle)}</h1>
+            <p>{home.heroLigne}</p>
             <section aria-label="Recit du cerf, trois chapitres">
               <ol>
                 {home.chapters.map((chapter, i) => (
@@ -98,10 +103,11 @@ export default function StagScene({
             {/* Le hero tient en titre + ligne de seuil + appel (11/10, partition du
                 texte) : le paragraphe sur Mazatl est parti, le Codex (totem,
                 tonalpohualli) en disait deja chaque mot. C'etait deja le cas sur
-                telephone depuis le 04/10 ; le bureau rejoint. */}
+                telephone depuis le 04/10 ; le bureau rejoint. Depuis le 08/12 (E8),
+                la ligne de seuil dit qui et quoi, sur telephone aussi. */}
             <div aria-hidden="true">
               <RevealText as="h1" text={home.heroTitle} delayPerWord={50} pilote="fenetre" />
-              {seuil ? <p className="seuilTete">{seuil}</p> : null}
+              <p className="seuilTete">{home.heroLigne}</p>
             </div>
             <div className={overlayStyles.links}>
               <CardinalLink href={servicesHref} className={overlayStyles.cta}>
@@ -128,20 +134,18 @@ export default function StagScene({
         </>
       )}
       closure={({ progressRef, reducedMotionRef }) => (
-        /* LA SORTIE DU CENTRE (09/09). Son texte existait depuis le debut
-           dans page-closure.tsx (entree `jade` : « Le nombril du monde.
-           D'ou partent les chemins »), mais le composant n'etait monte que
-           par les quatre pages echo : la page la plus vue du site n'avait
-           jamais eu de fin. En prime, cliquer ce lien declenche le voyage
-           cardinal complet (NepantlaFrame, swingAzimuth), que le Centre
-           n'avait pas non plus. */
-        <PageClosure
-          directionKey="jade"
+        /* LA SORTIE DU CENTRE (09/09), devenue la rose des chemins (08/12,
+           E1) : un seul chemin, l'Est, la ou le chapitre IV promet « A toi
+           de choisir ». Chaque lien declenche le voyage cardinal complet
+           (NepantlaFrame, swingAzimuth). */
+        <RoseChemins
           locale={locale}
-          closure={closure.jade}
+          centre={closure.jade.cardinal}
+          label={home.roseLabel}
+          noms={nav}
+          fenetre={PARTITION_CENTRE.cloture}
           progressRef={progressRef}
           reducedMotionRef={reducedMotionRef}
-          fenetre={PARTITION_CENTRE.cloture}
         />
       )}
     >

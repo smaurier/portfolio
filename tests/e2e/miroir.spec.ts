@@ -1,4 +1,5 @@
 import { test, expect, devices } from "@playwright/test";
+import { defilerDansLArc } from "./arc";
 
 /**
  * LE MIROIR FUMANT (13/09) : les deux faces du monde.
@@ -83,7 +84,10 @@ for (const chemin of ["fr", "fr/services", "fr/projets", "fr/contact", "fr/memoi
     await page.addInitScript(() => { try { localStorage.setItem("nahual-theme", "light"); } catch {} });
     await page.goto("/" + chemin + "?shaders-prod");
     await attendre(page);
-    await page.evaluate(() => window.scrollTo(0, (document.documentElement.scrollHeight - window.innerHeight) * 0.5));
+    // Au milieu du chapitre II de l'accueil (tenu de 0,54 a 0,62 de l'arc),
+    // en fraction de l'ARC et non de la page (08/12) : depuis que l'arc va
+    // jusqu'en bas, « la moitie de la page » tombait entre deux blocs.
+    await defilerDansLArc(page, 0.58);
     await page.waitForTimeout(1500);
     const mesures = await page.evaluate(() => {
       const fondDe = (el: Element): string => {
