@@ -414,11 +414,10 @@ export default function SceneControls({ labels, traces, locale }: { labels: Scen
       <div className={styles.cluster} role="region" aria-label={labels.landmark} data-scene-controls="">
         <OutilsTiroir libelle={labels.tools} outils={buttons} onActiver={(a) => (a === "traces" ? setTracesOpen(true) : act(a))} />
       </div>
-      {toast && (
-        <div className={styles.toast} role="status">
-          {toast}
-        </div>
-      )}
+      {/* Toujours la, vide au repos (AU5, RGAA 7.5) : une region live qui nait avec son texte reste muette. */}
+      <div className={toast ? styles.toast : "sr-only"} role="status">
+        {toast}
+      </div>
       {state.cinematic && state.cinematicAtRealHour && !toast && (
         <div className={styles.toast} role="status">
           {(() => {
