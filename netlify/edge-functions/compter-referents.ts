@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 import type { Config, Context } from "@netlify/edge-functions";
-import { cheminCompte, cleDuJour, estUnePageServie, hoteReferent, paysCompte } from "../../src/lib/referents.ts";
+import { cheminCompte, cleDuJour, estUnePageServie, hoteReferent, paysCompte, robotDeclare } from "../../src/lib/referents.ts";
 
 /**
  * Compte trois totaux quotidiens, au bord, sans rien poser dans la page.
@@ -60,6 +60,15 @@ export default async function compterReferents(requete: Request, contexte: Conte
   try {
     if (estUnePageServie(reponse.status, reponse.headers.get("content-type"))) {
       const url = new URL(requete.url);
+      // LES ROBOTS QUI SE DECLARENT, A PART (09/12, V1). Leur seul nom, dans
+      // leur propre magasin, et rien dans les trois mesures des personnes.
+      const robot = robotDeclare(requete.headers.get("user-agent"));
+      if (robot) {
+        const compterRobot = incrementer("referents-robots", robot);
+        if (typeof contexte.waitUntil === "function") contexte.waitUntil(compterRobot);
+        else await compterRobot;
+        return reponse;
+      }
       const hote = hoteReferent(requete.headers.get("referer"), [url.hostname, ...NOS_DOMAINES]);
 
       // LES TROIS MESURES ANNONCEES PAR LA PAGE VIE PRIVEE, et rien de plus.

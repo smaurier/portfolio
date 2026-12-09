@@ -24,7 +24,7 @@ export default async function purgerReferents() {
   // LES TROIS MAGASINS, SINON LA PROMESSE NE VAUT QUE POUR UN TIERS DES
   // DONNEES. Oublier un magasin ici serait exactement le genre de defaut
   // silencieux que la page vie privee rend verifiable.
-  const magasins = ["referents", "referents-pays", "referents-pages"];
+  const magasins = ["referents", "referents-pays", "referents-pages", "referents-robots"];
   let vues = 0;
   let effacees = 0;
 
