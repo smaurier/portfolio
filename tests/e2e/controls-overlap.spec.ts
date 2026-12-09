@@ -65,7 +65,18 @@ async function measure(page: Page): Promise<{ texts: Box[]; controls: Box[]; cli
      * dans un `aria-label` et non dans son texte.
      */
     const CONTROL_MAX_SIDE = 80;
+    // TOUT CE QUI VIT DANS LES COMMANDES DE SCENE EST UNE COMMANDE (09/12).
+    // Depuis le tiroir des outils (E4), le bouton « Outils » porte son nom
+    // ECRIT : la regle de forme ci-dessous (pastille d'icone, aria-label,
+    // pas de texte) l'ecartait, et ce test ne voyait plus la commande la
+    // plus large. Elle s'est posee sur la cloture des pages echo au bureau
+    // sans que rien ne rougisse.
+    const COMMANDE_MAX = 220;
     const isIconControl = (el: Element) => {
+      if (el.closest("[data-scene-controls]")) {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.width <= COMMANDE_MAX && r.height <= CONTROL_MAX_SIDE;
+      }
       const aria = el.getAttribute("aria-label");
       if (!aria) return false;
       if ((el.textContent?.trim() ?? "").length > 2) return false;
@@ -243,6 +254,30 @@ for (const c of CASES) {
           for (const t of texts) {
             const area = overlap(ctrl, t);
             if (area > 0) offenders.push(`${Math.round(f * 100)} % : « ${ctrl.label} » recouvre ${Math.round(area)} px2 de « ${t.label} »`);
+          }
+        }
+        expect(offenders, offenders.join(" ; ")).toEqual([]);
+      }
+    });
+
+    test("en bas de chaque page echo, aucun controle ne recouvre la cloture", async ({ page }) => {
+      // 09/12 : la fin sur l'image (E2) pose la cloture des pages echo en
+      // bas de l'ecran, la ou vivent les commandes de scene. L'espagnol en
+      // plus : « Herramientas » fait le bouton des outils le plus large.
+      for (const chemin of ["fr/services", "fr/projets", "fr/contact", "fr/memoire", "es/proyectos"]) {
+        await page.goto(`/${chemin}`);
+        await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 60_000 });
+        await page.waitForTimeout(1500);
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+        await page.waitForTimeout(2500);
+        const { texts, controls } = await measure(page);
+        const bandeau = await page.evaluate(() => [...document.querySelectorAll("header button, header a[href]")].map((el) => el.getAttribute("aria-label") || el.textContent?.trim().slice(0, 28) || el.tagName));
+        const offenders: string[] = [];
+        for (const ctrl of controls) {
+          if (bandeau.includes(ctrl.label)) continue;
+          for (const t of texts) {
+            const area = overlap(ctrl, t);
+            if (area > 0) offenders.push(`${chemin} : « ${ctrl.label} » recouvre ${Math.round(area)} px2 de « ${t.label} »`);
           }
         }
         expect(offenders, offenders.join(" ; ")).toEqual([]);
