@@ -2132,6 +2132,17 @@ body.reading-mode .cantar {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+/* Sur telephone, AU-DESSUS des commandes (09/12, V2). La page pose son
+   texte en bas de l'ecran, la ou vivent le son, le mode recit, « Outils »
+   et « Figer » : ils couvraient sa fin (introuvable.spec). Le bas de la
+   page leur laisse leur hauteur (le bas des commandes, deux boutons et
+   leur ecart), et le texte garde toute sa largeur. La specificite passe
+   devant la regle de .contentPage du bloc nahual-lab-reveal. */
+@media (max-width: 767px) {
+  html body main.contentPage[data-not-found] {
+    padding-bottom: calc(1.2rem + 52px + 96px + 24px);
+  }
+}
 
 
 /* ===================================================================
