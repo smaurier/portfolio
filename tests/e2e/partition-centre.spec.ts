@@ -11,9 +11,12 @@ import { test, expect, devices, type Page } from "@playwright/test";
  * L'oracle lit le site, pas la lib : a sept instants de l'arc (`?t=`, lien
  * de l'instant v2), parmi TOUS les blocs nommes (`data-bloc` : le calque
  * fixe, le chant en flux, la cloture), au plus un est visible, c'est celui
- * de la partition, et au climax (0,72, dans le silence 0,66 -> 0,78) il
+ * de la partition, et au climax (0,76, dans le silence 0,74 -> 0,78) il
  * n'y en a aucun. Pour les chapitres, la cascade des mots est bien jouee
  * (RevealText pilote par la fenetre).
+ *
+ * 09/12 (E13) : le silence se nomme. « III · Face a face » tient juste avant
+ * lui, en titre nu (ni carte, ni phrase), choix de Sylvain sur la planche.
  */
 test.use({ ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } });
 
@@ -22,8 +25,9 @@ const ATTENDU: readonly [number, string | null][] = [
   [0.21, "chapitre-0"],
   [0.41, "chant"],
   [0.59, "chapitre-1"],
-  [0.72, null],
-  [0.86, "chapitre-2"],
+  [0.69, "chapitre-2"],
+  [0.76, null],
+  [0.86, "chapitre-3"],
   [0.98, "cloture"],
 ];
 
@@ -53,8 +57,8 @@ for (const [t, bloc] of ATTENDU) {
     await page.waitForTimeout(2500);
     expect(await blocsVisibles(page), `a t=${t}`).toEqual(bloc ? [bloc] : []);
     if (bloc?.startsWith("chapitre")) {
-      // Les deux RevealText du chapitre (kicker + ligne) ont joue leur cascade.
-      await expect(page.locator(`[data-bloc="${bloc}"] [class*="revealed"]`)).toHaveCount(2);
+      // Les RevealText du chapitre (kicker + ligne ; le titre seul du III) ont joue leur cascade.
+      await expect(page.locator(`[data-bloc="${bloc}"] [class*="revealed"]`)).toHaveCount(bloc === "chapitre-2" ? 1 : 2);
     }
   });
 }
@@ -77,4 +81,46 @@ test.describe("Pixel 7", () => {
       expect(await blocsVisibles(page), `a t=${t} sur Pixel`).toEqual([bloc]);
     });
   }
+});
+
+/**
+ * LE SILENCE NOMME (09/12, E13). Le III est un titre nu : ni carte (aucun
+ * fond derriere lui, la scene reste a nu), ni phrase. Et la liste lue par le
+ * lecteur d'ecran compte quatre chapitres, dans la langue de la page.
+ */
+for (const face of ["light", "dark"] as const) {
+  test(`/fr?t=0.69, face ${face} : « III · Face a face », titre nu, sans carte ni phrase`, async ({ page }) => {
+    test.setTimeout(150_000);
+    // Les deux faces donnent une matiere a tout bloc de scene (papier et
+    // grain le jour, pierre polie la nuit, et leur ombre) : le titre seul
+    // n'en porte aucune.
+    await page.emulateMedia({ colorScheme: face });
+    await page.goto("/fr?t=0.69&v=2&shaders-prod");
+    await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90_000 });
+    await page.waitForTimeout(2500);
+    const iii = page.locator('[data-bloc="chapitre-2"]');
+    await expect(iii).toHaveText("III · Face à face");
+    const cartes = await iii.evaluate((b) =>
+      [b, ...b.querySelectorAll("*")].flatMap((e) => {
+        const cs = getComputedStyle(e);
+        const nom = String(e.className).slice(0, 40);
+        return [
+          cs.backgroundColor !== "rgba(0, 0, 0, 0)" ? `${nom} fond ${cs.backgroundColor}` : "",
+          cs.backgroundImage !== "none" ? `${nom} matiere` : "",
+          cs.boxShadow !== "none" ? `${nom} ombre` : "",
+        ].filter(Boolean);
+      }),
+    );
+    expect(cartes, "ni fond, ni matiere, ni ombre : pas de carte").toEqual([]);
+    await expect(iii.locator('[class*="chapterLine"]'), "pas de phrase").toHaveCount(0);
+  });
+}
+
+test("/en : the screen reader list counts four chapters, in English", async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto("/en?shaders-prod");
+  await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90_000 });
+  const liste = page.getByRole("region", { name: "The stag's tale, four chapters" });
+  await expect(liste.getByRole("listitem")).toHaveCount(4);
+  await expect(liste.getByRole("listitem").nth(2)).toHaveText("III · Face to face");
 });
