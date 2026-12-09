@@ -1204,6 +1204,22 @@ html:has(#mobile-menu-panel) [data-scene-controls] {
     pointer-events: none;
     transition: opacity 0.25s ease, visibility 0s linear 0.25s;
   }
+  /* Sauf la boussole quand elle se deplie (09/12, E1 tranche 3) : on
+     arrive en bas en descendant, la colonne s'est retiree, mais le geste
+     part de la boussole, elle doit etre la. */
+  html[data-depliage]:not(:has(#mobile-menu-panel))[data-dock-hidden="true"] [data-boussole] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.25s ease, visibility 0s linear 0s;
+  }
+}
+/* La bande pousse les controles de scene (09/12, bande-hauteur.tsx) : en
+   bas de la page, ils montent d'autant qu'elle est a l'ecran, au lieu de se
+   poser sur ses liens. `translate` et non `transform` : il se compose avec
+   les transformations propres de chaque controle. */
+[data-scene-controls] {
+  translate: 0 calc(-1 * var(--bande-poussee, 0px));
 }
 body.reading-mode [data-scene-overlay],
 body.reading-mode [data-scene-controls] {
