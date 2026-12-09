@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { classerReferents, cheminCompte, cleDuJour, clesPerimees, estUnePageServie, hoteReferent, paysCompte } from "./referents";
+import { classerReferents, cheminCompte, cleDuJour, clesPerimees, estUnePageServie, hoteReferent, paysCompte, robotDeclare } from "./referents";
+import fr from "../dictionaries/fr.json";
+import en from "../dictionaries/en.json";
+import es from "../dictionaries/es.json";
 
 /**
  * Le site de Sylvain, tel que la fonction le connait a l'execution. La
@@ -285,5 +288,74 @@ describe("estUnePageServie : ce que le site a vraiment rendu", () => {
   it("refuse plutot que de supposer quand le type manque", () => {
     expect(estUnePageServie(200, null)).toBe(false);
     expect(estUnePageServie(200, "")).toBe(false);
+  });
+});
+
+/**
+ * LES ROBOTS QUI SE DECLARENT, COMPTES A PART (09/12, V1, go de Sylvain).
+ *
+ * Lecture du registre le 09/12 : 9 930 pages vues en 36 jours, chaque page
+ * (mentions legales comprises) a 110-190 vues, 4 129 depuis les Etats-Unis :
+ * la signature de robots qui parcourent tout le site, meles aux personnes.
+ * Beaucoup se nomment dans leur user-agent. On garde ce seul nom generique,
+ * jamais le user-agent entier : rien de plus sur les personnes.
+ */
+const UA = {
+  chrome: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1",
+  cubot: "Mozilla/5.0 (Linux; Android 10; CUBOT_X30) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36",
+  googlebot: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  bingbot: "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36",
+  ahrefs: "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+  gpt: "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot",
+  baidu: "Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)",
+  facebook: "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+  linkedin: "LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)",
+  headless: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36",
+  curl: "curl/8.5.0",
+  python: "python-requests/2.32.3",
+  go: "Go-http-client/1.1",
+};
+
+describe("robotDeclare (le nom qu'un robot donne de lui-meme)", () => {
+  it("ne prend jamais un navigateur pour un robot, meme un telephone Cubot", () => {
+    expect(robotDeclare(UA.chrome)).toBeNull();
+    expect(robotDeclare(UA.iphone)).toBeNull();
+    expect(robotDeclare(UA.cubot)).toBeNull();
+  });
+
+  it("nomme les moteurs, les robots d'IA et les apercus de liens par leur seul nom", () => {
+    expect(robotDeclare(UA.googlebot)).toBe("Googlebot");
+    expect(robotDeclare(UA.bingbot)).toBe("bingbot");
+    expect(robotDeclare(UA.ahrefs)).toBe("AhrefsBot");
+    expect(robotDeclare(UA.gpt)).toBe("GPTBot");
+    expect(robotDeclare(UA.baidu)).toBe("Baiduspider");
+    expect(robotDeclare(UA.facebook)).toBe("facebookexternalhit");
+    expect(robotDeclare(UA.linkedin)).toBe("LinkedInBot");
+  });
+
+  it("reconnait les navigateurs pilotes et les scripts", () => {
+    expect(robotDeclare(UA.headless)).toBe("HeadlessChrome");
+    expect(robotDeclare(UA.curl)).toBe("curl");
+    expect(robotDeclare(UA.python)).toBe("python-requests");
+    expect(robotDeclare(UA.go)).toBe("Go-http-client");
+  });
+
+  it("range un appel sans user-agent avec les robots : aucun navigateur n'en envoie pas", () => {
+    expect(robotDeclare(null)).toBe("(sans nom)");
+    expect(robotDeclare("   ")).toBe("(sans nom)");
+  });
+
+  it("ne garde jamais plus qu'un nom court et sur", () => {
+    const nom = robotDeclare("Mozilla/5.0 (compatible; <script>alert(1)</script>Evilbot/1.0)");
+    expect(nom).toMatch(/^[A-Za-z0-9._-]{1,40}$/);
+    expect(robotDeclare(`${"a".repeat(200)}bot/1.0`)!.length).toBeLessThanOrEqual(40);
+  });
+
+  it("est annonce par la page vie privee, dans les trois langues", () => {
+    for (const [langue, dico] of [["fr", fr], ["en", en], ["es", es]] as const) {
+      const texte = dico.confidentialite.sections.map((s) => s.text).join(" ");
+      expect(texte, langue).toMatch(/robots?|bots?/i);
+    }
   });
 });

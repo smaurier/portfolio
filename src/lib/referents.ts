@@ -203,3 +203,33 @@ export function paysCompte(code: string | undefined | null): string {
 export function estUnePageServie(statut: number, typeContenu: string | null): boolean {
   return statut === 200 && (typeContenu ?? "").toLowerCase().includes("text/html");
 }
+
+/**
+ * LE NOM QU'UN ROBOT DONNE DE LUI-MEME, ou `null` pour un navigateur
+ * (09/12, V1). Les robots qui se declarent sont comptes a part : lu le 09/12,
+ * le registre melait aux personnes des robots qui parcourent tout le site
+ * (chaque page, mentions legales comprises, a 110-190 vues).
+ *
+ * ⛔ ON NE GARDE QUE LE NOM GENERIQUE (`Googlebot`, `GPTBot`, `curl`), court
+ * et nettoye, jamais le user-agent entier : rien de plus sur les personnes,
+ * et rien qu'un en-tete hostile puisse glisser dans la page du registre.
+ *
+ * ⚠️ UN MOT QUI FINIT PAR « bot » ET RIEN D'AUTRE. Le nom doit etre suivi
+ * d'une barre, d'un espace, d'une parenthese, d'un point-virgule ou de la
+ * fin : un telephone « CUBOT_X30 » reste un navigateur.
+ *
+ * Les robots qui se font passer pour un navigateur echappent a ce tri : ils
+ * restent comptes comme des personnes, et la page du registre le dit.
+ */
+const ROBOT_GENERIQUE = /([A-Za-z0-9._-]*?(?:bot|crawler|spider|slurp|fetcher|scraper))(?=[/;\s)]|$)/i;
+const ROBOT_NOMME =
+  /(facebookexternalhit|HeadlessChrome|Chrome-Lighthouse|PageSpeed|curl|Wget|python-requests|python-urllib|Go-http-client|axios|node-fetch|undici|okhttp|libwww-perl|Scrapy|aiohttp|httpx|PostmanRuntime|Java)(?=[/;\s)]|$)/i;
+const NOM_ROBOT_MAX = 40;
+
+export function robotDeclare(userAgent: string | null): string | null {
+  const ua = (userAgent ?? "").trim();
+  if (!ua) return "(sans nom)";
+  const trouve = ua.match(ROBOT_GENERIQUE)?.[1] ?? ua.match(ROBOT_NOMME)?.[1];
+  if (!trouve) return null;
+  return trouve.replace(/[^A-Za-z0-9._-]/g, "").slice(0, NOM_ROBOT_MAX) || "(sans nom)";
+}

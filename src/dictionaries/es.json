@@ -816,7 +816,7 @@
       },
       {
         "title": "Lo que cuenta el servidor",
-        "text": "Contamos cuánta gente llega, no quién es. El servidor lleva un total diario de tres cosas: el dominio del que vienes si has seguido un enlace, tu país, y la página a la que llegas. No se coloca nada en la página para ello: ningún script, ninguna cookie. Lo que nunca se registra: tu dirección IP, ningún identificador, tu recorrido de una página a otra, y ninguna distinción entre dos personas. Son páginas vistas, no visitantes. Solo queremos saber si un sitio que habla de nosotros nos envía lectores de verdad."
+        "text": "Contamos cuánta gente llega, no quién es. El servidor lleva un total diario de tres cosas: el dominio del que vienes si has seguido un enlace, tu país, y la página a la que llegas. Los robots que se presentan como tales (buscadores, robots de IA, vistas previas de enlaces) se cuentan aparte, solo con el nombre que se dan a sí mismos. No se coloca nada en la página para ello: ningún script, ninguna cookie. Lo que nunca se registra: tu dirección IP, ningún identificador, tu recorrido de una página a otra, y ninguna distinción entre dos personas. Son páginas vistas, no visitantes. Solo queremos saber si un sitio que habla de nosotros nos envía lectores de verdad."
       },
       {
         "title": "Cookies y rastreadores",

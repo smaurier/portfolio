@@ -145,3 +145,22 @@ describe("les deux autres mesures, une fois la page vie privee reecrite", () => 
     expect(html).not.toContain("Pages d'arrivée");
   });
 });
+
+describe("les robots qui se declarent (09/12, V1)", () => {
+  it("les montre a part, par leur nom, et dit depuis quand", () => {
+    const html = pageReferents({ ...DONNEES, robots: [{ hote: "Googlebot", venues: 412 }, { hote: "AhrefsBot", venues: 37 }] });
+    expect(html).toContain("Robots qui se d");
+    expect(html).toContain("Googlebot");
+    expect(html).toContain("412");
+    expect(html).toContain("09/12");
+  });
+
+  it("echappe un nom de robot, qui vient d'un en-tete", () => {
+    const html = pageReferents({ ...DONNEES, robots: [{ hote: "<b>x</b>", venues: 1 }] });
+    expect(html).not.toContain("<b>x</b>");
+  });
+
+  it("ne montre rien tant qu'aucun robot n'est compte", () => {
+    expect(pageReferents({ ...DONNEES, robots: [] })).not.toContain("Robots qui se d");
+  });
+});
