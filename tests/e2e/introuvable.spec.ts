@@ -63,3 +63,17 @@ test("les commandes de scene ne couvrent pas le texte de la page introuvable", a
   });
   expect(recouvrements).toEqual([]);
 });
+
+// V2, la phrase choisie par Sylvain le 10/12 (B2) : ces adresses viennent
+// sans doute d'un ancien site du meme nom. On le dit, sans plus.
+for (const [chemin, phrase] of [
+  ["/fr/no-flower-sessions", "Tu cherches peut-être l'ancien Nahual ? Ce nom de domaine est désormais celui de Sylvain Maurier."],
+  ["/en/old-page", "Looking for the former Nahual? This domain name now belongs to Sylvain Maurier."],
+  ["/es/pagina-vieja", "¿Buscas quizá el antiguo Nahual? Este nombre de dominio es ahora el de Sylvain Maurier."],
+] as const) {
+  test(`${chemin} : la page parle de l'ancien Nahual`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await titres(page, chemin);
+    await expect(page.locator("main[data-not-found]")).toContainText(phrase);
+  });
+}
