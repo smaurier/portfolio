@@ -3,7 +3,7 @@ import { CIBLE_BUREAU, PASSES, juger, mesurer, optionsDuProjet, type Passe } fro
 import { filPrincipal, processusDeRendu, reperes } from "./aides/evenements";
 import { trames } from "./aides/images";
 import { profilDuProjet } from "./aides/profil";
-import { REPERE, attendreLeFoyer, emulerLeTelephone, infoRendu, poserLesReperes } from "./aides/site";
+import { REPERE, attendreLeFoyer, emulerLeTelephone, figerLaQualite, infoRendu, poserLesReperes } from "./aides/site";
 import { tracer } from "./aides/tracage";
 
 /**
@@ -38,6 +38,7 @@ test("le voile : l'attente, l'ouverture, l'arrivee", async ({ browser }, info) =
     const ctx = await browser.newContext(optionsDuProjet(info));
     const page = await ctx.newPage();
     await poserLesReperes(page);
+    await figerLaQualite(page);
     if (profil.telephone) await emulerLeTelephone(page, { reseau: true });
     const t = await tracer(page);
     await page.goto("/fr?shaders-prod", { waitUntil: "commit" });
