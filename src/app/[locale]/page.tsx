@@ -22,7 +22,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       locale={locale}
       closure={dict.closure}
       nav={dict.common.nav}
-      servicesHref={getPath(locale, "services")}
+      realisationsHref={getPath(locale, "projets")}
       sceneDescription={dict.common.sceneDescriptions.jade}
       cantar={{ texts: dict.common.cantar, newWindow: dict.common.newWindow }}
     />

@@ -49,7 +49,7 @@ export default function StagScene({
   locale,
   closure,
   nav,
-  servicesHref,
+  realisationsHref,
   sceneDescription,
   cantar,
 }: {
@@ -60,7 +60,8 @@ export default function StagScene({
   nav: NomsDesChemins;
   /** Le chant du Centre (M4) : textes communs et libelle « nouvelle fenetre ». */
   cantar: { texts: CantarTexts; newWindow: string };
-  servicesHref: string;
+  /** L'appel de l'accueil mene aux realisations (10/12, E12) : la preuve d'abord. */
+  realisationsHref: string;
   /** Conserve pour compat call-site (page.js passe encore contactHref).
    * Laisse en place le 11/10 (partition du texte) : aboutText, aboutTitle,
    * contactCta, githubCta ne sont plus utilises depuis la sortie du bloc
@@ -115,7 +116,7 @@ export default function StagScene({
               <p className="seuilTete">{home.heroLigne}</p>
             </div>
             <div className={overlayStyles.links}>
-              <CardinalLink href={servicesHref} className={overlayStyles.cta}>
+              <CardinalLink href={realisationsHref} className={overlayStyles.cta}>
                 {home.heroCta}
               </CardinalLink>
             </div>
