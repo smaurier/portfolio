@@ -2359,8 +2359,8 @@ html[data-theme="light"] .logoLink img {
   z-index: 9400;
   pointer-events: none;
   display: none;
-  filter: blur(7px);
-  transform: scale(1.04);
+  filter: blur(4px);
+  transform: scale(1.03);
 }
 .miroirFumant[data-miroir="en-cours"] {
   display: block;

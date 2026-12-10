@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MIROIR_EVENT, MIROIR_TIMING, codexDraw, miroirDuration, miroirPeakAt, smokeAlpha, smokePhase, type Theme } from "@/lib/theme";
+import { MIROIR_EVENT, MIROIR_TIMING, codexDraw, miroirDuration, miroirPeakAt, smokeAlpha, smokePhase, teinteFumee, type Theme } from "@/lib/theme";
 import { codexStore } from "./stag-scene/codex-store";
-import { applyTheme } from "./theme-store";
+import { applyTheme, poserFaceInterface } from "./theme-store";
 
 /**
  * LA FUMEE DU MIROIR (13/09). La ceremonie qui retourne le monde : la fumee
@@ -40,7 +40,10 @@ export function jouerMiroir(d: DemandeMiroir): void {
 }
 
 const NOISE_SIZE = 128;
-const SCALE = 5;
+/** Un cinquieme de la resolution jusqu'au 10/12 : la fumee se lisait en
+ *  pave flou. La moitie de moins (E15), la distance au disque calculee une
+ *  fois par ceremonie, pas a chaque image. */
+const SCALE = 2.5;
 
 /** Bruit de valeur, deux octaves, tuile de NOISE_SIZE. Calcule une fois. */
 function makeNoise(): Float32Array {
@@ -75,6 +78,8 @@ export default function MiroirFumant() {
       const ctx = canvas.getContext("2d");
       if (!ctx) { applyTheme(d.to); return; }
       occupe = true;
+      // L'interface prend sa face avec le trace (E15) ; le monde, a la tenue.
+      poserFaceInterface(d.to);
       const noise = (noiseRef.current ??= makeNoise());
       const W = Math.max(48, Math.ceil(window.innerWidth / SCALE));
       const H = Math.max(27, Math.ceil(window.innerHeight / SCALE));
@@ -85,6 +90,8 @@ export default function MiroirFumant() {
       const data = img.data;
       const ox = d.x / SCALE, oy = d.y / SCALE;
       const maxDist = Math.max(Math.hypot(ox, oy), Math.hypot(W - ox, oy), Math.hypot(ox, H - oy), Math.hypot(W - ox, H - oy)) || 1;
+      const distances = new Float32Array(W * H);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) distances[y * W + x] = Math.hypot(x - ox, y - oy) / maxDist;
       const duree = miroirDuration(MIROIR_TIMING);
       const peak = miroirPeakAt(MIROIR_TIMING);
       let bascule = false;
@@ -110,13 +117,13 @@ export default function MiroirFumant() {
             const i = (y * W + x) * 4;
             const nx = (x + drift) & (NOISE_SIZE - 1), ny = (y + drift * 0.6) & (NOISE_SIZE - 1);
             const n = noise[(ny | 0) * NOISE_SIZE + (nx | 0)];
-            const dist = Math.hypot(x - ox, y - oy) / maxDist;
-            const a = smokeAlpha(sp, dist, n);
-            // Fumee de copal : gris-violet, plus claire ou le bruit est fort.
-            const l = 0.35 + 0.5 * n;
-            data[i] = 58 + (150 - 58) * l;
-            data[i + 1] = 50 + (140 - 50) * l;
-            data[i + 2] = 70 + (160 - 70) * l;
+            const a = smokeAlpha(sp, distances[y * W + x], n);
+            // La fumee prend la teinte de la face qu'elle decouvre (E15),
+            // plus claire ou le bruit est fort.
+            const [r, g, b] = teinteFumee(d.to, n);
+            data[i] = r;
+            data[i + 1] = g;
+            data[i + 2] = b;
             data[i + 3] = Math.round(255 * Math.min(1, a * 0.96));
           }
         }
