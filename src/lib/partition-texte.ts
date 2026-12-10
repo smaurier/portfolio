@@ -30,8 +30,9 @@
  * posee en bas de la page, ou le progres de l'arc vaut 1 : la fin sur
  * l'image, 08/12).
  *
- * Seule la cloture est exemptee de TENUE_MIN (0,04 d'arc sans sortie :
- * 3,4 %) ; le hero, lui, tient 8,5 % et la regle s'applique.
+ * Sont exemptes de TENUE_MIN la cloture (0,04 d'arc sans sortie : 3,4 %)
+ * et le titre seul du III (TITRES_SEULS_CENTRE : trois mots, 4,2 %) ; le
+ * hero, lui, tient 8,5 % et la regle s'applique.
  *
  * Pur : aucune lecture du DOM ici. Le composant qui applique l'etat par
  * image est use-pilote-fenetre.ts.
@@ -56,29 +57,39 @@ export const PART_SORTIE = 0.15;
 /** La tenue minimale d'un bloc, en fraction de l'arc. */
 export const TENUE_MIN = 0.08;
 
-export type BlocCentre = "hero" | "chapitre-0" | "chant" | "chapitre-1" | "chapitre-2" | "cloture";
+export type BlocCentre = "hero" | "chapitre-0" | "chant" | "chapitre-1" | "chapitre-2" | "chapitre-3" | "cloture";
 
 /**
  * La partition du Centre (docs/da/plans/centre.md pour la scene a chaque
  * moment) : le hero a l'arrivee ; I · L'approche dans la penombre ; le
  * chant quand la lumiere monte et que le mais pousse ; II · Le regard
- * quand la tete se tourne ; le silence du face-a-face, climax compris ;
- * IV · Les chemins quand ils se revelent ; la cloture sur l'image finale.
- * Les chapitres gardes sont I, II et IV (III « Un silence. » est dit par
- * le silence lui-meme, V « L'Ollin » par la cloture qui est deja le
- * depart) ; les index 0, 1, 2 suivent l'ordre du dictionnaire.
+ * quand la tete se tourne ; III · Face a face, titre seul, qui nomme le
+ * silence ; le silence, climax compris ; IV · Les chemins quand ils se
+ * revelent ; la cloture sur l'image finale. V « L'Ollin » reste dit par la
+ * cloture, qui est deja le depart. Les index 0 a 3 suivent l'ordre du
+ * dictionnaire.
+ *
+ * LE SILENCE NOMME (09/12, E13). Le 11/10, le III etait retire : le silence
+ * le disait lui-meme. Le panel de visiteurs a lu « I, II, IV » comme une
+ * erreur (a l'oeil et au lecteur d'ecran) ; Sylvain a choisi sur planche de
+ * nommer le silence, en titre nu. Prix assume : le silence pur passe de
+ * 12 % a 4 % de l'arc, la partition etant pleine autour du climax.
  */
 export const PARTITION_CENTRE: Record<BlocCentre, Fenetre> = {
   hero: { debut: 0, fin: 0.1 },
   "chapitre-0": { debut: 0.12, fin: 0.3 },
   chant: { debut: 0.32, fin: 0.5 },
   "chapitre-1": { debut: 0.52, fin: 0.64 },
-  "chapitre-2": { debut: 0.8, fin: 0.94 },
+  "chapitre-2": { debut: 0.66, fin: 0.72 },
+  "chapitre-3": { debut: 0.8, fin: 0.94 },
   cloture: { debut: 0.96, fin: 1 },
 };
 
+/** Les blocs faits d'un titre seul, exemptes de TENUE_MIN : le III. */
+export const TITRES_SEULS_CENTRE: readonly BlocCentre[] = ["chapitre-2"];
+
 /** Le face-a-face tenu, et le climax 0,75 dedans : l'image seule. */
-export const SILENCES_CENTRE: readonly Fenetre[] = [{ debut: 0.66, fin: 0.78 }];
+export const SILENCES_CENTRE: readonly Fenetre[] = [{ debut: 0.74, fin: 0.78 }];
 
 /** Tolerance des comparaisons : 0,64 + 0,02 n'est pas exactement 0,66 en flottant. */
 const EPSILON = 1e-9;

@@ -19,12 +19,12 @@
     "securite": "node scripts/securite.mjs"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.8",
-    "@react-three/fiber": "^9.7.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.2",
     "aztec-year": "0.2.0",
     "gsap": "^3.15.1",
-    "lenis": "^1.3.26",
+    "lenis": "^1.3.30",
     "next": "16.4.5",
     "postprocessing": "^6.39.6",
     "react": "19.2.8",
@@ -37,9 +37,9 @@
     "@gltf-transform/cli": "^4.5.1",
     "@netlify/blobs": "^11.1.12",
     "@netlify/edge-functions": "^4.0.4",
-    "@next/bundle-analyzer": "^16.3.3",
+    "@next/bundle-analyzer": "^16.5.0",
     "@playwright/test": "^1.65.0",
-    "@types/node": "22.20.1",
+    "@types/node": "22.20.7",
     "@types/react": "19.2.18",
     "@types/react-dom": "^19.2.5",
     "@types/three": "0.185.4",
@@ -60,7 +60,9 @@
       "sharp": "0.35.5",
       "source-map-js": "1.2.2",
       "brace-expansion@<1.1.21": ">=1.1.21 <2",
-      "cross-spawn@<7.1.1": ">=7.1.1 <8"
+      "cross-spawn@<7.1.1": ">=7.1.1 <8",
+      "glob@<14.0.6": ">=14.0.6 <15",
+      "minimatch@>=7 <11.0.10": ">=11.0.10 <12"
     },
     "onlyBuiltDependencies": [
       "@parcel/watcher",

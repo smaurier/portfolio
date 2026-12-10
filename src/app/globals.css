@@ -215,12 +215,21 @@ main {
   gap: 24px;
 }
 
-/* Focus programmatique apres nav SPA (RouteAnnouncer deplace le focus
-   vers <main> pour RGAA 12.8) : pas de ring visible. Le main a
+/* Focus programmatique apres nav SPA (route-focus.tsx deplace le focus
+   vers le titre, ou <main>, pour RGAA 12.8) : pas de ring visible. Le main a
    tabindex="-1" donc n'est jamais atteignable par Tab clavier —
    focus purement programmatique, aucun signal visuel necessaire.
    L'utilisateur clavier voit deja la nouvelle page via son scroll,
-   l'utilisateur SR entend l'annonce aria-live. */
+   l'utilisateur SR entend le titre focalise. */
+
+/* L'annonce de Next.js se tait (09/12, E13). Son App Router pousse le titre
+   du document dans une alerte assertive a chaque navigation ; le focus pose
+   sur le titre le dit deja (route-focus.tsx). Mesure en ligne : « Services »
+   entendu trois fois, l'alerte coupant la ligne de seuil, et une alerte vide
+   dans l'arbre au chargement. Cache, son contenu n'est plus expose. */
+next-route-announcer {
+  display: none;
+}
 main:focus {
   outline: none;
   /* header/footer sont en position:fixed (palier 2 DA Nahual, cf
@@ -361,6 +370,12 @@ html:not([data-theme="light"]) .logoLink img {
   color: inherit;
 }
 
+.mobileMenuWord {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 .burgerIcon {
   display: inline-flex;
   flex-direction: column;
@@ -491,6 +506,9 @@ body.nahual-lab-reveal .header {
 
   .mobileMenuButton {
     display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
   }
   /* Nav desktop et bandeau supérieur cachés en dessous du seuil —
      leur contenu est repris dans le panel mobile. */
@@ -1301,6 +1319,13 @@ html[data-theme="light"] body.reading-mode .projectCase {
    - Numerotations semantiques que le visuel n'affiche pas
    NE PAS utiliser display:none ni visibility:hidden : les SR les
    ignorent aussi. clip + overflow:hidden = seule technique fiable. */
+/* La ligne de seuil suit la face (10/12, L3) : la nuit a sa ligne quand le
+   jour nomme une heure. data-theme est pose avant le premier paint. */
+html[data-theme="light"] .seuilFaceNuit,
+html:not([data-theme="light"]) .seuilFaceJour {
+  display: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -2123,6 +2148,17 @@ body.reading-mode .cantar {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+/* Sur telephone, AU-DESSUS des commandes (09/12, V2). La page pose son
+   texte en bas de l'ecran, la ou vivent le son, le mode recit, « Outils »
+   et « Figer » : ils couvraient sa fin (introuvable.spec). Le bas de la
+   page leur laisse leur hauteur (le bas des commandes, deux boutons et
+   leur ecart), et le texte garde toute sa largeur. La specificite passe
+   devant la regle de .contentPage du bloc nahual-lab-reveal. */
+@media (max-width: 767px) {
+  html body main.contentPage[data-not-found] {
+    padding-bottom: calc(1.2rem + 52px + 96px + 24px);
+  }
+}
 
 
 /* ===================================================================
@@ -2323,8 +2359,8 @@ html[data-theme="light"] .logoLink img {
   z-index: 9400;
   pointer-events: none;
   display: none;
-  filter: blur(7px);
-  transform: scale(1.04);
+  filter: blur(4px);
+  transform: scale(1.03);
 }
 .miroirFumant[data-miroir="en-cours"] {
   display: block;
@@ -2641,4 +2677,19 @@ html[data-defile][data-theme="light"] .header {
     pointer-events: none;
     transition: opacity 0.45s ease;
   }
+}
+
+/* LE SILENCE NOMME, SANS CARTE (09/12, E13, choix de Sylvain : le titre nu).
+   Les deux faces donnent une matiere a tout bloc et tout chapitre de scene
+   (`[class*="block"]`, `[class*="chapter"]` ci-dessus : papier, grain et
+   ombre le jour, pierre polie la nuit). Le III, titre seul, n'en porte
+   aucune, ni son bloc. !important : ces regles de face ont la meme
+   priorite, et l'ordre des feuilles ne doit pas decider (cf. le calque des
+   etincelles volantes, 09/12). partition-centre.spec le garde. */
+[data-scene-overlay] [data-bloc]:has(> [class*="chapterTitreSeul"]),
+[data-scene-overlay] [class*="chapterTitreSeul"] {
+  background: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }

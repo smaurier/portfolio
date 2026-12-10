@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  faceInitiale, MIROIR_TIMING, codexDraw, miroirDuration, miroirPeakAt, nextTheme, parseStoredTheme, smokeAlpha, smokePhase } from "./theme";
+  faceInitiale, MIROIR_TIMING, codexDraw, miroirDuration, miroirPeakAt, nextTheme, parseStoredTheme, smokeAlpha, smokePhase, teinteFumee } from "./theme";
 
 describe("le miroir fumant (13/09)", () => {
   it("deux faces, et la memoire ne lit que ces deux mots", () => {
@@ -128,5 +128,19 @@ describe("faceInitiale (la face du monde au premier paint)", () => {
     expect(faceInitiale("obsidienne", true)).toBe("dark");
     expect(faceInitiale("", false)).toBe("light");
     expect(faceInitiale(undefined, false)).toBe("light");
+  });
+});
+
+describe("le miroir court (10/12, E15, choix de Sylvain : A)", () => {
+  it("la ceremonie tient en 1,2 s : une bascule, pas une attente", () => {
+    expect(miroirDuration()).toBeLessThanOrEqual(1.21);
+    expect(miroirDuration()).toBeGreaterThanOrEqual(1.0);
+  });
+  it("la fumee prend la teinte de la face d'arrivee : papier vers le jour, nuit vers la nuit", () => {
+    const lum = ([r, g, b]: readonly number[]) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    for (const n of [0, 0.5, 1]) {
+      expect(lum(teinteFumee("light", n))).toBeGreaterThan(0.7);
+      expect(lum(teinteFumee("dark", n))).toBeLessThan(0.3);
+    }
   });
 });

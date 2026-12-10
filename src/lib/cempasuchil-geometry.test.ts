@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { Color, SRGBColorSpace } from "three";
 import {
   CALYX_SIDES,
   CEMPASUCHIL_SPEC,
@@ -6,6 +7,8 @@ import {
   RECEPTACLE_PARALLELES,
   demiLargeurLigule,
   makeCempasuchilGeometry,
+  CEMPASUCHIL_PALETTE,
+  lumiereVue,
 } from "./cempasuchil-geometry";
 
 function positionsOf(seed: number) {
@@ -175,5 +178,21 @@ describe("makeCempasuchilGeometry (la boule de ligules de la fleur des morts)", 
     const geo = makeCempasuchilGeometry(8);
     expect(geo.boundingSphere).not.toBeNull();
     expect(geo.boundingSphere!.radius).toBeGreaterThan(0);
+  });
+});
+
+describe("la palette des cempasuchil (10/12, PH2, choix de Sylvain : A)", () => {
+  // La saturation que l'oeil percoit : en sRGB, pas dans l'espace lineaire de travail.
+  const hsl = (c: Color) => c.getHSL({ h: 0, s: 0, l: 0 }, SRGBColorSpace);
+  it("un orange qui descend vers l'ocre : ni le corps ni le bout ne sont satures a fond", () => {
+    expect(hsl(CEMPASUCHIL_PALETTE.corps).s).toBeLessThanOrEqual(0.8);
+    expect(hsl(CEMPASUCHIL_PALETTE.bout).s).toBeLessThanOrEqual(0.8);
+  });
+  it("VU sur l'eau noire du Nord, le coeur reste nettement plus sombre que le bout : une fleur, pas une pastille", () => {
+    const lum = (c: { r: number; g: number; b: number }) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+    // Un eclairage faible, celui du bassin la nuit : c'est la que la lueur domine.
+    const coeur = lum(lumiereVue(CEMPASUCHIL_PALETTE.coeur, 0.3));
+    const bout = lum(lumiereVue(CEMPASUCHIL_PALETTE.bout, 0.3));
+    expect(coeur).toBeLessThanOrEqual(bout * 0.5);
   });
 });

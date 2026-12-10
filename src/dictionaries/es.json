@@ -19,6 +19,7 @@
     "showEmail": "Mostrar correo",
     "openMenu": "Abrir el menú",
     "closeMenu": "Cerrar el menú",
+    "menuWord": "Menú",
     "newWindow": "nueva ventana",
     "xolotlSeen": "¿Ese perro? ¿Lo has visto pasar? Visita el Códice.",
     "skipNav": "Ir al contenido principal",
@@ -28,6 +29,9 @@
       "turquoise": "Entras en el mediodía. Aquí, lo que arde deja huella.",
       "cendre": "Sigues al sol que baja. Lo que llevas baja con él.",
       "obsidienne": "Llegas adonde se guarda. Lo que viajó hasta aquí no se borra."
+    },
+    "seuilsNuit": {
+      "turquoise": "Entras en el Sur mientras la luna vela. Aquí, lo que arde deja huella."
     },
     "cantar": {
       "label": "Un canto de esta dirección",
@@ -44,7 +48,7 @@
       "volume": "Volumen",
       "choiceLabel": "El sonido",
       "enterWith": "Entrar con sonido",
-      "enterWithout": "Entrar sin sonido",
+      "enterWithout": "Entrar en silencio",
       "landmark": "Sonido"
     },
     "sceneControls": {
@@ -66,7 +70,8 @@
       "traces": "Lo que la escena te ha mostrado",
       "tenochtitlanClock": "Son las {time} en Tenochtitlan",
       "tenochtitlanNight": "Son las {time} en Tenochtitlan, es de noche",
-      "landmark": "Controles de la escena"
+      "landmark": "Controles de la escena",
+      "tools": "Herramientas"
     },
     "traces": {
       "title": "Lo que la escena te ha mostrado",
@@ -87,6 +92,7 @@
         "veille": "Te quedaste cincuenta y dos segundos sin hacer nada, y el mundo respondió."
       }
     },
+    "repliScene": "La escena 3D se ha interrumpido: el modo lectura toma el relevo.",
     "readingMode": {
       "on": "Activar el modo lectura accesible",
       "off": "Desactivar el modo lectura accesible"
@@ -137,12 +143,15 @@
   "home": {
     "heroTitle": "Nahual · estudio creativo",
     "heroLigne": "Entras en casa de Sylvain Maurier. Aquí creo sitios web para todo el mundo, y audito los de los demás.",
-    "heroCta": "Descubrir mi trabajo",
+    "heroCta": "Ver mis proyectos",
     "roseLabel": "Los cuatro caminos",
     "aboutTitle": "Sobre mí",
     "aboutText": "Nahual, el estudio, aplica la misma lógica a la web: transformar una idea en un sitio real. ¿La prueba de que funcionó? Que funciona para todos.\n\nSylvain Maurier, desarrollador frontend senior, 10 años de experiencia (React, Next.js, Vue/Nuxt, React Native). Especializado en accesibilidad digital (RGAA/WCAG), con una convicción simple: la accesibilidad se programa, no solo se audita.",
     "githubCta": "Ver mi código en GitHub →",
     "contactCta": "Contactarme",
+    "chaptersLabel": "El relato del ciervo, cuatro capítulos",
+    "jaugeLabel": "Ir a un capítulo",
+    "jaugeInvitation": "Baja por el relato",
     "chapters": [
       {
         "kicker": "I · La aproximación",
@@ -151,6 +160,9 @@
       {
         "kicker": "II · La mirada",
         "line": "El ciervo te ha notado. No huye · espera."
+      },
+      {
+        "kicker": "III · Cara a cara"
       },
       {
         "kicker": "IV · Los caminos",
@@ -811,7 +823,7 @@
       },
       {
         "title": "Lo que cuenta el servidor",
-        "text": "Contamos cuánta gente llega, no quién es. El servidor lleva un total diario de tres cosas: el dominio del que vienes si has seguido un enlace, tu país, y la página a la que llegas. No se coloca nada en la página para ello: ningún script, ninguna cookie. Lo que nunca se registra: tu dirección IP, ningún identificador, tu recorrido de una página a otra, y ninguna distinción entre dos personas. Son páginas vistas, no visitantes. Solo queremos saber si un sitio que habla de nosotros nos envía lectores de verdad."
+        "text": "Contamos cuánta gente llega, no quién es. El servidor lleva un total diario de tres cosas: el dominio del que vienes si has seguido un enlace, tu país, y la página a la que llegas. Los robots que se presentan como tales (buscadores, robots de IA, vistas previas de enlaces) se cuentan aparte, solo con el nombre que se dan a sí mismos. No se coloca nada en la página para ello: ningún script, ninguna cookie. Lo que nunca se registra: tu dirección IP, ningún identificador, tu recorrido de una página a otra, y ninguna distinción entre dos personas. Son páginas vistas, no visitantes. Solo queremos saber si un sitio que habla de nosotros nos envía lectores de verdad."
       },
       {
         "title": "Cookies y rastreadores",

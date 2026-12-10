@@ -19,6 +19,7 @@
     "showEmail": "Show email",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
+    "menuWord": "Menu",
     "newWindow": "new window",
     "xolotlSeen": "That dog? Did you see him pass? Visit the Codex.",
     "skipNav": "Skip to main content",
@@ -28,6 +29,9 @@
       "turquoise": "You enter the noon. Here, what burns leaves a mark.",
       "cendre": "You follow the setting sun. What you carry goes down with it.",
       "obsidienne": "You arrive where things are kept. What travelled this far is not erased."
+    },
+    "seuilsNuit": {
+      "turquoise": "You enter the South while the moon keeps watch. Here, what burns leaves a mark."
     },
     "cantar": {
       "label": "A song for this direction",
@@ -44,7 +48,7 @@
       "volume": "Volume",
       "choiceLabel": "Sound",
       "enterWith": "Enter with sound",
-      "enterWithout": "Enter without sound",
+      "enterWithout": "Enter in silence",
       "landmark": "Sound"
     },
     "sceneControls": {
@@ -66,7 +70,8 @@
       "traces": "What the scene has shown you",
       "tenochtitlanClock": "It is {time} in Tenochtitlan",
       "tenochtitlanNight": "It is {time} in Tenochtitlan, night has fallen",
-      "landmark": "Scene controls"
+      "landmark": "Scene controls",
+      "tools": "Tools"
     },
     "traces": {
       "title": "What the scene has shown you",
@@ -87,6 +92,7 @@
         "veille": "You stayed fifty-two seconds without doing anything, and the world answered."
       }
     },
+    "repliScene": "The 3D scene stopped: the reading mode takes over.",
     "readingMode": {
       "on": "Enable accessible reading mode",
       "off": "Disable accessible reading mode"
@@ -137,12 +143,15 @@
   "home": {
     "heroTitle": "Nahual · creative studio",
     "heroLigne": "You are entering Sylvain Maurier's studio. Here, I build websites for everyone, and I audit other people's.",
-    "heroCta": "See my work",
+    "heroCta": "See my projects",
     "roseLabel": "The four paths",
     "aboutTitle": "About",
     "aboutText": "Nahual, the studio, applies the same logic to the web: turning an idea into a real, working site. The proof it worked? It works for everyone.\n\nSylvain Maurier, senior frontend developer, 10 years of experience (React, Next.js, Vue/Nuxt, React Native). Specialized in digital accessibility (RGAA/WCAG), with one simple conviction: accessibility is built, not just audited.",
     "githubCta": "See my code on GitHub →",
     "contactCta": "Get in touch",
+    "chaptersLabel": "The stag's tale, four chapters",
+    "jaugeLabel": "Go to a chapter",
+    "jaugeInvitation": "Scroll down the tale",
     "chapters": [
       {
         "kicker": "I · The approach",
@@ -151,6 +160,9 @@
       {
         "kicker": "II · The gaze",
         "line": "The stag has noticed you. He doesn't flee · he waits."
+      },
+      {
+        "kicker": "III · Face to face"
       },
       {
         "kicker": "IV · The paths",
@@ -811,7 +823,7 @@
       },
       {
         "title": "What the server counts",
-        "text": "We count how many people arrive, not who they are. The server keeps a daily total of three things: the domain you came from if you followed a link, your country, and the page you land on. Nothing is placed in the page to do this: no script, no cookie. What is never recorded: your IP address, any identifier whatsoever, your path from one page to the next, and any distinction between two people. These are page views, not visitors. We only want to know whether a site that mentions us actually sends us readers."
+        "text": "We count how many people arrive, not who they are. The server keeps a daily total of three things: the domain you came from if you followed a link, your country, and the page you land on. Robots that announce themselves as such (search engines, AI crawlers, link previews) are counted separately, under the name they give themselves and nothing else. Nothing is placed in the page to do this: no script, no cookie. What is never recorded: your IP address, any identifier whatsoever, your path from one page to the next, and any distinction between two people. These are page views, not visitors. We only want to know whether a site that mentions us actually sends us readers."
       },
       {
         "title": "Cookies and trackers",

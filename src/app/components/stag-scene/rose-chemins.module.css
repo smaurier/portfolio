@@ -140,12 +140,16 @@
    le repli se voit pendant que la rose s'efface. Au-dessus de la boussole,
    dont ils partent. Position et taille posees par use-depliage ; un volant
    fait la taille du point de la rose, et part a l'echelle de celui de la
-   boussole. */
+   boussole.
+   Le !important, comme pour la rose : la fente de cloture rend ses enfants
+   touchables (`.closureSlot > *`), a priorite egale, et l'ordre des feuilles
+   differe en production. Sans lui, ce calque de toute la fenetre captait le
+   doigt en ligne (09/12, accueil-touchable.spec). */
 .volants {
   position: fixed;
   inset: 0;
   z-index: 9300;
-  pointer-events: none;
+  pointer-events: none !important;
 }
 .volant {
   position: absolute;

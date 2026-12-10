@@ -1,0 +1,64 @@
+/**
+ * L'IMAGE FIXE DU MOUVEMENT REDUIT (09/12, AU8, decide par Sylvain le 07/12 :
+ * « une image fixe de la scene avec le cerf, rendue a l'arrivee »).
+ *
+ * Sous mouvement reduit (et en pause, et onglet cache), le canvas tourne « a
+ * la demande » : il ne rend que sur invalidation. Il cessait apres les toutes
+ * premieres images, et l'ecran restait vide, ni cerf ni decor.
+ *
+ * ⚠️ LA VRAIE CAUSE DU VIDE (mesuree le 09/12) : MountForDirection cache ses
+ * enfants tant que les shaders ne sont pas chauds (ou leur repli echu, 4 s),
+ * et la chauffe avance au rythme des images, qu'« a la demande » il n'y a pas.
+ *
+ * D'ou une SEANCE DE COMPOSITION, continue et hors de la vue : la toile
+ * masquee, le temps fige au meme instant, une image par rafraichissement,
+ * jusqu'a ce que la scene soit posee ; puis la toile se montre. Le visiteur ne
+ * voit jamais que l'image finale. Continue, parce qu'entre deux salves
+ * espacees les lissages qui avancent a chaque image (les couleurs qui glissent
+ * vers leur cible) changeaient l'image, et le serpent du Sud, qui lit le temps
+ * reel, s'y montrait ailleurs : ce serait une animation.
+ *
+ * ⚠️ r3f 9 ne fige le temps qu'en boucle `never` : en `demand`, `advance`
+ * prend le temps reel de son horloge.
+ *
+ * Pur : la regle d'arret. Le composant (rendu-fixe.tsx) rend.
+ */
+export const RENDU_FIXE = {
+  /** Une seance dure au moins ceci : le temps que le televersement et la compilation se fassent. */
+  minMs: 600,
+  /** Et jamais plus : une scene qui ne se pose pas ne tient pas la toile cachee sans fin. */
+  maxMs: 8000,
+  /** On regarde l'image toutes les tant d'images. */
+  controleToutesLes: 12,
+  /** Sous cette part d'image changee entre deux controles, c'est calme. */
+  seuilCalme: 0.01,
+  /** Deux controles calmes d'affilee : la scene est posee. */
+  calmesRequis: 2,
+} as const;
+
+/** Composer seulement quand la boucle ne tourne pas d'elle-meme et que la page se voit. */
+export function doitComposer(etat: { frameloop: "always" | "demand"; documentCache: boolean }): boolean {
+  return etat.frameloop === "demand" && !etat.documentCache;
+}
+
+/**
+ * La part de l'image qui a change entre deux controles, sur des luminances
+ * reduites (24 x 24), avec une tolerance pour le bruit.
+ */
+export function partChangee(avant: readonly number[] | null, apres: readonly number[], tolerance = 8): number {
+  if (!avant || avant.length !== apres.length) return 1;
+  let changees = 0;
+  for (let i = 0; i < apres.length; i += 1) if (Math.abs(apres[i] - avant[i]) > tolerance) changees += 1;
+  return changees / apres.length;
+}
+
+/** La seance continue-t-elle ? */
+export function continuerLaComposition(
+  e: { ecouleMs: number; chaud: boolean; repliMs: number; calmesDeSuite: number },
+  r: { minMs: number; maxMs: number; calmesRequis: number } = RENDU_FIXE,
+): boolean {
+  if (e.ecouleMs >= r.maxMs) return false;
+  if (!e.chaud && e.ecouleMs < e.repliMs) return true;
+  if (e.ecouleMs < r.minMs) return true;
+  return e.calmesDeSuite < r.calmesRequis;
+}

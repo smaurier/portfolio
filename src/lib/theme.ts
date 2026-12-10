@@ -61,15 +61,32 @@ export const MIROIR_TIMING = {
    * Avant toute fumee, le monde se reduit a son dessin : un trait d'encre
    * sur le papier, pose depuis le disque vers les bords. Rapide : la main
    * du tlacuilo ne cherche pas. */
-  trace: 0.8,
-  smokeIn: 0.55,
-  hold: 0.25,
-  smokeOut: 1,
+  trace: 0.4,
+  smokeIn: 0.2,
+  hold: 0.15,
+  smokeOut: 0.45,
   /** Mouvement reduit : un fondu court, sans fumee (RGAA 13.6). */
   reducedFade: 0.25,
 } as const;
 
 export type MiroirTiming = typeof MIROIR_TIMING;
+
+/**
+ * LE MIROIR COURT (10/12, E15, choix de Sylvain : A). Releve image par image
+ * le 09/12 : 2,6 s pendant lesquelles rien ne se lisait, une interface qui
+ * restait dans l'ancienne face pendant que la scene se redessinait, et une
+ * fumee violette marbree qu'on prenait pour un defaut de chargement. La
+ * ceremonie tient desormais en 1,2 s (0,4 + 0,2 + 0,15 + 0,45 : le trace
+ * garde son premier tiers, decide le 13/09), l'interface prend sa face au
+ * trace (theme-store, poserFaceInterface), et la fumee
+ * prend la teinte de la face qu'elle decouvre : du papier vers le jour, de
+ * la nuit vers la nuit.
+ */
+export function teinteFumee(vers: Theme, bruit: number): readonly [number, number, number] {
+  const l = 0.35 + 0.5 * Math.min(1, Math.max(0, bruit));
+  const [a, b] = vers === "light" ? [[214, 204, 188], [246, 240, 228]] : [[18, 16, 30], [74, 66, 94]];
+  return [a[0] + (b[0] - a[0]) * l, a[1] + (b[1] - a[1]) * l, a[2] + (b[2] - a[2]) * l];
+}
 
 export function parseStoredTheme(raw: string | null | undefined): Theme | null {
   return raw === "light" || raw === "dark" ? raw : null;

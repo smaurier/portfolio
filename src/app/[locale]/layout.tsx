@@ -11,7 +11,7 @@ import EasterEgg from "../components/easter-egg";
 import GamepadNav from "../components/gamepad-nav";
 import KeyboardNav from "../components/keyboard-nav";
 import ReadingModeToggle from "../components/reading-mode-toggle";
-import RouteAnnouncer from "../components/route-announcer";
+import RouteFocus from "../components/route-focus";
 import XolotlWitnessMessage from "../components/xolotl-witness";
 import SoundDesign from "../components/sound-design";
 import FrostScreen from "../components/frost-screen";
@@ -347,20 +347,18 @@ export default async function LocaleLayout({
             au niveau layout (survit aux navigations SPA), sinon la
             transition serait cassée par le mount de la nouvelle page
             avant que le burst finisse. */}
-        <ReadingModeProvider>
+        <ReadingModeProvider annonceRepli={dict.common.repliScene}>
         <SceneRefsProvider>
         <CardinalTransitionProvider>
           {/* Skip nav a11y (28/08 task #49) : premier element focusable,
               premier tab depuis top = "aller au contenu principal".
               Sr-only par defaut, visible au focus. */}
           <SkipNav label={dict.common.skipNav} />
-          {/* Route announcer SPA (29/08 chantier a11y) : annonce le
-              titre de chaque nouvelle page dans une region aria-live
-              sr-only. NVDA/JAWS/VoiceOver le lisent au router.push
-              sans que l'utilisateur SR ait a reparcourir la page. */}
-          <RouteAnnouncer />
+          {/* Le focus sur le titre de chaque nouvelle page (RGAA 12.8) :
+              c'est lui seul qui dit le titre au lecteur d'ecran (09/12). */}
+          <RouteFocus />
           {/* Cardinal announcer (29/08 chantier a11y "SR enrichi") :
-              couche narrative mytho au-dessus du RouteAnnouncer :
+              couche narrative mytho apres le titre :
               annonce le nom nahuatl + role du gardien de la
               direction cible a chaque changement cardinal. */}
           <CardinalAnnouncer dict={dict.common.cardinalAnnouncement} />
@@ -383,7 +381,7 @@ export default async function LocaleLayout({
               un plan-sequence permanent, jamais snapshotte. */}
           <NepantlaFrame>{children}</NepantlaFrame>
           {/* La ligne de seuil du voyage cardinal (11/09, N1) : message de statut. */}
-          <SeuilLine seuils={dict.common.seuils} />
+          <SeuilLine seuils={dict.common.seuils} seuilsNuit={dict.common.seuilsNuit} />
           <DockSentinel />
           {/* Le bandeau se ferme des qu'on defile (14/09). */}
           <DefilementSentinel />

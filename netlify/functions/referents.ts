@@ -49,17 +49,18 @@ export default async function lireReferents(requete: Request) {
     return { parJour, lignes: [...total.entries()].map(([hote, venues]) => ({ hote, venues })) };
   }
 
-  const [ref, pays, pages] = await Promise.all([
+  const [ref, pays, pages, robots] = await Promise.all([
     lire("referents"),
     lire("referents-pays"),
     lire("referents-pages"),
+    lire("referents-robots"),
   ]);
 
   const parJour = ref.parJour;
   const lignes = ref.lignes;
   // Les trois mesures n'ont pas commence le meme jour : la periode affichee
   // est celle de TOUT ce qui est releve, pas celle des seuls referents.
-  const jours = [...new Set([...ref.parJour, ...pays.parJour, ...pages.parJour].map((l) => l.jour))].sort();
+  const jours = [...new Set([...ref.parJour, ...pays.parJour, ...pages.parJour, ...robots.parJour].map((l) => l.jour))].sort();
 
   // LES MEMES NOMS QUE LA FONCTION EDGE, plus l'hote de la requete : la page
   // doit ranger a part ce que le compteur, avant le 05/11, prenait encore
@@ -72,12 +73,12 @@ export default async function lireReferents(requete: Request) {
   // tout le reste (un script, un relevé, une reprise ailleurs).
   if (new URL(requete.url).searchParams.has("json")) {
     return Response.json(
-      { lignes: lignes.sort((a, b) => b.venues - a.venues), pays: pays.lignes, pages: pages.lignes, parJour, jours },
+      { lignes: lignes.sort((a, b) => b.venues - a.venues), pays: pays.lignes, pages: pages.lignes, robots: robots.lignes, parJour, jours },
       { headers: entetes },
     );
   }
 
-  return new Response(pageReferents({ lignes, nosHotes, jours, pays: pays.lignes, pages: pages.lignes }), {
+  return new Response(pageReferents({ lignes, nosHotes, jours, pays: pays.lignes, pages: pages.lignes, robots: robots.lignes }), {
     headers: { ...entetes, "Content-Type": "text/html; charset=utf-8" },
   });
 }

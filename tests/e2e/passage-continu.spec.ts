@@ -335,7 +335,7 @@ test("un passage cardinal ramene en haut de l'arc", async ({ page }) => {
  *
  * LA CAUSE, trouvee sans supposer : au moment du saut, aucun appel
  * JavaScript de defilement n'est passe, et le focus vient de sauter de
- * `body` a un `h1`. C'est `route-announcer`, qui deplace le focus vers le
+ * `body` a un `h1`. C'est `route-focus`, qui deplace le focus vers le
  * titre de la nouvelle page 250 ms apres le commit -- geste juste, exige
  * par RGAA 12.8 pour une application d'une seule page -- mais le faisait
  * avec `preventScroll: false`, donc le navigateur amenait le titre a
