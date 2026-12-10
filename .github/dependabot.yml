@@ -35,3 +35,9 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # @types/node suit le Node qui execute le site (.nvmrc = 22, CI et
+    # Netlify) : une majeure de types au-dessus laisserait tsc accepter des
+    # API absentes a l'execution. Monter la majeure = monter .nvmrc d'abord.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
