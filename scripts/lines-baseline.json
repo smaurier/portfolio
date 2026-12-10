@@ -11,7 +11,7 @@
   "src/app/components/stag-scene/shader-warmup.tsx": 510,
   "src/app/components/stag-scene/stag-model.tsx": 473,
   "src/app/components/stag-scene/sud-sky.tsx": 424,
-  "src/app/components/stag-scene/tezcatl-water.tsx": 565,
+  "src/app/components/stag-scene/tezcatl-water.tsx": 472,
   "src/app/components/stag-scene/xiuhcoatl-companion.tsx": 444,
   "src/app/components/stag-scene/xolotl-companion.tsx": 1322,
   "src/lib/amate-texture.test.ts": 470
