@@ -1,5 +1,7 @@
 # Nahual
 
+*Français · [English](README.en.md)*
+
 Un portfolio en trois dimensions, construit sur une cosmologie : cinq
 directions, cinq pages, une seule scène qui ne recharge jamais.
 
@@ -36,8 +38,8 @@ lieu.
   un accord au départ, un motif à l'arrivée. Coupé par défaut, proposé au
   voile.
 - L'accessibilité comme partie du dessin : navigation au clavier et à la
-  manette, lien d'évitement, annonces de route, mouvement réduit respecté et
-  une pause du mouvement, mode lecture, description de scène, contrastes
+  manette, lien d'évitement, le focus qui va au titre à chaque page, mouvement
+  réduit respecté et une pause du mouvement, mode récit, description de scène, contrastes
   mesurés au pixel, axe sur les cinq pages dans la suite end-to-end.
 - Un chant par direction, tiré des *Cantares mexicanos* (XVIe siècle), en
   nahuatl, avec le chant, la strophe et le folio cités, et un lien vers
@@ -86,8 +88,8 @@ pnpm run build    # production
 
 Les pages citent leurs sources : `docs/da/centre-sources.md`,
 `est-sources.md`, `sud-sources.md`, `ouest-sources.md`, `nord-sources.md`.
-Rien n'est affirmé sur la cosmologie nahua qui ne s'y trouve. Aucun dieu
-n'est représenté ; l'iconographie sacrée n'est pas copiée. Les chants
+Rien n'est affirmé sur la cosmologie nahua qui ne s'y trouve.
+L'iconographie sacrée n'est pas copiée. Les chants
 viennent de l'édition ouverte des *Cantares mexicanos* de l'UNAM
 (`docs/da/cantares-choix.md`).
 
