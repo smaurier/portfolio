@@ -150,6 +150,8 @@
     "githubCta": "See my code on GitHub →",
     "contactCta": "Get in touch",
     "chaptersLabel": "The stag's tale, four chapters",
+    "jaugeLabel": "Go to a chapter",
+    "jaugeInvitation": "Scroll down the tale",
     "chapters": [
       {
         "kicker": "I · The approach",
