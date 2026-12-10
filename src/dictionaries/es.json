@@ -150,6 +150,8 @@
     "githubCta": "Ver mi código en GitHub →",
     "contactCta": "Contactarme",
     "chaptersLabel": "El relato del ciervo, cuatro capítulos",
+    "jaugeLabel": "Ir a un capítulo",
+    "jaugeInvitation": "Baja por el relato",
     "chapters": [
       {
         "kicker": "I · La aproximación",

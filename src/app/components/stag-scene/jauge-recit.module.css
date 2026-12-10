@@ -1,0 +1,120 @@
+/* LES QUATRE CHIFFRES (10/12, E5). En bas au centre ; sur telephone, entre
+   le bouton N et la boussole. Couleurs : les jetons de la face. */
+.racine {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0s linear 0s;
+}
+
+.racine[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+
+.invitation {
+  margin: 0;
+  color: rgba(var(--ink-rgb), 0.85);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 6px rgba(var(--shadow-rgb), 0.6);
+}
+
+.jauge {
+  pointer-events: auto;
+  border-radius: 999px;
+  background: rgba(var(--panel-rgb), 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 2px 8px;
+}
+
+.jauge ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 2px;
+}
+
+.chiffre {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: 0;
+  color: rgba(var(--ink-rgb), 0.5);
+  font: 600 0.9rem/1 Georgia, serif;
+  cursor: pointer;
+}
+
+.chiffre[aria-current="step"],
+.chiffre:hover {
+  color: var(--ink);
+}
+
+.chiffre:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.barre {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Telephone : la colonne d'outils occupe le bas a gauche, la boussole le bas
+   a droite. La jauge se cale contre la boussole, dans l'espace qui reste.
+   Mesure du 10/12 a 320 px : de 112 (le bouton du recit) a 240 (le cadre
+   de la boussole), 128 px ; la jauge en fait 118 (chiffres de 26 x 44 px,
+   au-dessus des 24 px de WCAG 2.5.8), l'invitation tient dans sa largeur.
+   controls-overlap et jauge-recit.spec le gardent. */
+@media (max-width: 767px) {
+  .racine {
+    left: auto;
+    right: 84px;
+    bottom: 14px;
+    transform: none;
+    align-items: flex-end;
+  }
+  .jauge {
+    padding: 2px 4px;
+  }
+  .chiffre {
+    min-width: 26px;
+  }
+  .invitation {
+    max-width: 118px;
+    text-align: right;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Le recit en flux, ou sans arc : la page se lit comme un document. */
+:global(body.reading-mode) .racine {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .racine {
+    display: none;
+  }
+}
