@@ -381,7 +381,7 @@ export default async function LocaleLayout({
               un plan-sequence permanent, jamais snapshotte. */}
           <NepantlaFrame>{children}</NepantlaFrame>
           {/* La ligne de seuil du voyage cardinal (11/09, N1) : message de statut. */}
-          <SeuilLine seuils={dict.common.seuils} />
+          <SeuilLine seuils={dict.common.seuils} seuilsNuit={dict.common.seuilsNuit} />
           <DockSentinel />
           {/* Le bandeau se ferme des qu'on defile (14/09). */}
           <DefilementSentinel />

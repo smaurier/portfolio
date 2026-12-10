@@ -39,9 +39,10 @@ test("au changement de page, le titre est dit par le focus, et par lui seul", as
     if (region) suivre(region);
   });
 
-  await page.locator("main a[href$='/services']").first().focus();
+  // L'appel de l'accueil, qui mene aux realisations depuis le 10/12 (E12).
+  await page.locator("main a[href$='/projets']:not(nav[data-rose] a)").first().focus();
   await page.keyboard.press("Enter");
-  await page.waitForURL(/\/fr\/services$/, { timeout: 60_000 });
+  await page.waitForURL(/\/fr\/projets$/, { timeout: 60_000 });
   await page.waitForFunction(() => document.activeElement?.tagName === "H1", null, { timeout: 15_000 });
   await page.waitForTimeout(2500);
 
@@ -50,7 +51,8 @@ test("au changement de page, le titre est dit par le focus, et par lui seul", as
   const dits = await page.evaluate(() => (window as unknown as { __dits: string[] }).__dits);
   expect(dits.filter((d) => d.includes(titre)), `le titre « ${titre} » n'est repete par aucune region (dits : ${JSON.stringify(dits)})`).toEqual([]);
   expect(await page.locator("body").ariaSnapshot(), "plus d'alerte dans l'arbre").not.toMatch(/^\s*- alert\b/m);
-  // Rien n'a disparu : la ligne de seuil et le recit cardinal parlent encore.
-  expect(dits.some((d) => d.includes("glace")), `la ligne de seuil parle encore (dits : ${JSON.stringify(dits)})`).toBe(true);
-  expect(dits.some((d) => d.includes("Tonatiuh")), `le recit cardinal parle encore (dits : ${JSON.stringify(dits)})`).toBe(true);
+  // Rien n'a disparu : la ligne de seuil et le recit cardinal parlent encore
+  // (ceux du Sud : l'appel mene a Projets depuis le 10/12).
+  expect(dits.some((d) => d.includes("brûle")), `la ligne de seuil parle encore (dits : ${JSON.stringify(dits)})`).toBe(true);
+  expect(dits.some((d) => d.includes("Huitzilopochtli")), `le recit cardinal parle encore (dits : ${JSON.stringify(dits)})`).toBe(true);
 });

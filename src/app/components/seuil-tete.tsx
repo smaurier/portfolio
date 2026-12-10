@@ -11,8 +11,13 @@ import { useSceneRefs } from "./stag-scene/scene-refs-context";
  * FadingBlock, et s'efface apres le premier quart. En mode recit le CSS la
  * remet dans le flux, opaque. Elle reste dans le DOM en tete de <main> :
  * un lecteur d'ecran l'entend a sa place, avant le contenu.
+ *
+ * LA NUIT (10/12, L3) : quand la ligne a une version de nuit, les deux sont
+ * rendues et le CSS ne garde que celle de la face (`data-theme` est pose
+ * sur <html> avant le premier paint : ni eclair ni ecart d'hydratation). La
+ * ligne cachee est en `display: none`, donc ni lue ni entendue.
  */
-export default function SeuilTete({ texte }: { texte: string }) {
+export default function SeuilTete({ texte, texteNuit }: { texte: string; texteNuit?: string }) {
   const refs = useSceneRefs();
   const ref = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
@@ -36,7 +41,14 @@ export default function SeuilTete({ texte }: { texte: string }) {
   }, [refs]);
   return (
     <p ref={ref} className="seuilTete" data-seuil-tete="fixe">
-      {renderWithNahuatl(texte)}
+      {texteNuit ? (
+        <>
+          <span className="seuilFaceJour">{renderWithNahuatl(texte)}</span>
+          <span className="seuilFaceNuit">{renderWithNahuatl(texteNuit)}</span>
+        </>
+      ) : (
+        renderWithNahuatl(texte)
+      )}
     </p>
   );
 }

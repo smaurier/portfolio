@@ -30,6 +30,9 @@
       "cendre": "Tu suis le soleil qui descend. Ce que tu portes descend avec lui.",
       "obsidienne": "Tu arrives là où l'on garde. Ce qui a voyagé jusqu'ici ne s'efface pas."
     },
+    "seuilsNuit": {
+      "turquoise": "Tu entres dans le Sud quand la lune y veille. Ici, ce qui brûle laisse une trace."
+    },
     "cantar": {
       "label": "Un chant de cette direction",
       "source": "Cantares mexicanos, {chant} · {strophe}",
