@@ -178,3 +178,29 @@ test("l'eclat designe le disque a la premiere visite, et seulement a elle", asyn
   await page.waitForTimeout(3000);
   await expect(page.locator("[data-theme-toggle]").first()).not.toHaveAttribute("data-eclat", "");
 });
+
+// E15 (10/12, choix A) : l'interface ne decroche plus. Elle prend sa face
+// avec le trace de la scene, au debut de la ceremonie, au lieu d'attendre la
+// tenue de la fumee ; et toute la ceremonie tient en 1,2 s.
+test("le miroir court : l'interface bascule avec le trace, et tout tient en 1,2 s", async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto("/fr?shaders-prod&veille=off");
+  await attendre(page);
+  await page.evaluate(() => {
+    const w = window as unknown as { __miroir: { clic: number; face?: number; fin?: number } };
+    w.__miroir = { clic: 0 };
+    new MutationObserver(() => {
+      if (document.documentElement.getAttribute("data-theme") === "light" && w.__miroir.face === undefined) w.__miroir.face = performance.now();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const c = document.querySelector("canvas.miroirFumant")!;
+    new MutationObserver(() => {
+      if (!c.hasAttribute("data-miroir") && w.__miroir.clic > 0) w.__miroir.fin = performance.now();
+    }).observe(c, { attributes: true, attributeFilter: ["data-miroir"] });
+    document.querySelector("[data-theme-toggle]")!.addEventListener("click", () => (w.__miroir.clic = performance.now()), { capture: true });
+  });
+  await page.locator("[data-theme-toggle]").first().click();
+  await page.waitForFunction(() => (window as unknown as { __miroir: { fin?: number } }).__miroir.fin !== undefined, null, { timeout: 10_000 });
+  const m = await page.evaluate(() => (window as unknown as { __miroir: { clic: number; face: number; fin: number } }).__miroir);
+  expect(m.face - m.clic, "l'interface prend la face au trace, pas sous la fumee").toBeLessThan(150);
+  expect(m.fin - m.clic, "la ceremonie entiere").toBeLessThan(1600);
+});

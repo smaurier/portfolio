@@ -46,6 +46,20 @@ export function getTheme(): Theme {
   return readDocumentTheme();
 }
 
+/**
+ * L'INTERFACE PREND SA FACE AU TRACE (10/12, E15). Pose seulement l'attribut
+ * que lit le CSS (et la couleur du navigateur) : l'en-tete, les cartes et les
+ * boutons changent avec le trace de la scene, au debut de la ceremonie. Les
+ * abonnes (la scene 3D) ne sont pas prevenus : le monde, lui, change sous la
+ * fumee, quand `applyTheme` passe a la tenue.
+ */
+export function poserFaceInterface(theme: Theme): void {
+  if (typeof document === "undefined") return;
+  document.documentElement.setAttribute("data-theme", theme);
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (meta) meta.content = THEME_COLOR[theme];
+}
+
 export function applyTheme(theme: Theme): void {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
