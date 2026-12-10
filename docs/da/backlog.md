@@ -218,7 +218,7 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | O3 | Le retour d'un visiteur connu : dire depuis quand | à faire |
 | O4 | La phrase du jour | à faire |
 | O6 | Le geste du don de la veille, trop discret | attend une décision |
-| O7 | La contemplation, introuvable : la lier à la veille ou au Codex | à faire |
+| O7 | La contemplation, introuvable : la lier à la veille ou au Codex | **absorbé par E4 le 09/12** (vérifié le 10/12) : la contemplation porte désormais son nom écrit dans le tiroir des outils (« Contemplation : la scène déroule seule ») ; la lier aussi au Codex reste possible |
 | N2 | Le rôle de Xolotl par direction (`xolotl-role.md`, absent) | **état des lieux posé le 09/12** (`docs/da/xolotl-role.md` : où il passe, son geste, ce que les sources permettent, trois questions) ; le rôle lui-même reste à écrire par Sylvain |
 | M5 | Faire lire les cantares par une voix : voix et droits à trouver | attend une décision |
 | I2 | Un geste caché par direction | à faire |
@@ -230,7 +230,7 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | IP2 | Les attributs de Xiuhtecuhtli (diadème, pectoral, oiseau au front) | à faire |
 | IP5 | Le recinto sagrado de Tenochtitlan, chapitre 2 : après la soumission | à faire |
 | IP7 | Le letterbox au reveal du voile (risque de contredire « le sens et la forme ») | à faire |
-| IP10 | Les alebrijes : artisanat moderne, pas de la mythologie ancienne, à dire comme tel. Croise L7 | à faire |
+| IP10 | Les alebrijes : artisanat moderne, pas de la mythologie ancienne, à dire comme tel. Croise L7 | **sans objet le 10/12** : aucun alebrije sur le site (recherche dans le code et les dictionnaires). La règle tient pour plus tard : s’il en vient un, le dire artisanat moderne (années 1930), pas mythologie ancienne |
 | PH1 | Est : une bande de ciel noir à l'arrivée | **fait le 10/12** (choix A, `lib/etoile-du-matin`, `etoile-du-matin.tsx`, `etoile-du-matin.spec`) : en face sombre, Vénus à sa place (d’où partent les dards : on la voit quand le regard se tourne vers l’aube, vers 40-50 % de la page) et, dans le ciel noir de l’arrivée, une bande rose au-dessus des montagnes. Mesure : à l’arrivée la caméra regarde plein ouest, le ciel noir est le ciel opposé à l’aube ; le liseré y devient la ceinture de Vénus (arche anticrépusculaire, réelle). Avant/après : `Downloads/nahual-e1-e2/decisions/ph1-avant-apres.png` ; **retrouvé le 09/12** : en face sombre, le ciel de l’Est est un aplat noir (ni étoile ni dégradé ; le Centre a la Voie lactée, le Sud les 400 étoiles) ; la face claire est saine. Options sur la page de décisions (reco : l’étoile du matin seule, déjà calculée par `morningStarDirection`, et un liseré d’aube) |
 
 ---
