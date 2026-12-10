@@ -77,7 +77,9 @@ const SLOTS: Record<"N" | "E" | "S" | "W" | "C", Slot> = {
     page: "contact",
     label: { fr: "Ouest · Contact", en: "West · Contact", es: "Oeste · Contacto" },
     region: "Cihuatlampa",
-    guardian: "Cihuateteo",
+    // Ehecatl, comme dans le Codex (10/12, S12) : les sources associent
+    // l'Ouest a Quetzalcoatl ; les Cihuateteo restent dans la page.
+    guardian: "Ehecatl",
   },
   C: {
     direction: "jade",
