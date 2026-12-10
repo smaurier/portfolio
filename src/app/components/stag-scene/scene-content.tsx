@@ -41,6 +41,7 @@ import { useCurrentDirection } from "./use-current-direction";
 import Cihuateteo from "./cihuateteo";
 import WestLeaves from "./west-leaves";
 import FrostWorld from "./frost-world";
+import EtoileDuMatin from "./etoile-du-matin";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
 import FrostPatch from "./frost-patch";
 import SunBeam from "./sun-beam";
@@ -154,6 +155,8 @@ export default function SceneContent({
       <Suspense fallback={null}>
         <MountForDirection is="dore">
           <SunBeam />
+          {/* Le ciel d'avant le jour, en face sombre (10/12, PH1). */}
+          <EtoileDuMatin />
         </MountForDirection>
       </Suspense>
       <OrbitCamera progressRef={progressRef} />
