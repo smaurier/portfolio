@@ -93,12 +93,33 @@ const LIGULES_REFERENCE = 150;
  *  poussait a #5f2200, un brun presque noir, et le coeur de la fleur se
  *  lisait comme un trou. Un capitule de tagete est dense, pas creux : sa
  *  lumiere baisse, sa couleur ne change pas. */
-const ORANGE_COEUR = new Color("#8f3903");
-/** Le corps du ligule. */
-const ORANGE_CORPS = new Color("#d44f07");
-/** Le bout, la ou le soleil tape. */
-const ORANGE_BOUT = new Color("#ff9d2b");
+const ORANGE_COEUR = new Color("#7a3510");
+/** Le corps du ligule. Vers l'ocre (10/12, PH2) : a #d44f07, sature a 94 %,
+ *  les fleurs se lisaient en taches orange vif sur le Nord desature. */
+const ORANGE_CORPS = new Color("#bf6a30");
+/** Le bout, la ou le soleil tape (etait #ff9d2b, sature a fond). */
+const ORANGE_BOUT = new Color("#e0a85c");
 const CALYX_GREEN = new Color("#3f6b2a");
+
+/** La palette des ligules, lue par les tests (10/12, PH2). */
+export const CEMPASUCHIL_PALETTE = { coeur: ORANGE_COEUR, corps: ORANGE_CORPS, bout: ORANGE_BOUT } as const;
+
+/**
+ * LA LUEUR (09/09, puis 10/12, PH2). Les fleurs portent leur propre lumiere,
+ * comme les bougies d'une ofrenda : sans elle, sur l'eau noire du Nord, le
+ * chemin s'eteint. `parSommet` : la lueur suit la couleur de chaque sommet
+ * (`emissive * vColor` dans le shader), au lieu d'un orange uniforme
+ * (#ff8a1a a 0,5 jusqu'au 10/12) qui noyait le coeur sombre du capitule et
+ * faisait de chaque fleur une pastille.
+ */
+export const CEMPASUCHIL_LUEUR = { couleur: new Color("#ffffff"), intensite: 0.65, parSommet: true };
+
+/** Ce que l'oeil recoit d'un sommet : sa couleur eclairee, plus la lueur. Pur. */
+export function lumiereVue(couleur: Color, eclairage: number, lueur = CEMPASUCHIL_LUEUR): Color {
+  const halo = lueur.couleur.clone().multiplyScalar(lueur.intensite);
+  if (lueur.parSommet) halo.multiply(couleur);
+  return couleur.clone().multiplyScalar(eclairage).add(halo);
+}
 
 /** Le calice : un tronc de cone a dix pans. */
 export const CALYX_SIDES = 10;
