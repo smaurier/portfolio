@@ -30,6 +30,9 @@
       "cendre": "You follow the setting sun. What you carry goes down with it.",
       "obsidienne": "You arrive where things are kept. What travelled this far is not erased."
     },
+    "seuilsNuit": {
+      "turquoise": "You enter the South while the moon keeps watch. Here, what burns leaves a mark."
+    },
     "cantar": {
       "label": "A song for this direction",
       "source": "Cantares mexicanos, {chant} · {strophe}",
