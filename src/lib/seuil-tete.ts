@@ -16,7 +16,7 @@ export const SEUIL_TETE = {
 } as const;
 
 /** Opacite de la ligne selon la progression de l'arc, 0..1. */
-export function seuilTeteOpacity(progress: number, spec = SEUIL_TETE): number {
+export function seuilTeteOpacity(progress: number, spec: { holdUntil: number; goneAt: number } = SEUIL_TETE): number {
   if (!Number.isFinite(progress) || progress <= spec.holdUntil) return 1;
   if (progress >= spec.goneAt) return 0;
   const t = (progress - spec.holdUntil) / (spec.goneAt - spec.holdUntil);
