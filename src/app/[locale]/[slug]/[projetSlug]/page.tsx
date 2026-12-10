@@ -152,7 +152,7 @@ export default async function LocalizedProjetDetail({
       directionKey={direction}
       locale={locale}
       closure={fullDict.closure}
-      seuil={fullDict.common.seuils[direction]}
+      seuil={fullDict.common.seuils[direction]} seuilNuit={(fullDict.common.seuilsNuit as Partial<Record<string, string>>)[direction]}
       sceneDescription={fullDict.common.sceneDescriptions[direction]}
       cantar={{ texts: fullDict.common.cantar, newWindow: fullDict.common.newWindow }}
     >
