@@ -370,6 +370,12 @@ html:not([data-theme="light"]) .logoLink img {
   color: inherit;
 }
 
+.mobileMenuWord {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 .burgerIcon {
   display: inline-flex;
   flex-direction: column;
@@ -500,6 +506,9 @@ body.nahual-lab-reveal .header {
 
   .mobileMenuButton {
     display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
   }
   /* Nav desktop et bandeau supérieur cachés en dessous du seuil —
      leur contenu est repris dans le panel mobile. */
