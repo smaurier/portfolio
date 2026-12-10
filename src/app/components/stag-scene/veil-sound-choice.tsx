@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import styles from "./piedra-skeleton.module.css";
+import { ENTRER_EVENT } from "./reveal-trigger";
 
 /**
  * LE CHOIX DU SON, AU VOILE (11/09, arbitrage de Sylvain : « deux boutons au
@@ -24,6 +25,12 @@ import styles from "./piedra-skeleton.module.css";
  * Le choix est persiste (la meme cle que le bouton du rail), et ce composant
  * ne s'affiche qu'a la premiere visite : celui qui a deja repondu n'a pas a
  * repondre deux fois. Le bouton du rail reste la pour changer d'avis.
+ *
+ * LES DEUX PORTES (10/12, E10, choix de Sylvain) : a la premiere visite, ces
+ * deux boutons SONT la porte (chacun fait entrer, comme « Entrer »), et la
+ * porte seule se cache tant qu'ils sont la (`data-choix-son` sur <html>).
+ * Trois boutons, dont deux qui faisaient presque la meme chose, faisaient
+ * hesiter tout le panel.
  *
  * Le geste doit rester DANS le gestionnaire de clic : SoundDesign ecoute
  * l'evenement et cree l'AudioContext a ce moment-la, pas plus tard.
@@ -51,8 +58,10 @@ export default function VeilSoundChoice({
     try {
       deja = window.localStorage.getItem(CHOICE_KEY);
     } catch {}
+    if (deja === null) document.documentElement.setAttribute("data-choix-son", "");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture du stockage, cote client seulement
     setVisible(deja === null);
+    return () => document.documentElement.removeAttribute("data-choix-son");
   }, []);
 
   if (visible !== true) return null;
@@ -63,6 +72,8 @@ export default function VeilSoundChoice({
       window.localStorage.setItem(CHOICE_KEY, avecLeSon ? "on" : "off");
     } catch {}
     window.dispatchEvent(new CustomEvent(SOUND_CHOICE_EVENT, { detail: { on: avecLeSon } }));
+    window.dispatchEvent(new CustomEvent(ENTRER_EVENT));
+    document.documentElement.removeAttribute("data-choix-son");
     setVisible(false);
   };
 

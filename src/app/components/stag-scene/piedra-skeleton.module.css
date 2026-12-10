@@ -997,6 +997,12 @@ html[data-loaded="true"] .porte {
   display: none;
 }
 
+/* Les deux portes du son tiennent lieu de porte (10/12, E10) : pas de
+   troisieme bouton qui ferait la meme chose. */
+html[data-choix-son] .porte {
+  display: none;
+}
+
 @keyframes porteApparait {
   from { opacity: 0; transform: translateX(-50%) translateY(8px); }
   to { opacity: 1; transform: translateX(-50%) translateY(0); }

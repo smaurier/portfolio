@@ -18,7 +18,7 @@ test("menu ouvert : ni la colonne d'outils ni la boussole ne restent par-dessus"
   await page.goto("/fr?shaders-prod");
   for (let i = 0; i < 200; i++) {
     if ((await page.evaluate(() => document.documentElement.getAttribute("data-foyer"))) === "done") break;
-    const porte = page.getByRole("button", { name: /^Entrer sans le son|^Entrer$/ }).first();
+    const porte = page.getByRole("button", { name: /^Entrer en silence|^Entrer$/ }).first();
     if (await porte.isVisible().catch(() => false)) await porte.click().catch(() => {});
     await page.waitForTimeout(500);
   }

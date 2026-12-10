@@ -152,6 +152,8 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
             <span />
             <span />
           </span>
+          {/* Le mot (10/12, E11) : les trois barres seules ne se lisaient pas pour tout le monde. */}
+          <span className="mobileMenuWord">{dict.menuWord}</span>
         </button>
       </div>
 

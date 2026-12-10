@@ -19,6 +19,7 @@
     "showEmail": "Show email",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
+    "menuWord": "Menu",
     "newWindow": "new window",
     "xolotlSeen": "That dog? Did you see him pass? Visit the Codex.",
     "skipNav": "Skip to main content",
@@ -44,7 +45,7 @@
       "volume": "Volume",
       "choiceLabel": "Sound",
       "enterWith": "Enter with sound",
-      "enterWithout": "Enter without sound",
+      "enterWithout": "Enter in silence",
       "landmark": "Sound"
     },
     "sceneControls": {
@@ -139,7 +140,7 @@
   "home": {
     "heroTitle": "Nahual · creative studio",
     "heroLigne": "You are entering Sylvain Maurier's studio. Here, I build websites for everyone, and I audit other people's.",
-    "heroCta": "See my work",
+    "heroCta": "See my projects",
     "roseLabel": "The four paths",
     "aboutTitle": "About",
     "aboutText": "Nahual, the studio, applies the same logic to the web: turning an idea into a real, working site. The proof it worked? It works for everyone.\n\nSylvain Maurier, senior frontend developer, 10 years of experience (React, Next.js, Vue/Nuxt, React Native). Specialized in digital accessibility (RGAA/WCAG), with one simple conviction: accessibility is built, not just audited.",
