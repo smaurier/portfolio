@@ -26,6 +26,17 @@ import { paires, trames } from "../perf/aides/images";
  * reflet de la nappe du Nord ne rend le chien de braise que lorsqu'il
  * existe ; l'afterimage), ou une liaison tardive cote pilote. L'oracle
  * reste la, il dira quand la cause sera trouvee.
+ *
+ * 10/12 (DA-xol), UNE MOITIE TROUVEE. Rejoue en dev : 2 a 4 images longues
+ * (46 a 153 ms, de +74 a +260 ms). Reflet de la nappe coupe : 0 ou 1. La
+ * cible du reflet etait compilee d'avance, mais le chien de braise n'y
+ * avait jamais ete DESSINE : son premier reflet tombait en pleine
+ * traversee. Corrige (tezcatl-reflet, un premier rendu sous le voile) :
+ * trois passages, chacun UNE image de 31 a 44 ms, a +67, +82 et +97 ms.
+ * Celle-la est l'image d'origine (41 ms a +73 ms) ; elle reste a trouver,
+ * borne d'une demi-heure atteinte. Pistes : la premiere image du chien
+ * lui-meme dans la passe principale (deux textures d'os creees au premier
+ * dessin, cf « 2 textures » ci-dessus), le rendu React de son apparition.
  */
 const CATEGORIES = ["disabled-by-default-devtools.timeline.frame", "devtools.timeline", "disabled-by-default-devtools.timeline"];
 const SEUIL_MS = 25;
