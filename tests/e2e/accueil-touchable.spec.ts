@@ -41,7 +41,7 @@ for (const [nom, appareil] of [["telephone", PIXEL_7], ["bureau", BUREAU_1440]] 
       await page.goto("/fr?shaders-prod");
       await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 150_000 });
       await page.waitForTimeout(1500);
-      const appel = await quiRecoitLeDoigt(page, "main a[href$='/services']");
+      const appel = await quiRecoitLeDoigt(page, "main a[href$='/projets']:not(nav[data-rose] a)");
       expect(appel.length, "l'appel de l'accueil est la").toBeGreaterThan(0);
       expect(appel.filter(Boolean), "l'appel de l'accueil recoit le doigt").toEqual([]);
 
