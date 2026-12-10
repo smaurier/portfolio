@@ -11,6 +11,7 @@ import RoseChemins, { type NomsDesChemins } from "./rose-chemins";
 import SceneStage from "./scene-stage";
 import overlayStyles from "./scene-text-overlay.module.css";
 import type { Dictionary, Locale } from "../../../dictionaries";
+import JaugeRecit from "./jauge-recit";
 
 export type HomeContent = {
   heroTitle: string;
@@ -25,6 +26,9 @@ export type HomeContent = {
   contactCta: string;
   /** Le nom de la liste des chapitres pour le lecteur d'ecran (09/12, E13). */
   chaptersLabel: string;
+  /** Les quatre chiffres (10/12, E5) : le nom de la jauge, et l'invitation a descendre. */
+  jaugeLabel: string;
+  jaugeInvitation: string;
   /** Un chapitre sans phrase est un silence nomme : le III, titre nu (09/12, E13). */
   chapters: { kicker: string; line?: string }[];
 };
@@ -140,6 +144,7 @@ export default function StagScene({
               </FadingBlock>
             );
           })}
+          <JaugeRecit label={home.jaugeLabel} chapitres={home.chapters.map((c) => c.kicker)} invitation={home.jaugeInvitation} />
         </main>
         </>
       )}
