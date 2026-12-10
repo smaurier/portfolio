@@ -2,10 +2,11 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Color, DoubleSide, Euler, InstancedMesh, Matrix4, MeshStandardMaterial, Quaternion, Vector3 } from "three";
+import { DoubleSide, Euler, InstancedMesh, Matrix4, MeshStandardMaterial, Quaternion, Vector3 } from "three";
 import { cempasuchilFlowers, CEMPASUCHIL_COUNT } from "@/lib/cempasuchil-path";
 import { WATER_LEVEL, tezcatlStore } from "./tezcatl-store";
-import { CEMPASUCHIL_SPEC, makeCempasuchilGeometry } from "@/lib/cempasuchil-geometry";
+import { CEMPASUCHIL_LUEUR, CEMPASUCHIL_SPEC, makeCempasuchilGeometry } from "@/lib/cempasuchil-geometry";
+import { addShaderModifier } from "./shader-patch";
 import { profondeurPage } from "@/lib/profondeur-page";
 import { useCurrentDirection } from "./use-current-direction";
 import { useSceneRefs } from "./scene-refs-context";
@@ -25,7 +26,6 @@ import { useSceneRefs } from "./scene-refs-context";
 /** Hauteur cible d'une fleur (monde) : ~15 cm pour un cerf de 2 unites. */
 /** La tige plonge sous la nappe : seule la tete flotte. */
 const SINK = 0.02; // la tete flotte, a peine enfoncee (plus de tige)
-const CEMPASUCHIL = new Color("#ff8a1a");
 /** Convergence vers Xolotl (03/09, retour Sylvain "les fleurs
  * convergeraient vers lui, jusqu'a ce qu'il sorte du bassin, et
  * retrouvent leur place lentement") : quand il traverse le bassin, les
@@ -72,31 +72,37 @@ export default function CempasuchilPath() {
     () => makeCempasuchilGeometry(7, { ...CEMPASUCHIL_SPEC, petals: ligules }),
     [ligules],
   );
-  const material = useMemo(
-    () =>
-      new MeshStandardMaterial({
-        vertexColors: true,
-        roughness: 0.9,
-        metalness: 0,
-        side: DoubleSide,
-        emissive: CEMPASUCHIL,
-        // 0,2 -> 0,5 (09/09). Mesure des pixels de fleur au Nord, au meme
-        // scroll et avec la meme sonde avant et apres : teinte 21 deg,
-        // saturation 62 %, valeur 45 % -> teinte 22, saturation 63, valeur
-        // 55, et moitie plus de pixels qui lisent comme une fleur. Le defaut
-        // etait donc la VALEUR et non la saturation : sur l eau noire du
-        // Nord, la fleur etait juste sombre. (Une premiere mesure disait 43 %
-        // de saturation : elle venait d une sonde en mouvement reduit, qui
-        // desature la scene entiere -- comparer deux sondes ne prouve rien.)
-        // Ce sont EXACTEMENT ces fleurs qui guident les ames, et un chemin
-        // de souci eteint ne guide personne. Le Nord retire sa chaleur a tout
-        // le reste (c est deja la regle du miroir de tezcatl,
-        // lib/direction-arc) ; les cempasuchil la gardent, parce qu elles
-        // portent leur propre lumiere, comme les bougies d une ofrenda.
-        emissiveIntensity: 0.5,
-      }),
-    []
-  );
+  const material = useMemo(() => {
+    const m = new MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.9,
+      metalness: 0,
+      side: DoubleSide,
+      emissive: CEMPASUCHIL_LUEUR.couleur,
+      // 0,2 -> 0,5 (09/09). Mesure des pixels de fleur au Nord, au meme
+      // scroll et avec la meme sonde avant et apres : teinte 21 deg,
+      // saturation 62 %, valeur 45 % -> teinte 22, saturation 63, valeur
+      // 55, et moitie plus de pixels qui lisent comme une fleur. Le defaut
+      // etait donc la VALEUR et non la saturation : sur l eau noire du
+      // Nord, la fleur etait juste sombre. (Une premiere mesure disait 43 %
+      // de saturation : elle venait d une sonde en mouvement reduit, qui
+      // desature la scene entiere -- comparer deux sondes ne prouve rien.)
+      // Ce sont EXACTEMENT ces fleurs qui guident les ames, et un chemin
+      // de souci eteint ne guide personne. Le Nord retire sa chaleur a tout
+      // le reste (c est deja la regle du miroir de tezcatl,
+      // lib/direction-arc) ; les cempasuchil la gardent, parce qu elles
+      // portent leur propre lumiere, comme les bougies d une ofrenda.
+      emissiveIntensity: CEMPASUCHIL_LUEUR.intensite,
+    });
+    // La lueur suit la couleur de chaque sommet (10/12, PH2, lib : lumiereVue) :
+    // le coeur du capitule reste sombre, les bouts s'allument. Pose AVANT la
+    // premiere compilation du programme.
+    if (CEMPASUCHIL_LUEUR.parSommet)
+      addShaderModifier(m, (shader) => {
+        shader.fragmentShader = shader.fragmentShader.replace("vec3 totalEmissiveRadiance = emissive;", "vec3 totalEmissiveRadiance = emissive * vColor.rgb;");
+      });
+    return m;
+  }, []);
   useEffect(() => () => { geometry.dispose(); material.dispose(); }, [geometry, material]);
 
   const scratch = useMemo(() => ({ m: new Matrix4(), q: new Quaternion(), e: new Euler(), p: new Vector3(), s: new Vector3() }), []);
