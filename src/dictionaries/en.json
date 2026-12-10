@@ -45,7 +45,7 @@
       "volume": "Volume",
       "choiceLabel": "Sound",
       "enterWith": "Enter with sound",
-      "enterWithout": "Enter without sound",
+      "enterWithout": "Enter in silence",
       "landmark": "Sound"
     },
     "sceneControls": {
