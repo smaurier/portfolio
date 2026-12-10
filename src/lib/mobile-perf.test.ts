@@ -43,3 +43,15 @@ describe("getPerfProfile", () => {
     expect(getPerfProfile(375).shadows).toBe(false);
   });
 });
+
+describe("le palier sobre (10/12, R3)", () => {
+  it("plafonne la resolution a 1, et ne change rien d'autre", () => {
+    const plein = getPerfProfile(1440);
+    const sobre = getPerfProfile(1440, false, 1);
+    expect(sobre.dprCap).toBe(1);
+    expect({ ...sobre, dprCap: plein.dprCap }).toEqual(plein);
+  });
+  it("ne releve jamais un plafond deja plus bas", () => {
+    expect(getPerfProfile(1440, true, 1).dprCap).toBeLessThanOrEqual(getPerfProfile(1440, true).dprCap);
+  });
+});

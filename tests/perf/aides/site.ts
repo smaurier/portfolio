@@ -16,6 +16,21 @@ export const REPERE = {
   finDefilement: "nahual:defilement-fin",
 } as const;
 
+/**
+ * LA QUALITE FIGEE PENDANT LA MESURE (10/12, R3). Les paliers baissent la
+ * resolution quand les images ralentissent : pendant une mesure, ils
+ * masqueraient la regression qu'on cherche. Un choix eco explicite (meme
+ * eteint) les suspend : la barre mesure toujours la pleine qualite.
+ * A poser AVANT la navigation.
+ */
+export async function figerLaQualite(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("nahual-eco", "0");
+    } catch {}
+  });
+}
+
 /** A poser AVANT la navigation. */
 export async function poserLesReperes(page: Page): Promise<void> {
   await page.addInitScript(() => {
