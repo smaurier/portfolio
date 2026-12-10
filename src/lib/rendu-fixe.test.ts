@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RENDU_FIXE, continuerLaComposition, doitComposer, partChangee } from "./rendu-fixe";
+import { RENDU_FIXE, continuerLaComposition, doitComposer, partChangee, instantDePose } from "./rendu-fixe";
 
 /**
  * L'IMAGE FIXE DU MOUVEMENT REDUIT (09/12, AU8, decide par Sylvain le 07/12).
@@ -45,5 +45,15 @@ describe("quand composer", () => {
   it("laisse faire la boucle quand elle tourne, et ne compose rien pour une page cachee", () => {
     expect(doitComposer({ frameloop: "always", documentCache: false })).toBe(false);
     expect(doitComposer({ frameloop: "demand", documentCache: true })).toBe(false);
+  });
+});
+
+describe("l'instant de l'image fixe (10/12, DA-2)", () => {
+  it("jamais le tout premier instant : les fondus qui suivent le temps ont fini", () => {
+    expect(instantDePose(0.01)).toBeGreaterThanOrEqual(RENDU_FIXE.instantMin);
+    expect(RENDU_FIXE.instantMin).toBeGreaterThanOrEqual(2);
+  });
+  it("une visite deja avancee garde son instant", () => {
+    expect(instantDePose(42)).toBe(42);
   });
 });
