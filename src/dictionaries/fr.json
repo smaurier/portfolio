@@ -150,6 +150,8 @@
     "githubCta": "Voir mon code sur GitHub →",
     "contactCta": "Me contacter",
     "chaptersLabel": "Récit du cerf, quatre chapitres",
+    "jaugeLabel": "Aller à un chapitre",
+    "jaugeInvitation": "Descends le récit",
     "chapters": [
       {
         "kicker": "I · L'approche",
