@@ -32,6 +32,7 @@ export default function EchoScenePage({
   sceneDescription,
   children,
   seuil,
+  seuilNuit,
   cantar,
 }: {
   directionKey: DirectionKey;
@@ -47,6 +48,8 @@ export default function EchoScenePage({
   sceneDescription: string;
   /** La ligne de seuil de cette direction, conservee en tete de page (N1). */
   seuil?: string;
+  /** Sa version de nuit, quand la ligne nomme une heure du jour (10/12, L3). */
+  seuilNuit?: string;
   children: ReactNode;
 }) {
   return (
@@ -72,7 +75,7 @@ export default function EchoScenePage({
       <main id="main" data-direction={directionKey} tabIndex={-1}>
         <p className="sr-only">{renderWithNahuatl(sceneDescription)}</p>
         {/* La ligne de seuil, dans le calque fixe, en haut a gauche (13/09, X2). */}
-        {seuil ? <SeuilTete texte={seuil} /> : null}
+        {seuil ? <SeuilTete texte={seuil} texteNuit={seuilNuit} /> : null}
         {children}
         {/* Le chant ferme le contenu de la page, sous la scene, visible
             pour tout le monde et en mode lecture (M4, 11/09). */}

@@ -1319,6 +1319,13 @@ html[data-theme="light"] body.reading-mode .projectCase {
    - Numerotations semantiques que le visuel n'affiche pas
    NE PAS utiliser display:none ni visibility:hidden : les SR les
    ignorent aussi. clip + overflow:hidden = seule technique fiable. */
+/* La ligne de seuil suit la face (10/12, L3) : la nuit a sa ligne quand le
+   jour nomme une heure. data-theme est pose avant le premier paint. */
+html[data-theme="light"] .seuilFaceNuit,
+html:not([data-theme="light"]) .seuilFaceJour {
+  display: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

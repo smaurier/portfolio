@@ -30,6 +30,9 @@
       "cendre": "Sigues al sol que baja. Lo que llevas baja con él.",
       "obsidienne": "Llegas adonde se guarda. Lo que viajó hasta aquí no se borra."
     },
+    "seuilsNuit": {
+      "turquoise": "Entras en el Sur mientras la luna vela. Aquí, lo que arde deja huella."
+    },
     "cantar": {
       "label": "Un canto de esta dirección",
       "source": "Cantares mexicanos, {chant} · {strophe}",
