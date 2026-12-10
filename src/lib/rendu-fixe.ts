@@ -34,6 +34,13 @@ export const RENDU_FIXE = {
   seuilCalme: 0.01,
   /** Deux controles calmes d'affilee : la scene est posee. */
   calmesRequis: 2,
+  /**
+   * L'instant fige, jamais avant celui-ci (s) (10/12, DA-2). La premiere
+   * composition tombait a 0,01 s d'horloge : les fondus qui suivent le temps
+   * n'avaient pas commence, et le Sud en face sombre se figeait noir ou
+   * presque (le cerf a 1 % de sa zone). A 2 s ils ont fini ; 3 s de marge.
+   */
+  instantMin: 3,
 } as const;
 
 /** Composer seulement quand la boucle ne tourne pas d'elle-meme et que la page se voit. */
@@ -61,4 +68,9 @@ export function continuerLaComposition(
   if (!e.chaud && e.ecouleMs < e.repliMs) return true;
   if (e.ecouleMs < r.minMs) return true;
   return e.calmesDeSuite < r.calmesRequis;
+}
+
+/** L'instant ou l'image fixe se pose : celui de la visite, jamais avant `instantMin`. */
+export function instantDePose(horloge: number, r = RENDU_FIXE): number {
+  return Math.max(horloge, r.instantMin);
 }

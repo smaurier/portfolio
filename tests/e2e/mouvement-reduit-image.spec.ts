@@ -16,12 +16,15 @@ import { test, expect, devices } from "@playwright/test";
 const { defaultBrowserType: _p, ...PIXEL_7 } = devices["Pixel 7"];
 void _p;
 
+// Les cinq pages (10/12, DA-2) : le constat du 20/09 (« pose-au-repos.md ») disait
+// l'Est et le Sud illisibles sous mouvement reduit.
+for (const chemin of ["/fr", "/fr/services", "/fr/projets", "/fr/contact", "/fr/memoire"])
 for (const face of ["light", "dark"] as const) {
-  test(`mouvement reduit, face ${face} : la scene montre le cerf, et ne bouge pas`, async ({ browser }) => {
+  test(`mouvement reduit, ${chemin}, face ${face} : la scene montre le cerf, et ne bouge pas`, async ({ browser }) => {
     test.setTimeout(180_000);
     const ctx = await browser.newContext({ ...PIXEL_7, colorScheme: face, reducedMotion: "reduce" });
     const page = await ctx.newPage();
-    await page.goto("/fr?shaders-prod&veille=off");
+    await page.goto(`${chemin}?shaders-prod&veille=off`);
     await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 150_000 });
     // La seance de composition (lib/rendu-fixe) dit quand l'image est posee.
     await page.waitForFunction(() => document.documentElement.getAttribute("data-rendu-fixe") === "pose", null, { timeout: 20_000 });
@@ -35,9 +38,28 @@ for (const face of ["light", "dark"] as const) {
         c2.height = canvas.height;
         const ctx2 = c2.getContext("2d")!;
         ctx2.drawImage(canvas, 0, 0);
-        // La boite du cerf a l'arrivee : bois et corps, sans son ombre au sol.
-        const x0 = Math.round(canvas.width * 0.4), x1 = Math.round(canvas.width * 0.6);
-        const y0 = Math.round(canvas.height * 0.4), y1 = Math.round(canvas.height * 0.56);
+        // La boite du cerf A L'ECRAN (10/12, DA-2) : ses pieds et sa tete (1,6
+        // plus haut) projetes par la camera. Une boite fixe, calee sur le
+        // Centre, ratait le cerf du Sud (plus bas : 53 a 64 % de la hauteur).
+        // Les 70 % du haut : bois et corps, sans son ombre au sol.
+        type V3 = { x: number; y: number; clone(): V3; add(v: V3): V3; project(c: unknown): V3 };
+        type Noeud = { name: string; visible: boolean; parent: Noeud | null; position: { constructor: new (x?: number, y?: number, z?: number) => V3 }; getWorldPosition(v: V3): V3; traverse(f: (o: Noeud) => void): void };
+        const r3f = (window as unknown as { __nahualR3f: { scene: Noeud; camera: unknown } }).__nahualR3f;
+        const visible = (o: Noeud | null): boolean => !o || (o.visible && visible(o.parent));
+        let cerf: Noeud | null = null;
+        r3f.scene.traverse((o) => {
+          if (!cerf && o.name === "Stag" && visible(o)) cerf = o;
+        });
+        const c = cerf as Noeud | null;
+        const V = c?.position.constructor;
+        const pied = c && V ? c.getWorldPosition(new V()) : null;
+        const ecran = (v: V3 | null) => (v ? v.clone().project(r3f.camera) : null);
+        const p = ecran(pied), t = pied && V ? ecran(pied.clone().add(new V(0, 1.6, 0))) : null;
+        const px = (ndc: number, n: number) => Math.round(Math.min(n, Math.max(0, ((ndc + 1) / 2) * n)));
+        const py = (ndc: number, n: number) => Math.round(Math.min(n, Math.max(0, ((1 - ndc) / 2) * n)));
+        const x0 = p ? px(p.x - 0.18, canvas.width) : Math.round(canvas.width * 0.4), x1 = p ? px(p.x + 0.18, canvas.width) : Math.round(canvas.width * 0.6);
+        const y0 = t ? py(t.y, canvas.height) : Math.round(canvas.height * 0.4);
+        const y1 = t && p ? py(t.y + (p.y - t.y) * 0.7, canvas.height) : Math.round(canvas.height * 0.56);
         const { data } = ctx2.getImageData(x0, y0, x1 - x0, y1 - y0);
         // Le fond de la boite : la mediane des luminances ; un pixel compte
         // quand il s'en ecarte franchement (le cerf, ses bois, le mais).
