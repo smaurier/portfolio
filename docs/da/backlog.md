@@ -231,7 +231,7 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | IP5 | Le recinto sagrado de Tenochtitlan, chapitre 2 : après la soumission | à faire |
 | IP7 | Le letterbox au reveal du voile (risque de contredire « le sens et la forme ») | à faire |
 | IP10 | Les alebrijes : artisanat moderne, pas de la mythologie ancienne, à dire comme tel. Croise L7 | à faire |
-| PH1 | Est : une bande de ciel noir à l'arrivée | **retrouvé le 09/12** : en face sombre, le ciel de l’Est est un aplat noir (ni étoile ni dégradé ; le Centre a la Voie lactée, le Sud les 400 étoiles) ; la face claire est saine. Options sur la page de décisions (reco : l’étoile du matin seule, déjà calculée par `morningStarDirection`, et un liseré d’aube) |
+| PH1 | Est : une bande de ciel noir à l'arrivée | **fait le 10/12** (choix A, `lib/etoile-du-matin`, `etoile-du-matin.tsx`, `etoile-du-matin.spec`) : en face sombre, Vénus à sa place (d’où partent les dards : on la voit quand le regard se tourne vers l’aube, vers 40-50 % de la page) et, dans le ciel noir de l’arrivée, une bande rose au-dessus des montagnes. Mesure : à l’arrivée la caméra regarde plein ouest, le ciel noir est le ciel opposé à l’aube ; le liseré y devient la ceinture de Vénus (arche anticrépusculaire, réelle). Avant/après : `Downloads/nahual-e1-e2/decisions/ph1-avant-apres.png` ; **retrouvé le 09/12** : en face sombre, le ciel de l’Est est un aplat noir (ni étoile ni dégradé ; le Centre a la Voie lactée, le Sud les 400 étoiles) ; la face claire est saine. Options sur la page de décisions (reco : l’étoile du matin seule, déjà calculée par `morningStarDirection`, et un liseré d’aube) |
 
 ---
 
