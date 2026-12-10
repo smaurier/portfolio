@@ -2108,6 +2108,15 @@ body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
 .blocEnFlux[data-phase="sortie"] {
   transform: translateY(calc(var(--decalage, 0px) - 8px * var(--avancement, 0)));
 }
+/* Le silence avant le chant des pages echo (10/12, DA-5) : une hauteur
+   d'ecran ou la scene parle seule. En mode recit, pas de scene : rien. */
+.chantEcho {
+  margin-top: 100vh;
+}
+body.reading-mode .chantEcho {
+  margin-top: 2rem;
+}
+
 body.reading-mode .blocEnFlux {
   opacity: 1 !important;
   visibility: visible !important;

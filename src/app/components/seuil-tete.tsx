@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { seuilTeteOpacity } from "@/lib/seuil-tete";
+import { SEUIL_TETE, seuilTeteOpacity } from "@/lib/seuil-tete";
+import { seuilTeteEcho } from "@/lib/partition-echo";
+import { arcScrollHeight } from "@/lib/reveal-arc";
 import { renderWithNahuatl } from "@/lib/nahuatl";
 import { useSceneRefs } from "./stag-scene/scene-refs-context";
 
@@ -20,6 +22,26 @@ import { useSceneRefs } from "./stag-scene/scene-refs-context";
 export default function SeuilTete({ texte, texteNuit }: { texte: string; texteNuit?: string }) {
   const refs = useSceneRefs();
   const ref = useRef<HTMLParagraphElement>(null);
+  // Partie avant que le contenu monte jusqu'a elle (10/12, DA-5,
+  // lib/partition-echo) : lue au montage et au redimensionnement.
+  const specRef = useRef<{ holdUntil: number; goneAt: number }>(SEUIL_TETE);
+  useEffect(() => {
+    const mesurer = () => {
+      const el = ref.current;
+      const contenu = document.querySelector("main .contentPage");
+      if (!el || !contenu) return;
+      const vh = window.innerHeight;
+      const contact = contenu.getBoundingClientRect().top + window.scrollY - el.getBoundingClientRect().bottom;
+      specRef.current = seuilTeteEcho(contact, arcScrollHeight(vh, document.documentElement.scrollHeight - vh));
+    };
+    mesurer();
+    const tard = window.setTimeout(mesurer, 1500);
+    window.addEventListener("resize", mesurer);
+    return () => {
+      window.clearTimeout(tard);
+      window.removeEventListener("resize", mesurer);
+    };
+  }, []);
   useEffect(() => {
     if (!refs) return;
     let raf = 0;
@@ -27,7 +49,7 @@ export default function SeuilTete({ texte, texteNuit }: { texte: string; texteNu
     const tick = () => {
       const el = ref.current;
       if (el) {
-        const o = refs.reducedMotionRef.current ? 1 : seuilTeteOpacity(refs.progressRef.current);
+        const o = refs.reducedMotionRef.current ? 1 : seuilTeteOpacity(refs.progressRef.current, specRef.current);
         if (o !== derniere) {
           derniere = o;
           el.style.opacity = String(o);
