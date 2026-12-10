@@ -204,7 +204,7 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | DA-4 | La partition du Centre, étape 5 (docs) : branche locale `docs/etape5-partition-centre` | à faire |
 | DA-5 | La partition des pages écho (spec du 10/10) | à faire |
 | O5 | Une vidéo avec le son, sur Projets ou dans le making-of : utile au dossier de candidature | à faire |
-| N3 | Le README : version anglaise et relecture | à faire |
+| N3 | Le README : version anglaise et relecture | **fait le 10/12** (relu par Sylvain) : `README.en.md`, liens croisés ; le français corrigé de trois phrases périmées (« aucun dieu n’est représenté » retiré, le focus au titre au lieu des annonces de route, « mode récit ») |
 | PH2 | Nord : des cempasúchil en taches saturées (plan-execution, phase H). Fusionné à tort dans L4 le 07/12, sur une erreur d'identification : rendu à lui-même | **retrouvé le 09/12** : les fleurs du chemin (`cempasuchil-path`) se lisent en taches orange vif dans les deux faces. Options sur la page de décisions (reco : moins saturées, cœur plus sombre) |
 | PE-pan | Six blocs sous 4,5:1 sur les panneaux translucides (`4a688a9` n'en couvre que trois) | à vérifier |
 | PE-D3 | Le chapitrage du Nord et l'acte de sortie | attend une décision |
