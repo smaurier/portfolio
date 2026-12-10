@@ -621,7 +621,7 @@ export default async function LocalizedPage({
       directionKey={directionKey}
       locale={locale}
       closure={fullDict.closure}
-      seuil={fullDict.common.seuils[directionKey]}
+      seuil={fullDict.common.seuils[directionKey]} seuilNuit={(fullDict.common.seuilsNuit as Partial<Record<string, string>>)[directionKey]}
       sceneDescription={fullDict.common.sceneDescriptions[directionKey]}
       cantar={{ texts: fullDict.common.cantar, newWindow: fullDict.common.newWindow }}
     >

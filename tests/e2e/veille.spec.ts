@@ -26,7 +26,6 @@ async function attendreLeMonde(page: import("@playwright/test").Page) {
 }
 
 const poseCamera = () =>
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ((window as any).__nahualR3f?.camera?.position ?? { x: 0, y: 0, z: 0 }) as { x: number; y: number; z: number };
 
 test("sans un geste, le monde continue sans nous ; une touche le rend", async ({ page }) => {

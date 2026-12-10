@@ -1,9 +1,4 @@
 {
-  "src/app/components/stag-scene/background-flora.tsx": 3,
-  "src/app/components/stag-scene/frost-world.tsx": 2,
-  "src/app/components/stag-scene/grass.tsx": 1,
-  "src/app/components/stag-scene/huitzilin-birds.tsx": 1,
-  "src/app/components/stag-scene/milpa.tsx": 3,
   "src/app/components/stag-scene/xiuhcoatl-companion.tsx": 1,
   "src/app/components/stag-scene/xolotl-companion.tsx": 1
 }

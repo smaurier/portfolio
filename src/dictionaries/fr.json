@@ -19,6 +19,7 @@
     "showEmail": "Afficher l'email",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
+    "menuWord": "Menu",
     "newWindow": "nouvelle fenêtre",
     "xolotlSeen": "Ce chien ? Tu l'as vu passer ? Visite le Codex.",
     "skipNav": "Aller au contenu principal",
@@ -28,6 +29,9 @@
       "turquoise": "Tu entres dans le midi. Ici, ce qui brûle laisse une trace.",
       "cendre": "Tu suis le soleil qui descend. Ce que tu portes descend avec lui.",
       "obsidienne": "Tu arrives là où l'on garde. Ce qui a voyagé jusqu'ici ne s'efface pas."
+    },
+    "seuilsNuit": {
+      "turquoise": "Tu entres dans le Sud quand la lune y veille. Ici, ce qui brûle laisse une trace."
     },
     "cantar": {
       "label": "Un chant de cette direction",
@@ -44,7 +48,7 @@
       "volume": "Volume",
       "choiceLabel": "Le son",
       "enterWith": "Entrer avec le son",
-      "enterWithout": "Entrer sans le son",
+      "enterWithout": "Entrer en silence",
       "landmark": "Son"
     },
     "sceneControls": {
@@ -66,7 +70,8 @@
       "traces": "Ce que la scène t'a montré",
       "tenochtitlanClock": "Il est {time} à Tenochtitlan",
       "tenochtitlanNight": "Il est {time} à Tenochtitlan, c'est la nuit",
-      "landmark": "Commandes de la scène"
+      "landmark": "Commandes de la scène",
+      "tools": "Outils"
     },
     "traces": {
       "title": "Ce que la scène t'a montré",
@@ -87,6 +92,7 @@
         "veille": "Tu es resté cinquante-deux secondes sans rien faire, et le monde a répondu."
       }
     },
+    "repliScene": "La scène 3D s'est interrompue : le récit prend le relais.",
     "readingMode": {
       "on": "Activer le mode récit accessible",
       "off": "Désactiver le mode récit accessible"
@@ -137,12 +143,15 @@
   "home": {
     "heroTitle": "Nahual · studio de création",
     "heroLigne": "Tu entres chez Sylvain Maurier. Ici, je crée des sites web pour tout le monde, et j'audite ceux des autres.",
-    "heroCta": "Découvrir mon travail",
+    "heroCta": "Voir mes réalisations",
     "roseLabel": "Les quatre chemins",
     "aboutTitle": "À propos",
     "aboutText": "Nahual, le studio, applique la même logique au web : transformer une idée en un site bien réel. La preuve que ça a marché ? Il fonctionne pour tout le monde.\n\nSylvain Maurier, développeur frontend senior, 10 ans d'expérience (React, Next.js, Vue/Nuxt, React Native). Spécialisé en accessibilité numérique (RGAA), avec une conviction simple : l'accessibilité se code, pas seulement s'audite.",
     "githubCta": "Voir mon code sur GitHub →",
     "contactCta": "Me contacter",
+    "chaptersLabel": "Récit du cerf, quatre chapitres",
+    "jaugeLabel": "Aller à un chapitre",
+    "jaugeInvitation": "Descends le récit",
     "chapters": [
       {
         "kicker": "I · L'approche",
@@ -151,6 +160,9 @@
       {
         "kicker": "II · Le regard",
         "line": "Le cerf t'a remarqué. Il ne fuit pas · il attend."
+      },
+      {
+        "kicker": "III · Face à face"
       },
       {
         "kicker": "IV · Les chemins",
@@ -811,7 +823,7 @@
       },
       {
         "title": "Ce que le serveur compte",
-        "text": "On compte combien de gens arrivent, pas qui ils sont. Le serveur tient un total quotidien de trois choses : le domaine d'où tu arrives si tu as suivi un lien, ton pays, et la page sur laquelle tu atterris. Rien n'est posé dans la page pour ça : aucun script, aucun cookie. Ce qui n'est jamais enregistré : ton adresse IP, un identifiant quel qu'il soit, ton parcours d'une page à l'autre, et aucune distinction entre deux personnes. Ce sont des pages vues, pas des visiteurs. On veut seulement savoir si un site qui parle de nous nous envoie des lecteurs."
+        "text": "On compte combien de gens arrivent, pas qui ils sont. Le serveur tient un total quotidien de trois choses : le domaine d'où tu arrives si tu as suivi un lien, ton pays, et la page sur laquelle tu atterris. Les robots qui se présentent comme tels (moteurs de recherche, robots d'IA, aperçus de liens) sont comptés à part, sous le seul nom qu'ils se donnent. Rien n'est posé dans la page pour ça : aucun script, aucun cookie. Ce qui n'est jamais enregistré : ton adresse IP, un identifiant quel qu'il soit, ton parcours d'une page à l'autre, et aucune distinction entre deux personnes. Ce sont des pages vues, pas des visiteurs. On veut seulement savoir si un site qui parle de nous nous envoie des lecteurs."
       },
       {
         "title": "Cookies et traceurs",

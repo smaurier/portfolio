@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { LECTURE_INITIALE, aMemoriser, basculer, lectureActive, replier as replierLecture } from "./repli-scene";
 
 /**
  * Mode "recit accessible", opt-in (29/08 chantier a11y). Signature
@@ -36,12 +37,17 @@ const BODY_CLASS = "reading-mode";
 type ReadingModeApi = {
   active: boolean;
   toggle: () => void;
+  /** La scene est tombee (R4, lib/repli-scene) : le recit prend le relais, sans memoire. */
+  replier: () => void;
 };
 
 const ReadingModeContext = createContext<ReadingModeApi | null>(null);
 
-export function ReadingModeProvider({ children }: { children: ReactNode }) {
-  const [active, setActive] = useState(false);
+export function ReadingModeProvider({ children, annonceRepli }: { children: ReactNode; annonceRepli?: string }) {
+  const [etat, setEtat] = useState(LECTURE_INITIALE);
+  const active = lectureActive(etat);
+  // Le statut du repli (R4) : dit une fois, sans deplacer le focus.
+  const [annonce, setAnnonce] = useState("");
 
   // Hydrate depuis localStorage au mount (SSR-safe : default false, sync
   // apres l'hydratation, un flash tres bref possible mais accepte :
@@ -51,24 +57,35 @@ export function ReadingModeProvider({ children }: { children: ReactNode }) {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (saved === "1") setActive(true);
+      if (saved === "1") setEtat({ choisi: true, repli: false });
     } catch {}
   }, []);
 
-  // Sync body class + localStorage a chaque changement.
+  // Sync body class + localStorage a chaque changement. Le stockage ne
+  // garde que le choix du visiteur, jamais le repli (lib/repli-scene).
+  const memoire = aMemoriser(etat);
   useEffect(() => {
     if (typeof document === "undefined") return;
     document.body.classList.toggle(BODY_CLASS, active);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, active ? "1" : "0");
-    } catch {}
   }, [active]);
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, memoire);
+    } catch {}
+  }, [memoire]);
 
-  const toggle = useCallback(() => setActive((v) => !v), []);
+  const toggle = useCallback(() => setEtat(basculer), []);
+  const replier = useCallback(() => {
+    setEtat(replierLecture);
+    if (annonceRepli) setAnnonce(annonceRepli);
+  }, [annonceRepli]);
 
   return (
-    <ReadingModeContext.Provider value={{ active, toggle }}>
+    <ReadingModeContext.Provider value={{ active, toggle, replier }}>
       {children}
+      <p role="status" className="sr-only">
+        {annonce}
+      </p>
     </ReadingModeContext.Provider>
   );
 }
@@ -79,7 +96,7 @@ export function useReadingMode(): ReadingModeApi {
     // Fallback safe si consomme hors provider (ex : test unit sans
     // wrapper). Retourne un no-op plutot que throw pour ne pas casser
     // le rendu.
-    return { active: false, toggle: () => {} };
+    return { active: false, toggle: () => {}, replier: () => {} };
   }
   return ctx;
 }

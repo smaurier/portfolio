@@ -1108,23 +1108,13 @@ export default function SoundDesign({ label }: { label: { on: string; off: strin
     setMuted(nextMuted);
   }
 
-  // Un landmark (11/09, axe « region ») : le curseur de volume vivait hors de
-  // tout landmark.
+  // Un landmark (11/09, axe « region »). Tout le dock se retire d'un bloc, le curseur
+  // apres le bouton comme a l'ecran (09/12, E13 : il restait seul dans l'arbre).
   return (
-    <div className={styles.dock} role="region" aria-label={label.landmark}>
-    <input
-      type="range"
-      className={styles.volume}
-      min={0}
-      max={100}
-      step={5}
-      value={Math.round(volume * 100)}
-      aria-label={label.volume}
-      onChange={(e) => setVolume(Number(e.target.value) / 100)}
-    />
+    <div className={styles.dock} role="region" aria-label={label.landmark} data-scene-controls="">
     <button
       type="button"
-      className={styles.toggle} data-scene-controls=""
+      className={styles.toggle}
       onClick={handleToggle}
       aria-label={muted ? label.on : label.off}
       title={muted ? label.on : label.off}
@@ -1140,6 +1130,16 @@ export default function SoundDesign({ label }: { label: { on: string; off: strin
         </svg>
       )}
     </button>
+    <input
+      type="range"
+      className={styles.volume}
+      min={0}
+      max={100}
+      step={5}
+      value={Math.round(volume * 100)}
+      aria-label={label.volume}
+      onChange={(e) => setVolume(Number(e.target.value) / 100)}
+    />
     </div>
   );
 }

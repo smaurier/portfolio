@@ -3,22 +3,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import {
-  BufferGeometry,
-  Color,
-  DataTexture,
-  DoubleSide,
-  Float32BufferAttribute,
-  InstancedMesh,
-  LinearFilter,
-  MeshStandardMaterial,
-  Object3D,
-  Plane,
-  RGBAFormat,
-  UnsignedByteType,
-  Vector2,
-  Vector3,
-} from "three";
+import { BufferGeometry, Color, DataTexture, DoubleSide, Float32BufferAttribute, InstancedMesh, LinearFilter, MeshStandardMaterial, Object3D, Plane, RGBAFormat, UnsignedByteType, Vector2, Vector3 } from "three";
 import { rotateY } from "@/lib/cardinal-orientation";
 import {
   applyRadialImpulse,
@@ -155,6 +140,8 @@ export default function Grass() {
   const bladeCount = sceneRefs?.perfProfile.bladeCount ?? BLADES_FALLBACK;
   const blades = useMemo(() => makeBlades(bladeCount), [bladeCount]);
   const geometry = useMemo(() => makeBladeGeometry(), []);
+  /** La teinte vers laquelle l'herbe glisse (brouillon : rien d'alloue par image). */
+  const teinteCible = useMemo(() => new Color(), []);
   useLibereAuDemontage(geometry);
   const grid = useMemo(() => createGrassGrid(GRID_SIZE, GRID_EXTENT), []);
   const bendData = useMemo(() => new Uint8Array(GRID_SIZE * GRID_SIZE * 4).fill(128), []);
@@ -396,7 +383,7 @@ export default function Grass() {
     }
     uniforms.uTime.value = t;
     const tint = GRASS_TINT_BY_DIRECTION[direction];
-    uniforms.uTint.value.lerp(new Color(tint.rgb[0], tint.rgb[1], tint.rgb[2]), 0.05);
+    uniforms.uTint.value.lerp(teinteCible.setRGB(tint.rgb[0], tint.rgb[1], tint.rgb[2]), 0.05);
     uniforms.uTintMix.value += (tint.mix - uniforms.uTintMix.value) * 0.05;
     uniforms.uGreenBase.value += (tint.greenBase - uniforms.uGreenBase.value) * 0.05;
   });

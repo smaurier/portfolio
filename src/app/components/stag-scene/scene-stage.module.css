@@ -48,11 +48,17 @@
 }
 
 /* LA CLOTURE DANS LE FLUX (13/09) : le dernier bloc des pages echo, apres le
-   contenu, aligne sur la colonne de texte. */
+   contenu, aligne sur la colonne de texte.
+   HORS DU COULOIR DES COMMANDES (09/12). Depuis la fin sur l'image (E2), la
+   cloture se pose en bas de l'ecran, la ou vivent le son, le mode recit et
+   le bouton « Outils » (E4, plus large que l'ancienne colonne : jusqu'a
+   156 px avec « Herramientas »). A 6vw, ils recouvraient son titre et son
+   lien au bureau (controls-overlap, « en bas de chaque page echo »). Sur
+   telephone, les commandes se retirent en bas de page : 72 px y suffisent. */
 .closureFlow {
   display: flex;
   justify-content: flex-start;
-  padding: 3rem 6vw calc(var(--footer-height, 0px) + 48px);
+  padding: 3rem 6vw calc(var(--footer-height, 0px) + 48px) max(6vw, 12.5rem);
 }
 @media (max-width: 767px) {
   .closureFlow {

@@ -33,6 +33,8 @@ export interface DonneesRegistre {
   readonly pays?: readonly Ligne[];
   /** Totaux par page d'arrivee. Leur somme est le nombre de pages vues. */
   readonly pages?: readonly Ligne[];
+  /** Les robots qui se declarent, par leur seul nom (09/12, V1). */
+  readonly robots?: readonly Ligne[];
 }
 
 /**
@@ -139,6 +141,14 @@ ${lignesHtml(notres, maxNous, exterieurs.length)}
     `La page sur laquelle on atterrit. Leur somme, <strong>${vues}</strong>, est le nombre de pages vues&nbsp;: c'est la r&eacute;ponse &agrave; &laquo;&nbsp;combien de monde&nbsp;&raquo;, que le seul compteur de r&eacute;f&eacute;rents ne donnait pas.`,
     pages,
     exterieurs.length + pays.length,
+  );
+
+  const robots = donnees.robots ?? [];
+  const corpsRobots = sectionHtml(
+    "Robots qui se d&eacute;clarent",
+    "Compt&eacute;s &agrave; part depuis le 09/12/2026, sous le seul nom qu'ils se donnent (moteurs de recherche, robots d'IA, aper&ccedil;us de liens, scripts). Avant cette date, ils sont m&ecirc;l&eacute;s aux pays et aux pages ci-dessus. Ceux qui se font passer pour un navigateur restent, eux, compt&eacute;s comme des personnes.",
+    robots,
+    exterieurs.length + pays.length + pages.length,
   );
 
   return `<!doctype html>
@@ -264,6 +274,7 @@ ${corpsExterieurs}
 ${corpsPays}
 
 ${corpsPages}
+${corpsRobots}
 
 ${corpsNotres}
 

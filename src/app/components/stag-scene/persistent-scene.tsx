@@ -10,6 +10,8 @@ import { setConsoleFunction, VSMShadowMap } from "three";
 import { deriveFogTint, readDirectionAccentColor, readDirectionColor } from "./direction-colors";
 import SceneContent from "./scene-content";
 import ShaderWarmup from "./shader-warmup";
+import { RenduFixe } from "./rendu-fixe";
+import { FiletDeScene } from "./filet-de-scene";
 import NuitMobile from "./nuit-mobile";
 import LavisLeger from "./lavis-leger";
 import { useSceneRefs } from "./scene-refs-context";
@@ -205,6 +207,8 @@ export default function PersistentScene() {
     // (common.sceneDescriptions). Rien de focalisable ne vit ici : les
     // commandes sont dans le rail, hors de la scene.
     <div className={styles.stage} data-direction={direction} aria-hidden="true">
+      {/* R4 (09/12) : une scene qui tombe passe la main au mode recit. */}
+      <FiletDeScene onErreur={readingMode.replier}>
       <Canvas
         // Sonde de dev (05/09) : la scene three exposee pour Playwright
         // (diagnostics visuels), jamais en production.
@@ -229,6 +233,9 @@ export default function PersistentScene() {
           // et pose la meme courbe en effet ; elle la rend en se demontant
           // (passage en eco).
           state.gl.toneMapping = COURBE_MOTEUR;
+          // R4 (09/12) : le contexte perdu (pilote, memoire, onglet repris
+          // par le systeme) passe la main au mode recit, une fois.
+          state.gl.domElement.addEventListener("webglcontextlost", () => readingMode.replier(), { once: true });
           const w = window as unknown as { __nahualScene?: unknown; __nahualR3f?: unknown };
           if (SONDE) w.__nahualScene = state.scene;
           // La barre de performance (03/10) mesure la VRAIE production, sans
@@ -282,7 +289,7 @@ export default function PersistentScene() {
             15% pages écho, 40% Mémoire (Nord), 0% home. Traverse
             fugitivement en fond ~18s. Voir codex.xolotl. */}
         {/* Xolotl : Ouest (etoile du soir) et Nord (son royaume) seulement.
-            Son modele pese 1,9 Mo : le monter partout le faisait telecharger
+            Son modele pesait 1,9 Mo (73 Ko depuis le 10/09) : le monter partout le faisait telecharger
             sur l'accueil (mesure du 08/09). */}
         <MountForDirection is={["cendre", "obsidienne"]}>
           <XolotlCompanion />
@@ -297,6 +304,10 @@ export default function PersistentScene() {
         {/* La chauffe des shaders (11/09, deuxieme tentative) : compile pendant
             le voile ce qui, sinon, se compilerait au milieu d'un geste. */}
         <ShaderWarmup />
+        {/* L'image fixe du mouvement reduit et de la pause (09/12, AU8) :
+            le canvas « a la demande » cessait de rendre avant que la scene
+            soit posee, l'ecran restait vide. */}
+        <RenduFixe frameloop={frameloop} />
         <NuitMobile />
         {/* Le lavis de face jour sans chaine d'effets (R1c, lavis-leger). */}
         {!refs.perfProfile.postFx && <LavisLeger />}
@@ -306,6 +317,7 @@ export default function PersistentScene() {
           </Suspense>
         )}
       </Canvas>
+      </FiletDeScene>
     </div>
   );
 }

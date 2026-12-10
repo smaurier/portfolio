@@ -24,13 +24,14 @@ async function aller(page: import("@playwright/test").Page, f: number) {
 }
 
 test("accueil : au milieu de chaque chapitre, le bloc allume est dans la fenetre", async ({ page }) => {
-  // 11/10, partition du texte : I, II et IV ont chacun leur fenetre dans
-  // l'arc (lib/partition-texte, PARTITION_CENTRE) ; on vise leur milieu.
+  // 11/10, partition du texte : chaque chapitre a sa fenetre dans l'arc
+  // (lib/partition-texte, PARTITION_CENTRE) ; on vise leur milieu. Le III,
+  // titre seul, revient le 09/12 (E13).
   test.setTimeout(150_000);
   await page.goto("/fr?shaders-prod");
   await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90_000 });
   await page.waitForTimeout(2500);
-  for (const [f, attendu] of [[0.21, "chapitre-0"], [0.58, "chapitre-1"], [0.87, "chapitre-2"]] as const) {
+  for (const [f, attendu] of [[0.21, "chapitre-0"], [0.58, "chapitre-1"], [0.69, "chapitre-2"], [0.87, "chapitre-3"]] as const) {
     await defilerDansLArc(page, f);
     await page.waitForTimeout(1800);
     const blocs = await page.evaluate(() =>

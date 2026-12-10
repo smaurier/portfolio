@@ -17,12 +17,13 @@ import type { DirectionKey } from "@/lib/direction";
  * les pages : ils restent charges d'emblee.
  */
 
-/** Les quatre gros, dans l'ordre de leur poids sur disque. */
+/** Les quatre propres a une direction, dans l'ordre de leur poids sur disque
+ *  (releve le 09/12, apres la compression du 10/09 : Xolotl pesait 1,9 Mo). */
 export const HEAVY_MODELS = [
-  "/models/xolotl.glb", // 1,9 Mo
-  "/models/cihuateotl.glb", // 1,5 Mo
-  "/models/xiuhcoatl.glb", // 0,8 Mo
-  "/models/hummingbird-poly.glb", // 0,23 Mo
+  "/models/cihuateotl.glb", // 0,42 Mo
+  "/models/hummingbird-poly.glb", // 0,23 Mo (sa texture peinte : voir R7)
+  "/models/xiuhcoatl.glb", // 0,18 Mo
+  "/models/xolotl.glb", // 0,07 Mo
 ] as const;
 
 export const DIRECTION_ASSETS: Record<DirectionKey, string[]> = {
