@@ -12,6 +12,7 @@ import { TEZCATL_EXTENT, WATER_LEVEL, ZERO_TEXTURE, tezcatlStore } from "./tezca
 import { useCurrentDirection } from "./use-current-direction";
 import { useMountVisible } from "./mount-for-direction";
 import { registerWarmer } from "./shader-warmup";
+import { REFLECTION_MAX, REFLECTION_SCALE, makeReflection, pasDeChauffeDuReflet, renderReflection } from "./tezcatl-reflet";
 import { useSceneRefs } from "./scene-refs-context";
 
 /**
@@ -103,85 +104,9 @@ const HOOF_LOOKUP_EVERY = 60;
  * a y=0.42, arriere a y=0.52 pour des sabots au sol a y~0). */
 const HOOF_TIP_OFFSET = 0.45;
 
-/** REFLET PLANAIRE (03/09) : la nappe reflete ce qui vit sur la COUCHE 3
- * (le Xolotl de braise, cf xolotl-companion). Chaque frame, une camera
- * miroir de la camera principale (reflechie par le plan de l'eau, meme
- * recette que three/examples Reflector) rend cette couche dans une
- * texture, que le shader de la nappe echantillonne en projectif, decalee
- * par le gradient des ondes. Le cerf occulte le reflet parce que la nappe
- * est derriere lui au depth test, et le reflet touche les pattes a la
- * ligne d'eau : c'est un vrai reflet, plus une silhouette repliee. */
-const REFLECTION_LAYER = 3;
-const REFLECTION_SCALE = 0.6;
-const REFLECTION_MAX = 1280;
 // 0.12 * uNormalGain = 0.84 en UV : le reflet partait en trainee de feu
 // (capture 03/09). Le decalage doit rester de l'ordre du pixel.
 const REFLECTION_REFRACT = 0.015;
-const UP = new Vector3(0, 1, 0);
-
-type Reflection = {
-  target: WebGLRenderTarget;
-  camera: PerspectiveCamera;
-  textureMatrix: Matrix4;
-  v: { camPos: Vector3; rot: Matrix4; planePoint: Vector3; view: Vector3; lookAt: Vector3; target: Vector3; color: Color };
-};
-
-function makeReflection(width: number, height: number): Reflection {
-  const camera = new PerspectiveCamera();
-  camera.layers.set(REFLECTION_LAYER);
-  return {
-    target: new WebGLRenderTarget(width, height, { depthBuffer: true, stencilBuffer: false }),
-    camera,
-    textureMatrix: new Matrix4(),
-    v: { camPos: new Vector3(), rot: new Matrix4(), planePoint: new Vector3(), view: new Vector3(), lookAt: new Vector3(), target: new Vector3(), color: new Color() },
-  };
-}
-
-function renderReflection(gl: WebGLRenderer, scene: Scene, mainCamera: Camera, refl: Reflection) {
-  const { camera, target, textureMatrix, v } = refl;
-  const main = mainCamera as PerspectiveCamera;
-  const camPos = v.camPos.setFromMatrixPosition(main.matrixWorld);
-  const planePoint = v.planePoint.set(0, WATER_LEVEL, 0);
-  if (camPos.y <= WATER_LEVEL) return false; // camera sous l'eau : pas de reflet
-  const rot = v.rot.extractRotation(main.matrixWorld);
-  // Position de la camera miroir : reflexion de la camera par le plan de
-  // l'eau, exactement la recette de three/examples Reflector. L'ordre
-  // compte : (plan - camera) puis reflect/negate donne bien (x, 2W-y, z) ;
-  // l'inverse renvoie (-x, y, -z) et le reflet part en trainee (03/09).
-  const view = v.view.subVectors(planePoint, camPos).reflect(UP).negate().add(planePoint);
-  const lookAt = v.lookAt.set(0, 0, -1).applyMatrix4(rot).add(camPos);
-  const target2 = v.target.subVectors(planePoint, lookAt).reflect(UP).negate().add(planePoint);
-  camera.position.copy(view);
-  camera.up.set(0, 1, 0).applyMatrix4(rot).reflect(UP);
-  camera.lookAt(target2);
-  camera.near = main.near;
-  camera.far = main.far;
-  camera.updateMatrixWorld();
-  camera.projectionMatrix.copy(main.projectionMatrix);
-  textureMatrix
-    .set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1)
-    .multiply(camera.projectionMatrix)
-    .multiply(camera.matrixWorldInverse);
-  const prevTarget = gl.getRenderTarget();
-  const prevColor = gl.getClearColor(v.color);
-  const prevAlpha = gl.getClearAlpha();
-  const prevXr = gl.xr.enabled;
-  const prevShadow = gl.shadowMap.autoUpdate;
-  const prevBackground = scene.background;
-  scene.background = null;
-  gl.xr.enabled = false;
-  gl.shadowMap.autoUpdate = false;
-  gl.setRenderTarget(target);
-  gl.setClearColor(0x000000, 0);
-  gl.clear();
-  gl.render(scene, camera);
-  gl.setRenderTarget(prevTarget);
-  gl.setClearColor(prevColor, prevAlpha);
-  gl.xr.enabled = prevXr;
-  gl.shadowMap.autoUpdate = prevShadow;
-  scene.background = prevBackground;
-  return true;
-}
 
 export default function TezcatlWater() {
   const meshRef = useRef<Mesh>(null);
@@ -191,7 +116,7 @@ export default function TezcatlWater() {
   const pendingDropsRef = useRef<RippleDrop[]>([]);
   const pendingHullsRef = useRef<RippleHull[]>([]);
   const sceneRefs = useSceneRefs();
-  const { gl, size, scene: rootScene } = useThree();
+  const { gl, size, scene: rootScene, camera } = useThree();
   const opacityRef = useRef(0);
   const prevPointerRef = useRef<SimUv | null>(null);
   const hitRef = useRef(new Vector3());
@@ -259,26 +184,8 @@ export default function TezcatlWater() {
       tezcatlStore.rippleTexel = 1;
     };
   }, [sim]);
-  useEffect(() => {
-    // Le miroir compile ses propres variantes (cible de rendu, donc espace
-    // lineaire) : un pas de chauffe par objet de la couche du reflet, joue
-    // en tranches par shader-warmup, jamais en bloc (11/09 : neuf programmes
-    // d'un coup, 1,9 s, a l'apparition de Xolotl).
-    return registerWarmer(() => {
-      const pas: Array<() => void> = [];
-      rootScene.traverse((o) => {
-        const m = o as Mesh;
-        if (!o.layers.isEnabled(REFLECTION_LAYER) || !(m.isMesh || (o as { isSprite?: boolean }).isSprite)) return;
-        pas.push(() => {
-          const prev = gl.getRenderTarget();
-          gl.setRenderTarget(reflection.target);
-          gl.compile(o, reflection.camera, rootScene);
-          gl.setRenderTarget(prev);
-        });
-      });
-      return pas;
-    });
-  }, [gl, reflection, rootScene]);
+  // La chauffe du reflet : ses variantes compilees, puis un premier rendu sous le voile (tezcatl-reflet).
+  useEffect(() => registerWarmer(() => pasDeChauffeDuReflet(gl, rootScene, camera, reflection)), [gl, reflection, rootScene, camera]);
 
   const material = useMemo(
     () =>
