@@ -63,7 +63,10 @@ que les mettre en mouvement. On sépare donc deux chantiers :
   poses de la marionnette.
 - **Le mouvement réduit** : la planche s'ouvre fixe, sur une pose lisible ;
   le dessin animé ne se joue que sur demande, d'un bouton (13.8).
-- **Le budget** : moins de 50 Ko de SVG par planche.
+- **Le budget** : moins de 50 Ko de SVG par planche. Tranché autrement par
+  Sylvain le 11/12, quand les poses du cerf n'y tenaient pas : environ 60 Ko
+  pour ce que montre l'arrivée, le reste chargé ensuite, sans JavaScript
+  (cahier, section 7).
 
 ## 5. Le premier essai
 
