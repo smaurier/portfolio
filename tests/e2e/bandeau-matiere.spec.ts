@@ -30,8 +30,10 @@ async function entrer(page: Page, face: "dark" | "light") {
   }, face);
   await page.goto("/fr/memoire?shaders-prod&veille=off");
   const porte = page.getByRole("button", { name: "Entrer", exact: true });
-  await porte.waitFor({ state: "visible", timeout: 60_000 });
-  await porte.click();
+  // La porte peut partir avec le voile, qui finit seul (porte-entree.tsx) :
+  // clic borne, l'entree ne depend pas de lui.
+  await porte.waitFor({ state: "visible", timeout: 60_000 }).catch(() => {});
+  await porte.click({ timeout: 2_000 }).catch(() => {});
   await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 120_000 });
   await page.waitForFunction(
     (v) => !!document.documentElement.style.getPropertyValue(v),
