@@ -162,9 +162,12 @@ Sous mouvement réduit, il reste debout. Essai :
 déjà ».
 
 **Le poids** : cinq poses font 70 Ko compressés, au-dessus des 50 Ko de la
-bible. La piste : le corps est le même dans presque toutes les poses ; le
-garder une fois et ne changer que les pattes et la tête. Le pose à pose pour
-le dessin, la marionnette pour le poids.
+bible. Essayé le 10/12 : Gemini garde le corps au pixel près d'une pose à
+l'autre, mais une pièce posée sur un corps troué, en vectoriel, laisse des
+coutures visibles de près, même en alignant les couleurs ; ramener tout le
+dessin à une palette de 13 couleurs est pire (pattes rouges, escaliers). La
+piste qui reste : couper les pièces le long des traits noirs, où une couture se
+cache. Chantier à part.
 
 **Ce qui reste** : le dessin est plus naturaliste que codex (un œil à
 sourcil, un museau modelé) ; on le poussera avec une consigne du type
@@ -181,3 +184,75 @@ Crédits (`/credits`, dans les trois langues) dit que les dessins sont généré
 avec Gemini**, dès qu'un dessin arrive sur le site ; sa formulation s'écrira
 avec lui. La règle d'usage est mise à jour le 05/01/2027 : la relire avant la
 mise en ligne.
+
+## 6. La planche du Centre (10 et 11/12)
+
+Essai hors du site : `Downloads/nahual-e1-e2/amatl-essai/centre.html`. Les
+outils qui la fabriquent (détourage, vectorisation, composition, vérification)
+sont rangés à côté, dans `amatl-essai/outils/`.
+
+**Le décor**, demandé à Gemini dans la conversation du cerf (même trait, mêmes
+couleurs), chaque élément seul sur fond crème :
+- le maïs en trois âges (pousse, jeune, adulte), qui pousse au défilement ;
+- la pierre gravée vue de profil, qui devient le sol : des cercles, des
+  grecques et des zigzags seulement, ni visage ni signe du calendrier ;
+- le foyer en trois images, qui alternent ; ses pierres ont de petits visages
+  et ses bûches font feu de camp, mais Sylvain le garde (« le feu ne gêne
+  pas ») ;
+- l'herbe sèche (des gerbes liées).
+
+**La disposition : un cosmogramme**, d'après la page-monde du Codex
+Fejérváry-Mayer (planche 1), la disposition seulement, sans ses dieux. La scène
+tient dans le rectangle du centre ; quatre bras partent vers les directions,
+**l'Est en haut**, comme dans le codex et comme la rose des chemins du site
+(`lib/rose-chemins.ts`) : le Sud à droite, l'Ouest en bas, le Nord à gauche.
+Les instruments gardent le vrai nord (la boussole, le quinconce du voile) ; la
+3D du Centre regarde le Sud (`lib/cardinal-orientation.ts`).
+
+**Les arbres des directions**, ceux du codex, identifiés par la Library of
+Congress (`arbres-cardinaux.md`) : l'amapolli à l'Est, le cacaoyer au Sud, le
+colorin à l'Ouest (notre lecture, pas une identification), le pochotl au Nord ;
+pas d'arbre au centre, c'est le feu. Chaque arbre en T pousse du centre vers le
+bord : debout en haut, couché sur les côtés, tête en bas en bas, comme sur le
+fac-similé (vérifié le 11/12). Les dieux qui flanquent les arbres et les
+oiseaux des coins, porteurs des signes d'année, ne sont pas repris. La consigne
+commune, suivie de l'essence :
+
+```
+Same style as the deer: a single tree in profile on a short ground line, shaped like a T as in pre-Hispanic Mexican codices (a straight trunk, two main branches spreading sideways at the top), bold uniform black outline, flat opaque colors, no shading. Alone on a plain off-white background. No bird, no deity, no face, no glyphs, no calendar signs, no text. The tree is:
+```
+
+- Est : `a shaving brush tree (Pseudobombax ellipticum): green marbled bark, few leaves, large pink and white brush-like flowers with long stamens.`
+- Sud : `a cacao tree: small tree, large glossy leaves, ochre and red cacao pods growing directly on the trunk.`
+- Ouest : `a coral tree (Erythrina americana): twisted trunk, spikes of long bright red flowers.`
+- Nord : `a kapok tree (Ceiba pentandra): swollen trunk with a few conical thorns, horizontal branches, wide flat crown.`
+
+**Le récit au défilement** : I. la pierre se trace depuis le centre et le maïs
+pousse dessus ; II. le cerf lève la tête ; III. il marche ; IV. la vue recule du
+centre à la page entière, les bras s'ouvrent l'un après l'autre dans la course
+du soleil, et le cerf broute. Sur téléphone, le cadrage reste serré sur le cerf
+jusqu'au recul.
+
+**Les bras sont des liens** vers les quatre pages (Services, Projets, Contact,
+Mémoire), chacun avec son cartouche ; ils ne sont actifs qu'une fois ouverts.
+
+**L'indicateur de défilement est obligatoire** (Sylvain, 10/12 : « sinon on
+ne comprend pas ») : quatre empreintes, une par chapitre (encrées pour les
+chapitres passés, battante pour le chapitre en cours, en contour pour ceux à
+venir), et un cartouche « Continuer » cerné de noir et de rouge, qui mène au
+chapitre suivant.
+
+**Les trois couches** : sans JavaScript, la planche composée s'affiche (elle
+est une figure, pas un mode) ; sous mouvement réduit, elle est posée et
+immobile, et un cartouche « Jouer la planche » la joue sur demande ; son texte
+d'accompagnement est la description du Centre (`sceneDescriptions.jade`), mot
+pour mot ; la source est écrite sous la planche.
+
+**Ce qui reste** :
+- le style des bras, à trancher par Sylvain : la couleur adoucie sur tout le
+  bras, ou, comme le codex, un fond papier cerné d'une bande colorée
+  pointillée ;
+- le trait d'abord, les aplats ensuite ;
+- le poids : 372 Ko compressés, la bible vise 50 ;
+- la rime avec la scène 3D pour la bascule (K5) : la caméra viendrait au
+  profil de la planche, une rime de silhouette et non une identité au pixel.
