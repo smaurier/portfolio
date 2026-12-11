@@ -170,6 +170,16 @@ export function bodiesInInk(k: number): boolean {
   return k >= 0.5;
 }
 
+/** LES HALOS ADDITIFS S'EFFACENT SUR LE PAPIER (11/12, F4c). On les croyait
+ * invisibles sur le papier ; le papier n'est pas blanc : un orange AJOUTE a
+ * la creme sature vers le jaune pale. Le halo du passage du colibri y faisait
+ * un nuage brule (« pas de lumieres brulees », Sylvain, 07/12). La part du
+ * halo qui reste suit la face : entier la nuit, rien sur le papier, et il
+ * s'eteint pendant le miroir comme la scene bascule. */
+export function haloSurPapier(k: number): number {
+  return Math.min(1, Math.max(0, 1 - k));
+}
+
 /** LE SOL SUIT LA FACE (08/12/2026, F4h du backlog). Le sol du Centre
  * (ground.tsx) etait brun presque noir dans les deux faces. De jour, une bande
  * sombre occupait le bas de l'ecran mobile, ou la camera voit beaucoup de sol

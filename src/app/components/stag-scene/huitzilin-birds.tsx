@@ -10,6 +10,8 @@ import { avancerPassage, cibleEclat, doitDeclencher, oiseauLePlusProche, PASSAGE
 import { CENTZON_COUNT, CENTZON_SPEC, makeStarField, throwFactor } from "@/lib/centzon-stars";
 import { centzonStore } from "./centzon-store";
 import { markTrace } from "../traces-store";
+import { haloSurPapier } from "@/lib/reflet";
+import { refletStore } from "./reflet-store";
 import { addShaderModifier } from "./shader-patch";
 import { useCurrentDirection } from "./use-current-direction";
 import { useSceneRefs } from "./scene-refs-context";
@@ -335,12 +337,14 @@ export default function HuitzilinBirds() {
       if (passageRef.current.oiseau === i) {
         eclatRef.current += (cibleEclat(passageRef.current.etat) - eclatRef.current) * 0.15;
         u.uEclat.value = eclatRef.current;
-        halo.visible = eclatRef.current * blend > 0.01;
+        // Additif, il brulait le papier (F4c, 11/12) : rien en face claire.
+        const chaleur = eclatRef.current * blend * haloSurPapier(refletStore.k);
+        halo.visible = chaleur > 0.01;
         halo.position.copy(mesh.position);
         // Sa matrice est figee (voir sa creation) : elle ne se recompose
         // que la, quand il suit l'oiseau du passage.
         halo.updateMatrix();
-        (halo.material as SpriteMaterial).opacity = eclatRef.current * blend;
+        (halo.material as SpriteMaterial).opacity = chaleur;
       } else if (halo.visible) {
         halo.visible = false;
       }

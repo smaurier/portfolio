@@ -5,6 +5,7 @@ import type { Dictionary, Locale } from "../../../dictionaries";
 import { renderWithNahuatl } from "@/lib/nahuatl";
 import Cantar, { type CantarTexts } from "../cantar";
 import SeuilTete from "../seuil-tete";
+import BlocEnFlux from "./bloc-en-flux";
 import type { DirectionKey } from "./direction-colors";
 import PageClosure from "./page-closure";
 import SceneStage from "./scene-stage";
@@ -79,7 +80,13 @@ export default function EchoScenePage({
         {children}
         {/* Le chant ferme le contenu de la page, sous la scene, visible
             pour tout le monde et en mode lecture (M4, 11/09). */}
-        <Cantar direction={directionKey} locale={locale} texts={cantar.texts} newWindow={cantar.newWindow} />
+        {/* Un ecran de silence, puis le chant dans la partition (10/12, DA-5) :
+            il ne tombe plus sous le bouton d'appel. */}
+        <div className="chantEcho">
+          <BlocEnFlux nom="chant">
+            <Cantar direction={directionKey} locale={locale} texts={cantar.texts} newWindow={cantar.newWindow} />
+          </BlocEnFlux>
+        </div>
       </main>
     </SceneStage>
   );
