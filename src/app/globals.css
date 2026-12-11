@@ -1017,6 +1017,16 @@ body.nahual-lab-reveal .ctaButton {
   opacity: 0.85;
   color: color-mix(in srgb, #6b3fa8 55%, rgba(244, 234, 213, 0.7));
 }
+/* SA PLACE GARDEE (11/12, DA-xol). Cache, il garde sa ligne la ou Xolotl
+   marche (l'Ouest et le Nord) : son arrivee ne change plus la hauteur de la
+   page, dont la mise en page coutait une image de 30 a 85 ms au moment ou
+   le chien entre. Ailleurs, cache, il ne prend aucune place. */
+.xolotlWitnessMessage[data-visible="false"] {
+  visibility: hidden;
+}
+body:not(:has(main[data-direction="cendre"], main[data-direction="obsidienne"])) .xolotlWitnessMessage[data-visible="false"] {
+  display: none;
+}
 
 .xolotlWitnessMessage a {
   color: inherit;
