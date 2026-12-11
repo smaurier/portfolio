@@ -264,8 +264,8 @@ pour mot ; la source est écrite sous la planche.
 ## 7. La planche du Centre, deuxième version (11/12)
 
 Essai : `Downloads/nahual-e1-e2/amatl-essai/centre.html` ; ses outils, avec
-leur mode d'emploi, dans `amatl-essai/outils/` (la planche actuelle sort de
-`centre6.cjs`).
+leur mode d'emploi, dans `amatl-essai/outils/` (cette version sort de
+`centre6.cjs` ; la troisième, plus bas, de `centre7.cjs`).
 
 **L'encre d'abord, la couleur ensuite** (*in tlilli in tlapalli*). Chaque
 dessin est revectorisé en formes juxtaposées ; ses formes sombres font
@@ -323,20 +323,67 @@ broute). L'indicateur dit « Descends le récit », comme la jauge du site.
 - le poids : chaque élément vectorisé depuis une image à environ 1,2 fois sa
   taille d'affichage, de 386 à 240 Ko compressés sans perte visible.
 
-**Ce qui reste** : la pose « face à face » (consigne :
-`Same deer, same style, standing still, head turned toward the viewer, looking straight at us, calm.`),
-le budget de poids à trancher (les 50 Ko de la bible ne tiennent pas avec cinq
-poses du cerf), et le test de superposition avec la 3D, qui demande une vraie
-carte graphique. Une capture du 09/12 montre déjà qu'au Centre la 3D voit le
-cerf de dos, puis tourne autour de lui : la bascule vers l'amatl se placera
-au moment où la caméra passe de profil (K5).
+**Ce qui restait** (la pose face à face, le budget de poids, la
+superposition avec la 3D) a été fait le même jour : voir ci-dessous.
 
-## 8. La planche de l'Est, à préparer
+### Troisième version (11/12, après-midi)
+
+La planche actuelle sort de `centre7.cjs` (`centre.html`, d'un seul tenant)
+et de `centre8.cjs` (`centre-deux-temps.html`, la version pour le site).
+
+**Le dessin ne rétrécit plus** (Sylvain : « je n'aime pas trop que le dessin
+se réduise »). Au IV, sur écran large, la caméra garde sa taille et fait le
+tour de la croisée dans la course du soleil (Est, Sud, Ouest, Nord, retour au
+centre) ; chaque route s'ouvre quand la caméra la regarde. En portrait, elle
+suit la route qui descend. Les cartouches restent épinglés aux bords de
+l'écran, comme des panneaux, dessinés par-dessus la scène, à environ 30 px de
+haut (2.5.8).
+
+**La planche reste vivante** (Sylvain : « que le dessin comme la
+constellation restent animés après, avec la possibilité de couper ») : les
+étoiles scintillent au hasard, chacune à son rythme ; le feu brûle ; le maïs
+et l'herbe ondulent au vent ; le cerf relève la tête de temps en temps. Un
+cartouche « Arrêter le mouvement » fige tout (2.2.2) ; en mouvement réduit,
+tout part figé et le cartouche propose « Animer la planche ». Le feu limité à
+quatre secondes de la deuxième version laisse la place à ce bouton.
+
+**La pose face à face** tient le III (consigne :
+`Same deer, same style, standing still, head turned toward the viewer, looking straight at us, calm.`).
+Gemini a gardé le corps au pixel des autres poses (sabots, dos) : seule la
+tête tourne vers nous, sans saut.
+
+**Le poids, tranché par Sylvain : « 60 Ko d'abord, le reste après ».** La
+page ne porte que ce que montre l'arrivée, le cerf debout : 38 Ko compressés.
+Les autres dessins sont dans un fichier à part (`centre/planche-reste.svg`,
+229 Ko), appelé par `<use href="fichier.svg#id">` : le navigateur le charge
+seul, après la première image, sans JavaScript. Servie en http, la planche en
+deux temps est identique au pixel près à celle d'un seul tenant. Ouverte
+depuis le disque, Chrome refuse ces liens externes : pour regarder en local,
+la version d'un seul tenant.
+
+**Le test de superposition avec la 3D**, fait sur le site en ligne par le
+navigateur du poste (qui a une carte graphique). À l'arrivée, le cerf de la
+3D nous fait face ; au I, on le voit de trois quarts arrière, la tête à
+gauche ; au II et au III, de trois quarts, la tête à droite. Posée sur la
+capture du III à la même taille de fenêtre, la planche met son cerf à la même
+place, tourné dans le même sens, les têtes presque l'une sur l'autre. Pour
+une bascule sans couture (K5), la caméra devra pivoter d'environ un huitième
+de tour (du trois-quarts au profil) et cadrer un peu plus large. La fin du
+récit 3D montre déjà la rose des chemins dans l'orientation de la croisée.
+Image : `amatl-essai/superposition-3d-amatl.png`. La capture du 09/12, qui
+montrait le cerf de dos au Centre, n'est plus vraie en production.
+
+## 8. La planche de l'Est (11/12)
+
+Essai : `Downloads/nahual-e1-e2/amatl-essai/est.html` (d'un seul tenant) et
+`est-deux-temps.html` (la version pour le site) ; les dessins vectorisés dans
+`amatl-essai/est/` ; les outils (`est-prep.py`, `est-dard-un.py`, `est1.cjs`),
+avec leur mode d'emploi, dans `amatl-essai/outils/`.
 
 La description de la page (`sceneDescriptions.dore`) : le monde pris dans le
 gel, le cerf sous la glace, le temps arrêté ; le soleil paraît, les dards de
 l'aube volent, la glace éclate, la lumière est neuve. Les sources sont dans
-`est-sources.md`. Ce qu'on peut montrer sans aucun dieu :
+`est-sources.md`. Ce qu'on montre, sans aucun dieu :
 - **le gel qui courbe tout** (« tout s'est courbé sous le froid », d'après
   Andrews 2003 dans `est-sources.md`) : le maïs plié, la glace sur la scène ;
 - **le soleil qui se lève rouge et vacille d'un côté à l'autre** (Codex de
@@ -346,6 +393,59 @@ l'aube volent, la glace éclate, la lumière est neuve. Les sources sont dans
 - **la glace qui éclate** en éclats, et la couleur qui revient.
 
 Ni Itztlacoliuhqui, ni Tlahuizcalpantecuhtli, ni Tonatiuh ne sont dessinés.
+
+**Le récit suit les temps de la page 3D** (`plans/est.md`) et les textes du
+site (`common.seuils.dore`, `common.sceneDescriptions.dore`) :
+- **I · Le gel** (jusqu'à 0,42) : la scène du Centre (la pierre, le cerf, le
+  maïs gelé, l'herbe) est là en encre seule, sans couleur ; la glace se forme
+  dessus, du sol vers le haut, et on voit le cerf à travers. Dans le gel, rien
+  ne bouge.
+- **Citlalpol, la grande étoile** (Vénus du matin) paraît pendant le gel. Le
+  livre VII (chapitre 3, f. 8r ; Torres López 2020, p. 245) dit qu'à sa
+  première sortie elle « se pierde cuatro veces » puis resplendit : elle
+  s'éteint quatre fois, puis brille. Une étoile à quatre pointes, sans visage
+  ni glyphe.
+- **II · L'aube** : le soleil rouge monte derrière une bande d'horizon, un
+  registre du codex au-dessus de la scène ; c'est la première couleur qui
+  revient. Le lavis du ciel passe du bleu du gel au rouge de l'aube, puis à
+  l'or, comme la brume de la 3D. Vers 0,5, trois dards partent de Citlalpol
+  et manquent le soleil ; le dard du soleil répond et frappe la glace.
+- **III · L'éclat**, en silence : les éclats de la glace volent depuis le
+  point d'impact, toute la couleur revient en lavis désynchronisés, le maïs
+  gelé laisse place au maïs droit et vert, le cerf lève la tête vers le
+  soleil, un rayon d'or descend sur lui et l'or emplit les gravures de la
+  pierre.
+- **IV · La lumière est neuve** : le cerf nous regarde, puis la route du Sud
+  s'ouvre (la suivante dans l'ordre du soleil, « Sud · Turquoise »), vers la
+  droite sur écran large, vers le bas, sous la pierre, en portrait.
+- En remontant sous 0,4, la glace se reforme et la couleur se retire, comme
+  le regel de la 3D.
+
+**La nuit** garde l'encre seule ; la glace n'y est plus que ses fissures ;
+les étoiles se déplient depuis Citlalpol. **Après l'éclat, la planche reste
+vivante** : le soleil vacille d'un côté à l'autre (livre VII), le maïs et
+l'herbe ondulent, le cerf relève la tête ; le même bouton que le Centre
+arrête tout. Sans JavaScript, la planche est à sa fin, peinte ; en mouvement
+réduit, posée, et jouée sur demande.
+
+**Le dard du soleil ne vise jamais le cerf.** Au premier essai, il frappait
+au cou de l'animal, et on lisait « le soleil tire sur le cerf ». Il frappe la
+glace à droite des bois : le soleil rompt le gel, il ne chasse pas.
+
+**Le poids** : 203 Ko compressés d'un seul tenant. En deux temps, la page
+porte ce que montre l'arrivée (l'encre de la scène gelée et la glace),
+62 Ko ; les couleurs, les autres poses, le soleil, le dard et la route
+arrivent ensuite (149 Ko). Vérifié identique au pixel près en http.
+
+**Ce qu'on a appris en route** :
+- le fond crème se reconnaît à sa chaleur (le rouge au-dessus du bleu) : le
+  critère du Centre prenait la glace claire et le givre pour du fond, et les
+  effaçait ;
+- la glace est vectorisée éclat par éclat, pour qu'ils volent seuls, et en
+  polygones : plus justes pour des éclats anguleux, et bien plus légers (de 47
+  à 14 Ko compressés) ;
+- le soleil perd sa bande d'horizon de Gemini : la planche dessine la sienne,
+  derrière laquelle il monte.
 
 Les consignes, dans la conversation Gemini du cerf :
 
@@ -358,6 +458,14 @@ Same maize plant, same style, bent and drooping under frost, leaves curled down,
 ```
 Same style: the rising sun as a simple red disc with short straight pointed rays all around, half hidden behind a straight horizon line, bold black outline, flat colors. No face, no eyes, no deity, no eagle, no glyphs. Plain off-white background, no text.
 ```
+Pour le dard, une première consigne (trois dards en diagonale) a donné trois
+flèches au trait fin, pointe ombrée, ligatures et traits de vitesse : pas le
+style du cerf. La consigne retenue demande un seul dard, à l'horizontale ; la
+planche l'oriente le long de son vol, et il sert aux quatre vols :
+
 ```
-Same style: three throwing darts (long thin shafts, sharp stone points, small feather fletchings) flying diagonally upward, bold black outline, flat colors. No person, no deity. Plain off-white background, no text.
+Same style as the deer, same thick bold black outline: one single throwing dart, perfectly horizontal, pointing to the right. Long straight shaft in flat ochre with two thin red bands, a simple leaf-shaped black obsidian point, two small white and red feather tufts at the back end. Flat colors only, no shading, no texture, no rope bindings, no motion lines. Alone on a plain off-white background. No person, no hand, no deity, no text.
 ```
+
+**Ce qui reste** : la planche du Sud ; mettre les planches sur le site, en
+deux temps ; la bascule avec la 3D (K5).
