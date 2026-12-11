@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { composer, parseCouleurCss, ratioDeContraste, type Rgb } from "../../src/lib/contraste-wcag";
 
 /**
  * LE TEMOIN DE XOLOTL NE FAIT PAS SAUTER LA PAGE (11/12, DA-xol, oracle de
@@ -32,3 +33,37 @@ test("le message du temoin apparait sans changer la hauteur de la page", async (
   }));
   expect(apres, `hauteur de la page avant le message ${avant} px, apres ${apres} px`).toBe(avant);
 });
+
+/**
+ * LE TEMOIN SE LIT (11/12, PE-pan). Il n'existe qu'apres le passage du
+ * chien : aucun balayage ne l'avait jamais mesure. Un violet melange a une
+ * creme transparente, sous une opacite de bloc de 0,85 : 3,57:1 la nuit,
+ * 2,05:1 en face jour. Le meme piege que l'annee mexica le 13/09 (une
+ * opacite de bloc delave ses enfants). On compose comme le navigateur :
+ * l'opacite de chaque ancetre, puis les fonds du pied de page sur la page.
+ */
+for (const theme of ["dark", "light"] as const) {
+  test(`le message du temoin se lit, face ${theme}`, async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.addInitScript((t) => {
+      try {
+        localStorage.setItem("nahual-theme", t);
+      } catch {}
+    }, theme);
+    await page.goto("/fr/memoire?veille=off&xolotl=1");
+    const lien = page.locator('.xolotlWitnessMessage[data-visible="true"] a');
+    await expect(lien).toBeVisible({ timeout: 120_000 });
+    const { couleur, opacite, fonds } = await lien.evaluate((el) => {
+      let op = 1;
+      for (let e: Element | null = el; e; e = e.parentElement) op *= Number(getComputedStyle(e).opacity);
+      const f: string[] = [];
+      for (let e: Element | null = el.parentElement; e; e = e.parentElement) f.push(getComputedStyle(e).backgroundColor);
+      return { couleur: getComputedStyle(el).color, opacite: op, fonds: f.reverse() };
+    });
+    let fond: Rgb = [255, 255, 255];
+    for (const c of fonds) fond = composer(parseCouleurCss(c), fond);
+    const [r, g, b, a] = parseCouleurCss(couleur);
+    const ratio = ratioDeContraste(composer([r, g, b, a * opacite], fond), fond);
+    expect(ratio, `${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(4.5);
+  });
+}
