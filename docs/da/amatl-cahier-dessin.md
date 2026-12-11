@@ -187,6 +187,10 @@ mise en ligne.
 
 ## 6. La planche du Centre (10 et 11/12)
 
+> **Remplacée en partie le 11/12** : la disposition en cosmogramme est abandonnée au profit de la
+> croisée flottante, et la nuit comme le petit écran ont leur propre disposition (section 7). Le
+> reste de cette section tient (décor, arbres, liens, indicateur, trois couches).
+
 Essai hors du site : `Downloads/nahual-e1-e2/amatl-essai/centre.html`. Les
 outils qui la fabriquent (détourage, vectorisation, composition, vérification)
 sont rangés à côté, dans `amatl-essai/outils/`.
@@ -256,3 +260,104 @@ pour mot ; la source est écrite sous la planche.
 - le poids : 372 Ko compressés, la bible vise 50 ;
 - la rime avec la scène 3D pour la bascule (K5) : la caméra viendrait au
   profil de la planche, une rime de silhouette et non une identité au pixel.
+
+## 7. La planche du Centre, deuxième version (11/12)
+
+Essai : `Downloads/nahual-e1-e2/amatl-essai/centre.html` ; ses outils, avec
+leur mode d'emploi, dans `amatl-essai/outils/` (la planche actuelle sort de
+`centre6.cjs`).
+
+**L'encre d'abord, la couleur ensuite** (*in tlilli in tlapalli*). Chaque
+dessin est revectorisé en formes juxtaposées ; ses formes sombres font
+l'encre, les autres la couleur. Un élément apparaît en traits, puis sa couleur
+arrive en **lavis** qui s'étend d'un point (le cerf, le feu, les arbres depuis
+leur pied) ou en **coups de pinceau** (la pierre en passes horizontales, le
+maïs et l'herbe vers le haut), chacun avec son délai et sa durée : rien n'est
+synchrone. La **fibre de l'amatl**, une seule image posée en multiplication,
+donne du grain aux aplats.
+
+**La nuit garde l'encre seule**, claire, et son ciel est **sourcé** : deux
+constellations du livre VII du Codex de Florence (chapitre 3), d'après la
+paléographie et la traduction de Torres López (*Estudios de Cultura Náhuatl*
+59, 2020) : *mamalhuaztli*, qui « ressemble au foret à feu », au-dessus du
+foyer, et *citlalxonecuilli*, le S enroulé aux deux bouts. L'article dit
+l'identification des constellations discutée : nous dessinons la forme que dit
+le texte, et la source sous la planche le dit comme notre lecture.
+
+**La bascule entre le codex et les étoiles.** Vers la nuit : la peinture se
+défait, le fond passe par un crépuscule corail (la couleur de l'Ouest), les
+étoiles se déplient depuis le foyer, chacune vers sa place (le geste du
+dépliage de la boussole du site), et les tracés se font. Vers le jour : les
+étoiles se replient dans le foyer, une aube dorée (l'Est), puis la peinture se
+refait. La planche s'ouvre dans la face du système et suit ses changements
+(« le mode de l'utilisateur fait la loi »). En mouvement réduit, la bascule
+est immédiate.
+
+**La croisée flottante** (choix de Sylvain : la page-monde enfermait le ciel).
+Plus de cadre : la scène flotte sur le papier. Au IV, quatre routes colorées
+et pointillées partent du centre en croix, l'Est en haut, vers les arbres des
+directions, debout, et leurs cartouches.
+
+**La nuit a sa propre disposition** (Sylvain : « on n'est pas obligé d'avoir
+la même disposition sur le light comme sur le dark ») : plus de ciel dans le
+cadrage, une vue d'ensemble qui recule loin, et des chemins d'étoiles colorés
+à la place des routes et des arbres. La bascule fait glisser l'une vers
+l'autre.
+
+**Le petit écran a la sienne : le chemin qui descend.** En portrait, la scène
+reste grande en haut ; au IV, une route descend de la pierre et ouvre les
+quatre stations dans l'ordre du soleil du site (Est, Sud, Ouest, Nord ;
+`lib/foyer.ts`), en alternance ; la nuit, une traînée d'étoiles. Sans
+JavaScript, une règle sur la forme de l'écran choisit. Sur téléphone, on perd
+l'orientation du codex : c'est accepté.
+
+**La planche suit les textes du site** (`home.chapters`) : I · L'approche,
+II · Le regard et sa ligne, III · Face à face en silence (le cerf s'arrête et
+attend), IV · Les chemins et sa ligne (le cerf part vers les chemins, puis
+broute). L'indicateur dit « Descends le récit », comme la jauge du site.
+
+**Ce qui a été réglé en route** :
+- le feu ne s'anime que quatre secondes après un geste du visiteur (2.2.2) ;
+- vus de loin, les cartouches des liens grossissent pour rester lisibles et
+  touchables (au moins 25 px de haut, 2.5.8), sans sortir de l'écran ;
+- le poids : chaque élément vectorisé depuis une image à environ 1,2 fois sa
+  taille d'affichage, de 386 à 240 Ko compressés sans perte visible.
+
+**Ce qui reste** : la pose « face à face » (consigne :
+`Same deer, same style, standing still, head turned toward the viewer, looking straight at us, calm.`),
+le budget de poids à trancher (les 50 Ko de la bible ne tiennent pas avec cinq
+poses du cerf), et le test de superposition avec la 3D, qui demande une vraie
+carte graphique. Une capture du 09/12 montre déjà qu'au Centre la 3D voit le
+cerf de dos, puis tourne autour de lui : la bascule vers l'amatl se placera
+au moment où la caméra passe de profil (K5).
+
+## 8. La planche de l'Est, à préparer
+
+La description de la page (`sceneDescriptions.dore`) : le monde pris dans le
+gel, le cerf sous la glace, le temps arrêté ; le soleil paraît, les dards de
+l'aube volent, la glace éclate, la lumière est neuve. Les sources sont dans
+`est-sources.md`. Ce qu'on peut montrer sans aucun dieu :
+- **le gel qui courbe tout** (« tout s'est courbé sous le froid », d'après
+  Andrews 2003 dans `est-sources.md`) : le maïs plié, la glace sur la scène ;
+- **le soleil qui se lève rouge et vacille d'un côté à l'autre** (Codex de
+  Florence VII, f. 2v, vérifié le 07/12), un disque sans visage ;
+- **les dards de l'aube** (Leyenda de los Soles) : des dards, sans celui qui
+  les lance ;
+- **la glace qui éclate** en éclats, et la couleur qui revient.
+
+Ni Itztlacoliuhqui, ni Tlahuizcalpantecuhtli, ni Tonatiuh ne sont dessinés.
+
+Les consignes, dans la conversation Gemini du cerf :
+
+```
+Same style as the deer: a large sheet of cracked ice drawn as separate angular shards, pale blue and white flat colors, thin white crack lines, bold black outline, no shading. Alone on a plain off-white background. No face, no deity, no text.
+```
+```
+Same maize plant, same style, bent and drooping under frost, leaves curled down, pale blue and white frost crystals on the leaves.
+```
+```
+Same style: the rising sun as a simple red disc with short straight pointed rays all around, half hidden behind a straight horizon line, bold black outline, flat colors. No face, no eyes, no deity, no eagle, no glyphs. Plain off-white background, no text.
+```
+```
+Same style: three throwing darts (long thin shafts, sharp stone points, small feather fletchings) flying diagonally upward, bold black outline, flat colors. No person, no deity. Plain off-white background, no text.
+```
