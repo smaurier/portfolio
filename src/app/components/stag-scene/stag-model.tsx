@@ -142,11 +142,11 @@ export default function StagModel({
       const m = o as Mesh;
       if ((m as unknown as { isSkinnedMesh?: boolean }).isSkinnedMesh && m.material && !Array.isArray(m.material)) skinnedMaterials.add(m.material);
     });
+    poserPelage(skinnedMaterials); // un pelage, pas du metal (L2) ; AVANT le clone des bois, sinon ils restaient a 0,4 (11/12)
     scene.traverse((o) => {
       const m = o as Mesh;
       if (m.isMesh && !(m as unknown as { isSkinnedMesh?: boolean }).isSkinnedMesh && m.material && !Array.isArray(m.material) && skinnedMaterials.has(m.material)) m.material = m.material.clone();
     });
-    poserPelage(skinnedMaterials); // un pelage, pas du metal (08/12, L2 et L5)
     return applyRimLight(scene);
   }, [scene]);
   // Nord (02/09) : cerf noir (crossfade) + gestes varies (clips alternes
