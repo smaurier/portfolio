@@ -469,3 +469,75 @@ Same style as the deer, same thick bold black outline: one single throwing dart,
 
 **Ce qui reste** : la planche du Sud ; mettre les planches sur le site, en
 deux temps ; la bascule avec la 3D (K5).
+
+## 9. La planche du Sud, à préparer
+
+La page (`common.seuils.turquoise`, `common.sceneDescriptions.turquoise`) :
+« Tu entres dans le midi. Ici, ce qui brûle laisse une trace » ; le Sud,
+Huitztlampa, terre des épines et des fleurs ; « Huitzilopochtli veille sur ce
+qui pousse » ; la scène prend des teintes turquoise de mosaïque. La 3D
+(`plans/sud.md`) va de la nuit au midi : les colibris, les quatre cents
+étoiles qui se dispersent, le serpent de feu qui frappe, la pierre qui
+s'allume. Les sources sont dans `sud-sources.md`.
+
+**Ce qu'on montre, sans aucun dieu** :
+- **la nuit et ses quatre cents étoiles**, qui se dispersent quand le soleil
+  monte au zénith : la lecture cosmique du mythe de Coatepec, le soleil qui
+  triomphe chaque matin des étoiles (`sud-sources.md`). Les étoiles sont
+  dessinées par la planche ;
+- **le feu, pas le serpent** : le xiuhcoatl est une figure de l'iconographie
+  sacrée, et le dessiner en style codex reviendrait à la recopier. On ne
+  montre que son feu, qui tombe du soleil de midi et allume la pierre ;
+- **ce qui brûle laisse une trace, et cette trace est turquoise** : en
+  nahuatl, *xiuh* dit à la fois la turquoise, le feu et l'année
+  (`sud-sources.md`). Là où le feu est passé, la pierre se couvre de
+  mosaïque de turquoise, tesselle après tesselle : la rime inverse de la
+  glace de l'Est, qui volait en éclats ;
+- **les guerriers colibris** : au livre III du Codex de Florence (appendice,
+  f. 29r), les guerriers morts deviennent après quatre ans des colibris, des
+  loriots et des papillons, qui butinent les fleurs. Ils arrivent quand le
+  nopal fleurit (« ce qui pousse ») ;
+- **les épines et les fleurs** : un nopal en fleurs et un maguey, à la place
+  du maïs.
+
+Ni Huitzilopochtli, ni Coyolxauhqui, ni Coatlicue, ni le xiuhcoatl ; pas de
+lune ; pas d'aigle sur le nopal (l'emblème de la fondation de Tenochtitlan) ;
+pas de signe de l'année.
+
+**Le récit proposé**, calé sur la 3D : I, la nuit du Sud (la scène en encre
+sous les quatre cents étoiles) ; II, le soleil monte au zénith et les étoiles
+se dispersent, le ciel passe du bleu de nuit au turquoise puis à la lumière
+de midi ; III, le feu tombe, la pierre s'allume d'un bout à l'autre et se
+couvre de turquoise là où il est passé ; IV, le nopal fleurit, les colibris
+viennent aux fleurs, puis la route de l'Ouest s'ouvre (« Ouest · Cendre »).
+
+Les consignes, dans la conversation Gemini du cerf. Le colibri vole pose à
+pose, ailes hautes puis ailes basses ; l'espèce, le colibri circé (*Cynanthus
+latirostris*, corps turquoise), est l'une de celles que `sud-sources.md`
+retient pour le Mexique central :
+
+```
+Same style as the deer: a broad-billed hummingbird in flight, side view, hovering, wings raised high above its back. Emerald and turquoise body, blue throat, red bill with a black tip. Bold black outline, flat colors, no shading. Alone on a plain off-white background. No text.
+```
+```
+Same hummingbird, same size, same position, wings lowered below its body.
+```
+```
+Same style as the deer: a prickly pear cactus (nopal) with flat oval pads covered in small spines, a few yellow flowers and red fruits on the top pads, on a short ground line. Bold black outline, flat colors, no shading. Alone on a plain off-white background. No eagle, no snake, no text.
+```
+```
+Same style as the deer: a maguey (agave) plant, a rosette of thick pointed leaves with spiny edges and sharp tips, on a short ground line. Bold black outline, flat colors, no shading. Alone on a plain off-white background. No text.
+```
+```
+Same style as the rising sun: the noon sun as a full round red and gold disc with short straight pointed rays all around, the whole disc visible, no horizon. Bold black outline, flat colors. No face, no eyes, no deity, no glyphs. Plain off-white background, no text.
+```
+```
+Same style as the ice: a rectangular panel of turquoise mosaic made of many small irregular flat tiles in several shades of turquoise, jade green and pale blue, thin black outlines between the tiles, flat colors, no shading. No figure, no face, no pattern, no glyphs. Alone on a plain off-white background, no text.
+```
+```
+Same style as the fire: a streak of fire falling from the sky, drawn as a long wavy ribbon of red, orange and turquoise flames with curling tips, bold black outline, flat colors. Not an animal: no head, no eyes, no mouth, no scales. Plain off-white background, no text.
+```
+
+Si le trait de feu revient en serpent ou en dragon, on l'écarte : les
+flammes du foyer du Centre, allumées l'une après l'autre le long de la
+pierre, suffisent à dire la frappe.
