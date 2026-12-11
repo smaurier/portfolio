@@ -1464,11 +1464,14 @@ html[data-theme="light"] .projectCase {
   flex-direction: column;
   gap: 0.4rem;
 }
+/* Le jeton de texte accentue (11/12, PE-pan) : le jade vif en dur tombait a
+   1,5:1 sur le panneau creme de la face jour. La nuit, le jeton vaut le meme
+   jade. */
 .codexDirections strong {
   font-size: var(--t-petit);
   letter-spacing: var(--interlettre-caps);
   text-transform: uppercase;
-  color: #00c078;
+  color: var(--accent-text);
   font-weight: 600;
 }
 .codexDirections span {

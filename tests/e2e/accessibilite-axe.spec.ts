@@ -183,3 +183,25 @@ for (const theme of ["dark", "light"] as const) {
     expect(ratioDetail, `detail ${ratioDetail.toFixed(2)}:1`).toBeGreaterThanOrEqual(SEUIL_AA);
   });
 }
+
+/**
+ * LES NOMS DU CODEX EN FACE JOUR (11/12, PE-pan). Les gardiens, les soleils,
+ * les entites et les sources du Codex (`.codexDirections strong`) gardaient
+ * un jade vif en dur : lisible la nuit, 1,5:1 mesure aux pixels sur le
+ * panneau creme de la face jour, sur 100 % de leur surface. Le test du
+ * texte de document plus haut ne le voyait pas : axe rend ces noeuds en
+ * `incomplete` (la scene derriere le panneau), meme angle mort qu'au 01/11.
+ */
+for (const theme of ["dark", "light"] as const) {
+  test(`contraste des noms du Codex (codexDirections strong), face ${theme}`, async ({ page }) => {
+    test.setTimeout(150_000);
+    await page.addInitScript((t) => {
+      try {
+        localStorage.setItem("nahual-theme", t);
+      } catch {}
+    }, theme);
+    await ouvrir(page, "fr/codex");
+    const ratio = await contrasteTexteSurConteneur(page, ".codexDirections strong", ".codexSection");
+    expect(ratio, `${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(SEUIL_AA);
+  });
+}
