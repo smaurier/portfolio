@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useThree } from "@react-three/fiber";
 import { usePathname } from "next/navigation";
-import { RENDU_FIXE, continuerLaComposition, doitComposer, partChangee } from "@/lib/rendu-fixe";
+import { RENDU_FIXE, continuerLaComposition, doitComposer, partChangee, instantDePose } from "@/lib/rendu-fixe";
 import { SHADERS_WARM_EVENT, WARMUP_FALLBACK_MS } from "./shader-warmup";
 
 /** L'image reduite a 24 x 24 luminances : de quoi dire si elle bouge encore. */
@@ -54,7 +54,7 @@ export function RenduFixe({ frameloop }: { frameloop: "always" | "demand" }) {
       cancelAnimationFrame(raf);
       // Le temps fige : en boucle `never`, advance(t) au meme t ne fait rien bouger.
       etat.setFrameloop("never");
-      if (instant.current === null) instant.current = etat.clock.elapsedTime;
+      if (instant.current === null) instant.current = instantDePose(etat.clock.elapsedTime);
       const t = instant.current;
       toile.style.visibility = "hidden";
       html.setAttribute("data-rendu-fixe", "compose");

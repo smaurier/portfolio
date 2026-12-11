@@ -2,7 +2,7 @@ import { test } from "@playwright/test";
 import { CIBLE_BUREAU, PASSES, juger, mesurer, optionsDuProjet, type Passe } from "./aides/barre";
 import { filPrincipal, processusDeRendu, reperes } from "./aides/evenements";
 import { profilDuProjet } from "./aides/profil";
-import { REPERE, attendreLeFoyer, defiler, emulerLeTelephone, infoRendu } from "./aides/site";
+import { REPERE, attendreLeFoyer, defiler, emulerLeTelephone, figerLaQualite, infoRendu } from "./aides/site";
 import { tracer } from "./aides/tracage";
 
 /**
@@ -31,6 +31,7 @@ for (const chemin of PAGES) {
     for (let i = 1; i <= PASSES; i++) {
       const ctx = await browser.newContext(optionsDuProjet(info));
       const page = await ctx.newPage();
+      await figerLaQualite(page);
       if (profil.telephone) await emulerLeTelephone(page, { reseau: false });
       await page.goto(`/${chemin}?shaders-prod&veille=off`, { waitUntil: "commit" });
       await attendreLeFoyer(page);

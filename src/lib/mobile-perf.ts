@@ -61,14 +61,15 @@ export type PerfProfile = {
  * flash "version allégée" pour tout le monde le temps que la vraie largeur
  * soit lue (cf stag-scene.tsx, useEffect + window.innerWidth).
  */
-export function getPerfProfile(viewportWidth: number, eco = false): PerfProfile {
+/** `dprMax` : le palier sobre (10/12, R3, lib/paliers) plafonne la resolution, rien d'autre. */
+export function getPerfProfile(viewportWidth: number, eco = false, dprMax = Infinity): PerfProfile {
   const isMobile = viewportWidth > 0 && viewportWidth < MOBILE_BREAKPOINT_PX;
   // Le mode eco (05/09, controles de scene) force le repli, meme sur ordi ;
   // les paliers vivent dans lib/scene-controls (resolveQuality), les
   // plafonds DPR d'ici en sont la source.
   const q = resolveQuality(eco, isMobile);
   return {
-    dprCap: eco ? q.dprCap : isMobile ? MOBILE_DPR_CAP : DESKTOP_DPR_CAP,
+    dprCap: Math.min(dprMax, eco ? q.dprCap : isMobile ? MOBILE_DPR_CAP : DESKTOP_DPR_CAP),
     postFx: q.postFx,
     shadows: q.shadows,
     bladeCount: q.bladeCount,

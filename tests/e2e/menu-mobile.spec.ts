@@ -19,7 +19,11 @@ test("menu ouvert : ni la colonne d'outils ni la boussole ne restent par-dessus"
   for (let i = 0; i < 200; i++) {
     if ((await page.evaluate(() => document.documentElement.getAttribute("data-foyer"))) === "done") break;
     const porte = page.getByRole("button", { name: /^Entrer en silence|^Entrer$/ }).first();
-    if (await porte.isVisible().catch(() => false)) await porte.click().catch(() => {});
+    // Clic BORNE (11/12) : le voile est une choregraphie qui finit seule, la
+    // porte ne fait que la sauter (porte-entree.tsx). Vue a un tour, elle peut
+    // etre partie au clic ; sans delai, Playwright l'attendait jusqu'a la fin
+    // du test (150 s), et le catch avalait l'erreur.
+    if (await porte.isVisible().catch(() => false)) await porte.click({ timeout: 2_000 }).catch(() => {});
     await page.waitForTimeout(500);
   }
   await page.waitForTimeout(1500);
