@@ -115,7 +115,7 @@ describe("le reflet : la scene dans le miroir", () => {
   });
 });
 
-import { REFLET_SKY_PAPER, bodiesInInk, fogPaperFor, refletFogColorFor, refletSkyMix } from "./reflet";
+import { REFLET_SKY_PAPER, bodiesInInk, fogPaperFor, haloSurPapier, refletFogColorFor, refletSkyMix } from "./reflet";
 
 describe("le reflet, lot 3 : direction par direction", () => {
   it("l'Ouest et l'Est gardent plus de leur teinte dans la brume", () => {
@@ -142,5 +142,13 @@ describe("le reflet, lot 3 : direction par direction", () => {
     expect(bodiesInInk(0.49)).toBe(false);
     expect(bodiesInInk(0.5)).toBe(true);
     expect(bodiesInInk(1)).toBe(true);
+  });
+
+  it("les halos additifs brillent la nuit et ne restent pas sur le papier (F4c)", () => {
+    expect(haloSurPapier(0)).toBe(1);
+    expect(haloSurPapier(1)).toBe(0);
+    expect(haloSurPapier(0.5)).toBeCloseTo(0.5);
+    expect(haloSurPapier(1.2)).toBe(0);
+    expect(haloSurPapier(-0.1)).toBe(1);
   });
 });
