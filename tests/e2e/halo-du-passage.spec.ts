@@ -29,6 +29,13 @@ test.use({ ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } 
 
 test("le halo du passage reste sur l'oiseau, image par image", async ({ page }) => {
   test.setTimeout(180_000);
+  // La nuit (11/12) : depuis F4c, le halo n'existe plus sur le papier
+  // (lib/reflet, haloSurPapier) ; sans face choisie, le site prend le clair.
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("nahual-theme", "dark");
+    } catch {}
+  });
   await page.goto("/fr/projets?shaders-prod&veille=off");
   await page.waitForFunction(
     () => document.documentElement.dataset.loaded === "true" && !!(window as unknown as { __nahualScene?: unknown }).__nahualScene,
