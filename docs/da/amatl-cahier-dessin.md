@@ -642,7 +642,8 @@ porteuses qui se posent au carrefour. Les sources sont dans
 
 **Ce qu'on ne dessine pas** : les Cihuateteo (des femmes divinisées, une
 figure sacrée ; leurs visages ne se recopient pas, et elles ne sont jamais
-dramatisées) ; Xolotl ; la litière de plumes (aucun folio relu ne la donne) ;
+dramatisées) ; Xolotl ; la litière de plumes (attestée, Codex de Florence VI,
+f. 141r, mais elle va avec ses porteuses, qu'on ne dessine pas) ;
 les papillons (le livre III les donne aux guerriers, pas à elles) ; aucun
 crâne ; ni bougies ni fleurs de cempasúchil, qui sont le Día de Muertos
 d'aujourd'hui, pas les offrandes de carrefour.
