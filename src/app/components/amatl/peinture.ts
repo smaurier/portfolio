@@ -24,6 +24,8 @@ export class Peinture {
     racine: Element,
     private readonly reduit: () => boolean,
     private readonly nuit: () => boolean,
+    /** Quand un element s'en va : sa couleur disparait d'un coup (le Centre, l'Est), ou se retire en lavis (le Sud, l'Ouest). */
+    private readonly retrait: "net" | "lavis" = "net",
   ) {
     racine.querySelectorAll<SVGElement>('[id^="am-lv-"]').forEach((el) => {
       this.formes.set(el.id.slice("am-lv-".length), {
@@ -70,6 +72,10 @@ export class Peinture {
     const s = this.etat(id);
     if (visible === s.peint) return;
     s.peint = visible;
+    if (!visible && this.retrait === "lavis" && !this.reduit() && !this.nuit()) {
+      this.lancer(id, 1, 0, Math.random() * 300, 500 + Math.random() * 300);
+      return;
+    }
     if (!visible || this.reduit() || this.nuit()) {
       this.actifs.delete(id);
       this.appliquer(id, visible && !this.nuit() ? 1 : 0);

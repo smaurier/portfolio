@@ -1,4 +1,4 @@
-import { ajuste, douce, lerp, melange, rampe, SEUIL_PORTRAIT, type Cadre, type VueBox } from "./moteur";
+import { ajuste, bezier, douce, lerp, melange, rampe, SEUIL_PORTRAIT, teinteEntre, type Cadre, type Point, type VueBox } from "./moteur";
 
 /**
  * LE RECIT DE LA PLANCHE DE L'EST (12/12/2026, K4), pur. Porte depuis la
@@ -38,7 +38,7 @@ export function prochainGel(gel: Gel, t: number, reduit: boolean): Gel {
   return gel;
 }
 
-type Dard = { de: readonly [number, number]; par: readonly [number, number]; a: readonly [number, number]; t0: number; duree: number; soleil?: boolean };
+type Dard = { de: Point; par: Point; a: Point; t0: number; duree: number; soleil?: boolean };
 /** Les trois dards de l'aube manquent le soleil et s'eteignent ; le quatrieme, celui du soleil, touche la glace. */
 const DARDS: readonly Dard[] = [
   { de: VENUS, par: [380, 150], a: [530, 200], t0: 0, duree: 760 },
@@ -49,11 +49,6 @@ const DARDS: readonly Dard[] = [
 export const NOMBRE_DARDS = DARDS.length;
 /** La volee dure ce temps ; apres, la glace eclate. */
 export const DUREE_VOLEE = 1420;
-
-const bezier = (p: readonly number[], q: readonly number[], r: readonly number[], u: number): [number, number] => [
-  (1 - u) * (1 - u) * p[0] + 2 * (1 - u) * u * q[0] + u * u * r[0],
-  (1 - u) * (1 - u) * p[1] + 2 * (1 - u) * u * q[1] + u * u * r[1],
-];
 
 /** Ou est le dard k, `ms` apres le debut de la volee ; null s'il n'est pas en vol. */
 export function dardEnVol(k: number, ms: number): { x: number; y: number; angle: number; opacite: number } | null {
@@ -67,14 +62,7 @@ export function dardEnVol(k: number, ms: number): { x: number; y: number; angle:
 
 /** Le ciel du jour : le bleu du gel, puis le rouge de l'aube, puis l'or. */
 const TEINTES = [[0, [176, 205, 214], 0.5], [0.42, [176, 205, 214], 0.5], [0.5, [214, 106, 74], 0.42], [0.62, [242, 193, 78], 0.42]] as const;
-export function teinteEst(t: number): { couleur: string; opacite: number } {
-  let k = 0;
-  while (k < TEINTES.length - 2 && t > TEINTES[k + 1][0]) k++;
-  const [t0, c0, o0] = TEINTES[k];
-  const [t1, c1, o1] = TEINTES[k + 1];
-  const u = rampe(t, t0, t1);
-  return { couleur: `rgb(${c0.map((v, i) => Math.round(lerp(v, c1[i], u))).join(",")})`, opacite: lerp(o0, o1, u) };
-}
+export const teinteEst = (t: number) => teinteEntre(TEINTES, t);
 
 export type EtatEst = {
   chapitre: number;

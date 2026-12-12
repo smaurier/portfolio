@@ -77,3 +77,24 @@ export function placeCartouche(vb: VueBox, k: number, c: { cx: number; cy: numbe
   const y = Math.min(vb[1] + vb[3] - dh, Math.max(vb[1] + dh, c.cy));
   return `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)}) translate(${-c.cx} ${-c.cy})`;
 }
+
+export type Point = readonly [number, number];
+
+/** La courbe de Bezier quadratique de p a r, tiree vers q. */
+export const bezier = (p: Point, q: Point, r: Point, u: number): [number, number] => [
+  (1 - u) * (1 - u) * p[0] + 2 * (1 - u) * u * q[0] + u * u * r[0],
+  (1 - u) * (1 - u) * p[1] + 2 * (1 - u) * u * q[1] + u * u * r[1],
+];
+
+/**
+ * La teinte d'un ciel de planche : des cles [progres, [r, g, b], opacite],
+ * interpolees lineairement entre deux cles ; apres la derniere, elle tient.
+ */
+export function teinteEntre(cles: readonly (readonly [number, readonly number[], number])[], t: number): { couleur: string; opacite: number } {
+  let k = 0;
+  while (k < cles.length - 2 && t > cles[k + 1][0]) k++;
+  const [t0, c0, o0] = cles[k];
+  const [t1, c1, o1] = cles[k + 1];
+  const u = rampe(t, t0, t1);
+  return { couleur: `rgb(${c0.map((v, i) => Math.round(lerp(v, c1[i], u))).join(",")})`, opacite: lerp(o0, o1, u) };
+}
