@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COUCHE_STORAGE_KEY, SCRIPT_COUCHE_AVANT_PAINT, coucheInitiale, coucheParDefaut, parseStoredCouche, type CoucheContexte } from "./couche";
+import { COUCHE_STORAGE_KEY, CRANS, SCRIPT_COUCHE_AVANT_PAINT, coucheInitiale, coucheParDefaut, cranAffiche, parseStoredCouche, type CoucheContexte } from "./couche";
 
 /**
  * LA COUCHE D'OUVERTURE (02/11) : la scene si la machine suit, l'amatl
@@ -125,5 +125,26 @@ describe("le script d'avant le premier paint", () => {
     const { appels, couche } = executer(false);
     expect(appels).not.toContain("loseContext");
     expect(couche).toBe("amatl");
+  });
+});
+
+/**
+ * LA TRUELLE (K2, decidee le 07/12 : un curseur natif a trois crans). Le
+ * cran du milieu, l'amatl, existe depuis le 12/12. La parole est le mode
+ * recit : quand il est actif, la truelle est sur son cran, quelle que soit
+ * la couche memorisee.
+ */
+describe("les crans de la truelle", () => {
+  it("trois crans, dans l'ordre : la scene, l'amatl, la parole", () => {
+    expect(CRANS).toEqual(["scene", "amatl", "parole"]);
+  });
+  it("le cran affiche suit la couche ; le mode recit actif, c'est la parole", () => {
+    expect(cranAffiche("scene", false)).toBe(0);
+    expect(cranAffiche("amatl", false)).toBe(1);
+    expect(cranAffiche("amatl", true)).toBe(2);
+    expect(cranAffiche("scene", true)).toBe(2);
+  });
+  it("une parole memorisee sans mode recit actif s'affiche sur l'amatl, le repli qui ne demande rien", () => {
+    expect(cranAffiche("parole", false)).toBe(1);
   });
 });

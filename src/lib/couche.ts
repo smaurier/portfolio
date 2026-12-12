@@ -21,6 +21,23 @@ export const COUCHE_EVENT = "nahual:couche";
 
 const COUCHES: readonly Couche[] = ["scene", "amatl", "parole"];
 
+/**
+ * LES CRANS DE LA TRUELLE (K2, decidee le 07/12 : un `<input type="range">`
+ * natif, 0 a 2). Dans l'ordre des mediums : la scene, l'amatl, la parole.
+ */
+export const CRANS: readonly Couche[] = COUCHES;
+
+/**
+ * Le cran que la truelle montre. La parole EST le mode recit (decision du
+ * 02/11) : actif, il l'emporte sur la couche memorisee. Une parole
+ * memorisee sans mode recit actif (le recit quitte autrement) se montre sur
+ * l'amatl, le repli qui ne demande rien a la machine.
+ */
+export function cranAffiche(couche: Couche, lectureActive: boolean): number {
+  if (lectureActive) return 2;
+  return couche === "scene" ? 0 : 1;
+}
+
 export function parseStoredCouche(raw: string | null | undefined): Couche | null {
   return COUCHES.includes(raw as Couche) ? (raw as Couche) : null;
 }
