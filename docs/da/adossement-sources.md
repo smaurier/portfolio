@@ -190,11 +190,11 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O10 | `codex.cihuatlampa` | reçu au zénith, accompagné jusqu'au couchant, pris pour la nuit par les gens de Mictlán | documenté | citer mieux | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) et [f. 141v](https://florentinecodex.getty.edu/book/6/folio/141v) |
 | O11 | `codex.cihuatlampa`, `codex.sources` | « Le livre I nomme Ehecatl, le vent, le balayeur » | documenté | à nuancer (léger) | le texte nomme Quetzalcoatl : « il était le vent » (I, [f. 2r](https://florentinecodex.getty.edu/book/1/folio/2r)) |
 | O12 | `codex.cihuatlampa` | à certains jours, elles descendaient aux carrefours, où l'on redoutait leur passage | documenté | colle | I, f. 4v-5r ; Dibble, 1982, p. 95 |
-| O13 | `codex.cihuatlampa` | « on leur laissait des papiers et des offrandes » | partiellement attesté | à nuancer | la nourriture, au temple ou au carrefour (I, f. 5r) ; les papiers paraient leurs images dans les oratoires des carrefours (II, ch. 19) |
+| O13 | `codex.cihuatlampa` | « on leur laissait des papiers et des offrandes » | partiellement attesté | à nuancer (corrigé le 12/12 : les oratoires, les images parées de papiers, la nourriture au temple ou au carrefour) | la nourriture, au temple ou au carrefour (I, f. 5r) ; les papiers paraient leurs images dans leurs oratoires, bâtis dans chaque quartier (II, ch. 19, signe *ce quiahuitl*, Bustamante 1829 : « en estos días las adornaban con papeles, que llamaban amatetehuitl ») |
 | O14 | `codex.cihuatlampa` | « Leurs sculptures les montrent le visage peint à la chaux, les cheveux défaits, les mains en griffes, une jupe simple à ceinture nouée » | partiellement attesté | à nuancer (corrigé le 12/12 : « Sahagún décrit leur image le visage blanchi à la craie (livre I, f. 5r) ; leurs sculptures les montrent… ») | le visage blanchi vient des textes qui décrivent leur image (I, f. 5r : craie, « tízatl ») ; les sculptures montrent un visage décharné ; la pose, les griffes et la jupe viennent des sculptures (Met, 00.5.30, non relu) |
 | O15 | `codex.cihuatlampa` | « quatre silhouettes noires portent sa litière » | moderne (mise en scène) | à nuancer (léger) | le livre I en compte cinq (f. 4v) ; quatre statues trouvées ensemble au Museo Nacional de Antropología |
-| O16 | `codex.cihuatlampa` | les papillons qui s'échappent d'elles, dits « notre lecture » | moderne | citer mieux | honnête tel quel ; un papillon attesté chez elles existe : les tortillas en forme de papillon qu'on leur offrait (I, f. 5r) |
-| O17 | `codex.cihuatlampa` | « Ce qui est attesté : la descente aux carrefours, les papiers et les offrandes, le visage à la chaux, et les papillons pour les guerriers » | partiellement attesté | à nuancer (craie corrigée le 12/12 ; les papiers attendent la correction 5) | cf. O13 (les papiers) et O14 (la craie, pas la chaux) |
+| O16 | `codex.cihuatlampa` | les papillons qui s'échappent d'elles, dits « notre lecture » | moderne | citer mieux (corrigé le 12/12 : le Codex cite les pains en papillon) | honnête tel quel ; un papillon attesté chez elles existe : les tortillas en forme de papillon qu'on leur offrait (I, f. 5r) |
+| O17 | `codex.cihuatlampa` | « Ce qui est attesté : la descente aux carrefours, les papiers et les offrandes, le visage à la chaux, et les papillons pour les guerriers » | partiellement attesté | à nuancer (corrigé le 12/12 : la craie, puis « leurs images parées de papiers et les offrandes ») | cf. O13 (les papiers) et O14 (la craie, pas la chaux) |
 | O18 | `codex.cihuatlampa` | « Ce qui est notre lecture : la litière de plumes, qu'aucun folio relu ne confirme encore » | **faux** | **ne colle pas** (corrigé le 12/12) | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) : « a litter of quetzal feathers » |
 | O19 | `codex.cihuatlampa` | la couleur cendre et corail, l'ouest blanc des sources ; la danse, le vent visible, les silhouettes, dits « notre lecture » | moderne | colle | honnête ; la danse peut citer mieux (O6) |
 | O20 | `codex.xolotl` | « Frère jumeau de Quetzalcoatl » | reconstruction | à nuancer (léger) | littérature savante (Milbrath, 2013), aucun texte primaire relu |
@@ -205,11 +205,11 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O25 | `cantares.ts` (cendre) | chant XVIII, *Ycnocuicatl*, strophe 180, f. 12v | documenté | colle | édition León-Portilla, UNAM, 2011 (non relu le 12/12) ; un *icnocuicatl*, un chant d'orphelinage (Johansson, *ECN* 48, 2014) |
 | O26 | `traces.lines`, `xolotlSeen` | Xolotl est passé | moderne (mise en scène) | colle | dépend de O21 |
 | O27 | `ouest-sources.md` (complément du 06/09) | la litière barrée, « Non confirmé (07/12/2026) » | faux | **ne colle pas** (corrigé le 12/12) | VI, f. 141r |
-| O28 | `ouest-sources.md` | « on leur déposait des papiers (*amatetehuitl*) et des offrandes (tamales, maïs grillé, pains en forme de papillon et d'éclair) » | partiellement attesté | à nuancer | cf. O13 : les papiers sur les images (II, ch. 19), la nourriture au temple ou au carrefour (I, f. 5r) |
+| O28 | `ouest-sources.md` | « on leur déposait des papiers (*amatetehuitl*) et des offrandes (tamales, maïs grillé, pains en forme de papillon et d'éclair) » | partiellement attesté | à nuancer (corrigé le 12/12) | cf. O13 : les papiers sur les images (II, ch. 19), la nourriture au temple ou au carrefour (I, f. 5r) |
 | O29 | `ouest-sources.md` | « Danse : aucune source ne décrit une danse » | documenté | citer mieux | juste ; ajouter les cris de guerre et la fête (VI, f. 141r-141v) |
 | O30 | amatl § 10 | l'escorte du zénith au couchant, « livre I, f. 4v, et livre VI » | documenté | à nuancer | le f. 4v n'en parle pas ; l'escorte est au livre VI, f. 141r |
 | O31 | amatl § 10 | « Ce qu'on ne dessine pas : […] la litière de plumes (aucun folio relu ne la donne) » | faux | **ne colle pas** (corrigé le 12/12) | VI, f. 141r ; la dessiner ou non reste un choix de DA |
-| O32 | amatl § 10 | les offrandes « (livre II) » ; la consigne : papiers pliés, tamales, « two roasted corn cobs », un bol | partiellement attesté | à nuancer | *izquitl* est du maïs grillé en grains, pas des épis ; les tortillas en papillon et en éclair sont attestées (I, f. 5r) et se dessinent |
+| O32 | amatl § 10 | les offrandes « (livre II) » ; la consigne : papiers pliés, tamales, « two roasted corn cobs », un bol | partiellement attesté | à nuancer (texte corrigé le 12/12 ; le dessin garde les épis, notés comme licence) | *izquitl* est du maïs grillé en grains, pas des épis ; les tortillas en papillon et en éclair sont attestées (I, f. 5r) et se dessinent |
 
 ## 4. Ce qui reste à relire
 
@@ -287,6 +287,21 @@ changent qu'à ce moment-là, dans les trois langues.
 5. **Les papiers parent les images** (O13, O28, O32) : dans les oratoires des
    carrefours ; la nourriture se dépose au temple ou au carrefour ; *izquitl*,
    des grains.
+   **Appliquée le 12/12** : le Codex dit « Chaque quartier leur avait bâti un
+   oratoire, où l'on parait leurs images de papiers ces jours-là (livre II,
+   chapitre 19), et on leur offrait, au temple ou au carrefour, des pains en
+   forme de papillon et d'éclair, de petits tamales et du maïs grillé (livre
+   I, [f. 5r](https://florentinecodex.getty.edu/book/1/folio/5r)) ». Le
+   texte de Bustamante (1829) dit « en todos los barrios donde había dos
+   calles » : le site écrit « chaque quartier », sans affirmer que
+   l'oratoire était au carrefour. L'attesté dit « leurs images parées de
+   papiers et les offrandes » ; « les papiers laissés au sol » passent dans
+   notre lecture, puisque la scène les y pose. Les pains en papillon donnent
+   aux papillons de la scène le seul papillon attesté chez elles (O16).
+   `ouest-sources.md` et le cahier de l'amatl (§ 10) suivent ; les deux épis
+   de la planche de l'Ouest restent, notés comme licence, avec une consigne
+   pour les refaire en grains et en pains. Le garde-fou interdit « où on leur
+   laissait des papiers et des offrandes » et l'ancienne ligne de l'attesté.
 6. **Xolotl, Vénus du soir et passeur du soleil, dits comme une lecture**
    (O20, O21), comme `ouest-sources.md` le fait déjà.
 7. **La danse peut citer mieux** (O6, O19, O29) : cris de guerre et fête,

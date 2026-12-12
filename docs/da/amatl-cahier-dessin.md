@@ -636,8 +636,11 @@ porteuses qui se posent au carrefour. Les sources sont dans
   (livre I) ; des feuilles sèches traversent la planche vers le couchant, le
   maïs plie plus fort qu'ailleurs, comme le vent du site, déjà le plus fort à
   l'Ouest ;
-- **les offrandes au carrefour** : on déposait aux carrefours, pour les
-  Cihuateteo, des papiers et de la nourriture (livre II, `ouest-sources.md`).
+- **les offrandes au carrefour** : on offrait aux Cihuateteo, au temple ou
+  au carrefour, des pains en forme de papillon et d'éclair, de petits tamales
+  et du maïs grillé en grains (livre I, f. 5r) ; leurs images, dans les
+  oratoires de quartier, étaient parées de papiers (livre II, chapitre 19 ;
+  `ouest-sources.md`). Les papiers posés au sol sont notre mise en scène.
   Au crépuscule, des offrandes apparaissent au pied de la pierre ; on ne
   montre pas pour qui ;
 - **l'étoile du soir**, qui s'allume au-dessus du couchant une fois le soleil
@@ -696,6 +699,16 @@ Same style as the deer: five dry autumn leaves of different shapes, scattered on
 ```
 ```
 Same style as the deer: offerings laid on the ground: a small stack of folded bark paper strips, three tamales wrapped in corn husks, two roasted corn cobs and a small clay bowl, on a short ground line. Bold black outline, flat colors, no shading. No person, no deity, no skull, no candles, no marigold flowers, no text.
+```
+
+**Les deux épis grillés sont une licence** (relu le 12/12) : l'*izquitl* du
+livre I (f. 5r) est du maïs grillé en grains, pas des épis
+(`adossement-sources.md`, O32). Le dessin reste pour l'instant ; si la planche
+est reprise, la consigne qui suit met les grains dans le bol et ajoute les deux
+pains attestés, en papillon et en éclair :
+
+```
+Same style as the deer: offerings laid on the ground: a small stack of folded bark paper strips, three tamales wrapped in corn husks, a small clay bowl filled with toasted maize kernels, and two flat breads, one shaped like a butterfly and one shaped like a zigzag lightning bolt, on a short ground line. Bold black outline, flat colors, no shading. No person, no deity, no skull, no candles, no marigold flowers, no text.
 ```
 
 **Ce qui reste** : la planche du Nord ; mettre les planches sur le site, en
