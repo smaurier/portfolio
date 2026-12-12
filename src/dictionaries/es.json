@@ -127,14 +127,14 @@
     "sceneDescriptions": {
       "jade": "Entras en el santuario del venado. En el centro de un gran disco de piedra grabado, un venado permanece inmóvil en la hierba seca, con el maíz a su alrededor. Es el hogar, el centro del que parten las cuatro direcciones: el dorado del alba al este, el turquesa del mediodía al sur, la ceniza y el coral del crepúsculo al oeste, el violeta de la noche al norte. El venado es tu nahual, la esencia animal que las fuentes antiguas llaman el tonal.",
       "dore": "Estás orientado hacia el Este, Tlahuizcalpan, la casa del alba. El mundo está preso en la helada de Itztlacoliuhqui, el venado bajo el hielo, el tiempo detenido. Cuando aparece el sol, vuelan los dardos del alba y todo el hielo estalla. La luz es nueva, el día se abre.",
-      "turquoise": "Estás orientado hacia el Sur, Huitztlampa, tierra de espinas y flores. Huitzilopochtli vela por lo que crece. La escena toma tonos turquesa de mosaico Xiuhtecuhtli.",
+      "turquoise": "Estás orientado hacia el Sur, Huitztlampa, tierra de espinas y flores. Los guerreros muertos vuelven a la tierra como colibríes, a libar las flores. La escena toma tonos de mosaico de turquesa.",
       "cendre": "Estás orientado hacia el Oeste, Cihuatlampa, región del crepúsculo color ceniza. Las Cihuateteo, mujeres muertas divinizadas, llevan el sol poniente en unas andas de plumas, luego bajan a la encrucijada y bailan en el viento. La escena arde suavemente en rojo, luego se apaga.",
       "obsidienne": "Estás orientado hacia el Norte, Mictlampa, del lado de los muertos. Mictlantecuhtli, su señor, guarda lo que ha sido vivido. La escena se vuelve nocturna, profunda."
     },
     "cardinalAnnouncement": {
       "jade": "Regresas al Centro. El santuario del venado te acoge.",
       "dore": "Te diriges hacia el Este. Tonatiuh, el sol naciente, ilumina el camino.",
-      "turquoise": "Te diriges hacia el Sur. Huitzilopochtli vela por lo que crece.",
+      "turquoise": "Te diriges hacia el Sur. Los guerreros muertos acompañan al sol hasta el mediodía.",
       "cendre": "Te diriges hacia el Oeste. Las Cihuateteo acompañan de vuelta al sol.",
       "obsidienne": "Te diriges hacia el Norte. Mictlantecuhtli guarda lo que ha sido vivido."
     },

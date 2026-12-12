@@ -127,14 +127,14 @@
     "sceneDescriptions": {
       "jade": "Tu entres dans le sanctuaire du cerf. Au centre d'un grand disque de pierre gravé, un cerf se tient immobile dans l'herbe sèche, le maïs autour de lui. C'est le foyer, le centre d'où partent les quatre directions : le doré de l'aube à l'est, le turquoise du midi au sud, la cendre et le corail du crépuscule à l'ouest, le violet de la nuit au nord. Le cerf est ton nahual, l'essence animale que les sources anciennes appellent le tonal.",
       "dore": "Tu es tourné vers l'Est, Tlahuizcalpan, la maison de l'aube. Le monde est pris dans le gel d'Itztlacoliuhqui, le cerf sous la glace, le temps arrêté. Quand le soleil paraît, les dards de l'aube volent et toute la glace éclate. La lumière est neuve, la journée s'ouvre.",
-      "turquoise": "Tu es tourné vers le Sud, Huitztlampa, terre des épines et des fleurs. Huitzilopochtli veille sur ce qui pousse. La scène prend des teintes turquoise de mosaïque Xiuhtecuhtli.",
+      "turquoise": "Tu es tourné vers le Sud, Huitztlampa, terre des épines et des fleurs. Les guerriers morts reviennent sur terre en colibris, butiner les fleurs. La scène prend des teintes de mosaïque de turquoise.",
       "cendre": "Tu es tourné vers l'Ouest, Cihuatlampa, région du crépuscule couleur de cendre. Les Cihuateteo, femmes-mortes divinisées, portent le soleil couchant dans une litière de plumes, puis descendent au carrefour et dansent dans le vent. La scène rougeoie doucement, puis s'éteint.",
       "obsidienne": "Tu es tourné vers le Nord, Mictlampa, du côté des morts. Mictlantecuhtli, leur seigneur, garde ce qui a été vécu. La scène devient nocturne, profonde."
     },
     "cardinalAnnouncement": {
       "jade": "Tu reviens au Centre. Le sanctuaire du cerf t'accueille.",
       "dore": "Tu te diriges vers l'Est. Tonatiuh, le soleil levant, éclaire la voie.",
-      "turquoise": "Tu te diriges vers le Sud. Huitzilopochtli veille sur ce qui pousse.",
+      "turquoise": "Tu te diriges vers le Sud. Les guerriers morts accompagnent le soleil jusqu'au midi.",
       "cendre": "Tu te diriges vers l'Ouest. Les Cihuateteo raccompagnent le soleil.",
       "obsidienne": "Tu te diriges vers le Nord. Mictlantecuhtli garde ce qui a été vécu."
     },
