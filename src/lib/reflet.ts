@@ -143,6 +143,10 @@ import type { DirectionKey } from "@/lib/direction";
 export const REFLET_FOG_PAPER: Partial<Record<DirectionKey, number>> = {
   cendre: 0.68,
   dore: 0.78,
+  // Le Nord tout papier (12/12, F4e) : un souvenir de violet decoupait ses
+  // montagnes noyees en aplats gris aux bords en escalier ; elles se
+  // dissolvent dans le papier, comme le vide d'un lavis.
+  obsidienne: 1,
 };
 export function fogPaperFor(direction?: DirectionKey): number {
   return (direction && REFLET_FOG_PAPER[direction]) ?? REFLET.fogPaper;
