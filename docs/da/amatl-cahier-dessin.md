@@ -470,7 +470,12 @@ Same style as the deer, same thick bold black outline: one single throwing dart,
 **Ce qui reste** : la planche du Sud ; mettre les planches sur le site, en
 deux temps ; la bascule avec la 3D (K5).
 
-## 9. La planche du Sud, à préparer
+## 9. La planche du Sud (11 et 12/12)
+
+Essai : `Downloads/nahual-e1-e2/amatl-essai/sud.html` (d'un seul tenant) et
+`sud-deux-temps.html` (la version pour le site) ; les dessins vectorisés dans
+`amatl-essai/sud/` ; les outils (`sud-prep.py`, `sud1.cjs`), avec leur mode
+d'emploi, dans `amatl-essai/outils/`.
 
 La page (`common.seuils.turquoise`, `common.sceneDescriptions.turquoise`) :
 « Tu entres dans le midi. Ici, ce qui brûle laisse une trace » ; le Sud,
@@ -504,12 +509,56 @@ Ni Huitzilopochtli, ni Coyolxauhqui, ni Coatlicue, ni le xiuhcoatl ; pas de
 lune ; pas d'aigle sur le nopal (l'emblème de la fondation de Tenochtitlan) ;
 pas de signe de l'année.
 
-**Le récit proposé**, calé sur la 3D : I, la nuit du Sud (la scène en encre
-sous les quatre cents étoiles) ; II, le soleil monte au zénith et les étoiles
-se dispersent, le ciel passe du bleu de nuit au turquoise puis à la lumière
-de midi ; III, le feu tombe, la pierre s'allume d'un bout à l'autre et se
-couvre de turquoise là où il est passé ; IV, le nopal fleurit, les colibris
-viennent aux fleurs, puis la route de l'Ouest s'ouvre (« Ouest · Cendre »).
+**Le récit**, calé sur les temps de la page 3D et sur les textes du site
+(`common.seuils.turquoise`, `sceneDescriptions.turquoise`,
+`cardinalAnnouncement.turquoise`) :
+- **I · La nuit** (jusqu'à 0,28) : la scène en encre seule sous un lavis de
+  nuit et ses quatre cents étoiles.
+- **II · Le midi** (jusqu'à 0,52) : le soleil monte de derrière l'horizon, à
+  l'est, jusqu'au zénith ; les étoiles fuient loin de lui et s'éteignent ; le
+  ciel passe du bleu de nuit au turquoise, puis à la lumière de midi ; la
+  couleur vient avec la lumière, élément après élément.
+- **III · Le feu**, en silence : un trait de feu tombe du soleil sur la
+  frise de la pierre ; cinq feux s'allument l'un après l'autre le long de la
+  frise, brûlent, s'éteignent, et la mosaïque de turquoise se pose derrière
+  eux, tesselle après tesselle. Le cerf lève la tête.
+- **IV · « Huitzilopochtli veille sur ce qui pousse »** : deux colibris
+  viennent aux fleurs du nopal et y battent des ailes, le bec sur la fleur ;
+  le cerf nous regarde ; puis la route de l'Ouest s'ouvre (vers la droite sur
+  écran large, vers le bas en portrait).
+- En remontant sous 0,45, la trace s'efface et le feu attend de nouveau.
+
+**La nuit** garde l'encre seule : la frise y montre le dessin des tesselles.
+**Vivante** : les feux alternent leurs trois images, les colibris battent des
+ailes et planent, le cerf relève la tête ; le même bouton arrête tout. Sans
+JavaScript, la planche est à sa fin (le soleil au zénith, la turquoise
+posée, les colibris aux fleurs) ; en mouvement réduit, posée, et jouée sur
+demande.
+
+**Le feu ne touche jamais le cerf.** Il tombe en courbe à gauche de l'animal
+(derrière lui s'il l'effleure) et frappe la frise sur la première rosette, là
+où s'allume le premier feu. Au premier essai, il tombait au bout de la
+pierre, caché derrière le nopal : on ne le voyait pas arriver.
+
+**Le poids** : 220 Ko compressés d'un seul tenant. En deux temps, la page
+porte l'encre de la scène de nuit, 58 Ko ; le reste arrive ensuite (169 Ko) :
+la couleur, le soleil, le feu, la mosaïque, les colibris et la route.
+Vérifié identique au pixel près en http.
+
+**Ce qu'on a appris en route** :
+- la mosaïque n'est pas vectorisée : chaque tesselle est une cellule
+  convexe, décrite par son contour et sa couleur, et la planche la cerne
+  d'encre. C'est plus juste, et léger (9 Ko compressés pour deux cents
+  tesselles) ;
+- les deux poses du colibri doivent tomber l'une sur l'autre au pixel près,
+  sinon l'oiseau saute à chaque battement : la seconde pose s'obtient en
+  demandant à Gemini de **retoucher** la première, pas d'en dessiner une
+  nouvelle (consigne plus bas) ;
+- en SVG, un groupe caché (`visibility`) laisse paraître un enfant marqué
+  visible : pour cacher un élément fait de poses, on le retire de
+  l'affichage ;
+- une transformation posée en CSS l'emporte sur l'attribut `transform` :
+  ce que le script anime, il l'écrit dans le style.
 
 Les consignes, dans la conversation Gemini du cerf. Le colibri vole pose à
 pose, ailes hautes puis ailes basses ; l'espèce, le colibri circé (*Cynanthus
@@ -519,8 +568,13 @@ retient pour le Mexique central :
 ```
 Same style as the deer: a broad-billed hummingbird in flight, side view, hovering, wings raised high above its back. Emerald and turquoise body, blue throat, red bill with a black tip. Bold black outline, flat colors, no shading. Alone on a plain off-white background. No text.
 ```
+La seconde pose, demandée d'abord comme un nouveau dessin
+(`Same hummingbird, same size, same position, wings lowered below its body.`),
+est revenue en autre oiseau, la tête décalée. La consigne retenue fait
+retoucher l'image des ailes hautes, jointe de nouveau à la conversation :
+
 ```
-Same hummingbird, same size, same position, wings lowered below its body.
+Edit this exact image: keep the hummingbird exactly the same, same body, head, beak, eye, tail, feet, colors, position and size, same framing. Change only the two wings: lowered down below the body, at the bottom of the wingbeat. Nothing else changes.
 ```
 ```
 Same style as the deer: a prickly pear cactus (nopal) with flat oval pads covered in small spines, a few yellow flowers and red fruits on the top pads, on a short ground line. Bold black outline, flat colors, no shading. Alone on a plain off-white background. No eagle, no snake, no text.
@@ -538,6 +592,8 @@ Same style as the ice: a rectangular panel of turquoise mosaic made of many smal
 Same style as the fire: a streak of fire falling from the sky, drawn as a long wavy ribbon of red, orange and turquoise flames with curling tips, bold black outline, flat colors. Not an animal: no head, no eyes, no mouth, no scales. Plain off-white background, no text.
 ```
 
-Si le trait de feu revient en serpent ou en dragon, on l'écarte : les
-flammes du foyer du Centre, allumées l'une après l'autre le long de la
-pierre, suffisent à dire la frappe.
+Le trait de feu est revenu en traînée de flammes, sans tête ni yeux : gardé.
+Les feux de la frise sont les trois images du foyer du Centre.
+
+**Ce qui reste** : la planche de l'Ouest ; mettre les planches sur le site,
+en deux temps ; la bascule avec la 3D (K5).
