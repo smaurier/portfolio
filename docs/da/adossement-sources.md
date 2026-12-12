@@ -99,9 +99,9 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | N° | Où | Ce que dit le site | Niveau | Verdict | Source publique |
 |---|---|---|---|---|---|
 | S1 | `seuils.turquoise` | « Tu entres dans le midi » | documenté | colle | le midi dit le sud ; les quatre cents fuient vers le sud (III, f. 3v) |
-| S2 | `sceneDescriptions.turquoise` | « Huitztlampa, terre des épines et des fleurs » | partiellement attesté | colle | *huitztli*, l'épine ; les fleurs sont celles des guerriers revenus (III, f. 29r) |
-| S3 | `sceneDescriptions.turquoise`, `cardinalAnnouncement.turquoise`, amatl § 9 (temps IV) | « Huitzilopochtli veille sur ce qui pousse » | moderne | à nuancer | aucune source relue ne donne à Huitzilopochtli ce qui pousse ; ce qui touche aux fleurs, ce sont les guerriers devenus colibris (III, f. 29r ; VI, f. 141r) |
-| S4 | `sceneDescriptions.turquoise` | « teintes turquoise de mosaïque Xiuhtecuhtli » | partiellement attesté | à nuancer | le bleu du Sud est attesté (propulseur et rayures bleus, III, f. 3r) ; Xiuhtecuhtli est le feu, et le Centre du Codex du site |
+| S2 | `sceneDescriptions.turquoise` | « Huitztlampa, terre des épines et des fleurs » | partiellement attesté | colle | *huitztli*, l'épine ; là où demeurent les guerriers morts, « there were the magueys, the *tziuactli* plants, the mesquite groves » ([III, f. 29r](https://florentinecodex.getty.edu/book/3/folio/29r)) ; les fleurs sont celles des guerriers revenus (même folio) |
+| S3 | `sceneDescriptions.turquoise`, `cardinalAnnouncement.turquoise`, amatl § 9 (temps IV) | « Huitzilopochtli veille sur ce qui pousse » | moderne | à nuancer (corrigé le 12/12 : les guerriers morts, en colibris dans la description, jusqu'au midi dans l'annonce) | aucune source relue ne donne à Huitzilopochtli ce qui pousse ; ce qui touche aux fleurs, ce sont les guerriers devenus colibris (III, f. 29r ; VI, f. 141r) |
+| S4 | `sceneDescriptions.turquoise` | « teintes turquoise de mosaïque Xiuhtecuhtli » | partiellement attesté | à nuancer (corrigé le 12/12 : « teintes de mosaïque de turquoise ») | le bleu du Sud est attesté (propulseur et rayures bleus, III, f. 3r) ; Xiuhtecuhtli est le feu, et le Centre du Codex du site |
 | S5 | `codex.cosmos` | « Sud · Huitzilopochtli · turquoise », « le colibri guerrier » | documenté, avec variantes | colle | *Historia de los mexicanos por sus pinturas* (non relu) ; III, f. 3r |
 | S6 | `codex.huitztlampa` | « le lieu des épines, la région du colibri » | partiellement attesté | à nuancer (léger) | *huitztli* (épine) n'est pas *huitzilin* (colibri) : « région du colibri » est une association, pas l'étymologie |
 | S7 | `codex.huitztlampa` | Coatepec, Coatlicue qui balaie, la boule de plumes, Coyolxauhqui et les quatre cents | documenté | citer mieux | III, [f. 1r](https://florentinecodex.getty.edu/book/3/folio/1r) et [f. 1v](https://florentinecodex.getty.edu/book/3/folio/1v) |
@@ -254,6 +254,19 @@ changent qu'à ce moment-là, dans les trois langues.
 3. **« Huitzilopochtli veille sur ce qui pousse »** (S3, S4) : la phrase de la
    description, de l'annonce et du temps IV de la planche du Sud n'a pas de
    source ; les fleurs sont celles des guerriers revenus en colibris.
+   **Appliquée le 12/12** : la description dit « Les guerriers morts
+   reviennent sur terre en colibris, butiner les fleurs » (III,
+   [f. 29r](https://florentinecodex.getty.edu/book/3/folio/29r)) ;
+   l'annonce, « Les guerriers morts accompagnent le soleil jusqu'au midi »
+   (VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) :
+   « the men keep celebrating it until noon »), en regard de celle de
+   l'Ouest, « Les Cihuateteo raccompagnent le soleil » ; la mosaïque n'est
+   plus dite de Xiuhtecuhtli (S4). « Morts » plutôt que « tombés » : les
+   deux folios comptent aussi les captifs sacrifiés. Le temps IV de la
+   planche du Sud prend la phrase de la description ; le garde-fou interdit
+   « veille sur ce qui pousse » et « mosaïque Xiuhtecuhtli ». Huitzilopochtli
+   reste nommé là où son histoire est racontée (le Codex de Coatepec, la
+   table du cosmos).
 4. **Le visage blanchi vient des textes** (O14, O17) : pas des sculptures ; la
    craie (*tízatl*), pas la chaux.
 5. **Les papiers parent les images** (O13, O28, O32) : dans les oratoires des
