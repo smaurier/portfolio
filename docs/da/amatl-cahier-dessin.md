@@ -697,7 +697,12 @@ Same style as the deer: offerings laid on the ground: a small stack of folded ba
 **Ce qui reste** : la planche du Nord ; mettre les planches sur le site, en
 deux temps ; la bascule avec la 3D (K5).
 
-## 11. La planche du Nord, à préparer
+## 11. La planche du Nord (12/12)
+
+Essai : `Downloads/nahual-e1-e2/amatl-essai/nord.html` (d'un seul tenant) et
+`nord-deux-temps.html` (la version pour le site) ; les dessins vectorisés
+dans `amatl-essai/nord/` ; les outils (`nord-prep.py`, `nord1.cjs`), avec
+leur mode d'emploi, dans `amatl-essai/outils/`.
 
 La page (`common.seuils.obsidienne`, `common.sceneDescriptions.obsidienne`) :
 « Tu arrives là où l'on garde. Ce qui a voyagé jusqu'ici ne s'efface pas » ;
@@ -733,23 +738,69 @@ la 3D (*Temiminaloyan* appartient à cette liste, pas à Sahagún) ; pas le
 chemin de cempasúchil (aucune attestation préhispanique : c'est la fleur des
 ofrendas d'aujourd'hui) ; rien du sacrifice du chien que le texte rapporte.
 
-**Le récit proposé**, calé sur la 3D : I, l'arrivée de nuit, la lueur
-violette, le cerf sur la pierre et son reflet dans l'eau ; II, le vent
-d'obsidienne : les lames traversent, et la peinture au-dessus de l'eau
-s'efface, élément après élément, pendant que le reflet garde tout ; III, la
-rivière : trois chiens sur la rive ; le blanc et le noir détournent la tête,
-le jaune regarde le cerf ; IV, « ce qui a voyagé jusqu'ici ne s'efface pas » :
-le cerf et le chien jaune restent, le reflet garde le reste ; puis la route
-du retour au Centre, jusqu'au foyer.
+**Le récit**, calé sur les temps de la page 3D et sur les textes du site
+(`common.seuils.obsidienne`, `sceneDescriptions.obsidienne`, et le chant du
+Nord dans la traduction que le site en donne, `src/lib/cantares.ts`) :
+- **I · « Tu arrives là où l'on garde »** (jusqu'à 0,27) : la nuit, un ciel
+  violet au-dessus de l'horizon ; la planche se peint à l'arrivée, et son
+  reflet monte dans l'eau calme, au pied de la pierre.
+- **II · « Comme tu brises les obsidiennes précieuses, comme tu effaces les
+  peintures »** : le chant réunit lui-même les deux images. Les lames
+  d'obsidienne traversent la planche, au ciel et devant la pierre, jamais sur
+  le cerf ; une gomme, menée par le défilement, efface au-dessus de l'eau la
+  bande de l'horizon, l'herbe, le maïs, puis la couleur de la pierre, qui
+  garde son trait. Le cerf lève la tête dans le vent ; lui ne s'efface pas.
+- **III · La rivière** (0,6) : « le chien blanc vient de se laver, le noir de
+  se salir » ; les deux paraissent sur la rive, au pied de la pierre, la tête
+  détournée ; puis le chien jaune, sa cordelette au cou, qui regarde le cerf.
+- **IV · « Ce qui a voyagé jusqu'ici ne s'efface pas »** (0,8) : le blanc et
+  le noir s'en vont ; le jaune est sur la pierre, près du cerf, qui nous
+  regarde puis se couche. Au-dessus de l'eau, il ne reste que le trait de la
+  pierre, le cerf et le chien ; le reflet garde toute la planche, en couleur.
+  Puis la route du retour s'ouvre vers la gauche, d'où l'on vient, jusqu'au
+  feu du Centre, sous le libellé du site : « Retour au Centre ».
 
-Les consignes, dans la conversation Gemini du cerf :
+**La nuit** garde l'encre seule, comme les autres planches, sauf le reflet,
+qui garde sa couleur : c'est lui qui garde. **Vivante** : les lames filent
+avec leurs traits de vent, l'eau ride, les étoiles scintillent, le feu du
+foyer danse, le cerf relève la tête ; le même bouton fige tout. Sans
+JavaScript, la planche est à sa fin, comme les autres : la peinture effacée
+au-dessus de l'eau, le reflet entier, le chien jaune près du cerf couché, la
+route ouverte. En mouvement réduit, posée, et jouée sur demande.
 
+L'eau et le reflet sont dessinés par la planche : les mêmes dessins,
+retournés sur la ligne de l'eau et un peu tassés (on voit l'eau d'en haut),
+sans gomme ni lavis ; la gomme est l'inverse du pinceau, des passes noires
+dans le masque de chaque élément, dans le sens du vent.
+
+**Le poids** : 182 Ko compressés d'un seul tenant. En deux temps, la
+page porte l'encre de la scène d'arrivée, 43 Ko ; la couleur, les
+chiens, les lames, les autres poses et le foyer arrivent ensuite
+(146 Ko). Vérifié identique au pixel près en http.
+
+**En route** :
+- les premières lames se lisaient comme des crayons (un fût à six pans, une
+  pointe taillée) : une retouche les a faites éclats plats, pointus aux deux
+  bouts ; dans la planche, elles sont encore affinées de moitié ;
+- le chien blanc regardait vers le cerf : il est retourné en miroir ;
+- un lavis violet sur toute la planche la rendait grise et sale : le violet
+  ne tient plus que le ciel, au-dessus de l'horizon ;
+- sur téléphone, le chien jaune touchait le bord : les chiens se serrent et
+  le cadre s'élargit.
+
+Les consignes, dans la conversation Gemini du cerf (les chiens ont donné du
+premier coup, les lames à la retouche) :
+
+```
+Same style as the deer: three small dogs of the same size and the same breed (short fur, pointed ears, thin tail), sitting side by side on a short ground line, seen from the side, all three facing left. On the left a white dog, in the middle a black dog: both turn their heads away to the right. On the right a yellow-russet dog with a thin white cotton cord around its neck, looking straight ahead to the left. Bold black outline, flat colors, no shading. No person, no deity, no skull, no text. Plain off-white background.
+```
 ```
 Same style as the deer: six obsidian blades (long thin prismatic blades of black volcanic glass, each with a sharp edge and one thin grey shine line), of different lengths, scattered on the page and not touching each other. Bold black outline, flat colors, no shading. Plain off-white background, no text.
 ```
 ```
-Same style as the deer: three small dogs of the same size and the same breed (short fur, pointed ears, thin tail), sitting side by side on a short ground line, seen from the side, all three facing left. On the left a white dog, in the middle a black dog: both turn their heads away to the right. On the right a yellow-russet dog with a thin white cotton cord around its neck, looking straight ahead to the left. Bold black outline, flat colors, no shading. No person, no deity, no skull, no text. Plain off-white background.
+Edit this image: the blades must not look like pencils or crystals. Make each one a flat, thin, slightly curved sliver of black volcanic glass, a long narrow leaf shape pointed at both ends, with sharp edges and one thin grey shine line along its length. No hexagonal shaft, no sharpened pencil tip, no facets at the ends. Same six blades, same layout, same style.
 ```
 
-L'eau et son reflet sont dessinés par la planche ; le foyer du retour est
-celui du Centre.
+**Les cinq planches sont faites. Ce qui reste** : les mettre sur le site, en
+deux temps, avec la ligne de la page Crédits pour les dessins générés avec
+Gemini ; la bascule avec la 3D (K5).
