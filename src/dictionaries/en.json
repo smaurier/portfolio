@@ -444,7 +444,7 @@
     },
     "huitztlampa": {
       "title": "Huitztlampa, the birth of the sun at Coatepec",
-      "text": "The South is Huitztlampa, the place of thorns, the region of the hummingbird. The Florentine Codex (Sahagún, book III) tells that at Coatepec, the serpent mountain, Coatlicue was sweeping the temple when a ball of feathers made her pregnant. Her children, Coyolxauhqui and the four hundred Huitznahua, the stars of the South, took the affront for a disgrace and climbed to kill her. Huitzilopochtli was born armed at the summit, struck Coyolxauhqui with the xiuhcoatl, the fire serpent, and scattered the four hundred. This is sunrise: every dawn, the moon is defeated and the stars fade. On this site, the Projects page replays that gesture. You arrive at night: the four hundred stars are thrown into the sky as you enter, the moon still keeps watch, high in the sky. As you scroll down, the hummingbirds, into which the warriors fallen in battle return, hunt the stars one by one · the sun rises in the east, red then white, and the moon sets. The xiuhcoatl prowls the sky, a mosaic of turquoise with embers at the joints, and at the top of the arc it strikes the stone, whose ring catches fire. Its tail carries the sign of the current year: in Nahuatl, xihuitl means turquoise, grass, comet and year at once. The fire serpent is also the serpent of time. In front of the stag, in the grass, stones write the year as monuments do: as many standing stones as the number, and a stele bearing the year-bearer glyph. What is attested: the blow of the xiuhcoatl, the defeated moon, the four hundred scattered, the count in dots. What is our reading: the serpent stiffening into a shaft (Seler saw in it the ray of the sun), the trembling mountain, the ring lifting, the turquoise flash, the stones catching fire."
+      "text": "The South is Huitztlampa, the place of thorns, the region of the hummingbird. The Florentine Codex (Sahagún, book III) tells that at Coatepec, the serpent mountain, Coatlicue was sweeping the temple when a ball of feathers made her pregnant. Her children, Coyolxauhqui and the four hundred Huitznahua, those of the South, took the affront for a disgrace and climbed to kill her. Huitzilopochtli was born armed at the summit, struck Coyolxauhqui with the xiuhcoatl, the fire serpent, and scattered the four hundred. Alfonso Caso saw in it the sunrise: every dawn, the moon is defeated and the stars fade. On this site, the Projects page replays that gesture. You arrive at night: the four hundred stars are thrown into the sky as you enter, the moon still keeps watch, high in the sky. As you scroll down, the hummingbirds, into which the warriors fallen in battle return, hunt the stars one by one · the sun rises in the east, red then white, and the moon sets. The xiuhcoatl prowls the sky, a mosaic of turquoise with embers at the joints, and at the top of the arc it strikes the stone, whose ring catches fire. Its tail carries the sign of the current year: in Nahuatl, xihuitl means turquoise, grass, comet and year at once. The fire serpent is also the serpent of time. In front of the stag, in the grass, stones write the year as monuments do: as many standing stones as the number, and a stele bearing the year-bearer glyph. What is attested: the blow of the xiuhcoatl, Coyolxauhqui defeated, the four hundred scattered, the count in dots. What is our reading: the serpent stiffening into a shaft (Seler saw in it the ray of the sun), the trembling mountain, the ring lifting, the turquoise flash, the stones catching fire."
     },
     "mictlampa": {
       "title": "Mictlampa, the descent to Mictlán",
@@ -625,7 +625,7 @@
         },
         {
           "name": "The Coyolxauhqui stone",
-          "text": "The monolith found in 1978 at the foot of the Templo Mayor, the dismembered moon at the bottom of Coatepec. The gesture the Projects page replays.",
+          "text": "The monolith found in 1978 at the foot of the Templo Mayor, Coyolxauhqui dismembered at the bottom of Coatepec. The gesture the Projects page replays.",
           "online": [
             {
               "label": "Museo del Templo Mayor, INAH",
@@ -678,6 +678,21 @@
             }
           ],
           "physical": "Alfonso Caso, Los calendarios prehispánicos, Universidad Nacional Autónoma de México, 1967."
+        },
+        {
+          "name": "Alfonso Caso, El pueblo del Sol, 1953",
+          "text": "The astral reading of Coatepec: Coyolxauhqui would be the moon, the four hundred the stars, and Huitzilopochtli the sun who kills them every morning. The translators of the Florentine Codex cite it in a note. Sahagún's text does not say so: it is a reading, and the Projects page follows it.",
+          "online": [
+            {
+              "label": "Alfonso Caso, The Aztecs: People of the Sun, digital lending on archive.org",
+              "url": "https://archive.org/details/aztecspeopleofsu0000caso"
+            },
+            {
+              "label": "Digital Florentine Codex, Getty Research Institute, Book III, f. 1r, translators' note 3",
+              "url": "https://florentinecodex.getty.edu/book/3/folio/1r"
+            }
+          ],
+          "physical": "Alfonso Caso, El pueblo del Sol, Fondo de Cultura Económica, Mexico City, 1953. In English: The Aztecs: People of the Sun, University of Oklahoma Press, 1958, ISBN 9780806104140."
         }
       ]
     }
