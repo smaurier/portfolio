@@ -105,19 +105,19 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | S5 | `codex.cosmos` | « Sud · Huitzilopochtli · turquoise », « le colibri guerrier » | documenté, avec variantes | colle | *Historia de los mexicanos por sus pinturas* (non relu) ; III, f. 3r |
 | S6 | `codex.huitztlampa` | « le lieu des épines, la région du colibri » | partiellement attesté | à nuancer (léger) | *huitztli* (épine) n'est pas *huitzilin* (colibri) : « région du colibri » est une association, pas l'étymologie |
 | S7 | `codex.huitztlampa` | Coatepec, Coatlicue qui balaie, la boule de plumes, Coyolxauhqui et les quatre cents | documenté | citer mieux | III, [f. 1r](https://florentinecodex.getty.edu/book/3/folio/1r) et [f. 1v](https://florentinecodex.getty.edu/book/3/folio/1v) |
-| S8 | `codex.huitztlampa` | les quatre cents Huitznahua, « les étoiles du Sud » | moderne | à nuancer | lecture de Caso (1958), citée en note f. 1r ; le texte dit « les quatre cents du sud » |
+| S8 | `codex.huitztlampa` | les quatre cents Huitznahua, « les étoiles du Sud » | moderne | à nuancer (corrigé le 12/12 : « ceux du Sud ») | lecture de Caso (1958), citée en note f. 1r ; le texte dit « les quatre cents du sud » |
 | S9 | `codex.huitztlampa` | né armé au sommet, le coup du xiuhcoatl, les quatre cents dispersés | documenté | citer mieux | III, [f. 3r](https://florentinecodex.getty.edu/book/3/folio/3r) et [f. 3v](https://florentinecodex.getty.edu/book/3/folio/3v) ; les survivants fuient vers le sud, Uitztlampa (f. 3v) : le texte nomme le Sud de la page |
-| S10 | `codex.huitztlampa` | « C'est le lever du soleil : chaque aube, la lune est vaincue et les étoiles s'effacent » | moderne | à nuancer | lecture de Caso (1958), citée en note f. 1r ; dite ici comme un fait |
-| S11 | `codex.huitztlampa` | « Ce qui est attesté : […] la lune vaincue » | moderne | **ne colle pas** | Coyolxauhqui vaincue est attesté (f. 3r) ; qu'elle soit la lune ne l'est pas (note f. 1r) |
+| S10 | `codex.huitztlampa` | « C'est le lever du soleil : chaque aube, la lune est vaincue et les étoiles s'effacent » | moderne | à nuancer (corrigé le 12/12 : « Alfonso Caso y voyait le lever du soleil ») | lecture de Caso (1958), citée en note f. 1r ; dite ici comme un fait |
+| S11 | `codex.huitztlampa` | « Ce qui est attesté : […] la lune vaincue » | moderne | **ne colle pas** (corrigé le 12/12 : « Coyolxauhqui vaincue ») | Coyolxauhqui vaincue est attesté (f. 3r) ; qu'elle soit la lune ne l'est pas (note f. 1r) |
 | S12 | `codex.huitztlampa` | les colibris, « dans lesquels reviennent les guerriers », chassent les étoiles une à une | partiellement attesté | à nuancer | le retour en colibris est attesté (III, f. 29r) ; l'escorte du matin est le fait des guerriers, pas des colibris (VI, f. 141r) ; la chasse aux étoiles est notre mise en scène, absente de la liste « notre lecture » |
 | S13 | `codex.huitztlampa` | *xihuitl* dit la turquoise, l'herbe, la comète et l'année | documenté | citer mieux | Molina, 1571, II, f. 159v |
 | S14 | `codex.huitztlampa` | le serpent qui se raidit en trait, « Seler y voyait le rayon du soleil » | moderne | citer mieux | le rayon de lumière est chez Caso (1958, p. 53), cité par Anderson et Dibble (f. 1r, note 3) ; chez Seler, non relu |
 | S15 | `codex.huitztlampa` | la queue du xiuhcoatl porte le signe de l'année | documenté (par l'objet) | colle | British Museum, Xiuhcoatl, via [Smarthistory](https://smarthistory.org/xiuhcoatl-fire-serpent/) (non relu) |
 | S16 | `codex.huitztlampa` | des pierres écrivent l'année, autant que le chiffre, et le porteur | documenté | colle | la numération par points des monuments |
-| S17 | `codex.sources` | la pierre de Coyolxauhqui, 1978, « la lune démembrée au bas de Coatepec » | partiellement attesté | à nuancer (léger) | démembrée : III, f. 3r ; « la lune » : cf. S8 |
+| S17 | `codex.sources` | la pierre de Coyolxauhqui, 1978, « la lune démembrée au bas de Coatepec » | partiellement attesté | à nuancer (léger) (corrigé le 12/12 : « Coyolxauhqui démembrée ») | démembrée : III, f. 3r ; « la lune » : cf. S8 |
 | S18 | `cantares.ts` (turquoise) | chant LXXV, *Yaoxochicuicatl*, strophe 1320, f. 64r-64v | documenté | colle | édition León-Portilla, UNAM, 2011 (non relu le 12/12) ; un chant de guerre fleurie, l'aigle et le jaguar sont les guerriers |
 | S19 | `traces.lines`, `seuilsNuit.turquoise` | les étoiles jetées, le colibri qui prend une étoile, la lune qui veille | moderne (mise en scène) | colle | aucune affirmation savante ; le colibri qui prend une étoile dépend de S12 |
-| S20 | `sud-sources.md` | « Lecture cosmique : le soleil qui triomphe chaque matin de la lune et des étoiles » | moderne | citer mieux | dit « lecture », à juste titre ; nommer Caso (1958) |
+| S20 | `sud-sources.md` | « Lecture cosmique : le soleil qui triomphe chaque matin de la lune et des étoiles » | moderne | citer mieux (corrigé le 12/12 : Caso nommé, avec la note f. 1r) | dit « lecture », à juste titre ; nommer Caso (1958) |
 | S21 | `sud-sources.md` | « Les corps précipités dans l'escalier du Templo Mayor rejouaient le mythe » | reconstruction | à nuancer | interprétation archéologique (Matos Moctezuma), non relue |
 | S22 | `sud-sources.md`, amatl § 9 | « *xiuh* dit à la fois la turquoise, le feu et l'année » | partiellement attesté | à nuancer | Molina donne l'année, la comète, la turquoise et l'herbe, pas le feu ; le feu vient des composés (Xiuhtecuhtli, xiuhcoatl) |
 | S23 | amatl § 9 | « le feu, pas le serpent » | documenté | citer mieux | l'espagnol de Sahagún fait du xiuhcoatl « un serpent fait de torches » (III, f. 3r) : le choix de montrer le feu est dans le texte |
@@ -242,6 +242,15 @@ changent qu'à ce moment-là, dans les trois langues.
 2. **La lune de Coatepec est une lecture** (S8, S10, S11, S17) : le Codex du
    Sud range « la lune vaincue » dans l'attesté et dit l'aube comme un fait ;
    c'est la lecture de Caso, que les traducteurs citent en note.
+   **Appliquée le 12/12** : le Codex garde la phrase de l'aube, attribuée
+   (« Alfonso Caso y voyait le lever du soleil »), range « Coyolxauhqui
+   vaincue » dans l'attesté et dit les quatre cents « ceux du Sud » ; la
+   pierre de 1978 montre « Coyolxauhqui démembrée » ; une entrée *El pueblo
+   del Sol* (Caso, 1953) rejoint les sources, avec le prêt numérique de
+   l'édition de 1958 et la note de Getty (S20 suit dans `sud-sources.md`).
+   Le garde-fou interdit les quatre formules qui disaient la lecture comme
+   un fait. La lune de la scène reste : c'est la mise en scène (S19). Reste
+   au même paragraphe le rayon de lumière prêté à Seler (S14, correction 10).
 3. **« Huitzilopochtli veille sur ce qui pousse »** (S3, S4) : la phrase de la
    description, de l'annonce et du temps IV de la planche du Sud n'a pas de
    source ; les fleurs sont celles des guerriers revenus en colibris.

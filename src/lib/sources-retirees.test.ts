@@ -20,6 +20,10 @@ import es from "../dictionaries/es.json";
  * retiree de l'atteste le 07/12, est au Codex de Florence VI, f. 141r,
  * relu sur le folio (`docs/da/adossement-sources.md`, O18). L'entree qui
  * l'interdisait est partie ; c'est la reserve fausse qui est gardee ici.
+ *
+ * 12/12/2026, meme relecture (S8, S10, S11, S17) : la lune et les etoiles
+ * de Coatepec sont la lecture d'Alfonso Caso, que les traducteurs du Codex
+ * de Florence citent en note. Le site la garde, attribuee a Caso.
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -64,6 +68,30 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "La Leyenda de los Soles raconte qu'à Teotihuacan",
     en: "The Leyenda de los Soles tells that at Teotihuacan",
     es: "La Leyenda de los Soles cuenta que en Teotihuacan",
+  },
+  {
+    raison: "Coyolxauhqui vaincue est attestee (Florence III, f. 3r) ; qu'elle soit la lune est la lecture de Caso (1958, p. 53), citee en note (III, f. 1r, note 3), pas le texte",
+    fr: "la lune vaincue",
+    en: "the defeated moon",
+    es: "la luna vencida",
+  },
+  {
+    raison: "Idem : l'aube qui defait la lune et les etoiles est la lecture de Caso, dite comme un fait jusqu'au 12/12",
+    fr: "C'est le lever du soleil",
+    en: "This is sunrise",
+    es: "Es la salida del sol",
+  },
+  {
+    raison: "Idem : le texte dit « les quatre cents du sud », les etoiles sont la lecture de Caso",
+    fr: "les étoiles du Sud",
+    en: "the stars of the South",
+    es: "las estrellas del Sur",
+  },
+  {
+    raison: "Idem : la pierre de 1978 montre Coyolxauhqui demembree (Florence III, f. 3r), pas la lune",
+    fr: "la lune démembrée",
+    en: "the dismembered moon",
+    es: "la luna desmembrada",
   },
 ];
 
