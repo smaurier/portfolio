@@ -597,3 +597,67 @@ Les feux de la frise sont les trois images du foyer du Centre.
 
 **Ce qui reste** : la planche de l'Ouest ; mettre les planches sur le site,
 en deux temps ; la bascule avec la 3D (K5).
+
+## 10. La planche de l'Ouest, à préparer
+
+La page (`common.seuils.cendre`, `common.sceneDescriptions.cendre`) : « Tu
+suis le soleil qui descend. Ce que tu portes descend avec lui » ;
+Cihuatlampa, le crépuscule couleur de cendre ; « les Cihuateteo
+raccompagnent le soleil » ; « la scène rougeoie doucement, puis s'éteint ».
+La 3D (`plans/ouest.md`) : le jour tient, les feuilles portées par le vent,
+le crépuscule de l'abricot au mauve, le soleil qui entre dans la terre, les
+porteuses qui se posent au carrefour. Les sources sont dans
+`ouest-sources.md`.
+
+**Ce qu'on montre, sans aucun dieu** :
+- **le soleil qui descend du zénith au couchant**, là où le Sud l'a laissé :
+  les Cihuateteo le reçoivent au zénith et l'escortent jusqu'au couchant
+  (Codex de Florence, [livre I, f. 4v](https://florentinecodex.getty.edu/book/1/folio/4v),
+  et livre VI) ; à l'ouest, « le lieu de l'entrée du soleil » (livre VI), il
+  entre dans la terre derrière l'horizon. L'escorte n'est pas dessinée : le
+  soleil descend seul, et c'est le texte qui la dit ;
+- **la couleur qui s'en va avec la lumière** : la planche commence peinte et
+  finit en encre seule. L'Est faisait revenir la couleur, le Sud la faisait
+  venir avec le midi ; l'Ouest la laisse partir. C'est « ce que tu portes
+  descend avec lui », et « la scène rougeoie doucement, puis s'éteint » : le
+  lavis du ciel passe de l'abricot au corail de l'Ouest, puis au mauve et à la
+  cendre ;
+- **le vent qui balaie la route** : Ehecatl, « le balayeur de la route »
+  (livre I) ; des feuilles sèches traversent la planche vers le couchant, le
+  maïs et l'herbe plient plus fort qu'ailleurs, comme le vent du site, déjà
+  le plus fort à l'Ouest ;
+- **les offrandes au carrefour** : on déposait aux carrefours, pour les
+  Cihuateteo, des papiers et de la nourriture (livre II, `ouest-sources.md`).
+  Au crépuscule, des offrandes apparaissent au pied de la pierre ; on ne
+  montre pas pour qui ;
+- **l'étoile du soir**, qui s'allume au-dessus du couchant une fois le soleil
+  entré dans la terre (la règle de la 3D) : un astre simple, sans nom ;
+- **le cerf qui se couche** quand la nuit tombe.
+
+**Ce qu'on ne dessine pas** : les Cihuateteo (des femmes divinisées, une
+figure sacrée ; leurs visages ne se recopient pas, et elles ne sont jamais
+dramatisées) ; Xolotl ; la litière de plumes (aucun folio relu ne la donne) ;
+les papillons (le livre III les donne aux guerriers, pas à elles) ; aucun
+crâne ; ni bougies ni fleurs de cempasúchil, qui sont le Día de Muertos
+d'aujourd'hui, pas les offrandes de carrefour.
+
+**Le récit proposé**, calé sur la 3D : I, le jour tient (la planche peinte,
+le soleil au zénith, les feuilles dans le vent) ; II, le soleil descend vers
+le couchant, le ciel vire à l'abricot ; III, le crépuscule : la scène
+rougeoie au corail, le soleil entre dans la terre, la couleur se retire
+élément après élément, les offrandes apparaissent au pied de la pierre ; IV,
+la nuit : l'encre seule, l'étoile du soir, le cerf couché, puis la route du
+Nord (« Nord · Obsidienne »).
+
+Le soleil est celui du Sud (le même dessin). Les consignes, dans la
+conversation Gemini du cerf :
+
+```
+Same deer, same style, lying down on the ground with its legs folded under its body, head raised, calm, seen from the side, facing right.
+```
+```
+Same style as the deer: five dry autumn leaves of different shapes, scattered on the page and not touching each other, ochre, rust and brown, bold black outline, flat colors, no shading. Plain off-white background, no text.
+```
+```
+Same style as the deer: offerings laid on the ground: a small stack of folded bark paper strips, three tamales wrapped in corn husks, two roasted corn cobs and a small clay bowl, on a short ground line. Bold black outline, flat colors, no shading. No person, no deity, no skull, no candles, no marigold flowers, no text.
+```
