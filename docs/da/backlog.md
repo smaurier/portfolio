@@ -20,7 +20,7 @@ par item sur `dev` à `cf1116e`, par un commit ou un `fichier:ligne`, puis un
 échantillon contre-vérifié à la main. Les ajouts de ce jour portent
 « (11/12) ». En production : `main` `7776225` (#90 à #121), puis la promotion du 11/12 au go de Sylvain
 (`main` `a3f76d3`, #122 à #142), puis celle du 12/12 au go de Sylvain (`main` `2dac399`, #143 à
-#149 : les noms du Codex et le témoin de Xolotl lisibles, l'apparition de Xolotl sans saut ; vérifié en ligne).
+#149 : les noms du Codex et le témoin de Xolotl lisibles, l'apparition de Xolotl sans saut ; vérifié en ligne), puis la seconde du 12/12, dite comme telle, au go de Sylvain (`main` `ae9424c`, #150 à #159 : l'horizon du Nord dans le papier en face jour, le halo des clôtures, la litière attestée ; vérifié en ligne ; premier essai refusé par un gel de 751 ms hors de la page, Defender et compression mémoire, le défilement de l'accueil rejoué seul à 15 images perdues pour 84).
 
 **Identifiés le 11/12 par la sonde**, pour ne plus les renommer de travers.
 Méthode : le graphe de la scène lu par `__THREE_DEVTOOLS__`, des rayons sur
