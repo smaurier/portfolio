@@ -63,3 +63,27 @@ test("Projets, l'amatl choisi : le feu attend en haut de page, sa trace est la e
   await expect(cadre).toHaveAttribute("data-feu", "trace", { timeout: 15_000 });
   await ctx.close();
 });
+test("Contact, mouvement reduit : la planche de l'Ouest, posee a sa fin (le soir tombe)", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/fr/contact");
+  const calque = page.locator('[data-amatl="cendre"]');
+  await expect(calque.locator("svg.amatl-planche")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("[data-direction] canvas")).toHaveCount(0);
+  await expect(calque.locator("a")).toHaveCount(0);
+  await expect(calque.locator("[data-planche]")).toHaveAttribute("data-soir", "", { timeout: 15_000 });
+  await ctx.close();
+});
+
+test("Contact, l'amatl choisi : le jour tient en haut de page, le soir est tombe en bas", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "no-preference" });
+  await ctx.addInitScript(() => localStorage.setItem("nahual-couche", "amatl"));
+  const page = await ctx.newPage();
+  await page.goto("/fr/contact");
+  const cadre = page.locator('[data-amatl="cendre"] [data-planche]');
+  await expect(cadre).toHaveAttribute("data-forme", /large|haute/, { timeout: 30_000 });
+  await expect(cadre).not.toHaveAttribute("data-soir", "");
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect(cadre).toHaveAttribute("data-soir", "", { timeout: 15_000 });
+  await ctx.close();
+});
