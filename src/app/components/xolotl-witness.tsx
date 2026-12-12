@@ -88,10 +88,12 @@ export default function XolotlWitnessMessage({
     };
   }, []);
 
-  if (!visible) return null;
-
+  // Toujours rendu, cache tant que le chien n'est pas passe (11/12, DA-xol) :
+  // en s'inserant, il changeait la hauteur de la page au moment ou le chien
+  // entre, et cette mise en page coutait une image de 30 a 85 ms. Sa ligne
+  // n'est reservee que la ou Xolotl marche (globals.css).
   return (
-    <div className="xolotlWitnessMessage">
+    <div className="xolotlWitnessMessage" data-visible={visible ? "true" : "false"}>
       {/* CardinalLink (pas <a>) : evite le hard-reload qui perdrait
           l'entree Xolotl et tout le contexte SPA. Burst 3D cardinal
           jade en bonus. Bug 30/08 : cliquer sur Codex apres decouverte

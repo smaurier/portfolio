@@ -66,6 +66,9 @@
      la variante sombre dans le bloc de la face claire. Le jade vif reste
      partout ailleurs : traits, lueurs, etats actifs. */
   --accent-text: #00c078;
+  /* Le violet de Xolotl quand il porte du TEXTE (11/12) : son temoin du
+     pied de page tombait a 3,57:1 la nuit. Celui-ci tient 5,9:1. */
+  --xolotl-text: #9a80c0;
   --accent-gold: #f0b25c;        /* or du cycle de chargement */
   --gold-rgb: 212, 167, 71;      /* halo dore de l'intro */
   --control-thumb: #fff;         /* curseur de reglage, masques */
@@ -1014,8 +1017,19 @@ body.nahual-lab-reveal .ctaButton {
   text-align: center;
   font-size: var(--t-petit);
   font-style: italic;
-  opacity: 0.85;
-  color: color-mix(in srgb, #6b3fa8 55%, rgba(244, 234, 213, 0.7));
+  /* Ni opacite de bloc ni melange transparent (11/12, PE-pan) : 3,57:1 la
+     nuit, 2,05:1 le jour. Un jeton de texte qui suit la face. */
+  color: var(--xolotl-text);
+}
+/* SA PLACE GARDEE (11/12, DA-xol). Cache, il garde sa ligne la ou Xolotl
+   marche (l'Ouest et le Nord) : son arrivee ne change plus la hauteur de la
+   page, dont la mise en page coutait une image de 30 a 85 ms au moment ou
+   le chien entre. Ailleurs, cache, il ne prend aucune place. */
+.xolotlWitnessMessage[data-visible="false"] {
+  visibility: hidden;
+}
+body:not(:has(main[data-direction="cendre"], main[data-direction="obsidienne"])) .xolotlWitnessMessage[data-visible="false"] {
+  display: none;
 }
 
 .xolotlWitnessMessage a {
@@ -2207,6 +2221,8 @@ body.reading-mode .cantar {
      3,4:1 (mesure axe du 13/09). Celui-ci tient 5,6:1 sur le pied de page
      clair. Le jade vif reste pour les traits et les lueurs. */
   --accent-text: #12634a;
+  /* Le violet de Xolotl en texte, sur le papier : 2,05:1 avant, 5,5:1. */
+  --xolotl-text: #6a4a9a;
   --accent-gold: #9a6a12;
   --gold-rgb: 154, 106, 18;
   --control-thumb: #17131f;
