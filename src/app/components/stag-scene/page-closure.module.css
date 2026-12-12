@@ -40,7 +40,11 @@
      le halo des noms de la rose, comme la fin de l'accueil. */
   color: var(--ink);
   pointer-events: auto;
-  --halo-cloture: 0 0 6px rgba(var(--panel-rgb), 0.95), 0 0 12px rgba(var(--panel-rgb), 0.85), 0 0 22px rgba(var(--panel-rgb), 0.6);
+  /* Deux couches serrees et pleines d'abord (12/12, PE-pan) : un glyphe
+     minuscule a un halo minuscule, le flou s'etale a partir de peu de
+     pixels. Le point median des titres tombait a 3,3-3,95:1 au telephone en
+     face jour (cloture-halo.spec). */
+  --halo-cloture: 0 0 1px rgba(var(--panel-rgb), 1), 0 0 3px rgba(var(--panel-rgb), 1), 0 0 6px rgba(var(--panel-rgb), 0.95), 0 0 12px rgba(var(--panel-rgb), 0.85), 0 0 22px rgba(var(--panel-rgb), 0.6);
 }
 
 /* Le cadre 1px cardinal qui se tracait au reveal est parti avec la carte
