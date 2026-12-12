@@ -479,8 +479,11 @@ d'emploi, dans `amatl-essai/outils/`.
 
 La page (`common.seuils.turquoise`, `common.sceneDescriptions.turquoise`) :
 « Tu entres dans le midi. Ici, ce qui brûle laisse une trace » ; le Sud,
-Huitztlampa, terre des épines et des fleurs ; « Huitzilopochtli veille sur ce
-qui pousse » ; la scène prend des teintes turquoise de mosaïque. La 3D
+Huitztlampa, terre des épines et des fleurs ; « Les guerriers morts reviennent
+sur terre en colibris, butiner les fleurs » ; la scène prend des teintes de
+mosaïque de turquoise. L'annonce : « Les guerriers morts accompagnent le
+soleil jusqu'au midi ». (Jusqu'au 12/12, la page disait « Huitzilopochtli
+veille sur ce qui pousse », sans source : `adossement-sources.md`, S3.) La 3D
 (`plans/sud.md`) va de la nuit au midi : les colibris, les quatre cents
 étoiles qui se dispersent, le serpent de feu qui frappe, la pierre qui
 s'allume. Les sources sont dans `sud-sources.md`.
@@ -501,7 +504,8 @@ s'allume. Les sources sont dans `sud-sources.md`.
 - **les guerriers colibris** : au livre III du Codex de Florence (appendice,
   f. 29r), les guerriers morts deviennent après quatre ans des colibris, des
   loriots et des papillons, qui butinent les fleurs. Ils arrivent quand le
-  nopal fleurit (« ce qui pousse ») ;
+  nopal fleurit. Au livre VI (f. 141r), ce sont eux aussi qui accompagnent le
+  soleil jusqu'au midi, avant de se disperser dans les fleurs ;
 - **les épines et les fleurs** : un nopal en fleurs et un maguey, à la place
   du maïs.
 
@@ -522,7 +526,7 @@ pas de signe de l'année.
   frise de la pierre ; cinq feux s'allument l'un après l'autre le long de la
   frise, brûlent, s'éteignent, et la mosaïque de turquoise se pose derrière
   eux, tesselle après tesselle. Le cerf lève la tête.
-- **IV · « Huitzilopochtli veille sur ce qui pousse »** : deux colibris
+- **IV · « Les guerriers morts reviennent sur terre en colibris »** : deux colibris
   viennent aux fleurs du nopal et y battent des ailes, le bec sur la fleur ;
   le cerf nous regarde ; puis la route de l'Ouest s'ouvre (vers la droite sur
   écran large, vers le bas en portrait).

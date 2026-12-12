@@ -127,14 +127,14 @@
     "sceneDescriptions": {
       "jade": "You are entering the deer's sanctuary. At the center of a great carved stone disc, a stag stands still in the dry grass, maize around him. This is the hearth, the centre the four directions run from: the gold of dawn to the east, the turquoise of noon to the south, the ash and coral of dusk to the west, the violet of night to the north. The deer is your nahual, the animal essence older sources call the tonal.",
       "dore": "You face the East, Tlahuizcalpan, the house of dawn. The world is caught in the frost of Itztlacoliuhqui, the stag under ice, time stopped. When the sun appears, the darts of dawn fly and all the ice shatters. The light is new, the day opens.",
-      "turquoise": "You face the South, Huitztlampa, land of thorns and flowers. Huitzilopochtli watches over what grows. The scene takes on turquoise tones of Xiuhtecuhtli mosaic.",
+      "turquoise": "You face the South, Huitztlampa, land of thorns and flowers. The dead warriors come back to earth as hummingbirds, to sip the flowers. The scene takes on the tones of turquoise mosaic.",
       "cendre": "You face the West, Cihuatlampa, region of the ash-coloured twilight. The Cihuateteo, deified dead women, carry the setting sun in a litter of feathers, then come down to the crossroads and dance in the wind. The scene glows softly red, then goes dark.",
       "obsidienne": "You face the North, Mictlampa, toward the dead. Mictlantecuhtli, their lord, keeps what has been lived. The scene turns nocturnal, deep."
     },
     "cardinalAnnouncement": {
       "jade": "You return to the Center. The deer's sanctuary welcomes you.",
       "dore": "You head East. Tonatiuh, the rising sun, lights the way.",
-      "turquoise": "You head South. Huitzilopochtli watches over what grows.",
+      "turquoise": "You head South. The dead warriors escort the sun up to noon.",
       "cendre": "You head West. The Cihuateteo escort the sun back.",
       "obsidienne": "You head North. Mictlantecuhtli keeps what has been lived."
     },
