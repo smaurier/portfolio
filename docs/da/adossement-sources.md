@@ -191,10 +191,10 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O11 | `codex.cihuatlampa`, `codex.sources` | « Le livre I nomme Ehecatl, le vent, le balayeur » | documenté | à nuancer (léger) | le texte nomme Quetzalcoatl : « il était le vent » (I, [f. 2r](https://florentinecodex.getty.edu/book/1/folio/2r)) |
 | O12 | `codex.cihuatlampa` | à certains jours, elles descendaient aux carrefours, où l'on redoutait leur passage | documenté | colle | I, f. 4v-5r ; Dibble, 1982, p. 95 |
 | O13 | `codex.cihuatlampa` | « on leur laissait des papiers et des offrandes » | partiellement attesté | à nuancer | la nourriture, au temple ou au carrefour (I, f. 5r) ; les papiers paraient leurs images dans les oratoires des carrefours (II, ch. 19) |
-| O14 | `codex.cihuatlampa` | « Leurs sculptures les montrent le visage peint à la chaux, les cheveux défaits, les mains en griffes, une jupe simple à ceinture nouée » | partiellement attesté | à nuancer | le visage blanchi vient des textes qui décrivent leur image (I, f. 5r : craie, « tízatl ») ; les sculptures montrent un visage décharné ; la pose, les griffes et la jupe viennent des sculptures (Met, 00.5.30, non relu) |
+| O14 | `codex.cihuatlampa` | « Leurs sculptures les montrent le visage peint à la chaux, les cheveux défaits, les mains en griffes, une jupe simple à ceinture nouée » | partiellement attesté | à nuancer (corrigé le 12/12 : « Sahagún décrit leur image le visage blanchi à la craie (livre I, f. 5r) ; leurs sculptures les montrent… ») | le visage blanchi vient des textes qui décrivent leur image (I, f. 5r : craie, « tízatl ») ; les sculptures montrent un visage décharné ; la pose, les griffes et la jupe viennent des sculptures (Met, 00.5.30, non relu) |
 | O15 | `codex.cihuatlampa` | « quatre silhouettes noires portent sa litière » | moderne (mise en scène) | à nuancer (léger) | le livre I en compte cinq (f. 4v) ; quatre statues trouvées ensemble au Museo Nacional de Antropología |
 | O16 | `codex.cihuatlampa` | les papillons qui s'échappent d'elles, dits « notre lecture » | moderne | citer mieux | honnête tel quel ; un papillon attesté chez elles existe : les tortillas en forme de papillon qu'on leur offrait (I, f. 5r) |
-| O17 | `codex.cihuatlampa` | « Ce qui est attesté : la descente aux carrefours, les papiers et les offrandes, le visage à la chaux, et les papillons pour les guerriers » | partiellement attesté | à nuancer | cf. O13 (les papiers) et O14 (la craie, pas la chaux) |
+| O17 | `codex.cihuatlampa` | « Ce qui est attesté : la descente aux carrefours, les papiers et les offrandes, le visage à la chaux, et les papillons pour les guerriers » | partiellement attesté | à nuancer (craie corrigée le 12/12 ; les papiers attendent la correction 5) | cf. O13 (les papiers) et O14 (la craie, pas la chaux) |
 | O18 | `codex.cihuatlampa` | « Ce qui est notre lecture : la litière de plumes, qu'aucun folio relu ne confirme encore » | **faux** | **ne colle pas** (corrigé le 12/12) | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) : « a litter of quetzal feathers » |
 | O19 | `codex.cihuatlampa` | la couleur cendre et corail, l'ouest blanc des sources ; la danse, le vent visible, les silhouettes, dits « notre lecture » | moderne | colle | honnête ; la danse peut citer mieux (O6) |
 | O20 | `codex.xolotl` | « Frère jumeau de Quetzalcoatl » | reconstruction | à nuancer (léger) | littérature savante (Milbrath, 2013), aucun texte primaire relu |
@@ -269,6 +269,21 @@ changent qu'à ce moment-là, dans les trois langues.
    table du cosmos).
 4. **Le visage blanchi vient des textes** (O14, O17) : pas des sculptures ; la
    craie (*tízatl*), pas la chaux.
+   **Appliquée le 12/12** : le Codex dit « Sahagún décrit leur image le
+   visage blanchi à la craie (livre I,
+   [f. 5r](https://florentinecodex.getty.edu/book/1/folio/5r)) ; leurs
+   sculptures les montrent les cheveux défaits, les mains en griffes, une
+   jupe simple à ceinture nouée » ; l'attesté dit « le visage à la craie »,
+   notre lecture « des taches de craie éteinte » (en espagnol, *tiza*, le mot
+   venu de *tízatl*). L'anglais disait déjà *chalk* : seule sa première phrase
+   change, pour rendre le visage aux textes. *Tízatl* : « cierto barniz o
+   tierra blanca » (Molina, 1571, II, f. 113r) ; la chaux est *tenextli*.
+   `ouest-sources.md` cite le folio au lieu des *Primeros Memoriales* non
+   relus, et deux commentaires de code (`cihuateotl-material.ts`,
+   `cihuateteo.tsx`) suivent. Le garde-fou interdit « peint à la chaux »,
+   « visage à la chaux », « chaux éteinte » et leurs pendants. Le même folio,
+   en espagnol, coiffe leur image « como las señoras, con sus cornezuelos » :
+   les cheveux défaits sont bien ceux des sculptures.
 5. **Les papiers parent les images** (O13, O28, O32) : dans les oratoires des
    carrefours ; la nourriture se dépose au temple ou au carrefour ; *izquitl*,
    des grains.
