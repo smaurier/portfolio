@@ -598,7 +598,13 @@ Les feux de la frise sont les trois images du foyer du Centre.
 **Ce qui reste** : la planche de l'Ouest ; mettre les planches sur le site,
 en deux temps ; la bascule avec la 3D (K5).
 
-## 10. La planche de l'Ouest, à préparer
+## 10. La planche de l'Ouest (12/12)
+
+Essai : `Downloads/nahual-e1-e2/amatl-essai/ouest.html` (d'un seul tenant) et
+`ouest-deux-temps.html` (la version pour le site) ; les dessins vectorisés
+dans `amatl-essai/ouest/` (le cerf couché dans `amatl-essai/centre/`, avec
+les autres poses) ; les outils (`ouest-prep.py`, `ouest1.cjs`), avec leur mode
+d'emploi, dans `amatl-essai/outils/`.
 
 La page (`common.seuils.cendre`, `common.sceneDescriptions.cendre`) : « Tu
 suis le soleil qui descend. Ce que tu portes descend avec lui » ;
@@ -624,8 +630,8 @@ porteuses qui se posent au carrefour. Les sources sont dans
   cendre ;
 - **le vent qui balaie la route** : Ehecatl, « le balayeur de la route »
   (livre I) ; des feuilles sèches traversent la planche vers le couchant, le
-  maïs et l'herbe plient plus fort qu'ailleurs, comme le vent du site, déjà
-  le plus fort à l'Ouest ;
+  maïs plie plus fort qu'ailleurs, comme le vent du site, déjà le plus fort à
+  l'Ouest ;
 - **les offrandes au carrefour** : on déposait aux carrefours, pour les
   Cihuateteo, des papiers et de la nourriture (livre II, `ouest-sources.md`).
   Au crépuscule, des offrandes apparaissent au pied de la pierre ; on ne
@@ -641,16 +647,41 @@ les papillons (le livre III les donne aux guerriers, pas à elles) ; aucun
 crâne ; ni bougies ni fleurs de cempasúchil, qui sont le Día de Muertos
 d'aujourd'hui, pas les offrandes de carrefour.
 
-**Le récit proposé**, calé sur la 3D : I, le jour tient (la planche peinte,
-le soleil au zénith, les feuilles dans le vent) ; II, le soleil descend vers
-le couchant, le ciel vire à l'abricot ; III, le crépuscule : la scène
-rougeoie au corail, le soleil entre dans la terre, la couleur se retire
-élément après élément, les offrandes apparaissent au pied de la pierre ; IV,
-la nuit : l'encre seule, l'étoile du soir, le cerf couché, puis la route du
-Nord (« Nord · Obsidienne »).
+**Le récit**, calé sur les temps de la page 3D et sur les textes du site
+(`common.seuils.cendre`, `cardinalAnnouncement.cendre`,
+`sceneDescriptions.cendre`) :
+- **I · Le jour tient** (jusqu'à 0,29) : la planche se peint à l'arrivée, le
+  soleil est au zénith, le vent porte dix feuilles d'est en ouest.
+- **II · « Les Cihuateteo raccompagnent le soleil »** : le soleil descend vers
+  la droite, le ciel vire à l'abricot ; le cerf le regarde.
+- **III · Le crépuscule**, en silence : la scène rougeoie au corail, les
+  offrandes paraissent au pied de la pierre, entre le maïs et le cerf ; la
+  couleur se retire élément après élément (la pierre, le maïs, le cerf, les
+  offrandes en dernier) ; à 0,72, le soleil entre dans la terre ; le cerf nous
+  regarde.
+- **IV · « La scène rougeoie doucement, puis s'éteint »** : l'encre seule sous
+  un lavis de cendre, l'étoile du soir allumée au-dessus du couchant, le cerf
+  couché ; puis la route du Nord (« Nord · Obsidienne ») s'ouvre, vers la
+  droite sur écran large, vers le bas en portrait.
+
+**La nuit** garde l'encre seule et fait briller l'étoile du soir. **Vivante** :
+les feuilles volent et tournent, le maïs plie, le cerf relève la tête ; le
+même bouton fige tout, et les feuilles s'arrêtent là où elles sont. Sans
+JavaScript, la planche est à sa fin, comme les autres : ici, la nuit tombée,
+en encre seule. En mouvement réduit, posée, et jouée sur demande.
+
+**Le poids** : 183 Ko compressés d'un seul tenant. En deux temps, la page
+porte l'encre de la scène du jour et le soleil, 50 Ko ; la couleur arrive
+ensuite, avec le reste (141 Ko). Comme la planche se peint en lavis à
+l'arrivée, ce second temps ne se voit pas. Vérifié identique au pixel près
+en http.
+
+**En route** : couché, le cerf déborde de sa boîte de 20 pixels par la queue ;
+sa boîte glisse d'autant, sans rien changer au sol commun. Les offrandes,
+d'abord à 100 de large, ne se lisaient pas : elles passent à 122.
 
 Le soleil est celui du Sud (le même dessin). Les consignes, dans la
-conversation Gemini du cerf :
+conversation Gemini du cerf (les trois ont donné du premier coup) :
 
 ```
 Same deer, same style, lying down on the ground with its legs folded under its body, head raised, calm, seen from the side, facing right.
@@ -661,3 +692,6 @@ Same style as the deer: five dry autumn leaves of different shapes, scattered on
 ```
 Same style as the deer: offerings laid on the ground: a small stack of folded bark paper strips, three tamales wrapped in corn husks, two roasted corn cobs and a small clay bowl, on a short ground line. Bold black outline, flat colors, no shading. No person, no deity, no skull, no candles, no marigold flowers, no text.
 ```
+
+**Ce qui reste** : la planche du Nord ; mettre les planches sur le site, en
+deux temps ; la bascule avec la 3D (K5).
