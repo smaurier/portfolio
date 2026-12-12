@@ -29,6 +29,18 @@
   --background: #0a0a0a;
   --foreground: #ededed;
   --font-geist: "Geist VF", sans-serif;
+  /* La palette de l'amatl (12/12, K4) : le papier, l'encre et le rouge des
+     planches (docs/da/amatl-cahier-dessin.md). Comme les couleurs cardinales,
+     elle ne change pas avec le theme : la planche porte ses deux faces
+     elle-meme (components/amatl/planche-amatl.module.css). */
+  --amatl-papier: #efe3c8;
+  --amatl-encre: #1b120c;
+  --amatl-rouge: #b33a2b;
+  --amatl-papier-nuit: #1f1a2e;
+  --amatl-trait-nuit: #e9dcc0;
+  --amatl-nom-astre: #c9b99c;
+  --amatl-crepuscule: #c99484;
+  --amatl-aube: #d9ab62;
   /* ==== Couleurs de l'interface, passees en tokens le 07/09 ================
      Objectif : un thema clair (chantier « dualite dark/light ») ne doit
      redefinir QUE ce bloc. Les canaux sont stockes a part (`-rgb`) parce que
