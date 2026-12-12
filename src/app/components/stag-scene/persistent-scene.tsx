@@ -22,7 +22,7 @@ import { shouldRenderContinuously } from "@/lib/reduced-motion";
 import { getSceneControls, subscribeSceneControls } from "../scene-controls-store";
 import { getFogTint } from "@/lib/direction-fog";
 import { useReadingMode } from "@/lib/reading-mode-context";
-import { getCouche, useCouche } from "../couche-store";
+import { getCouche, useCoucheDuDocument } from "../couche-store";
 import { useBasculeCouche } from "./use-bascule-couche";
 import PlancheAmatl, { aUnePlanche } from "../amatl/planche-amatl";
 import XolotlCompanion from "./xolotl-companion";
@@ -136,7 +136,7 @@ export default function PersistentScene() {
   const hour = useAtmosphereHour();
   const readingMode = useReadingMode();
   // K5 (12/12) : la couche RENDUE suit la couche choisie apres avoir fige ce qui s'en va.
-  const bascule = useBasculeCouche(useCouche(), refs?.reducedMotionRef);
+  const bascule = useBasculeCouche(useCoucheDuDocument(), refs?.reducedMotionRef);
   // Frameloop demand quand tab hidden (28/08 task #60 perf). Canvas
   // r3f prop frameloop "always" (defaut) tourne rAF permanent meme
   // en tab background = drain CPU/GPU + batterie. "demand" gele le
@@ -153,8 +153,14 @@ export default function PersistentScene() {
   // Detection post-hydration via useEffect pour eviter mismatch SSR.
   // Contenu overlay HTML reste servi (pas de cloaking).
   const [bot, setBot] = useState(false);
+  // B2 (12/12) : rien cote serveur. Le serveur ne connait pas la machine du
+  // visiteur et rend l'amatl par prudence (couche-store) : la scene montait
+  // la planche dans le HTML, puis la demontait pour la 3D a l'hydratation.
+  // La 3D ne se monte de toute facon que dans le navigateur.
+  const [monte, setMonte] = useState(false);
 
   useEffect(() => {
+    setMonte(true);
     if (isBot()) setBot(true);
   }, []);
 
@@ -199,7 +205,7 @@ export default function PersistentScene() {
   // Sud : ciel de midi (getFogTint deroge a la derivation, cf direction-fog.ts).
   const fogTint = useMemo(() => getFogTint(hour, deriveFogTint(climaxRimColor)), [hour, climaxRimColor]);
 
-  if (!refs) return null;
+  if (!refs || !monte) return null;
   if (bot) return null;
   // Mode recit accessible : demonte le Canvas WebGL pour une lecture
   // calme sans layer 3D. Les rAF Three.js s'arretent, gains CPU et
