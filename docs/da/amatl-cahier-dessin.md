@@ -695,3 +695,60 @@ Same style as the deer: offerings laid on the ground: a small stack of folded ba
 
 **Ce qui reste** : la planche du Nord ; mettre les planches sur le site, en
 deux temps ; la bascule avec la 3D (K5).
+
+## 11. La planche du Nord, à préparer
+
+La page (`common.seuils.obsidienne`, `common.sceneDescriptions.obsidienne`) :
+« Tu arrives là où l'on garde. Ce qui a voyagé jusqu'ici ne s'efface pas » ;
+Mictlampa, du côté des morts ; la scène devient nocturne, profonde. La 3D
+(`plans/nord.md`) : le bassin d'eau calme, le vent aux lames d'obsidienne,
+les flèches, Xolotl de braise, le miroir. Sa clôture ne mène à aucune
+direction : elle ramène au Centre. Les sources sont dans `nord-sources.md`
+(le livre III du Codex de Florence, relu le 07/12).
+
+**Ce qu'on montre, sans aucun dieu**, en ne prenant que ce que Sahagún dit
+lui-même (livre III, f. 25r-26v) :
+- **le vent d'obsidienne** (*itzehecaian*, f. 25v), contre lequel on
+  donnait au mort de quoi s'abriter : des lames d'obsidienne traversent la
+  planche ;
+- **la peinture qui s'efface, et ce qui la garde** : le chant du Nord,
+  déjà cité par le site (*Cantares mexicanos*, chant XVIII, strophe 184,
+  f. 12v), dit « así como borras las pinturas » ; la planche, qui est une
+  peinture, s'efface sous le vent, mais une eau calme, au pied de la pierre,
+  en garde le reflet entier. C'est la réponse de la page au chant : « ce qui
+  a voyagé jusqu'ici ne s'efface pas » ;
+- **les trois chiens de la rivière** (*chicunaoapan*, f. 26r-26v) : le chien
+  blanc refuse de faire traverser (« je viens de me laver »), le noir aussi
+  (« je viens de me salir ») ; seul le jaune, une cordelette de coton au cou,
+  fait passer l'eau. Sahagún ne nomme pas ce chien : on ne l'appelle pas
+  Xolotl. Le chien jaune vient près du cerf, et reste ;
+- **le retour au Centre** : au bout, la route ne mène pas à une cinquième
+  direction, elle ramène au foyer.
+
+**Ce qu'on ne dessine pas** : Mictlantecuhtli, Mictecacihuatl, Xolotl ;
+aucun squelette, aucun crâne ; pas la liste des neuf niveaux (elle ne vient
+que du Codex Vaticanus A, et le site ne la récite pas) ; pas les flèches de
+la 3D (*Temiminaloyan* appartient à cette liste, pas à Sahagún) ; pas le
+chemin de cempasúchil (aucune attestation préhispanique : c'est la fleur des
+ofrendas d'aujourd'hui) ; rien du sacrifice du chien que le texte rapporte.
+
+**Le récit proposé**, calé sur la 3D : I, l'arrivée de nuit, la lueur
+violette, le cerf sur la pierre et son reflet dans l'eau ; II, le vent
+d'obsidienne : les lames traversent, et la peinture au-dessus de l'eau
+s'efface, élément après élément, pendant que le reflet garde tout ; III, la
+rivière : trois chiens sur la rive ; le blanc et le noir détournent la tête,
+le jaune regarde le cerf ; IV, « ce qui a voyagé jusqu'ici ne s'efface pas » :
+le cerf et le chien jaune restent, le reflet garde le reste ; puis la route
+du retour au Centre, jusqu'au foyer.
+
+Les consignes, dans la conversation Gemini du cerf :
+
+```
+Same style as the deer: six obsidian blades (long thin prismatic blades of black volcanic glass, each with a sharp edge and one thin grey shine line), of different lengths, scattered on the page and not touching each other. Bold black outline, flat colors, no shading. Plain off-white background, no text.
+```
+```
+Same style as the deer: three small dogs of the same size and the same breed (short fur, pointed ears, thin tail), sitting side by side on a short ground line, seen from the side, all three facing left. On the left a white dog, in the middle a black dog: both turn their heads away to the right. On the right a yellow-russet dog with a thin white cotton cord around its neck, looking straight ahead to the left. Bold black outline, flat colors, no shading. No person, no deity, no skull, no text. Plain off-white background.
+```
+
+L'eau et son reflet sont dessinés par la planche ; le foyer du retour est
+celui du Centre.
