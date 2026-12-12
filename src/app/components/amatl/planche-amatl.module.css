@@ -208,6 +208,98 @@
   100% { background-color: var(--amatl-papier); }
 }
 
+/* --- L'Est (cahier, section 8) : le soleil attend sous l'horizon que le
+   script le monte ; il vacille une fois la glace rompue. */
+.amatl :global(#am-soleil-monte) {
+  transform: translateY(178px);
+}
+.amatl :global(#am-soleil-vacille) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.amatl[data-gel="eclate"]:not([data-calme]) :global(#am-soleil-vacille) {
+  animation: vacille 3.6s ease-in-out infinite alternate;
+}
+@keyframes vacille {
+  from { transform: translateX(-4px) rotate(-1.2deg); }
+  to { transform: translateX(4px) rotate(1.2deg); }
+}
+/* La glace se forme du sol vers le haut, eclate depuis le point d'impact,
+   se reforme sur place si l'on remonte. On voit le cerf a travers. */
+.amatl :global(.eclat) {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transition: opacity 0.9s ease var(--g);
+}
+.amatl[data-gel="pris"] :global(.eclat) {
+  opacity: 1;
+}
+.amatl[data-gel="eclate"] :global(.eclat) {
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+  transition:
+    transform 1.5s cubic-bezier(0.15, 0.6, 0.35, 1) var(--d),
+    opacity 0.8s ease calc(var(--d) + 0.6s);
+}
+.amatl :global(.eclat .gc) {
+  opacity: 0.5;
+}
+.amatl :global(.eclat .ge) {
+  opacity: 0.8;
+}
+/* Citlalpol : de l'encre le jour, un astre clair la nuit. A sa premiere
+   sortie, il s'eteint quatre fois (« nappan polihui », livre VII). */
+.amatl :global(#am-venus) {
+  transition: opacity 1.2s ease;
+}
+.amatl :global(#am-venus .halo) {
+  fill: currentColor;
+  opacity: 0;
+}
+.amatl :global(#am-venus .coeur) {
+  fill: currentColor;
+}
+.amatl :global(#am-venus text) {
+  font: italic 15px var(--sans);
+  fill: var(--amatl-nom-astre);
+  text-anchor: middle;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.amatl[data-face="nuit"] :global(#am-venus) {
+  color: var(--amatl-astre-clair);
+}
+.amatl[data-face="nuit"] :global(#am-venus .halo) {
+  opacity: 0.16;
+}
+.amatl[data-face="nuit"] :global(#am-venus text) {
+  opacity: 1;
+}
+.amatl :global(#am-venus.paru .coeur) {
+  animation: quatre 2.6s steps(1, end) 1;
+}
+@keyframes quatre {
+  0%, 12%, 25%, 37%, 50%, 62%, 75%, 87% { opacity: 1; }
+  6%, 18%, 31%, 43%, 56%, 68%, 81%, 93% { opacity: 0; }
+}
+/* Dans le gel, rien ne bouge : le temps y est arrete. */
+.amatl[data-gel="pris"] :global(#am-mais1),
+.amatl[data-gel="pris"] :global(#am-mais2),
+.amatl[data-gel="pris"] :global(#am-herbe) {
+  animation: none;
+}
+/* La route de la direction suivante : a droite sur ecran large, vers le bas en portrait. */
+.amatl :global(.forme-haute) {
+  display: none;
+}
+.amatl[data-forme="haute"] :global(.forme-large) {
+  display: none;
+}
+.amatl[data-forme="haute"] :global(.forme-haute) {
+  display: inline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .amatl,
   .amatl *,
@@ -219,5 +311,8 @@
   }
   .amatl :global(.pinceau) {
     stroke-dashoffset: 0;
+  }
+  .amatl :global(#am-venus.paru .coeur) {
+    animation: none;
   }
 }

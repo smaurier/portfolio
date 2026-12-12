@@ -1,0 +1,39 @@
+import { expect, test } from "@playwright/test";
+
+/**
+ * LES PLANCHES DES DIRECTIONS SUR LEURS PAGES (12/12/2026, K4). Comme
+ * l'accueil (amatl-accueil.spec) : sur la couche amatl, la page monte sa
+ * planche a la place de la scene 3D, une couche a la fois. Le dessin :
+ * docs/da/amatl-cahier-dessin.md, section 8 pour l'Est.
+ *
+ * Deux regimes. En mouvement reduit, l'arc du site ne progresse pas
+ * (scene-refs-context) : la planche est posee a sa fin, une image complete.
+ * Sinon (ici, l'amatl choisi et memorise), elle raconte au defilement : le
+ * gel de l'Est tient en haut de page et eclate en bas.
+ */
+
+test("Services, mouvement reduit : la planche de l'Est a la place de la scene 3D, posee a sa fin", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/fr/services");
+  const calque = page.locator('[data-amatl="dore"]');
+  await expect(calque.locator("svg.amatl-planche")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("[data-direction] canvas")).toHaveCount(0);
+  await expect(calque).toHaveAttribute("aria-hidden", "true");
+  await expect(calque.locator("a")).toHaveCount(0);
+  await expect(calque.locator("[data-gel]")).toHaveAttribute("data-gel", "eclate", { timeout: 15_000 });
+  await ctx.close();
+});
+
+test("Services, l'amatl choisi : le gel tient en haut de page et eclate en bas", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "no-preference" });
+  await ctx.addInitScript(() => localStorage.setItem("nahual-couche", "amatl"));
+  const page = await ctx.newPage();
+  await page.goto("/fr/services");
+  const cadre = page.locator('[data-amatl="dore"] [data-gel]');
+  await expect(cadre).toHaveAttribute("data-gel", "pris", { timeout: 30_000 });
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  // La volee des dards prend un peu plus d'une seconde, puis la glace eclate.
+  await expect(cadre).toHaveAttribute("data-gel", "eclate", { timeout: 15_000 });
+  await ctx.close();
+});
