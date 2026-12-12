@@ -364,10 +364,21 @@ images, sur les temps de la page 3D. Elles se posent sur le site une a une.
   vert sur la construction locale. `mouvement-reduit-image.spec.ts` choisit
   la scene sur l'accueil : son image fixe reste celle de qui l'a choisie.
 
-**Reste** : l'Est, le Sud, l'Ouest, le Nord (meme chemin : sortie `SITE` du
-generateur, recit porte et teste, un `animer-<direction>.ts`) ; la ligne de
-la page Credits (dessins generes avec Gemini) ; puis la truelle (K2), dont
-le cran du milieu existe desormais.
+**L'Est sur Services, fait le 12/12** : meme chemin (`est1.cjs` ->
+`public/amatl/est.svg`, 54 Ko compresses avec la glace, et `est-reste.svg` ;
+la sortie est commune aux directions : `outils/site.cjs`). Recit pur dans
+`src/lib/amatl/est.ts` (le gel suit le defilement, la volee des dards, le
+regel) ; `components/amatl/animer-est.ts`. La face et le souffle du cerf sont
+communs (`face.ts`). Oracle : `tests/e2e/amatl-pages.spec.ts`.
+
+**Le mouvement reduit** : l'arc du site ne progresse pas sous mouvement
+reduit (`scene-refs-context`, choix du 28/08 pour la 3D). Une planche figee
+sur son arrivee montrerait le cerf seul sur du papier vide : elle est donc
+posee a sa FIN, une image complete (la regle des planches d'essai). La
+contemplation, demandee, refait suivre le defilement (`reducedMotionRef`).
+
+**Reste** : le Sud, l'Ouest, le Nord (meme chemin) ; puis la truelle (K2),
+dont le cran du milieu existe desormais.
 
 ---
 

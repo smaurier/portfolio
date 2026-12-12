@@ -41,6 +41,7 @@
   --amatl-nom-astre: #c9b99c;
   --amatl-crepuscule: #c99484;
   --amatl-aube: #d9ab62;
+  --amatl-astre-clair: #f6edd6;
   /* ==== Couleurs de l'interface, passees en tokens le 07/09 ================
      Objectif : un thema clair (chantier « dualite dark/light ») ne doit
      redefinir QUE ce bloc. Les canaux sont stockes a part (`-rgb`) parce que
