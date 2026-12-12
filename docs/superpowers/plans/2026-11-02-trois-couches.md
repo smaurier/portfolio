@@ -402,8 +402,16 @@ garde sa couleur la nuit).
 `amatl-accueil.spec.ts` et `amatl-pages.spec.ts` (douze tests), chacun vu
 rouge contre la production.
 
-**Reste** : la truelle (K2), dont le cran du milieu existe desormais ; la
-bascule avec la 3D (K5).
+**La truelle (K2, K3), faite le 12/12** : `components/truelle.tsx`, un
+`<input type="range">` natif a la place du bouton du mode recit (retire) ;
+oracle `truelle.spec`. **La bascule (K5, tache 5), faite le 12/12** :
+`lib/bascule-couche.ts` (pur), `stag-scene/use-bascule-couche.ts` ; oracle
+`bascule-couche.spec`. Le glissement continu de la spec (section 5,
+« pointerdown, glissement, relachement ») est devenu, avec le curseur natif
+applique au relachement, un degagement joue une fois le cran choisi.
+
+**Reste** : la rime entre la planche et la scene (la camera qui pivote
+d'environ 45 degres, K5) ; les essais NVDA et VoiceOver de la truelle.
 
 ---
 
