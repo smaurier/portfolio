@@ -53,8 +53,9 @@ for (const chemin of PAGES) {
     expect(box!.y + box!.height, "dans la fenetre une fois en bas").toBeGreaterThan(0);
     expect(box!.y, "dans la fenetre une fois en bas").toBeLessThan(800);
 
-    // Mode recit accessible : la scene est coupee, le chant reste.
-    await page.getByRole("button", { name: /mode récit accessible/i }).first().click();
+    // Mode recit accessible (le cran du texte de la truelle, K2) : la scene est coupee, le chant reste.
+    await page.getByRole("slider", { name: "Couche du site" }).focus();
+    await page.keyboard.press("End");
     await expect(page.locator("body")).toHaveClass(/reading-mode/);
     await figure.scrollIntoViewIfNeeded();
     await expect(figure).toBeVisible();
@@ -105,7 +106,8 @@ test("/fr : le chant parle a 0,41, se tait a 0,72, se lit en mode recit", async 
   await page.waitForTimeout(2500);
   expect(await opaciteEffective(page, "figure.cantar"), "efface dans le silence du climax").toBeLessThan(0.05);
 
-  await page.getByRole("button", { name: /mode récit accessible/i }).first().click();
+  await page.getByRole("slider", { name: "Couche du site" }).focus();
+  await page.keyboard.press("End");
   await expect(page.locator("body")).toHaveClass(/reading-mode/);
   await figure.scrollIntoViewIfNeeded();
   await expect(figure).toBeVisible();

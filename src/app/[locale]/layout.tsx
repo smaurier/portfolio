@@ -10,7 +10,7 @@ import CustomCursor from "../components/custom-cursor";
 import EasterEgg from "../components/easter-egg";
 import GamepadNav from "../components/gamepad-nav";
 import KeyboardNav from "../components/keyboard-nav";
-import ReadingModeToggle from "../components/reading-mode-toggle";
+import Truelle from "../components/truelle";
 import RouteFocus from "../components/route-focus";
 import XolotlWitnessMessage from "../components/xolotl-witness";
 import SoundDesign from "../components/sound-design";
@@ -448,12 +448,10 @@ export default async function LocaleLayout({
           {/* Controles de scene (05/09) : texte, plein ecran, contemplation,
               photo, eco ; raccourcis H F T P E. Au-dessus du bouton son. */}
           <SceneControls labels={dict.common.sceneControls} traces={dict.common.traces} locale={locale} />
-          {/* Mode recit accessible opt-in (29/08 chantier a11y) :
-              bouton bas gauche, symetrique du bouton son. Toggle
-              persist localStorage via ReadingModeProvider. Cache le
-              canvas 3D + retire les anims + centre le contenu pour
-              une lecture calme. */}
-          <ReadingModeToggle label={dict.common.readingMode} />
+          {/* La truelle (K2, 12/12) : les trois couches, la scene, la planche,
+              le texte seul. Le cran du texte EST le mode recit (02/11) : elle
+              prend la place de son bouton, a droite du bouton son. */}
+          <Truelle labels={dict.common.truelle} />
           {/* Nav clavier flèches (28/08 task #58) : ArrowLeft/Right
               naviguent entre pages dans l'ordre menu (Accueil premier,
               rotation cardinale). Trigger transitions VT comme click. */}

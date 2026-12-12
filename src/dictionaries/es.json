@@ -93,9 +93,10 @@
       }
     },
     "repliScene": "La escena 3D se ha interrumpido: el modo lectura toma el relevo.",
-    "readingMode": {
-      "on": "Activar el modo lectura accesible",
-      "off": "Desactivar el modo lectura accesible"
+    "truelle": {
+      "nom": "Capa del sitio",
+      "crans": ["Escena", "Lámina", "Texto"],
+      "valeurs": ["La escena en tres dimensiones", "La lámina dibujada", "Solo el texto, el modo lectura"]
     },
     "compass": {
       "trueNorth": "Brújula cardinal, alineada con el norte verdadero",
