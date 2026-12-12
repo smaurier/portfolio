@@ -30,6 +30,12 @@ import es from "../dictionaries/es.json";
  * folios : les guerriers morts accompagnent le soleil jusqu'au midi
  * (Florence VI, f. 141r), puis reviennent sur terre en colibris butiner les
  * fleurs (III, f. 29r).
+ *
+ * 12/12/2026 (O14, O17) : le visage blanchi des Cihuateteo vient des textes
+ * qui decrivent leur image, pas des sculptures, et c'est de la craie :
+ * « tízatl » (Florence I, f. 5r), « cierto barniz o tierra blanca » (Molina,
+ * 1571, II, f. 113r). La chaux est un autre mot, tenextli. L'anglais disait
+ * deja « chalk » ; le francais et l'espagnol avaient glisse.
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -110,6 +116,24 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "mosaïque Xiuhtecuhtli",
     en: "Xiuhtecuhtli mosaic",
     es: "mosaico Xiuhtecuhtli",
+  },
+  {
+    raison: "Les sculptures ne montrent pas le visage blanchi : il vient des textes qui decrivent leur image (Florence I, f. 5r)",
+    fr: "peint à la chaux",
+    en: "faces painted in chalk",
+    es: "pintado de cal",
+  },
+  {
+    raison: "Tízatl est la craie, la terre blanche (Molina, II, f. 113r) ; la chaux est tenextli. En anglais, garde contre une retraduction depuis l'ancien francais",
+    fr: "visage à la chaux",
+    en: "faces painted in lime",
+    es: "rostro de cal",
+  },
+  {
+    raison: "Idem, dans notre lecture : la craie est attestee, la chaux ne l'est pas",
+    fr: "chaux éteinte",
+    en: "slaked lime",
+    es: "cal apagada",
   },
 ];
 
