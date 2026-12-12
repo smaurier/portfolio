@@ -37,3 +37,29 @@ test("Services, l'amatl choisi : le gel tient en haut de page et eclate en bas",
   await expect(cadre).toHaveAttribute("data-gel", "eclate", { timeout: 15_000 });
   await ctx.close();
 });
+
+test("Projets, mouvement reduit : la planche du Sud, posee a sa fin (la trace du feu, les colibris aux fleurs)", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/fr/projets");
+  const calque = page.locator('[data-amatl="turquoise"]');
+  await expect(calque.locator("svg.amatl-planche")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("[data-direction] canvas")).toHaveCount(0);
+  await expect(calque.locator("a")).toHaveCount(0);
+  await expect(calque.locator("[data-feu]")).toHaveAttribute("data-feu", "trace", { timeout: 15_000 });
+  await expect(calque.locator("#am-colibri1")).toBeVisible();
+  await ctx.close();
+});
+
+test("Projets, l'amatl choisi : le feu attend en haut de page, sa trace est la en bas", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "no-preference" });
+  await ctx.addInitScript(() => localStorage.setItem("nahual-couche", "amatl"));
+  const page = await ctx.newPage();
+  await page.goto("/fr/projets");
+  const cadre = page.locator('[data-amatl="turquoise"] [data-feu]');
+  await expect(cadre).toHaveAttribute("data-feu", "attend", { timeout: 30_000 });
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  // Le trait tombe en 0,7 s, puis la trace se pose.
+  await expect(cadre).toHaveAttribute("data-feu", "trace", { timeout: 15_000 });
+  await ctx.close();
+});

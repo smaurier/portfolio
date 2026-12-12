@@ -377,8 +377,17 @@ sur son arrivee montrerait le cerf seul sur du papier vide : elle est donc
 posee a sa FIN, une image complete (la regle des planches d'essai). La
 contemplation, demandee, refait suivre le defilement (`reducedMotionRef`).
 
-**Reste** : le Sud, l'Ouest, le Nord (meme chemin) ; puis la truelle (K2),
-dont le cran du milieu existe desormais.
+**Le Sud sur Projets, fait le 12/12** : `public/amatl/sud.svg` (51 Ko) et
+`sud-reste.svg` ; recit pur `src/lib/amatl/sud.ts` (le soleil monte au
+zenith, les quatre cents etoiles fuient, le trait de feu tombe sur la frise,
+la trace turquoise, les colibris aux fleurs du nopal) ;
+`components/amatl/animer-sud.ts`. Les regles propres a une planche sont
+cadrees par `data-planche` (les etoiles du Sud et celles du Nord portent le
+meme id). La couleur s'y retire en lavis quand on remonte (option `retrait`
+de la peinture).
+
+**Reste** : l'Ouest, le Nord (meme chemin) ; puis la truelle (K2), dont le
+cran du milieu existe desormais.
 
 ---
 
