@@ -212,9 +212,12 @@ Consultees le 16/09/2026.
 - Backstage, *How to Get Depth in Film Shots* : https://www.backstage.com/magazine/article/depth-in-film-examples-75564/
 - Wikipedia, *Focus puller* : https://en.wikipedia.org/wiki/Focus_puller
 
-**Une reserve de methode.** Le detail du manteau de plumes de quetzal sur
-lequel elles porteraient le soleil est apparu dans un resume de recherche
-et n'a pas ete confirme sur les pages consultees. Il n'est donc pas
-utilise ici. Le reste (la releve au zenith, la course vers l'ouest,
-Cihuatlampa, les cinq jours de descente aux carrefours) est concordant sur
-plusieurs sources.
+**Une reserve de methode, levee le 12/12/2026.** Le detail des plumes de
+quetzal sur lesquelles elles porteraient le soleil etait apparu dans un
+resume de recherche, sans confirmation sur les pages consultees. Il est
+confirme sur le folio : ce n'est pas un manteau mais une litiere (*andas*)
+de plumes de quetzal, « They carried it with a litter of quetzal
+feathers » ([Codex de Florence VI, f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r)).
+Le reste (la releve au zenith, la course vers l'ouest, Cihuatlampa, les
+cinq jours de descente aux carrefours) est concordant sur plusieurs
+sources.
