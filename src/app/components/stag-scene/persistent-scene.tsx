@@ -23,7 +23,7 @@ import { getSceneControls, subscribeSceneControls } from "../scene-controls-stor
 import { getFogTint } from "@/lib/direction-fog";
 import { useReadingMode } from "@/lib/reading-mode-context";
 import { useCouche } from "../couche-store";
-import PlancheAmatl from "../amatl/planche-amatl";
+import PlancheAmatl, { aUnePlanche } from "../amatl/planche-amatl";
 import XolotlCompanion from "./xolotl-companion";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
 import EhecatlWind from "./ehecatl-wind";
@@ -204,12 +204,12 @@ export default function PersistentScene() {
   // batterie. Le contenu HTML reste visible sur fond noir opaque.
   if (readingMode.active) return null;
   // K4 (12/12) : la couche amatl monte la planche a la place du canvas, une
-  // couche a la fois. Le Centre d'abord ; les pages dont la planche n'est pas
-  // encore sur le site gardent la scene.
-  if (couche === "amatl" && direction === "jade") {
+  // couche a la fois. Les pages dont la planche n'est pas encore sur le site
+  // gardent la scene.
+  if (couche === "amatl" && aUnePlanche(direction)) {
     return (
-      <div className={styles.stage} data-amatl="jade" aria-hidden="true">
-        <PlancheAmatl progressRef={refs.progressRef} />
+      <div className={styles.stage} data-amatl={direction} aria-hidden="true">
+        <PlancheAmatl key={direction} direction={direction} progressRef={refs.progressRef} reducedMotionRef={refs.reducedMotionRef} />
       </div>
     );
   }
