@@ -36,6 +36,12 @@ import es from "../dictionaries/es.json";
  * « tízatl » (Florence I, f. 5r), « cierto barniz o tierra blanca » (Molina,
  * 1571, II, f. 113r). La chaux est un autre mot, tenextli. L'anglais disait
  * deja « chalk » ; le francais et l'espagnol avaient glisse.
+ *
+ * 12/12/2026 (O13, O17) : les papiers paraient les images des Cihuateteo
+ * dans leurs oratoires, « en estos dias las adornaban con papeles » (livre
+ * II, chapitre 19) ; la nourriture leur etait offerte au temple ou au
+ * carrefour (Florence I, f. 5r). Rien ne dit qu'on laissait des papiers au
+ * carrefour : la scene les y pose, et le texte le range dans notre lecture.
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -134,6 +140,18 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "chaux éteinte",
     en: "slaked lime",
     es: "cal apagada",
+  },
+  {
+    raison: "Les papiers paraient les images dans les oratoires (livre II, ch. 19) ; aucune source relue ne les laisse au carrefour",
+    fr: "où on leur laissait des papiers et des offrandes",
+    en: "and left them papers and offerings",
+    es: "donde se les dejaban papeles y ofrendas",
+  },
+  {
+    raison: "Idem, dans l'atteste : ce qui est atteste, ce sont les images parees de papiers",
+    fr: "les papiers et les offrandes, le visage",
+    en: "the papers and offerings, the chalk",
+    es: "los papeles y las ofrendas, el rostro",
   },
 ];
 

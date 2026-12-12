@@ -34,8 +34,10 @@ verifies le 06/09/2026 (fetch ou requete API) sauf mention contraire.
 - Cinq jours ou elles descendent sur terre et hantent les CARREFOURS :
   1 Cerf, 1 Pluie, 1 Singe, 1 Maison, 1 Aigle (les cinq trecenas de
   l'ouest). Craintes : elles volent les enfants, donnent le mal caduc, la
-  folie. On leur laissait des offrandes de nourriture dans des autels de
-  carrefour pour qu'elles se rassasient et epargnent les enfants.
+  folie. On leur offrait de la nourriture dans leur temple ou aux
+  carrefours (Florence I, [f. 5r](https://florentinecodex.getty.edu/book/1/folio/5r), relu le 12/12) ; le motif, qu'elles se
+  rassasient et epargnent les enfants, n'est pas dans ce folio (non relu
+  ailleurs).
 - Iconographie attestee (sculptures) : assises sur les talons, bras leves,
   mains en griffes, visage decharne (crane), cheveux defaits, poitrine nue,
   jupe a ceinture de serpent ; un glyphe de jour grave sur la tete.
@@ -118,7 +120,7 @@ verifies le 06/09/2026 (fetch ou requete API) sauf mention contraire.
 ## Complement 06/09 : ce que portent et font les Cihuateteo (verifie)
 
 - Litiere : « elles portaient le soleil dans une litiere de plumes de quetzal » (Sahagun, Codex de Florence, livre VI). **Retablie le 12/12/2026, relue sur le folio** : « They carried it with a litter of quetzal feathers ; it traveled in quetzal feathers » (Anderson et Dibble), en espagnol « lleuauanle en vnas andas hechas de quetzales, o plumas ricas que se llaman quetzalapanecaiutl » ([Codex de Florence VI, f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r)). La reserve du 07/12 (« aucun folio relu ne le donne ») etait fausse ; le texte public la range de nouveau dans l'atteste (`adossement-sources.md`, O18). Rendu : la litiere de plumes avec la lueur du soleil.
-- Carrefours : on leur deposait des papiers (amatetehuitl) et des offrandes (tamales, mais grille, pains en forme de papillon et d'eclair). Rendu : papiers au sol au carrefour.
+- Carrefours, relu le 12/12 : chaque quartier leur avait bati un oratoire (Cioateucalli, Cioateupan) qui gardait leurs images, et « en estos dias las adornaban con papeles, que llamaban amatetehuitl » (livre II, chapitre 19, fetes mobiles, signe ce quiahuitl ; edition Bustamante, 1829, archive.org `historiagenerald01saha`). La nourriture leur etait offerte « sometimes at the temple of the goddesses, sometimes at the crossroads » : pains en forme de papillon et d'eclair (xonecuilli), petits tamales, mais grille en grains (izquitl) (Florence I, f. 5r). Les papiers paraient donc les images ; aucune source relue ne les laisse au carrefour (`adossement-sources.md`, O13, O28). Rendu : papiers au sol au carrefour, notre mise en scene, et le Codex du site la range dans notre lecture.
 - ~~Papillons : les ames des femmes mortes en couches reviennent en papillons (livre III).~~ **Faux (07/12/2026)** : Codex de Florence III, appendice, f. 29r, ce sont les GUERRIERS qui, apres quatre ans, deviennent colibris, loriots et papillons. Les donner aux Cihuateteo est notre lecture, et le texte public le dit deja. Rendu : papillons qui s'echappent d'elles.
 - Aspect, relu le 12/12 sur le Codex de Florence, I, [f. 5r](https://florentinecodex.getty.edu/book/1/folio/5r) (les Primeros Memoriales, cites ici avant, non relus) : le visage blanchi a la craie, « tizatl » (Molina, II, f. 113r : « cierto barniz o tierra blanca » ; la chaux est un autre mot, tenextli), les bras et les jambes de meme, boucles d'oreilles en or, cheveux « tocados como las señoras, con sus cornezuelos », en deux petites cornes, sandales blanches (espagnol) ; en nahuatl, la craie recouverte de caoutchouc liquide, des vetements de papier, des sandales de plumes. Le visage blanchi vient donc des textes, pas des sculptures (`adossement-sources.md`, O14). Sculptures (Met 00.5.30, MNA) : assises sur les talons, bras leves aux cotes de la poitrine, mains en griffes, cheveux defaits, jupe unie a ceinture nouee (ceinture-serpent sur certaines), poitrine nue.
 - Rendu des vetements (06/09) : la jupe (cueitl) unie et longue simulee en bandes de tissu depuis la ceinture, noire ; le pantalon du modele Quaternius est masque. Le haut a manches du modele reste une licence (une silhouette noire), pas une reconstitution.
@@ -145,7 +147,7 @@ verifies le 06/09/2026 (fetch ou requete API) sauf mention contraire.
   lentes, page Contact seulement, quand le son est actif.
 - Offrandes au carrefour : papiers (amatetehuitl) et braises devant chaque
   porteuse. Les tamales, le mais grille et les pains en forme de papillon
-  (livre II) ne sont pas representes : licence par omission.
+  (livre I, f. 5r) ne sont pas representes : licence par omission.
 
 ## Le chant de la direction (M4, 11/09/2026)
 
