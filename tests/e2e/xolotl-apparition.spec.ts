@@ -37,6 +37,18 @@ import { paires, trames } from "../perf/aides/images";
  * borne d'une demi-heure atteinte. Pistes : la premiere image du chien
  * lui-meme dans la passe principale (deux textures d'os creees au premier
  * dessin, cf « 2 textures » ci-dessus), le rendu React de son apparition.
+ *
+ * 11/12, LA CAUSE, ET CE N'ETAIT PAS LA SCENE. Contre un build de
+ * production, en alternance : un dessin d'avance du chien dans la cible
+ * meme de la passe principale (71 appels contre 69, il est bien dessine) ne
+ * change rien (61 a 86 ms) ; un dessin d'avance de TOUT ce que la scene
+ * cache (142 appels) non plus (42 a 66 ms). L'image longue disparait quand
+ * le message du temoin, dans le pied de page, ne recoit pas l'evenement
+ * (3 sur 3), et quand il s'affiche hors du flux (3 sur 3) : en s'inserant,
+ * il ajoutait 37 px a la page au moment ou le chien entre. Corrige (sa
+ * ligne gardee, xolotl-temoin.spec, vu rouge) : trois traces
+ * sans image longue, mais des intervalles a 25,1-26,2 ms ici et la, le
+ * bruit du poste pro charge. Reste en `fixme` jusqu'a une passe sur la tour.
  */
 const CATEGORIES = ["disabled-by-default-devtools.timeline.frame", "devtools.timeline", "disabled-by-default-devtools.timeline"];
 const SEUIL_MS = 25;
