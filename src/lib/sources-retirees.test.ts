@@ -15,6 +15,11 @@ import es from "../dictionaries/es.json";
  *
  * Chaque formule retiree garde ici sa raison. Les sources sont dans
  * `docs/da/nord-sources.md`, `ouest-sources.md` et `est-sources.md`.
+ *
+ * 12/12/2026 : une des six etait juste. La litiere de plumes de quetzal,
+ * retiree de l'atteste le 07/12, est au Codex de Florence VI, f. 141r,
+ * relu sur le folio (`docs/da/adossement-sources.md`, O18). L'entree qui
+ * l'interdisait est partie ; c'est la reserve fausse qui est gardee ici.
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -49,10 +54,10 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     es: "la flor que guía a los muertos",
   },
   {
-    raison: "La litiere de plumes de quetzal n'est confirmee par aucun folio relu : elle est notre lecture, pas un fait atteste",
-    fr: "Ce qui est attesté : la litière",
-    en: "What is attested: the litter",
-    es: "Lo atestiguado: las andas",
+    raison: "La litiere de plumes de quetzal est attestee (Florence VI, f. 141r : « a litter of quetzal feathers », esp. « andas hechas de quetzales »), relu le 12/12 : la reserve du 07/12 etait fausse",
+    fr: "qu'aucun folio relu ne confirme encore",
+    en: "which no folio read so far confirms",
+    es: "que ningún folio releído confirma todavía",
   },
   {
     raison: "Le soleil immobile pousse par le vent est raconte par Sahagun (livre VII) ; les dards de Tlahuizcalpantecuhtli, par la Leyenda de los Soles (est-sources.md)",

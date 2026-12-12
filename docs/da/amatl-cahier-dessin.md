@@ -470,7 +470,12 @@ Same style as the deer, same thick bold black outline: one single throwing dart,
 **Ce qui reste** : la planche du Sud ; mettre les planches sur le site, en
 deux temps ; la bascule avec la 3D (K5).
 
-## 9. La planche du Sud, à préparer
+## 9. La planche du Sud (11 et 12/12)
+
+Essai : `Downloads/nahual-e1-e2/amatl-essai/sud.html` (d'un seul tenant) et
+`sud-deux-temps.html` (la version pour le site) ; les dessins vectorisés dans
+`amatl-essai/sud/` ; les outils (`sud-prep.py`, `sud1.cjs`), avec leur mode
+d'emploi, dans `amatl-essai/outils/`.
 
 La page (`common.seuils.turquoise`, `common.sceneDescriptions.turquoise`) :
 « Tu entres dans le midi. Ici, ce qui brûle laisse une trace » ; le Sud,
@@ -504,12 +509,56 @@ Ni Huitzilopochtli, ni Coyolxauhqui, ni Coatlicue, ni le xiuhcoatl ; pas de
 lune ; pas d'aigle sur le nopal (l'emblème de la fondation de Tenochtitlan) ;
 pas de signe de l'année.
 
-**Le récit proposé**, calé sur la 3D : I, la nuit du Sud (la scène en encre
-sous les quatre cents étoiles) ; II, le soleil monte au zénith et les étoiles
-se dispersent, le ciel passe du bleu de nuit au turquoise puis à la lumière
-de midi ; III, le feu tombe, la pierre s'allume d'un bout à l'autre et se
-couvre de turquoise là où il est passé ; IV, le nopal fleurit, les colibris
-viennent aux fleurs, puis la route de l'Ouest s'ouvre (« Ouest · Cendre »).
+**Le récit**, calé sur les temps de la page 3D et sur les textes du site
+(`common.seuils.turquoise`, `sceneDescriptions.turquoise`,
+`cardinalAnnouncement.turquoise`) :
+- **I · La nuit** (jusqu'à 0,28) : la scène en encre seule sous un lavis de
+  nuit et ses quatre cents étoiles.
+- **II · Le midi** (jusqu'à 0,52) : le soleil monte de derrière l'horizon, à
+  l'est, jusqu'au zénith ; les étoiles fuient loin de lui et s'éteignent ; le
+  ciel passe du bleu de nuit au turquoise, puis à la lumière de midi ; la
+  couleur vient avec la lumière, élément après élément.
+- **III · Le feu**, en silence : un trait de feu tombe du soleil sur la
+  frise de la pierre ; cinq feux s'allument l'un après l'autre le long de la
+  frise, brûlent, s'éteignent, et la mosaïque de turquoise se pose derrière
+  eux, tesselle après tesselle. Le cerf lève la tête.
+- **IV · « Huitzilopochtli veille sur ce qui pousse »** : deux colibris
+  viennent aux fleurs du nopal et y battent des ailes, le bec sur la fleur ;
+  le cerf nous regarde ; puis la route de l'Ouest s'ouvre (vers la droite sur
+  écran large, vers le bas en portrait).
+- En remontant sous 0,45, la trace s'efface et le feu attend de nouveau.
+
+**La nuit** garde l'encre seule : la frise y montre le dessin des tesselles.
+**Vivante** : les feux alternent leurs trois images, les colibris battent des
+ailes et planent, le cerf relève la tête ; le même bouton arrête tout. Sans
+JavaScript, la planche est à sa fin (le soleil au zénith, la turquoise
+posée, les colibris aux fleurs) ; en mouvement réduit, posée, et jouée sur
+demande.
+
+**Le feu ne touche jamais le cerf.** Il tombe en courbe à gauche de l'animal
+(derrière lui s'il l'effleure) et frappe la frise sur la première rosette, là
+où s'allume le premier feu. Au premier essai, il tombait au bout de la
+pierre, caché derrière le nopal : on ne le voyait pas arriver.
+
+**Le poids** : 220 Ko compressés d'un seul tenant. En deux temps, la page
+porte l'encre de la scène de nuit, 58 Ko ; le reste arrive ensuite (169 Ko) :
+la couleur, le soleil, le feu, la mosaïque, les colibris et la route.
+Vérifié identique au pixel près en http.
+
+**Ce qu'on a appris en route** :
+- la mosaïque n'est pas vectorisée : chaque tesselle est une cellule
+  convexe, décrite par son contour et sa couleur, et la planche la cerne
+  d'encre. C'est plus juste, et léger (9 Ko compressés pour deux cents
+  tesselles) ;
+- les deux poses du colibri doivent tomber l'une sur l'autre au pixel près,
+  sinon l'oiseau saute à chaque battement : la seconde pose s'obtient en
+  demandant à Gemini de **retoucher** la première, pas d'en dessiner une
+  nouvelle (consigne plus bas) ;
+- en SVG, un groupe caché (`visibility`) laisse paraître un enfant marqué
+  visible : pour cacher un élément fait de poses, on le retire de
+  l'affichage ;
+- une transformation posée en CSS l'emporte sur l'attribut `transform` :
+  ce que le script anime, il l'écrit dans le style.
 
 Les consignes, dans la conversation Gemini du cerf. Le colibri vole pose à
 pose, ailes hautes puis ailes basses ; l'espèce, le colibri circé (*Cynanthus
@@ -519,8 +568,13 @@ retient pour le Mexique central :
 ```
 Same style as the deer: a broad-billed hummingbird in flight, side view, hovering, wings raised high above its back. Emerald and turquoise body, blue throat, red bill with a black tip. Bold black outline, flat colors, no shading. Alone on a plain off-white background. No text.
 ```
+La seconde pose, demandée d'abord comme un nouveau dessin
+(`Same hummingbird, same size, same position, wings lowered below its body.`),
+est revenue en autre oiseau, la tête décalée. La consigne retenue fait
+retoucher l'image des ailes hautes, jointe de nouveau à la conversation :
+
 ```
-Same hummingbird, same size, same position, wings lowered below its body.
+Edit this exact image: keep the hummingbird exactly the same, same body, head, beak, eye, tail, feet, colors, position and size, same framing. Change only the two wings: lowered down below the body, at the bottom of the wingbeat. Nothing else changes.
 ```
 ```
 Same style as the deer: a prickly pear cactus (nopal) with flat oval pads covered in small spines, a few yellow flowers and red fruits on the top pads, on a short ground line. Bold black outline, flat colors, no shading. Alone on a plain off-white background. No eagle, no snake, no text.
@@ -538,6 +592,164 @@ Same style as the ice: a rectangular panel of turquoise mosaic made of many smal
 Same style as the fire: a streak of fire falling from the sky, drawn as a long wavy ribbon of red, orange and turquoise flames with curling tips, bold black outline, flat colors. Not an animal: no head, no eyes, no mouth, no scales. Plain off-white background, no text.
 ```
 
-Si le trait de feu revient en serpent ou en dragon, on l'écarte : les
-flammes du foyer du Centre, allumées l'une après l'autre le long de la
-pierre, suffisent à dire la frappe.
+Le trait de feu est revenu en traînée de flammes, sans tête ni yeux : gardé.
+Les feux de la frise sont les trois images du foyer du Centre.
+
+**Ce qui reste** : la planche de l'Ouest ; mettre les planches sur le site,
+en deux temps ; la bascule avec la 3D (K5).
+
+## 10. La planche de l'Ouest (12/12)
+
+Essai : `Downloads/nahual-e1-e2/amatl-essai/ouest.html` (d'un seul tenant) et
+`ouest-deux-temps.html` (la version pour le site) ; les dessins vectorisés
+dans `amatl-essai/ouest/` (le cerf couché dans `amatl-essai/centre/`, avec
+les autres poses) ; les outils (`ouest-prep.py`, `ouest1.cjs`), avec leur mode
+d'emploi, dans `amatl-essai/outils/`.
+
+La page (`common.seuils.cendre`, `common.sceneDescriptions.cendre`) : « Tu
+suis le soleil qui descend. Ce que tu portes descend avec lui » ;
+Cihuatlampa, le crépuscule couleur de cendre ; « les Cihuateteo
+raccompagnent le soleil » ; « la scène rougeoie doucement, puis s'éteint ».
+La 3D (`plans/ouest.md`) : le jour tient, les feuilles portées par le vent,
+le crépuscule de l'abricot au mauve, le soleil qui entre dans la terre, les
+porteuses qui se posent au carrefour. Les sources sont dans
+`ouest-sources.md`.
+
+**Ce qu'on montre, sans aucun dieu** :
+- **le soleil qui descend du zénith au couchant**, là où le Sud l'a laissé :
+  les Cihuateteo le reçoivent au zénith et l'escortent jusqu'au couchant
+  (Codex de Florence, [livre I, f. 4v](https://florentinecodex.getty.edu/book/1/folio/4v),
+  et livre VI) ; à l'ouest, « le lieu de l'entrée du soleil » (livre VI), il
+  entre dans la terre derrière l'horizon. L'escorte n'est pas dessinée : le
+  soleil descend seul, et c'est le texte qui la dit ;
+- **la couleur qui s'en va avec la lumière** : la planche commence peinte et
+  finit en encre seule. L'Est faisait revenir la couleur, le Sud la faisait
+  venir avec le midi ; l'Ouest la laisse partir. C'est « ce que tu portes
+  descend avec lui », et « la scène rougeoie doucement, puis s'éteint » : le
+  lavis du ciel passe de l'abricot au corail de l'Ouest, puis au mauve et à la
+  cendre ;
+- **le vent qui balaie la route** : Ehecatl, « le balayeur de la route »
+  (livre I) ; des feuilles sèches traversent la planche vers le couchant, le
+  maïs plie plus fort qu'ailleurs, comme le vent du site, déjà le plus fort à
+  l'Ouest ;
+- **les offrandes au carrefour** : on déposait aux carrefours, pour les
+  Cihuateteo, des papiers et de la nourriture (livre II, `ouest-sources.md`).
+  Au crépuscule, des offrandes apparaissent au pied de la pierre ; on ne
+  montre pas pour qui ;
+- **l'étoile du soir**, qui s'allume au-dessus du couchant une fois le soleil
+  entré dans la terre (la règle de la 3D) : un astre simple, sans nom ;
+- **le cerf qui se couche** quand la nuit tombe.
+
+**Ce qu'on ne dessine pas** : les Cihuateteo (des femmes divinisées, une
+figure sacrée ; leurs visages ne se recopient pas, et elles ne sont jamais
+dramatisées) ; Xolotl ; la litière de plumes (attestée, Codex de Florence VI,
+f. 141r, mais elle va avec ses porteuses, qu'on ne dessine pas) ;
+les papillons (le livre III les donne aux guerriers, pas à elles) ; aucun
+crâne ; ni bougies ni fleurs de cempasúchil, qui sont le Día de Muertos
+d'aujourd'hui, pas les offrandes de carrefour.
+
+**Le récit**, calé sur les temps de la page 3D et sur les textes du site
+(`common.seuils.cendre`, `cardinalAnnouncement.cendre`,
+`sceneDescriptions.cendre`) :
+- **I · Le jour tient** (jusqu'à 0,29) : la planche se peint à l'arrivée, le
+  soleil est au zénith, le vent porte dix feuilles d'est en ouest.
+- **II · « Les Cihuateteo raccompagnent le soleil »** : le soleil descend vers
+  la droite, le ciel vire à l'abricot ; le cerf le regarde.
+- **III · Le crépuscule**, en silence : la scène rougeoie au corail, les
+  offrandes paraissent au pied de la pierre, entre le maïs et le cerf ; la
+  couleur se retire élément après élément (la pierre, le maïs, le cerf, les
+  offrandes en dernier) ; à 0,72, le soleil entre dans la terre ; le cerf nous
+  regarde.
+- **IV · « La scène rougeoie doucement, puis s'éteint »** : l'encre seule sous
+  un lavis de cendre, l'étoile du soir allumée au-dessus du couchant, le cerf
+  couché ; puis la route du Nord (« Nord · Obsidienne ») s'ouvre, vers la
+  droite sur écran large, vers le bas en portrait.
+
+**La nuit** garde l'encre seule et fait briller l'étoile du soir. **Vivante** :
+les feuilles volent et tournent, le maïs plie, le cerf relève la tête ; le
+même bouton fige tout, et les feuilles s'arrêtent là où elles sont. Sans
+JavaScript, la planche est à sa fin, comme les autres : ici, la nuit tombée,
+en encre seule. En mouvement réduit, posée, et jouée sur demande.
+
+**Le poids** : 183 Ko compressés d'un seul tenant. En deux temps, la page
+porte l'encre de la scène du jour et le soleil, 50 Ko ; la couleur arrive
+ensuite, avec le reste (141 Ko). Comme la planche se peint en lavis à
+l'arrivée, ce second temps ne se voit pas. Vérifié identique au pixel près
+en http.
+
+**En route** : couché, le cerf déborde de sa boîte de 20 pixels par la queue ;
+sa boîte glisse d'autant, sans rien changer au sol commun. Les offrandes,
+d'abord à 100 de large, ne se lisaient pas : elles passent à 122.
+
+Le soleil est celui du Sud (le même dessin). Les consignes, dans la
+conversation Gemini du cerf (les trois ont donné du premier coup) :
+
+```
+Same deer, same style, lying down on the ground with its legs folded under its body, head raised, calm, seen from the side, facing right.
+```
+```
+Same style as the deer: five dry autumn leaves of different shapes, scattered on the page and not touching each other, ochre, rust and brown, bold black outline, flat colors, no shading. Plain off-white background, no text.
+```
+```
+Same style as the deer: offerings laid on the ground: a small stack of folded bark paper strips, three tamales wrapped in corn husks, two roasted corn cobs and a small clay bowl, on a short ground line. Bold black outline, flat colors, no shading. No person, no deity, no skull, no candles, no marigold flowers, no text.
+```
+
+**Ce qui reste** : la planche du Nord ; mettre les planches sur le site, en
+deux temps ; la bascule avec la 3D (K5).
+
+## 11. La planche du Nord, à préparer
+
+La page (`common.seuils.obsidienne`, `common.sceneDescriptions.obsidienne`) :
+« Tu arrives là où l'on garde. Ce qui a voyagé jusqu'ici ne s'efface pas » ;
+Mictlampa, du côté des morts ; la scène devient nocturne, profonde. La 3D
+(`plans/nord.md`) : le bassin d'eau calme, le vent aux lames d'obsidienne,
+les flèches, Xolotl de braise, le miroir. Sa clôture ne mène à aucune
+direction : elle ramène au Centre. Les sources sont dans `nord-sources.md`
+(le livre III du Codex de Florence, relu le 07/12).
+
+**Ce qu'on montre, sans aucun dieu**, en ne prenant que ce que Sahagún dit
+lui-même (livre III, f. 25r-26v) :
+- **le vent d'obsidienne** (*itzehecaian*, f. 25v), contre lequel on
+  donnait au mort de quoi s'abriter : des lames d'obsidienne traversent la
+  planche ;
+- **la peinture qui s'efface, et ce qui la garde** : le chant du Nord,
+  déjà cité par le site (*Cantares mexicanos*, chant XVIII, strophe 184,
+  f. 12v), dit « así como borras las pinturas » ; la planche, qui est une
+  peinture, s'efface sous le vent, mais une eau calme, au pied de la pierre,
+  en garde le reflet entier. C'est la réponse de la page au chant : « ce qui
+  a voyagé jusqu'ici ne s'efface pas » ;
+- **les trois chiens de la rivière** (*chicunaoapan*, f. 26r-26v) : le chien
+  blanc refuse de faire traverser (« je viens de me laver »), le noir aussi
+  (« je viens de me salir ») ; seul le jaune, une cordelette de coton au cou,
+  fait passer l'eau. Sahagún ne nomme pas ce chien : on ne l'appelle pas
+  Xolotl. Le chien jaune vient près du cerf, et reste ;
+- **le retour au Centre** : au bout, la route ne mène pas à une cinquième
+  direction, elle ramène au foyer.
+
+**Ce qu'on ne dessine pas** : Mictlantecuhtli, Mictecacihuatl, Xolotl ;
+aucun squelette, aucun crâne ; pas la liste des neuf niveaux (elle ne vient
+que du Codex Vaticanus A, et le site ne la récite pas) ; pas les flèches de
+la 3D (*Temiminaloyan* appartient à cette liste, pas à Sahagún) ; pas le
+chemin de cempasúchil (aucune attestation préhispanique : c'est la fleur des
+ofrendas d'aujourd'hui) ; rien du sacrifice du chien que le texte rapporte.
+
+**Le récit proposé**, calé sur la 3D : I, l'arrivée de nuit, la lueur
+violette, le cerf sur la pierre et son reflet dans l'eau ; II, le vent
+d'obsidienne : les lames traversent, et la peinture au-dessus de l'eau
+s'efface, élément après élément, pendant que le reflet garde tout ; III, la
+rivière : trois chiens sur la rive ; le blanc et le noir détournent la tête,
+le jaune regarde le cerf ; IV, « ce qui a voyagé jusqu'ici ne s'efface pas » :
+le cerf et le chien jaune restent, le reflet garde le reste ; puis la route
+du retour au Centre, jusqu'au foyer.
+
+Les consignes, dans la conversation Gemini du cerf :
+
+```
+Same style as the deer: six obsidian blades (long thin prismatic blades of black volcanic glass, each with a sharp edge and one thin grey shine line), of different lengths, scattered on the page and not touching each other. Bold black outline, flat colors, no shading. Plain off-white background, no text.
+```
+```
+Same style as the deer: three small dogs of the same size and the same breed (short fur, pointed ears, thin tail), sitting side by side on a short ground line, seen from the side, all three facing left. On the left a white dog, in the middle a black dog: both turn their heads away to the right. On the right a yellow-russet dog with a thin white cotton cord around its neck, looking straight ahead to the left. Bold black outline, flat colors, no shading. No person, no deity, no skull, no text. Plain off-white background.
+```
+
+L'eau et son reflet sont dessinés par la planche ; le foyer du retour est
+celui du Centre.
