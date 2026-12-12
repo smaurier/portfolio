@@ -24,6 +24,12 @@ import es from "../dictionaries/es.json";
  * 12/12/2026, meme relecture (S8, S10, S11, S17) : la lune et les etoiles
  * de Coatepec sont la lecture d'Alfonso Caso, que les traducteurs du Codex
  * de Florence citent en note. Le site la garde, attribuee a Caso.
+ *
+ * 12/12/2026 (S3, S4) : rien de ce qui a ete relu ne fait veiller
+ * Huitzilopochtli sur ce qui pousse. Le Sud dit desormais ce que disent les
+ * folios : les guerriers morts accompagnent le soleil jusqu'au midi
+ * (Florence VI, f. 141r), puis reviennent sur terre en colibris butiner les
+ * fleurs (III, f. 29r).
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -92,6 +98,18 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "la lune démembrée",
     en: "the dismembered moon",
     es: "la luna desmembrada",
+  },
+  {
+    raison: "Aucune source relue ne donne a Huitzilopochtli ce qui pousse ; les fleurs sont celles des guerriers revenus en colibris (Florence III, f. 29r ; VI, f. 141r)",
+    fr: "veille sur ce qui pousse",
+    en: "watches over what grows",
+    es: "vela por lo que crece",
+  },
+  {
+    raison: "Xiuhtecuhtli est le Centre du Codex du site ; la mosaique du Sud est celle du xiuhcoatl",
+    fr: "mosaïque Xiuhtecuhtli",
+    en: "Xiuhtecuhtli mosaic",
+    es: "mosaico Xiuhtecuhtli",
   },
 ];
 
