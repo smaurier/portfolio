@@ -438,6 +438,92 @@
   to { transform: rotate(4deg); }
 }
 
+/* --- Le Nord (cahier, section 11) : la gomme du vent, cachee tant qu'elle
+   n'a rien efface (le script la mene au defilement). */
+.amatl :global(.gomme) {
+  stroke-dashoffset: 1;
+  visibility: hidden;
+}
+/* L'eau garde le reflet ; la nuit, elle garde meme sa couleur (« ce qui a
+   voyage jusqu'ici ne s'efface pas »). Le reflet monte dans l'eau a l'arrivee. */
+.amatl :global(#am-eau) {
+  fill: var(--amatl-eau);
+  fill-opacity: 0.16;
+}
+.amatl[data-face="nuit"] :global(#am-eau) {
+  fill: var(--amatl-eau-nuit);
+  fill-opacity: 0.1;
+}
+.amatl[data-face="nuit"]:not([data-transition]) :global(#am-eau-g .couleur-g) {
+  display: inline;
+}
+.amatl :global(#am-reflet) {
+  animation: monte 2.6s ease 0.4s both;
+}
+@keyframes monte {
+  from { opacity: 0; }
+}
+.amatl :global(.rides) {
+  opacity: 0.45;
+}
+.amatl:not([data-calme]) :global(.rides) {
+  animation: rides 7s ease-in-out infinite alternate;
+}
+@keyframes rides {
+  from { transform: translateX(-7px); }
+  to { transform: translateX(7px); }
+}
+/* Les etoiles du Nord : de l'encre le jour, claires la nuit ; elles scintillent. */
+.amatl[data-planche="nord"] :global(.astre) {
+  fill: currentColor;
+  opacity: 0.75;
+}
+.amatl[data-planche="nord"]:not([data-calme]) :global(.astre) {
+  animation: scintille-nord 4.5s ease-in-out var(--d) infinite;
+}
+@keyframes scintille-nord {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 0.25; }
+}
+.amatl[data-planche="nord"][data-face="nuit"] :global(#am-etoiles) {
+  color: var(--amatl-astre-clair);
+}
+/* Les chiens paraissent a la riviere ; au IV, le jaune seul, pres du cerf. */
+.amatl :global(.chien) {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.amatl[data-chiens="deux"] :global(.blanc),
+.amatl[data-chiens="deux"] :global(.noir),
+.amatl[data-chiens="rive"] :global(.blanc),
+.amatl[data-chiens="rive"] :global(.noir),
+.amatl[data-chiens="rive"] :global(.rive),
+.amatl[data-chiens="reste"] :global(.pres) {
+  opacity: 1;
+}
+/* Les lames d'obsidienne filent de gauche a droite ; la pause les fige ou elles sont. */
+.amatl :global(#am-lames) {
+  opacity: 0;
+}
+.amatl :global(.file) {
+  animation: souffle-lames var(--t) linear var(--r) infinite;
+}
+@keyframes souffle-lames {
+  0% { transform: translate(-760px, 0); }
+  50% { transform: translate(0, var(--y)); }
+  100% { transform: translate(760px, 0); }
+}
+.amatl[data-calme] :global(.file) {
+  animation-play-state: paused;
+}
+.amatl :global(.sillage) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .amatl,
   .amatl *,
@@ -454,7 +540,11 @@
     animation: none;
   }
   .amatl :global(.feu),
-  .amatl :global(.vole) {
+  .amatl :global(.vole),
+  .amatl :global(.file),
+  .amatl :global(.rides),
+  .amatl :global(#am-reflet),
+  .amatl[data-planche="nord"] :global(.astre) {
     animation: none !important;
   }
 }
