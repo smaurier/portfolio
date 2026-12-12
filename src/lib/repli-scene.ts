@@ -29,6 +29,18 @@ export function replier(e: EtatLecture): EtatLecture {
   return { ...e, repli: true };
 }
 
+/**
+ * Le mode recit selon le cran de la truelle (K2) : la parole le choisit ;
+ * l'amatl le quitte, meme replie (il ne demande rien a la machine) ; la
+ * scene quitte le choix, mais pas un repli (une scene tombee ne se rallume
+ * pas d'un cran).
+ */
+export function lectureSelonCouche(e: EtatLecture, couche: "scene" | "amatl" | "parole"): EtatLecture {
+  if (couche === "parole") return { choisi: true, repli: false };
+  if (couche === "amatl") return { choisi: false, repli: false };
+  return { choisi: false, repli: e.repli };
+}
+
 /** Ce qui s'ecrit dans le stockage : le choix, jamais le repli. */
 export function aMemoriser(e: EtatLecture): "1" | "0" {
   return e.choisi ? "1" : "0";

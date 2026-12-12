@@ -22,7 +22,7 @@ import { shouldRenderContinuously } from "@/lib/reduced-motion";
 import { getSceneControls, subscribeSceneControls } from "../scene-controls-store";
 import { getFogTint } from "@/lib/direction-fog";
 import { useReadingMode } from "@/lib/reading-mode-context";
-import { useCouche } from "../couche-store";
+import { getCouche, useCouche } from "../couche-store";
 import PlancheAmatl, { aUnePlanche } from "../amatl/planche-amatl";
 import XolotlCompanion from "./xolotl-companion";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
@@ -248,7 +248,17 @@ export default function PersistentScene() {
           state.gl.toneMapping = COURBE_MOTEUR;
           // R4 (09/12) : le contexte perdu (pilote, memoire, onglet repris
           // par le systeme) passe la main au mode recit, une fois.
-          state.gl.domElement.addEventListener("webglcontextlost", () => readingMode.replier(), { once: true });
+          // K2 (12/12) : SAUF quand c'est nous qui avons quitte la scene (la
+          // truelle sur la planche ou le texte) : le canvas demonte rend son
+          // contexte, ce n'est pas une panne. Sans cette garde, passer a la
+          // planche declenchait le repli, et le mode recit l'ecrasait.
+          state.gl.domElement.addEventListener(
+            "webglcontextlost",
+            () => {
+              if (getCouche() === "scene") readingMode.replier();
+            },
+            { once: true },
+          );
           const w = window as unknown as { __nahualScene?: unknown; __nahualR3f?: unknown };
           if (SONDE) w.__nahualScene = state.scene;
           // La barre de performance (03/10) mesure la VRAIE production, sans
