@@ -444,7 +444,7 @@
     },
     "huitztlampa": {
       "title": "Huitztlampa, el nacimiento del sol en Coatepec",
-      "text": "El Sur es Huitztlampa, el lugar de las espinas, la región del colibrí. El Códice Florentino (Sahagún, libro III) cuenta que en Coatepec, el cerro de la serpiente, Coatlicue barría el templo cuando una bola de plumas la dejó encinta. Sus hijos, Coyolxauhqui y los cuatrocientos Huitznahua, las estrellas del Sur, tomaron la afrenta por una deshonra y subieron a matarla. Huitzilopochtli nació armado en la cumbre, golpeó a Coyolxauhqui con la xiuhcoatl, la serpiente de fuego, y dispersó a los cuatrocientos. Es la salida del sol: cada amanecer, la luna es vencida y las estrellas se apagan. En este sitio, la página Proyectos repite ese gesto. Llegas de noche: las cuatrocientas estrellas son lanzadas al cielo a tu llegada, la luna vela todavía, alta en el cielo. Al bajar, los colibríes, en los que regresan los guerreros caídos en combate, cazan las estrellas una a una · el sol sale por el este, rojo y luego blanco, y la luna se pone. La xiuhcoatl ronda el cielo, mosaico de turquesa con brasas en las junturas, y en lo alto del arco golpea la piedra, cuyo anillo se enciende. Su cola lleva el signo del año en curso: en náhuatl, xihuitl dice a la vez turquesa, hierba, cometa y año. La serpiente de fuego es también la serpiente del tiempo. Frente al venado, en la hierba, unas piedras escriben el año como en los monumentos: tantas piedras erguidas como el número, y una estela con el glifo del portador. Lo atestiguado: el golpe de la xiuhcoatl, la luna vencida, los cuatrocientos dispersados, la cuenta en puntos. Nuestra lectura: la serpiente que se tensa en dardo (Seler veía en ella el rayo del sol), el cerro que tiembla, el anillo que se levanta, el destello turquesa, las piedras que se encienden."
+      "text": "El Sur es Huitztlampa, el lugar de las espinas, la región del colibrí. El Códice Florentino (Sahagún, libro III) cuenta que en Coatepec, el cerro de la serpiente, Coatlicue barría el templo cuando una bola de plumas la dejó encinta. Sus hijos, Coyolxauhqui y los cuatrocientos Huitznahua, los del Sur, tomaron la afrenta por una deshonra y subieron a matarla. Huitzilopochtli nació armado en la cumbre, golpeó a Coyolxauhqui con la xiuhcoatl, la serpiente de fuego, y dispersó a los cuatrocientos. Alfonso Caso veía en ello la salida del sol: cada amanecer, la luna es vencida y las estrellas se apagan. En este sitio, la página Proyectos repite ese gesto. Llegas de noche: las cuatrocientas estrellas son lanzadas al cielo a tu llegada, la luna vela todavía, alta en el cielo. Al bajar, los colibríes, en los que regresan los guerreros caídos en combate, cazan las estrellas una a una · el sol sale por el este, rojo y luego blanco, y la luna se pone. La xiuhcoatl ronda el cielo, mosaico de turquesa con brasas en las junturas, y en lo alto del arco golpea la piedra, cuyo anillo se enciende. Su cola lleva el signo del año en curso: en náhuatl, xihuitl dice a la vez turquesa, hierba, cometa y año. La serpiente de fuego es también la serpiente del tiempo. Frente al venado, en la hierba, unas piedras escriben el año como en los monumentos: tantas piedras erguidas como el número, y una estela con el glifo del portador. Lo atestiguado: el golpe de la xiuhcoatl, Coyolxauhqui vencida, los cuatrocientos dispersados, la cuenta en puntos. Nuestra lectura: la serpiente que se tensa en dardo (Seler veía en ella el rayo del sol), el cerro que tiembla, el anillo que se levanta, el destello turquesa, las piedras que se encienden."
     },
     "mictlampa": {
       "title": "Mictlampa, el descenso al Mictlán",
@@ -625,7 +625,7 @@
         },
         {
           "name": "La piedra de Coyolxauhqui",
-          "text": "El monolito hallado en 1978 al pie del Templo Mayor, la luna desmembrada al pie de Coatepec. El gesto que repite la página Proyectos.",
+          "text": "El monolito hallado en 1978 al pie del Templo Mayor, Coyolxauhqui desmembrada al pie de Coatepec. El gesto que repite la página Proyectos.",
           "online": [
             {
               "label": "Museo del Templo Mayor, INAH",
@@ -678,6 +678,21 @@
             }
           ],
           "physical": "Alfonso Caso, Los calendarios prehispánicos, Universidad Nacional Autónoma de México, 1967."
+        },
+        {
+          "name": "Alfonso Caso, El pueblo del Sol, 1953",
+          "text": "La lectura astral de Coatepec: Coyolxauhqui sería la luna, los cuatrocientos las estrellas, y Huitzilopochtli el sol que los mata cada mañana. Los traductores del Códice Florentino la citan en nota. El texto de Sahagún no lo dice: es una lectura, y la página Proyectos la sigue.",
+          "online": [
+            {
+              "label": "Alfonso Caso, The Aztecs: People of the Sun, préstamo digital en archive.org",
+              "url": "https://archive.org/details/aztecspeopleofsu0000caso"
+            },
+            {
+              "label": "Digital Florentine Codex, Getty Research Institute, libro III, f. 1r, nota 3 de los traductores",
+              "url": "https://florentinecodex.getty.edu/book/3/folio/1r"
+            }
+          ],
+          "physical": "Alfonso Caso, El pueblo del Sol, Fondo de Cultura Económica, México, 1953. En inglés: The Aztecs: People of the Sun, University of Oklahoma Press, 1958, ISBN 9780806104140."
         }
       ]
     }

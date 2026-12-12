@@ -8,13 +8,17 @@ nommees comme telles.
 ## Le mythe : la naissance a Coatepec
 
 - Coatlicue, la deesse-mere, decouvre une boule de plumes (colibri) et en
-  tombe enceinte. Sa fille Coyolxauhqui (lune) et ses 400 fils, les Centzon
-  Huitznahua (les etoiles du Sud), montent a Coatepec pour la tuer.
+  tombe enceinte. Sa fille Coyolxauhqui et ses 400 fils, les Centzon
+  Huitznahua (« les quatre cents du sud »), montent a Coatepec pour la tuer.
   Huitzilopochtli nait arme, tue sa soeur (la demembre) et presque tous ses
   freres avec « le feu d'un serpent », le xiuhcoatl, son arme.
-- Lecture cosmique : le soleil qui triomphe chaque matin de la lune et des
-  etoiles. Les corps precipites dans l'escalier du Templo Mayor rejouaient
-  le mythe.
+- Lecture cosmique, celle d'Alfonso Caso (*The Aztecs: People of the Sun*,
+  1958, p. 53, cite par Anderson et Dibble en note, III,
+  [f. 1r](https://florentinecodex.getty.edu/book/3/folio/1r), note 3) :
+  Coyolxauhqui serait la lune, les quatre cents les etoiles, et le soleil
+  triompherait chaque matin de la lune et des etoiles. Le texte de Sahagun
+  ne le dit pas (corrige le 12/12, `adossement-sources.md`, S8 et S20).
+  Les corps precipites dans l'escalier du Templo Mayor rejouaient le mythe.
 - Les guerriers morts au combat accompagnaient le soleil ; apres quatre
   ans ils revenaient sur terre en colibris et en papillons.
 - Sources primaires citees par Mexicolore : Sahagun (Historia General),
