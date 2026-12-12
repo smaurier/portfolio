@@ -87,3 +87,27 @@ test("Contact, l'amatl choisi : le jour tient en haut de page, le soir est tombe
   await expect(cadre).toHaveAttribute("data-soir", "", { timeout: 15_000 });
   await ctx.close();
 });
+test("Memoire, mouvement reduit : la planche du Nord, posee a sa fin (le chien jaune pres du cerf)", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/fr/memoire");
+  const calque = page.locator('[data-amatl="obsidienne"]');
+  await expect(calque.locator("svg.amatl-planche")).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator("[data-direction] canvas")).toHaveCount(0);
+  await expect(calque.locator("a")).toHaveCount(0);
+  await expect(calque.locator("[data-planche]")).toHaveAttribute("data-chiens", "reste", { timeout: 15_000 });
+  await ctx.close();
+});
+
+test("Memoire, l'amatl choisi : pas de chiens en haut de page, le jaune reste pres du cerf en bas", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "no-preference" });
+  await ctx.addInitScript(() => localStorage.setItem("nahual-couche", "amatl"));
+  const page = await ctx.newPage();
+  await page.goto("/fr/memoire");
+  const cadre = page.locator('[data-amatl="obsidienne"] [data-planche]');
+  await expect(cadre).toHaveAttribute("data-face", /jour|nuit/, { timeout: 30_000 });
+  await expect(cadre).not.toHaveAttribute("data-chiens", /./);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect(cadre).toHaveAttribute("data-chiens", "reste", { timeout: 15_000 });
+  await ctx.close();
+});
