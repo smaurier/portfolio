@@ -23,6 +23,11 @@ for (const face of ["light", "dark"] as const) {
   test(`mouvement reduit, ${chemin}, face ${face} : la scene montre le cerf, et ne bouge pas`, async ({ browser }) => {
     test.setTimeout(180_000);
     const ctx = await browser.newContext({ ...PIXEL_7, colorScheme: face, reducedMotion: "reduce" });
+    // K4 (12/12) : sous mouvement reduit, l'accueil s'ouvre sur l'amatl (la
+    // planche du Centre, gardee par amatl-accueil.spec). L'image fixe de la
+    // scene reste celle de qui a choisi la scene : un choix memorise
+    // l'emporte sur le mouvement reduit (couche-degradation.spec).
+    if (chemin === "/fr") await ctx.addInitScript(() => localStorage.setItem("nahual-couche", "scene"));
     const page = await ctx.newPage();
     await page.goto(`${chemin}?shaders-prod&veille=off`);
     await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 150_000 });

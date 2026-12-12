@@ -848,6 +848,10 @@
         "text": "The stag and part of the flora come from Quaternius open-source packs (CC0 license). Xolotl (the dog-brother of Quetzalcoatl who sometimes crosses the scene) uses the Xoloitzcuintle model by Nyilonelycompany, purchased on Fab.com, tinted obsidian. Complementary models (ocotillo, vines) are procedurally generated. The cempasúchil flowers of the North are modelled procedurally. The hummingbirds of the South use the Hummingbird model from Poly by Google (CC BY 3.0 licence), recoloured per species; the fire serpent Xiuhcoatl was modelled by Blender script for this site. The South daytime sky is the photograph “Kloofendal 48d Partly Cloudy (Pure Sky)” by Greg Zaal and Jarod Guest, Poly Haven, CC0 licence, tinted for the scene. The bearers of the West use a Quaternius model (CC0 licence), dressed for this site. The nopal `nopal-google.glb` comes from the Poly by Google archive, like the hummingbird, and is credited as CC BY 3.0 accordingly. A file-by-file record is kept in the repository (docs/credits-modeles.md)."
       },
       {
+        "title": "Drawings",
+        "text": "The drawn plates (the amatl layer, which replaces the 3D scene when motion is reduced or the device cannot run it) start from images generated with Gemini (Google), then vectorised and animated for this site. The trees of the directions follow the Codex Fejérváry-Mayer, without its gods; the night sky of the Centre follows two constellations from Book VII of the Florentine Codex, in our reading."
+      },
+      {
         "title": "Fonts",
         "text": "Geist Sans and Geist Mono, created by Vercel (SIL Open Font license)."
       },

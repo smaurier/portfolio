@@ -22,6 +22,8 @@ import { shouldRenderContinuously } from "@/lib/reduced-motion";
 import { getSceneControls, subscribeSceneControls } from "../scene-controls-store";
 import { getFogTint } from "@/lib/direction-fog";
 import { useReadingMode } from "@/lib/reading-mode-context";
+import { useCouche } from "../couche-store";
+import PlancheAmatl from "../amatl/planche-amatl";
 import XolotlCompanion from "./xolotl-companion";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
 import EhecatlWind from "./ehecatl-wind";
@@ -132,6 +134,7 @@ export default function PersistentScene() {
   const direction = useCurrentDirection();
   const hour = useAtmosphereHour();
   const readingMode = useReadingMode();
+  const couche = useCouche();
   // Frameloop demand quand tab hidden (28/08 task #60 perf). Canvas
   // r3f prop frameloop "always" (defaut) tourne rAF permanent meme
   // en tab background = drain CPU/GPU + batterie. "demand" gele le
@@ -200,6 +203,16 @@ export default function PersistentScene() {
   // calme sans layer 3D. Les rAF Three.js s'arretent, gains CPU et
   // batterie. Le contenu HTML reste visible sur fond noir opaque.
   if (readingMode.active) return null;
+  // K4 (12/12) : la couche amatl monte la planche a la place du canvas, une
+  // couche a la fois. Le Centre d'abord ; les pages dont la planche n'est pas
+  // encore sur le site gardent la scene.
+  if (couche === "amatl" && direction === "jade") {
+    return (
+      <div className={styles.stage} data-amatl="jade" aria-hidden="true">
+        <PlancheAmatl progressRef={refs.progressRef} />
+      </div>
+    );
+  }
 
   return (
     // aria-hidden (11/09, axe « region ») : la scene est decorative pour les
