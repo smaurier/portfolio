@@ -122,6 +122,10 @@ describe("le reflet, lot 3 : direction par direction", () => {
     expect(fogPaperFor("cendre")).toBeLessThan(fogPaperFor("jade"));
     expect(fogPaperFor("dore")).toBeLessThan(fogPaperFor("jade"));
     expect(fogPaperFor(undefined)).toBe(REFLET.fogPaper);
+    // Le Nord (12/12, F4e) : tout papier, ses montagnes noyees ne se
+    // decoupent plus en aplats gris, elles se dissolvent dans le papier.
+    expect(fogPaperFor("obsidienne")).toBe(1);
+    expect(refletFogColorFor({ r: 36, g: 18, b: 58 }, 1, "obsidienne")).toEqual(REFLET_PAPER);
     const nuit = { r: 120, g: 60, b: 90 };
     const ouest = refletFogColorFor(nuit, 1, "cendre");
     const centre = refletFogColorFor(nuit, 1, "jade");
