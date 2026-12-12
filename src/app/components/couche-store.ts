@@ -117,3 +117,16 @@ function subscribe(l: Listener): () => void {
 export function useCouche(): Couche {
   return useSyncExternalStore(subscribe, lireLeDocument, coucheSansDocument);
 }
+
+/**
+ * B2 (12/12) : la couche pour un composant qui ne rend RIEN cote serveur (la
+ * scene persistante). Pendant l'hydratation, `useCouche` rend la prudence du
+ * serveur (l'amatl), puis se corrige : la scene y lisait un passage de la
+ * scene a la planche, puis un retour, et montait puis demontait la planche a
+ * chaque chargement. Ici, dans le navigateur, la verite du document des le
+ * premier rendu ; sans effet sur l'hydratation, puisque ce composant n'a rien
+ * rendu cote serveur.
+ */
+export function useCoucheDuDocument(): Couche {
+  return useSyncExternalStore(subscribe, lireLeDocument, () => (typeof document === "undefined" ? coucheSansDocument() : lireLeDocument()));
+}
