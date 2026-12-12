@@ -95,6 +95,18 @@ export class Peinture {
     }
   }
 
+  /** Retire la couleur de tout ce qui est peint, sauf `sauf` (le regel de l'Est). */
+  defaire(sauf: readonly string[]): void {
+    for (const [id, s] of this.etats) {
+      if (!s.peint || sauf.includes(id)) continue;
+      s.peint = false;
+      if (this.reduit()) {
+        this.actifs.delete(id);
+        this.appliquer(id, 0);
+      } else this.lancer(id, 1, 0, Math.random() * 300, 500 + Math.random() * 300);
+    }
+  }
+
   arreter(): void {
     cancelAnimationFrame(this.raf);
     this.raf = 0;

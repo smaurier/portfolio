@@ -1,5 +1,6 @@
 import { BRAS, cadrageCentre, colonneCentre, partitionCentre, STATIONS } from "@/lib/amatl/centre";
-import { borne, douce, echelleCartouche, placeCartouche } from "@/lib/amatl/moteur";
+import { borne, echelleCartouche, placeCartouche } from "@/lib/amatl/moteur";
+import { creerFace, creerSouffle } from "./face";
 import { Peinture } from "./peinture";
 
 /**
@@ -23,7 +24,6 @@ export type EntreesPlanche = {
   calme: () => boolean;
 };
 
-const RELEVE: Record<string, string> = { debout: "regard", broute: "debout" };
 const CYCLE_FEU = ["haut", "vent", "haut", "bas"];
 
 export function animerCentre(cadre: HTMLElement, svg: SVGSVGElement, entrees: EntreesPlanche): () => void {
@@ -31,63 +31,15 @@ export function animerCentre(cadre: HTMLElement, svg: SVGSVGElement, entrees: En
   const montrer = (id: string, pose: string) =>
     svg.querySelectorAll<SVGElement>(`#am-${id} use[data-p]`).forEach((u) => u.setAttribute("visibility", u.dataset.p === pose ? "visible" : "hidden"));
   const peinture = new Peinture(svg, entrees.reduit, () => cadre.dataset.face === "nuit");
+  const face = creerFace(cadre, peinture, entrees.nuit, entrees.reduit);
   const cartouches = [...svg.querySelectorAll<SVGGElement>(".etiquette")].map((el) => ({ el, cx: +el.dataset.cx!, cy: +el.dataset.cy!, w: +el.dataset.w! }));
-  const minuteurs: number[] = [];
-  const plusTard = (ms: number, f: () => void) => minuteurs.push(window.setTimeout(f, ms));
+  let dernier = "";
+  const souffle = creerSouffle({ debout: "regard", broute: "debout" }, entrees.calme, () => (dernier = ""));
 
-  // --- La face : celle du site. La bascule fait glisser le cadrage (nuitK) et defait ou refait la peinture.
-  let nuitK = entrees.nuit() ? 1 : 0;
-  let glisse = 0;
-  function allerNuitK(cible: number) {
-    const de = nuitK;
-    const t0 = performance.now();
-    cancelAnimationFrame(glisse);
-    const pas = (now: number) => {
-      const u = borne((now - t0) / 1800);
-      nuitK = de + (cible - de) * douce(u);
-      if (u < 1) glisse = requestAnimationFrame(pas);
-    };
-    glisse = requestAnimationFrame(pas);
-  }
-  function basculer(versNuit: boolean) {
-    minuteurs.splice(0).forEach(clearTimeout);
-    if (entrees.reduit()) {
-      nuitK = versNuit ? 1 : 0;
-      cadre.dataset.face = versNuit ? "nuit" : "jour";
-      cadre.dataset.ciel = versNuit ? "deplie" : "plie";
-      delete cadre.dataset.transition;
-      peinture.basculer(versNuit);
-      return;
-    }
-    allerNuitK(versNuit ? 1 : 0);
-    cadre.dataset.transition = versNuit ? "crepuscule" : "1";
-    if (versNuit) {
-      peinture.basculer(true);
-      cadre.dataset.face = "nuit";
-      cadre.dataset.ciel = "plie";
-      plusTard(700, () => (cadre.dataset.ciel = "deplie"));
-      plusTard(3600, () => delete cadre.dataset.transition);
-    } else {
-      cadre.dataset.ciel = "plie";
-      plusTard(900, () => {
-        cadre.dataset.transition = "aube";
-        cadre.dataset.face = "jour";
-        peinture.basculer(false);
-      });
-      plusTard(4200, () => delete cadre.dataset.transition);
-    }
-  }
-  cadre.dataset.face = entrees.nuit() ? "nuit" : "jour";
-  cadre.dataset.ciel = "plie";
-  if (entrees.nuit()) plusTard(entrees.reduit() ? 0 : 500, () => (cadre.dataset.ciel = "deplie"));
-
-  // --- La planche reste vivante : le feu danse, le cerf releve la tete. La pause du site fige tout.
+  // Le feu danse ; la pause du site le pose.
   let feuPose = "haut";
   let feuVisible = true;
   let i = 0;
-  let poseBase = "debout";
-  let souffle: { de: string; pose: string; fin: number } | null = null;
-  let dernier = "";
   const feu = window.setInterval(() => {
     const pose = entrees.calme() ? "haut" : CYCLE_FEU[i++ % 4];
     if (pose !== feuPose) {
@@ -95,41 +47,23 @@ export function animerCentre(cadre: HTMLElement, svg: SVGSVGElement, entrees: En
       if (feuVisible) montrer("feu", feuPose);
     }
   }, 260);
-  let respiration = 0;
-  const respirer = () => {
-    respiration = window.setTimeout(() => {
-      if (!entrees.calme() && RELEVE[poseBase]) {
-        souffle = { de: poseBase, pose: RELEVE[poseBase], fin: performance.now() + 1500 + Math.random() * 600 };
-        dernier = "";
-      }
-      respirer();
-    }, 5000 + Math.random() * 5000);
-  };
-  respirer();
 
-  // --- Une image : on ne repose que ce qui a change (progres, ecran, face, souffle).
-  let nuitVue = entrees.nuit();
   let raf = 0;
   function image() {
     raf = requestAnimationFrame(image);
-    const n = entrees.nuit();
-    if (n !== nuitVue) {
-      nuitVue = n;
-      basculer(n);
-    }
-    if (souffle && performance.now() >= souffle.fin) souffle = null;
+    face.suivre(entrees.calme());
     const t = borne(entrees.progres());
     const w = cadre.clientWidth;
     const h = Math.max(1, cadre.clientHeight);
-    const cle = `${t.toFixed(4)}|${w}|${h}|${nuitK.toFixed(3)}|${souffle ? souffle.pose : ""}|${entrees.calme()}`;
+    const cle = `${t.toFixed(4)}|${w}|${h}|${face.nuitK().toFixed(3)}|${souffle.cle()}`;
     if (cle === dernier) return;
     dernier = cle;
-    poser(t, w / h, w, h);
+    poser(t, w, h);
   }
 
-  function poser(t: number, aspect: number, w: number, h: number) {
+  function poser(t: number, w: number, h: number) {
     const e = partitionCentre(t);
-    const { portrait, vb } = cadrageCentre(t, aspect, nuitK);
+    const { portrait, vb } = cadrageCentre(t, w / h, face.nuitK());
     const forme = portrait ? "colonne" : "croix";
     if (cadre.dataset.forme !== forme) cadre.dataset.forme = forme;
     svg.setAttribute("viewBox", vb.map((n) => n.toFixed(1)).join(" "));
@@ -170,8 +104,7 @@ export function animerCentre(cadre: HTMLElement, svg: SVGSVGElement, entrees: En
     }
 
     e.mais.forEach((m, j) => montrer(`mais${j + 1}`, m));
-    poseBase = e.cerf;
-    montrer("cerf", souffle && souffle.de === e.cerf ? souffle.pose : e.cerf);
+    montrer("cerf", souffle.pose(e.cerf));
     $("cerf-g")?.setAttribute("transform", `translate(${e.x} 0)`);
     feuVisible = e.feu;
     montrer("feu", feuVisible ? feuPose : "rien");
@@ -187,10 +120,9 @@ export function animerCentre(cadre: HTMLElement, svg: SVGSVGElement, entrees: En
   raf = requestAnimationFrame(image);
   return () => {
     cancelAnimationFrame(raf);
-    cancelAnimationFrame(glisse);
     clearInterval(feu);
-    clearTimeout(respiration);
-    minuteurs.splice(0).forEach(clearTimeout);
+    face.arreter();
+    souffle.arreter();
     peinture.arreter();
   };
 }
