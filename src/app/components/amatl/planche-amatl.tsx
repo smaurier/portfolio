@@ -4,6 +4,7 @@ import { useEffect, useRef, type MutableRefObject } from "react";
 import { getSceneControls } from "../scene-controls-store";
 import { animerCentre, type EntreesPlanche } from "./animer-centre";
 import { animerEst } from "./animer-est";
+import { animerOuest } from "./animer-ouest";
 import { animerSud } from "./animer-sud";
 import styles from "./planche-amatl.module.css";
 
@@ -28,6 +29,7 @@ const PLANCHES: Record<string, { fichier: string; animer: (cadre: HTMLElement, s
   jade: { fichier: "centre", animer: animerCentre },
   dore: { fichier: "est", animer: animerEst },
   turquoise: { fichier: "sud", animer: animerSud },
+  cendre: { fichier: "ouest", animer: animerOuest },
 };
 export const aUnePlanche = (direction: string): boolean => direction in PLANCHES;
 
