@@ -4,6 +4,7 @@ import { useEffect, useRef, type MutableRefObject } from "react";
 import { getSceneControls } from "../scene-controls-store";
 import { animerCentre, type EntreesPlanche } from "./animer-centre";
 import { animerEst } from "./animer-est";
+import { animerSud } from "./animer-sud";
 import styles from "./planche-amatl.module.css";
 
 /**
@@ -26,6 +27,7 @@ import styles from "./planche-amatl.module.css";
 const PLANCHES: Record<string, { fichier: string; animer: (cadre: HTMLElement, svg: SVGSVGElement, e: EntreesPlanche) => () => void }> = {
   jade: { fichier: "centre", animer: animerCentre },
   dore: { fichier: "est", animer: animerEst },
+  turquoise: { fichier: "sud", animer: animerSud },
 };
 export const aUnePlanche = (direction: string): boolean => direction in PLANCHES;
 
@@ -77,7 +79,7 @@ export default function PlancheAmatl({
   }, [direction, progressRef, reducedMotionRef]);
 
   return (
-    <div ref={cadre} className={styles.amatl}>
+    <div ref={cadre} className={styles.amatl} data-planche={PLANCHES[direction]?.fichier}>
       <div className={styles.fibre} />
     </div>
   );
