@@ -300,6 +300,86 @@
   display: inline;
 }
 
+/* --- Le Sud (cahier, section 9) : les quatre cents etoiles, claires sur le
+   ciel de nuit, fuient le zenith quand le soleil monte (--u, du script). */
+.amatl[data-planche="sud"] :global(#am-etoiles) {
+  fill: var(--amatl-etoile);
+  --u: 0;
+}
+.amatl[data-planche="sud"] :global(#am-etoiles .astre) {
+  transform: translate(calc(var(--fx) * var(--u)), calc(var(--fy) * var(--u)));
+  opacity: calc(1 - var(--u));
+}
+.amatl[data-planche="sud"][data-face="nuit"]:not([data-calme]) :global(#am-etoiles .astre) {
+  animation: scintille-sud var(--t) ease-in-out var(--r) infinite alternate;
+}
+@keyframes scintille-sud {
+  0% { fill-opacity: 0.55; }
+  50% { fill-opacity: 0.15; }
+  100% { fill-opacity: 0.9; }
+}
+/* Le soleil attend derriere l'horizon, a l'est, que le script le monte. */
+.amatl[data-planche="sud"] :global(#am-soleil-monte) {
+  transform: translate(260px, 436px);
+}
+/* Le feu de la frise : chaque feu s'allume a son tour, brule, puis s'eteint ; la turquoise reste. */
+.amatl :global(.feu) {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.amatl[data-feu="trace"] :global(.feu) {
+  animation: brule 2.6s ease var(--d) 1 both;
+}
+@keyframes brule {
+  0% { opacity: 0; transform: translateY(8px); }
+  15% { opacity: 1; transform: none; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.amatl :global(#am-mosaique polygon) {
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.amatl[data-face="nuit"]:not([data-transition]) :global(#am-mosaique polygon) {
+  fill: none;
+}
+.amatl :global(.tesselle) {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.amatl[data-feu="trace"] :global(.tesselle) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s ease var(--d),
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.4) var(--d);
+}
+/* Les colibris planent au-dessus des fleurs. */
+.amatl :global(.plane) {
+  transform-box: fill-box;
+}
+.amatl:not([data-calme]) :global(.plane) {
+  animation: plane 1.1s ease-in-out infinite alternate;
+}
+.amatl :global(#am-colibri2 .plane) {
+  animation-delay: -0.5s;
+}
+@keyframes plane {
+  from { transform: translateY(-2.5px); }
+  to { transform: translateY(2.5px); }
+}
+.amatl[data-planche="sud"] :global(#am-herbe) {
+  animation: none;
+}
+.amatl[data-planche="sud"][data-feu="trace"]:not([data-calme]) :global(#am-herbe) {
+  animation: vent 3.7s ease-in-out -0.8s infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .amatl,
   .amatl *,
@@ -314,5 +394,8 @@
   }
   .amatl :global(#am-venus.paru .coeur) {
     animation: none;
+  }
+  .amatl :global(.feu) {
+    animation: none !important;
   }
 }
