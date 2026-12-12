@@ -93,9 +93,10 @@
       }
     },
     "repliScene": "The 3D scene stopped: the reading mode takes over.",
-    "readingMode": {
-      "on": "Enable accessible reading mode",
-      "off": "Disable accessible reading mode"
+    "truelle": {
+      "nom": "Site layer",
+      "crans": ["Scene", "Plate", "Text"],
+      "valeurs": ["The 3D scene", "The drawn plate", "Text only, the reading mode"]
     },
     "compass": {
       "trueNorth": "Cardinal compass, aligned with true north",
