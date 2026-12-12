@@ -392,8 +392,18 @@ couchant, la couleur se retire element apres element, les offrandes,
 l'etoile du soir, le cerf couche) ; `components/amatl/animer-ouest.ts` ; le
 vent (les feuilles, le mais) en CSS.
 
-**Reste** : le Nord (meme chemin) ; puis la truelle (K2), dont le cran du
-milieu existe desormais.
+**Le Nord sur Memoire, fait le 12/12** : `public/amatl/nord.svg` (37 Ko) et
+`nord-reste.svg` ; recit pur `src/lib/amatl/nord.ts` (la gomme du vent, les
+lames, les trois chiens, la route du retour vers la gauche) ;
+`components/amatl/animer-nord.ts` (le reflet reprend les poses du cerf, et
+garde sa couleur la nuit).
+
+**Les cinq planches sont sur le site** (12/12, dans `dev`). Oracles :
+`amatl-accueil.spec.ts` et `amatl-pages.spec.ts` (douze tests), chacun vu
+rouge contre la production.
+
+**Reste** : la truelle (K2), dont le cran du milieu existe desormais ; la
+bascule avec la 3D (K5).
 
 ---
 

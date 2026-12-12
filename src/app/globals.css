@@ -43,6 +43,8 @@
   --amatl-aube: #d9ab62;
   --amatl-astre-clair: #f6edd6;
   --amatl-etoile: #f3ead2;
+  --amatl-eau: #3f5b70;
+  --amatl-eau-nuit: #8fa6c9;
   /* ==== Couleurs de l'interface, passees en tokens le 07/09 ================
      Objectif : un thema clair (chantier « dualite dark/light ») ne doit
      redefinir QUE ce bloc. Les canaux sont stockes a part (`-rgb`) parce que
