@@ -23,6 +23,7 @@ import { getSceneControls, subscribeSceneControls } from "../scene-controls-stor
 import { getFogTint } from "@/lib/direction-fog";
 import { useReadingMode } from "@/lib/reading-mode-context";
 import { getCouche, useCouche } from "../couche-store";
+import { useBasculeCouche } from "./use-bascule-couche";
 import PlancheAmatl, { aUnePlanche } from "../amatl/planche-amatl";
 import XolotlCompanion from "./xolotl-companion";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
@@ -134,7 +135,8 @@ export default function PersistentScene() {
   const direction = useCurrentDirection();
   const hour = useAtmosphereHour();
   const readingMode = useReadingMode();
-  const couche = useCouche();
+  // K5 (12/12) : la couche RENDUE suit la couche choisie apres avoir fige ce qui s'en va.
+  const bascule = useBasculeCouche(useCouche(), refs?.reducedMotionRef);
   // Frameloop demand quand tab hidden (28/08 task #60 perf). Canvas
   // r3f prop frameloop "always" (defaut) tourne rAF permanent meme
   // en tab background = drain CPU/GPU + batterie. "demand" gele le
@@ -206,19 +208,34 @@ export default function PersistentScene() {
   // K4 (12/12) : la couche amatl monte la planche a la place du canvas, une
   // couche a la fois. Les pages dont la planche n'est pas encore sur le site
   // gardent la scene.
-  if (couche === "amatl" && aUnePlanche(direction)) {
+  const planche = (
+    <PlancheAmatl key={direction} direction={direction} progressRef={refs.progressRef} reducedMotionRef={refs.reducedMotionRef} />
+  );
+  if (bascule.vue === "amatl" && aUnePlanche(direction)) {
     return (
       <div className={styles.stage} data-amatl={direction} aria-hidden="true">
-        <PlancheAmatl key={direction} direction={direction} progressRef={refs.progressRef} reducedMotionRef={refs.reducedMotionRef} />
+        {planche}
+        {/* K5 : l'image figee de la scene se degage au-dessus de la planche. */}
+        {bascule.sortante?.passage === "image" && (
+          // eslint-disable-next-line @next/next/no-img-element -- une image de passage, prise sur le canvas, jamais optimisable
+          <img className={styles.degage} data-bascule="image" src={bascule.sortante.src} alt="" />
+        )}
       </div>
     );
   }
 
   return (
-    // aria-hidden (11/09, axe « region ») : la scene est decorative pour les
-    // technologies d'assistance, son equivalent textuel vit dans <main>
-    // (common.sceneDescriptions). Rien de focalisable ne vit ici : les
-    // commandes sont dans le rail, hors de la scene.
+    <>
+    {/* K5 : la planche reste au-dessus le temps que la scene se pose, puis se degage. */}
+    {bascule.sortante?.passage === "planche" && aUnePlanche(direction) && (
+      <div className={`${styles.stage} ${styles.degagePlanche}`} data-bascule="planche" aria-hidden="true">
+        {planche}
+      </div>
+    )}
+    {/* aria-hidden (11/09, axe « region ») : la scene est decorative pour les
+        technologies d'assistance, son equivalent textuel vit dans <main>
+        (common.sceneDescriptions). Rien de focalisable ne vit ici : les
+        commandes sont dans le rail, hors de la scene. */}
     <div className={styles.stage} data-direction={direction} aria-hidden="true">
       {/* R4 (09/12) : une scene qui tombe passe la main au mode recit. */}
       <FiletDeScene onErreur={readingMode.replier}>
@@ -342,5 +359,6 @@ export default function PersistentScene() {
       </Canvas>
       </FiletDeScene>
     </div>
+    </>
   );
 }
