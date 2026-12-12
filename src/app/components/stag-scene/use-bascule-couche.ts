@@ -3,6 +3,7 @@
 import { useEffect, useState, type MutableRefObject } from "react";
 import { ATTENTE_SCENE, DUREE_DEGAGEMENT, passage } from "@/lib/bascule-couche";
 import type { Couche } from "@/lib/couche";
+import { getCouche } from "../couche-store";
 
 /**
  * LA BASCULE ENTRE LES COUCHES (K5, 12/12/2026), cote composant. La regle
@@ -21,7 +22,13 @@ import type { Couche } from "@/lib/couche";
 export type Sortante = { passage: "image"; src: string } | { passage: "planche" };
 
 export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObject<boolean> | undefined) {
-  const [etat, setEtat] = useState<{ vue: Couche; sortante: Sortante | null }>({ vue: couche, sortante: null });
+  // B2 (12/12) : la couche rendue part de celle du DOCUMENT, jamais de la valeur
+  // prudente du serveur (l'amatl) : sinon le rattrapage de l'hydratation
+  // passait pour un choix, et la planche se degageait a chaque chargement.
+  const [etat, setEtat] = useState<{ vue: Couche; sortante: Sortante | null }>(() => ({
+    vue: typeof document === "undefined" ? couche : getCouche(),
+    sortante: null,
+  }));
 
   useEffect(() => {
     if (couche === etat.vue) return;
