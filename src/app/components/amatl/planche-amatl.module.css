@@ -380,6 +380,64 @@
   animation: vent 3.7s ease-in-out -0.8s infinite alternate;
 }
 
+/* --- L'Ouest (cahier, section 10) : le soleil attend au couchant que le
+   script le place ; l'etoile du soir et les offrandes paraissent en fondu. */
+.amatl[data-planche="ouest"] :global(#am-soleil-descend) {
+  transform: translate(830px, 446px);
+}
+.amatl :global(#am-etoile-soir),
+.amatl :global(#am-offrandes-g) {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.amatl :global(#am-etoile-soir .halo) {
+  fill: currentColor;
+  opacity: 0;
+}
+.amatl :global(#am-etoile-soir .coeur) {
+  fill: currentColor;
+}
+.amatl[data-face="nuit"] :global(#am-etoile-soir) {
+  color: var(--amatl-astre-clair);
+}
+.amatl[data-face="nuit"] :global(#am-etoile-soir .halo) {
+  opacity: 0.16;
+}
+/* Le vent d'Ehecatl balaie la route vers le couchant : les feuilles traversent
+   en tournant ; le soir tombe, leur couleur s'en va. La pause les fige ou elles sont. */
+.amatl :global(.vole) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rafale var(--t) linear var(--r) infinite;
+}
+@keyframes rafale {
+  0% { transform: translate(-680px, 0) rotate(0); }
+  25% { transform: translate(-340px, calc(var(--y) * -1)) rotate(100deg); }
+  50% { transform: translate(0, var(--y)) rotate(200deg); }
+  75% { transform: translate(340px, calc(var(--y) * -0.5)) rotate(290deg); }
+  100% { transform: translate(680px, 0) rotate(360deg); }
+}
+.amatl[data-calme] :global(.vole) {
+  animation-play-state: paused;
+}
+.amatl :global(.couleur-feuille) {
+  transition: opacity 2s ease;
+}
+.amatl[data-soir] :global(.couleur-feuille) {
+  opacity: 0;
+}
+/* Le mais plie plus fort qu'ailleurs : a l'Ouest, le vent est le plus fort. */
+.amatl[data-planche="ouest"]:not([data-calme]) :global(#am-mais1) {
+  animation: vent-ouest 3.2s ease-in-out infinite alternate;
+}
+.amatl[data-planche="ouest"]:not([data-calme]) :global(#am-mais2) {
+  animation: vent-ouest 3.8s ease-in-out -1.3s infinite alternate;
+}
+@keyframes vent-ouest {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(4deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .amatl,
   .amatl *,
@@ -395,7 +453,8 @@
   .amatl :global(#am-venus.paru .coeur) {
     animation: none;
   }
-  .amatl :global(.feu) {
+  .amatl :global(.feu),
+  .amatl :global(.vole) {
     animation: none !important;
   }
 }

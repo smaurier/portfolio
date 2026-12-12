@@ -386,8 +386,14 @@ cadrees par `data-planche` (les etoiles du Sud et celles du Nord portent le
 meme id). La couleur s'y retire en lavis quand on remonte (option `retrait`
 de la peinture).
 
-**Reste** : l'Ouest, le Nord (meme chemin) ; puis la truelle (K2), dont le
-cran du milieu existe desormais.
+**L'Ouest sur Contact, fait le 12/12** : `public/amatl/ouest.svg` (44 Ko) et
+`ouest-reste.svg` ; recit pur `src/lib/amatl/ouest.ts` (le soleil descend au
+couchant, la couleur se retire element apres element, les offrandes,
+l'etoile du soir, le cerf couche) ; `components/amatl/animer-ouest.ts` ; le
+vent (les feuilles, le mais) en CSS.
+
+**Reste** : le Nord (meme chemin) ; puis la truelle (K2), dont le cran du
+milieu existe desormais.
 
 ---
 
