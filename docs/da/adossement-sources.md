@@ -195,20 +195,20 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O15 | `codex.cihuatlampa` | « quatre silhouettes noires portent sa litière » | moderne (mise en scène) | à nuancer (léger) | le livre I en compte cinq (f. 4v) ; quatre statues trouvées ensemble au Museo Nacional de Antropología |
 | O16 | `codex.cihuatlampa` | les papillons qui s'échappent d'elles, dits « notre lecture » | moderne | citer mieux | honnête tel quel ; un papillon attesté chez elles existe : les tortillas en forme de papillon qu'on leur offrait (I, f. 5r) |
 | O17 | `codex.cihuatlampa` | « Ce qui est attesté : la descente aux carrefours, les papiers et les offrandes, le visage à la chaux, et les papillons pour les guerriers » | partiellement attesté | à nuancer | cf. O13 (les papiers) et O14 (la craie, pas la chaux) |
-| O18 | `codex.cihuatlampa` | « Ce qui est notre lecture : la litière de plumes, qu'aucun folio relu ne confirme encore » | **faux** | **ne colle pas** | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) : « a litter of quetzal feathers » |
+| O18 | `codex.cihuatlampa` | « Ce qui est notre lecture : la litière de plumes, qu'aucun folio relu ne confirme encore » | **faux** | **ne colle pas** (corrigé le 12/12) | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) : « a litter of quetzal feathers » |
 | O19 | `codex.cihuatlampa` | la couleur cendre et corail, l'ouest blanc des sources ; la danse, le vent visible, les silhouettes, dits « notre lecture » | moderne | colle | honnête ; la danse peut citer mieux (O6) |
 | O20 | `codex.xolotl` | « Frère jumeau de Quetzalcoatl » | reconstruction | à nuancer (léger) | littérature savante (Milbrath, 2013), aucun texte primaire relu |
 | O21 | `codex.xolotl` | « le chien qui accompagne le soleil sous la terre, et il est aussi Vénus du soir » | moderne | à nuancer | interprétation majoritaire (Milbrath), contestée (Šprajc, Taube) ; dite ici comme un fait, alors que `ouest-sources.md` la dit lecture depuis le 07/12 |
 | O22 | `codex.xolotl` | le chien qui fait traverser le fleuve, prêté à Xolotl, « notre lecture » | documenté | citer mieux | III, [f. 26r](https://florentinecodex.getty.edu/book/3/folio/26r) : un petit chien jaune |
-| O23 | `codex.sources` | « Livre VI : les Cihuateteo qui portent le soleil dans une litière de plumes de quetzal » | documenté | colle | VI, f. 141r ; contredit à tort par O18 |
+| O23 | `codex.sources` | « Livre VI : les Cihuateteo qui portent le soleil dans une litière de plumes de quetzal » | documenté | colle | VI, f. 141r ; contredit à tort par O18 jusqu'au 12/12 |
 | O24 | `codex.sources` | la Cihuateotl du Met : agenouillée, bras levés, mains en griffes, cheveux défaits, jupe à ceinture nouée | documenté (par l'objet) | colle | [Met, 00.5.30](https://www.metmuseum.org/art/collection/search/307634) (non relu le 12/12) |
 | O25 | `cantares.ts` (cendre) | chant XVIII, *Ycnocuicatl*, strophe 180, f. 12v | documenté | colle | édition León-Portilla, UNAM, 2011 (non relu le 12/12) ; un *icnocuicatl*, un chant d'orphelinage (Johansson, *ECN* 48, 2014) |
 | O26 | `traces.lines`, `xolotlSeen` | Xolotl est passé | moderne (mise en scène) | colle | dépend de O21 |
-| O27 | `ouest-sources.md` (complément du 06/09) | la litière barrée, « Non confirmé (07/12/2026) » | faux | **ne colle pas** | VI, f. 141r |
+| O27 | `ouest-sources.md` (complément du 06/09) | la litière barrée, « Non confirmé (07/12/2026) » | faux | **ne colle pas** (corrigé le 12/12) | VI, f. 141r |
 | O28 | `ouest-sources.md` | « on leur déposait des papiers (*amatetehuitl*) et des offrandes (tamales, maïs grillé, pains en forme de papillon et d'éclair) » | partiellement attesté | à nuancer | cf. O13 : les papiers sur les images (II, ch. 19), la nourriture au temple ou au carrefour (I, f. 5r) |
 | O29 | `ouest-sources.md` | « Danse : aucune source ne décrit une danse » | documenté | citer mieux | juste ; ajouter les cris de guerre et la fête (VI, f. 141r-141v) |
 | O30 | amatl § 10 | l'escorte du zénith au couchant, « livre I, f. 4v, et livre VI » | documenté | à nuancer | le f. 4v n'en parle pas ; l'escorte est au livre VI, f. 141r |
-| O31 | amatl § 10 | « Ce qu'on ne dessine pas : […] la litière de plumes (aucun folio relu ne la donne) » | faux | **ne colle pas** | VI, f. 141r ; la dessiner ou non reste un choix de DA |
+| O31 | amatl § 10 | « Ce qu'on ne dessine pas : […] la litière de plumes (aucun folio relu ne la donne) » | faux | **ne colle pas** (corrigé le 12/12) | VI, f. 141r ; la dessiner ou non reste un choix de DA |
 | O32 | amatl § 10 | les offrandes « (livre II) » ; la consigne : papiers pliés, tamales, « two roasted corn cobs », un bol | partiellement attesté | à nuancer | *izquitl* est du maïs grillé en grains, pas des épis ; les tortillas en papillon et en éclair sont attestées (I, f. 5r) et se dessinent |
 
 ## 4. Ce qui reste à relire
@@ -230,11 +230,15 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 Par ordre d'importance. Chacune se tranche seule ; les textes du site ne
 changent qu'à ce moment-là, dans les trois langues.
 
-1. **La litière de plumes est attestée** (O18, O27, O30, O31) : le Codex de
-   l'Ouest la range dans « notre lecture » ; le folio 141r du livre VI la
-   donne. Touche le Codex, `ouest-sources.md`, `cihuateteo-entree-sortie.md`,
-   le cahier de l'amatl et le garde-fou `src/lib/sources-retirees.test.ts`,
-   qui interdit aujourd'hui « Ce qui est attesté : la litière ».
+1. **La litière de plumes est attestée** (O18, O27, O31) : le Codex de
+   l'Ouest la rangeait dans « notre lecture » ; le folio 141r du livre VI la
+   donne. **Appliquée le 12/12** : le Codex la range dans l'attesté, avec le
+   folio, dans les trois langues ; le garde-fou
+   `src/lib/sources-retirees.test.ts` interdit désormais la réserve fausse
+   (« qu'aucun folio relu ne confirme encore ») au lieu de la phrase vraie ;
+   `ouest-sources.md`, `cihuateteo-entree-sortie.md` et le cahier de
+   l'amatl suivent (la planche ne dessine toujours pas la litière, parce
+   qu'elle va avec ses porteuses).
 2. **La lune de Coatepec est une lecture** (S8, S10, S11, S17) : le Codex du
    Sud range « la lune vaincue » dans l'attesté et dit l'aube comme un fait ;
    c'est la lecture de Caso, que les traducteurs citent en note.
