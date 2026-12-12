@@ -337,13 +337,37 @@ changement de couche (sur le store de la tache 2). Oracle :
 
 ---
 
-### Task 4 : l'*amatl*, composee depuis les `sceneDescriptions` — a detailer
+### Task 4 : l'*amatl* — les cinq planches, posees sur le site une a une
 
-**But** : `amatl-layer.tsx` compose les 5 `sceneDescriptions` de
-`src/dictionaries/fr.json` (+ en/es) en SVG, trait puis aplats. **A lire
-avant de detailer** : la forme exacte des `sceneDescriptions` dans les
-trois dictionnaires, et comment `stag-scene.tsx` les consomme aujourd'hui
-(pour que l'equivalence reste vraie par construction, design section 2).
+Les cinq planches sont dessinees (K4, `docs/da/amatl-cahier-dessin.md`,
+sections 6 a 11) : chacune raconte la `sceneDescription` de sa page, en
+images, sur les temps de la page 3D. Elles se posent sur le site une a une.
+
+**Le Centre, fait le 12/12** :
+- `PersistentScene` monte la planche a la place du canvas quand
+  `useCouche()` rend `amatl` et que la page a sa planche (`jade` seulement
+  pour l'instant ; les autres gardent la scene). Meme calque, meme
+  `aria-hidden` : une couche a la fois.
+- Le dessin est un fichier du generateur de la planche (`centre8.cjs`,
+  sortie `SITE=<public>`) : `public/amatl/centre.svg` (premier temps, une
+  trentaine de Ko compresses) et `centre-reste.svg` (le reste, charge par le
+  navigateur via les `<use>`). Id prefixes `am-`, cartouches sans liens (le
+  calque est cache), rythmes des lavis ecrits sur leurs formes.
+- Le recit est porte en TypeScript pur et teste (`src/lib/amatl/moteur.ts`,
+  `centre.ts`, valeurs de reference prises au script d'origine) ; le
+  composant (`components/amatl/`) applique, et ne decide rien.
+- Ce que la planche d'essai avait et que le site a deja n'y est pas : sa
+  legende (le texte des chapitres), ses boutons (la face du site, la pause
+  de la barre), ses pas (la jauge), ses cartouches (la cloture de la page
+  nomme deja les directions, aux memes places).
+- Oracle : `tests/e2e/amatl-accueil.spec.ts`, vu rouge contre la production,
+  vert sur la construction locale. `mouvement-reduit-image.spec.ts` choisit
+  la scene sur l'accueil : son image fixe reste celle de qui l'a choisie.
+
+**Reste** : l'Est, le Sud, l'Ouest, le Nord (meme chemin : sortie `SITE` du
+generateur, recit porte et teste, un `animer-<direction>.ts`) ; la ligne de
+la page Credits (dessins generes avec Gemini) ; puis la truelle (K2), dont
+le cran du milieu existe desormais.
 
 ---
 
