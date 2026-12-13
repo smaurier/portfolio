@@ -1,4 +1,5 @@
 import type { DirectionKey } from "./direction";
+import { PARTITION_CENTRE, etatBloc } from "./partition-texte";
 import type { PageKey } from "./routes";
 
 /** Ou chaque chemin se pose autour du cerf. */
@@ -26,3 +27,19 @@ export const ROSE: readonly Chemin[] = [
   { direction: "dore", page: "services", emplacement: "haut" },
   { direction: "obsidienne", page: "memoire", emplacement: "gauche" },
 ];
+
+/**
+ * OU MENE LE FOCUS CLAVIER (13/12, N4). La rose ne se montre qu'a la fin du
+ * recit ; cachee, elle n'etait jamais atteinte a la tabulation, qui sautait
+ * du « IV » de la jauge au pied de page. Elle reste donc atteignable, et un
+ * lien qui recoit le focus avant qu'elle se voie mene a la fin du recit, ou
+ * elle se pose : le progres 1, le bas de la page. Nul quand elle se voit
+ * deja tout entiere.
+ *
+ * En mouvement reduit, l'arc ne bouge pas : elle attend le bas de la page
+ * (`finAtteinte`), et le progres n'y dit rien.
+ */
+export function cibleDuFocus(progres: number, reduit: boolean, finAtteinte: boolean): number | null {
+  const visible = reduit ? finAtteinte : etatBloc(progres, PARTITION_CENTRE.cloture).opacite >= 1;
+  return visible ? null : 1;
+}
