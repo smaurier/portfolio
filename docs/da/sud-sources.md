@@ -11,7 +11,9 @@ nommees comme telles.
   tombe enceinte. Sa fille Coyolxauhqui et ses 400 fils, les Centzon
   Huitznahua (« les quatre cents du sud »), montent a Coatepec pour la tuer.
   Huitzilopochtli nait arme, tue sa soeur (la demembre) et presque tous ses
-  freres avec « le feu d'un serpent », le xiuhcoatl, son arme.
+  freres avec « le feu d'un serpent », le xiuhcoatl, son arme. Les rares
+  survivants fuient « a un lugar que se dice Huitztlanpa », vers le sud
+  (Florence III, [f. 3r](https://florentinecodex.getty.edu/book/3/folio/3r)-[3v](https://florentinecodex.getty.edu/book/3/folio/3v)) : le mythe nomme le Sud de la page.
 - Lecture cosmique, celle d'Alfonso Caso (*The Aztecs: People of the Sun*,
   1958, p. 53, cite par Anderson et Dibble en note, III,
   [f. 1r](https://florentinecodex.getty.edu/book/3/folio/1r), note 3) :

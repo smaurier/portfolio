@@ -52,6 +52,11 @@ import es from "../dictionaries/es.json";
  * elles escortent le soleil « dando voces de alegria y peleando, haciendole
  * fiesta » (Florence VI, f. 141r-141v). La danse reste notre lecture, mais
  * plus seule : elle dit ce que le texte dit a sa place.
+ *
+ * 13/12/2026 (S9) : le mythe nomme lui-meme le Sud de la page. Les rares
+ * Centzonhuitznahua qui echappent a Huitzilopochtli fuient « a un lugar que
+ * se dice Huitztlanpa » (Florence III, f. 3r-3v). La phrase qui s'arretait a
+ * la dispersion, sans dire ou ils fuient, ne revient pas.
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -174,6 +179,12 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "la danse, le vent visible",
     en: "the dance, the visible wind",
     es: "el baile, el viento visible",
+  },
+  {
+    raison: "La dispersion sans le lieu : le texte dit que les survivants fuient vers le sud, a Huitztlampa (Florence III, f. 3r-3v)",
+    fr: "et dispersa les quatre cents.",
+    en: "and scattered the four hundred.",
+    es: "y dispersó a los cuatrocientos.",
   },
 ];
 
