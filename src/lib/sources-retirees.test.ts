@@ -62,6 +62,14 @@ import es from "../dictionaries/es.json";
  * « Quetzalcoatl: yn ehecatl ynteiacancauh yntlachpancauh in tlaloque », il
  * etait le vent, le balayeur de la route des dieux de la pluie (Florence I,
  * f. 2r). Le site garde Ehecatl pour l'Ouest, et dit qui il est.
+ *
+ * 13/12/2026 (S7, S13, S14, O10, O22) : les folios relus remplacent « livre
+ * III, appendice ». Seler, relu dans son Codex Borgia : il ne voit pas le
+ * rayon du soleil dans le xiuhcouatl, mais « das Abbild des von oben
+ * herabkommenden Feuers » (I, 1904, p. 26) ; le rayon de lumiere est chez
+ * Caso (1958, p. 53). Et la lecture astrale de Coatepec est d'abord la
+ * sienne (II, 1906, p. 10-11), avant Caso : la lui retirer, c'etait
+ * crediter le second.
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -202,6 +210,24 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "Livre I : Ehecatl,",
     en: "Book I: Ehecatl,",
     es: "Libro I: Ehecatl,",
+  },
+  {
+    raison: "Seler voit dans le xiuhcouatl le feu qui descend d'en haut (Codex Borgia, I, p. 26), pas le rayon du soleil ; le rayon de lumiere est chez Caso (1958, p. 53)",
+    fr: "Seler y voyait le rayon du soleil",
+    en: "Seler saw in it the ray of the sun",
+    es: "Seler veía en ella el rayo del sol",
+  },
+  {
+    raison: "La lecture astrale de Coatepec est d'abord celle de Seler (Codex Borgia, II, 1906, p. 10-11), reprise par Caso : Caso seul credite le second",
+    fr: "Alfonso Caso y voyait le lever du soleil",
+    en: "Alfonso Caso saw in it the sunrise",
+    es: "Alfonso Caso veía en ello la salida del sol",
+  },
+  {
+    raison: "Le folio relu remplace l'appendice : III, f. 29r pour les guerriers revenus, f. 26r-26v pour le petit chien jaune",
+    fr: "livre III, appendice",
+    en: "book III, appendix",
+    es: "libro III, apéndice",
   },
 ];
 
