@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 
+import { Fragment } from "react";
 import SplitText from "../split-text";
 import RevealTrigger from "./reveal-trigger";
 import FoyerArrival from "./foyer-arrival";
@@ -49,15 +50,15 @@ import styles from "./piedra-skeleton.module.css";
 const PIEDRA_SRC = "/img/piedra-del-sol-v2.svg";
 
 export default function PiedraSkeleton({
-  phrase,
-  translation,
+  phrases,
   hearthLine,
   label,
   enter,
   sound,
 }: {
-  phrase: string;
-  translation: string;
+  /** Les phrases du voile : toutes dans le HTML, la feuille n'affiche que
+   * celle du jour, nommee avant le premier paint (lib/phrase-du-jour, O4). */
+  phrases: { phrase: string; translation: string }[];
   /** La ligne du retour : « Le feu brule encore. » Elle remplace la
    * traduction quand le foyer est deja allume (14/09). */
   hearthLine: string;
@@ -115,12 +116,16 @@ export default function PiedraSkeleton({
             <span className={styles.unionCircle} />
           </div>
         </div>
-        <p className={styles.phrase} lang="nah">
-          <SplitText text={phrase} ariaLabel={phrase} />
-        </p>
-        <p className={styles.translation}>
-          <SplitText text={translation} ariaLabel={translation} />
-        </p>
+        {phrases.map(({ phrase, translation }, i) => (
+          <Fragment key={phrase}>
+            <p className={styles.phrase} lang="nah" data-phrase={i}>
+              <SplitText text={phrase} ariaLabel={phrase} />
+            </p>
+            <p className={styles.translation} data-phrase={i}>
+              <SplitText text={translation} ariaLabel={translation} />
+            </p>
+          </Fragment>
+        ))}
         {/* LE VOILE COURT SE NOMME (14/09, retour de Sylvain : « ca donne
             l'impression de quelque chose de bugge si c'est mal compris »).
             Il avait raison : un voile ampute se lit comme une panne. Celui

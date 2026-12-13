@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ceQueLeMondeSait, type CleDuMonde } from "@/lib/ce-que-le-monde-sait";
 import { renderWithNahuatl } from "@/lib/nahuatl";
+import { indexPhraseDuJour } from "@/lib/phrase-du-jour";
 import { premiereVisite } from "./premiere-visite";
 
 /**
@@ -16,10 +17,12 @@ import { premiereVisite } from "./premiere-visite";
  * donc qu'apres le montage, et son absence ne laisse aucun trou (la
  * section entiere ne s'affiche pas).
  */
-export type MondeLabels = { title: string; intro: string; lines: Record<CleDuMonde, string> };
+export type MondeLabels = { title: string; intro: string; lines: Record<CleDuMonde, string> & { phraseDuJour: string } };
+type PhraseDuVoile = { phrase: string; translation: string; source: string };
 
-export default function CeQueLeMondeSait({ labels, locale }: { labels: MondeLabels; locale: string }) {
+export default function CeQueLeMondeSait({ labels, locale, phrases }: { labels: MondeLabels; locale: string; phrases: PhraseDuVoile[] }) {
   const [lignes, setLignes] = useState<string[] | null>(null);
+  const [phraseDuJour, setPhraseDuJour] = useState<PhraseDuVoile | null>(null);
 
   useEffect(() => {
     // Le feu etait-il deja allume ? L'attribut est pose AVANT le premier
@@ -42,7 +45,9 @@ export default function CeQueLeMondeSait({ labels, locale }: { labels: MondeLabe
         return phrase;
       }),
     );
-  }, [labels, locale]);
+    // La phrase du jour (13/12, O4) : celle que le voile a montree ce matin, avec sa source.
+    setPhraseDuJour(phrases[indexPhraseDuJour(maintenant, phrases.length)] ?? null);
+  }, [labels, locale, phrases]);
 
   if (!lignes || lignes.length === 0) return null;
 
@@ -54,7 +59,21 @@ export default function CeQueLeMondeSait({ labels, locale }: { labels: MondeLabe
         {lignes.map((l) => (
           <li key={l}>{renderWithNahuatl(l)}</li>
         ))}
+        {phraseDuJour && <LignePhraseDuJour gabarit={labels.lines.phraseDuJour} p={phraseDuJour} />}
       </ul>
     </section>
+  );
+}
+
+/** La phrase nahuatl en `lang="nah"` entiere (RGAA 8.7), le reste du gabarit au rendu ordinaire. */
+function LignePhraseDuJour({ gabarit, p }: { gabarit: string; p: PhraseDuVoile }) {
+  const [avant, apres = ""] = gabarit.split("{phrase}");
+  const reste = apres.replace("{traduction}", p.translation).replace("{source}", p.source);
+  return (
+    <li>
+      {renderWithNahuatl(avant)}
+      <span lang="nah">{p.phrase}</span>
+      {renderWithNahuatl(reste)}
+    </li>
   );
 }
