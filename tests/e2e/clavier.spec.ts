@@ -30,11 +30,12 @@ async function parcours(page: import("@playwright/test").Page, max: number): Pro
       const outline = cs.outlineStyle === "none" ? 0 : parseFloat(cs.outlineWidth || "0");
       const ombre = cs.boxShadow && cs.boxShadow !== "none" ? 1 : 0;
       // RGAA 10.7 : le focus doit etre visible, la forme est libre.
-      // Le lien d'evitement (href="#main") est hors ecran (translateY -140 %)
-      // jusqu'au focus, ou il descend dans le cadre : arriver a l'ecran est
-      // son indication.
+      // Les elements d'evitement (« Aller au contenu principal », « Lire le
+      // site en texte » depuis le 13/12) sont hors ecran (translateY -140 %)
+      // jusqu'au focus, ou ils descendent dans le cadre : arriver a l'ecran
+      // est leur indication.
       const rect = el.getBoundingClientRect();
-      const apparu = el.getAttribute("href") === "#main" && rect.top >= 0 && rect.bottom > 0 && rect.width > 1 ? 1 : 0;
+      const apparu = el.hasAttribute("data-evitement") && rect.top >= 0 && rect.bottom > 0 && rect.width > 1 ? 1 : 0;
       return { tag: el.tagName, texte: (el.getAttribute("aria-label") ?? el.textContent ?? "").trim().slice(0, 40), outline: Math.max(outline, ombre, apparu), dansDoc: true };
     });
     out.push(r);
