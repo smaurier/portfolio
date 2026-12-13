@@ -500,7 +500,8 @@
         "apresMidi": "Chez toi, le soleil a passé le méridien : le jour redescend.",
         "matin": "Chez toi, le soleil n'a pas encore passé le méridien : le jour monte.",
         "jour": "Ta première venue ici portait le nom de {jour}, {glose}.",
-        "foyer": "Ton foyer était déjà allumé en arrivant : tu es venu ici dans les quatre derniers jours, alors le feu ne s'est pas éteint et la cérémonie d'entrée ne s'est pas rejouée. C'est pour cela que ton voile était court."
+        "foyer": "Ton foyer était déjà allumé en arrivant : tu es venu ici dans les quatre derniers jours, alors le feu ne s'est pas éteint et la cérémonie d'entrée ne s'est pas rejouée. C'est pour cela que ton voile était court.",
+        "phraseDuJour": "La phrase du jour, celle de ton voile aujourd'hui : {phrase}, {traduction}. Sa source : {source}"
       }
     },
     "entities": {
@@ -924,23 +925,28 @@
     "loadingPhrases": [
       {
         "phrase": "In xochitl, in cuicatl",
-        "translation": "« Fleur et chant » · la poésie, seule vérité sur terre pour les sages, selon León-Portilla"
+        "translation": "« Fleur et chant » · la poésie, seule vérité sur terre pour les sages, selon León-Portilla",
+        "source": "Miguel León-Portilla, La filosofía náhuatl (1956), au chapitre de la fleur et du chant ; l'expression revient de chant en chant dans les Cantares mexicanos."
       },
       {
         "phrase": "Nahui Ollin",
-        "translation": "« 4 Mouvement » · le nom du cinquième soleil, notre monde"
+        "translation": "« 4 Mouvement » · le nom du cinquième soleil, notre monde",
+        "source": "Le nom de jour du cinquième soleil dans le Codex Chimalpopoca (Anales de Cuauhtitlan, Leyenda de los Soles), après les soleils 4 Jaguar, 4 Vent, 4 Pluie et 4 Eau ; la Piedra del Sol porte le signe Ollin en son centre."
       },
       {
         "phrase": "In tlilli, in tlapalli",
-        "translation": "« L'encre noire, l'encre rouge » · le savoir écrit dans les codex"
+        "translation": "« L'encre noire, l'encre rouge » · le savoir écrit dans les codex",
+        "source": "Le portrait du sage, le tlamatini, par les informateurs de Sahagún (Códice Matritense de la Real Academia) : à lui l'encre noire et rouge, à lui les codex. Cité par Miguel León-Portilla, La filosofía náhuatl."
       },
       {
         "phrase": "Ipalnemohuani",
-        "translation": "« Celui par qui nous vivons » · un nom du dieu suprême ; León-Portilla y lit la dualité au-delà des dieux"
+        "translation": "« Celui par qui nous vivons » · un nom du dieu suprême ; León-Portilla y lit la dualité au-delà des dieux",
+        "source": "Le nom revient souvent dans les Cantares mexicanos. La dualité au-delà des dieux est la lecture de Miguel León-Portilla, La filosofía náhuatl, discutée depuis."
       },
       {
         "phrase": "Cempoalxochitl",
-        "translation": "« Vingt fleurs » · le souci des morts, la fleur des ofrendas d'aujourd'hui"
+        "translation": "« Vingt fleurs » · le souci des morts, la fleur des ofrendas d'aujourd'hui",
+        "source": "Frances Karttunen, An Analytical Dictionary of Nahuatl (1992, p. 30) : cempōhualli « vingt », xōchitl « fleur » ; le composé est transparent."
       }
     ],
     "loadingLabel": "Chargement de la scène",

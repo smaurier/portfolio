@@ -300,7 +300,7 @@ function toRoman(n: number): string {
  * Alondra, cadre franco-mexicain) + respect (garde-fou appropriation)
  * + refs (inspirations, remerciements).
  */
-function CodexPage({ dict, locale }: { dict: Dictionary["codex"]; locale: Locale }) {
+function CodexPage({ dict, locale, phrases }: { dict: Dictionary["codex"]; locale: Locale; phrases: Dictionary["lab"]["loadingPhrases"] }) {
   return (
     <div className="contentPage codexPage">
       <XolotlCodexReader />
@@ -375,7 +375,7 @@ function CodexPage({ dict, locale }: { dict: Dictionary["codex"]; locale: Locale
 
       {/* Ce que le monde sait (14/09) : les valeurs vraies, calculees chez le
           visiteur, que le site gardait pour lui. */}
-      <CeQueLeMondeSait labels={dict.monde} locale={locale} />
+      <CeQueLeMondeSait labels={dict.monde} locale={locale} phrases={phrases} />
 
       {/* Le compte des destins (13/09) : la mecanique du jour du visiteur a
           sa page de Codex, avec sa correlation et son debat. */}
@@ -565,7 +565,7 @@ export default async function LocalizedPage({
       content = <MemoirePage dict={fullDict.memoire} />;
       break;
     case "codex":
-      content = <CodexPage dict={fullDict.codex} locale={locale} />;
+      content = <CodexPage dict={fullDict.codex} locale={locale} phrases={fullDict.lab.loadingPhrases} />;
       break;
     case "mentionsLegales":
       content = <LegalPage dict={fullDict.mentionsLegales} />;

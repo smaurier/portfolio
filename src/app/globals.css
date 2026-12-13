@@ -1494,6 +1494,16 @@ html[data-theme="light"] .projectCase {
   flex-direction: column;
   gap: 0.4rem;
 }
+/* Les lignes de « ce que le monde sait » (13/12) sont des phrases, pas un nom
+   et son texte : en colonne flexible, chaque mot nahuatl y passait seul sur
+   sa ligne (« 1 / Tochtli / · Lapin. »). */
+.codexDirections.mondeSait li {
+  display: block;
+}
+/* Leurs mots nahuatl ne sont pas le texte d'un nom : pleine encre, comme la phrase. */
+.codexDirections.mondeSait span {
+  opacity: 1;
+}
 /* Le jeton de texte accentue (11/12, PE-pan) : le jade vif en dur tombait a
    1,5:1 sur le panneau creme de la face jour. La nuit, le jeton vaut le meme
    jade. */

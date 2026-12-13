@@ -500,7 +500,8 @@
         "apresMidi": "Where you are, the sun has passed the meridian: the day is coming down.",
         "matin": "Where you are, the sun has not passed the meridian yet: the day is rising.",
         "jour": "Your first visit here bore the name {jour}, {glose}.",
-        "foyer": "Your hearth was already lit when you arrived: you came here within the last four days, so the fire never went out and the entry ceremony did not play again. That is why your veil was short."
+        "foyer": "Your hearth was already lit when you arrived: you came here within the last four days, so the fire never went out and the entry ceremony did not play again. That is why your veil was short.",
+        "phraseDuJour": "The phrase of the day, the one on your veil today: {phrase}, {traduction}. Its source: {source}"
       }
     },
     "entities": {
@@ -924,23 +925,28 @@
     "loadingPhrases": [
       {
         "phrase": "In xochitl, in cuicatl",
-        "translation": "\"Flower and song\" · poetry, the only truth on earth for the sages, according to León-Portilla"
+        "translation": "\"Flower and song\" · poetry, the only truth on earth for the sages, according to León-Portilla",
+        "source": "Miguel León-Portilla, La filosofía náhuatl (1956), in the chapter on flower and song; the phrase recurs from song to song in the Cantares mexicanos."
       },
       {
         "phrase": "Nahui Ollin",
-        "translation": "\"4 Movement\" · the name of the fifth sun, our world"
+        "translation": "\"4 Movement\" · the name of the fifth sun, our world",
+        "source": "The day name of the fifth sun in the Codex Chimalpopoca (Anales de Cuauhtitlan, Leyenda de los Soles), after the suns 4 Jaguar, 4 Wind, 4 Rain and 4 Water; the Piedra del Sol bears the Ollin sign at its center."
       },
       {
         "phrase": "In tlilli, in tlapalli",
-        "translation": "\"The black ink, the red ink\" · knowledge written in the codices"
+        "translation": "\"The black ink, the red ink\" · knowledge written in the codices",
+        "source": "The portrait of the sage, the tlamatini, by Sahagún's informants (Códice Matritense de la Real Academia): his are the black and red ink, his are the codices. Quoted by Miguel León-Portilla, La filosofía náhuatl."
       },
       {
         "phrase": "Ipalnemohuani",
-        "translation": "\"He by whom we live\" · one name of the supreme god; León-Portilla reads in it the duality beyond the gods"
+        "translation": "\"He by whom we live\" · one name of the supreme god; León-Portilla reads in it the duality beyond the gods",
+        "source": "The name recurs often in the Cantares mexicanos. The duality beyond the gods is Miguel León-Portilla's reading, La filosofía náhuatl, debated since."
       },
       {
         "phrase": "Cempoalxochitl",
-        "translation": "\"Twenty flowers\" · the marigold, the flower of today's ofrendas"
+        "translation": "\"Twenty flowers\" · the marigold, the flower of today's ofrendas",
+        "source": "Frances Karttunen, An Analytical Dictionary of Nahuatl (1992, p. 30): cempōhualli \"twenty\", xōchitl \"flower\"; the compound is transparent."
       }
     ],
     "loadingLabel": "Loading the scene",
