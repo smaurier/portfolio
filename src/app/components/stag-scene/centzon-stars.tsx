@@ -13,6 +13,7 @@ import { refletStarOpacity } from "@/lib/reflet";
 import { refletStore } from "./reflet-store";
 import { useSceneRefs } from "./scene-refs-context";
 import { useLibereAuDemontage } from "./use-libere";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * CentzonStars (04/09, le LEAD du Sud). Les 400 etoiles des Centzon
@@ -130,7 +131,7 @@ export default function CentzonStars() {
 
   useFrame((state, delta) => {
     const south = direction === "turquoise";
-    blendRef.current += ((south ? 1 : 0) - blendRef.current) * 0.06;
+    blendRef.current += ((south ? 1 : 0) - blendRef.current) * alphaTraversee();
     const blend = blendRef.current;
     const g = groupRef.current;
     if (!g) return;

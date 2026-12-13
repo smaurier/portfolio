@@ -8,6 +8,7 @@ import { HEARTH_WORLD } from "@/lib/foyer";
 import { applyDepthFade, fireGradeUniforms } from "./depth-fade";
 import { useAtmosphereHour } from "./use-atmosphere-hour";
 import { useSceneRefs } from "./scene-refs-context";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * Enveloppe les éléments de fond/décor (sol, montagnes, flore) dans un seul
@@ -36,9 +37,6 @@ import { useSceneRefs } from "./scene-refs-context";
  * et le grade, au lieu de basculer d'un coup à la navigation.
  */
 
-/** Même cadence de crossfade que les autres blends du rig (~800 ms). */
-const FIRE_BLEND_SPEED = 0.06;
-
 export default function EnvironmentDepthFade({ children }: { children: ReactNode }) {
   const groupRef = useRef<Group>(null);
   const sweepRef = useRef(0);
@@ -61,7 +59,7 @@ export default function EnvironmentDepthFade({ children }: { children: ReactNode
     if (sceneRefs?.reducedMotionRef.current) {
       blend.value = target;
     } else {
-      const next = blend.value + (target - blend.value) * FIRE_BLEND_SPEED;
+      const next = blend.value + (target - blend.value) * alphaTraversee();
       // Accroche exacte aux deux bornes : sinon `uFireBlend` traîne un
       // résidu à 0,0004 et le branchement du shader reste allumé pour rien.
       blend.value = Math.abs(target - next) < 0.001 ? target : next;
