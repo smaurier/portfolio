@@ -25,6 +25,7 @@ import { strippedWarmth } from "@/lib/direction-arc";
 import { profondeurPage } from "@/lib/profondeur-page";
 import { TEZCATL_EXTENT, tezcatlStore } from "./tezcatl-store";
 import { useLibereToutAuDemontage } from "./use-libere";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * StagMirror (01/09, etage 4 sprint identites : element B de la fiche
@@ -281,7 +282,7 @@ export default function StagMirror() {
     const reduced = sceneRefs?.reducedMotionRef.current;
     opacityRef.current = reduced
       ? target
-      : opacityRef.current + (target - opacityRef.current) * 0.06;
+      : opacityRef.current + (target - opacityRef.current) * alphaTraversee();
     const visible = opacityRef.current > 0.002;
     if (groupRef.current) groupRef.current.visible = visible;
     if (!visible) return;

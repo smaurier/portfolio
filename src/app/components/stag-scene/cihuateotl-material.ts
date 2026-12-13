@@ -5,7 +5,7 @@ import { Color, DoubleSide, MeshBasicMaterial, NormalBlending } from "three";
  *  - Le CORPS : une silhouette de fumee NOIRE (Sylvain : plus noires que
  *    blanches), bord corail par fresnel, erosion par un bruit de valeur 3D
  *    anime (pas de polygone lisible).
- *  - Le VISAGE « peint a la chaux » (Primeros Memoriales, cf
+ *  - Le VISAGE « blanchi a la craie » (tizatl, Codex de Florence I, f. 5r, cf
  *    docs/da/ouest-sources.md) : litteralement blanc, plat, sans bouche ni
  *    nez (la couleur unie efface tout relief) ; le bandeau est un objet a
  *    part (cihuateteo.tsx).
@@ -28,7 +28,7 @@ export type CihuateotlUniforms = {
 
 export const CIHUATEOTL_COLOR = "#140c1a"; // noires (Sylvain, 06/09 : « plus noires que blanches »), l'obsidienne du soir
 export const CIHUATEOTL_EDGE = "#ff9a86"; // corail : le dernier soleil sur les bords
-export const CHALK_COLOR = "#9d9199"; // chaux eteinte : le visage ne doit pas eclairer (Sylvain, 06/09)
+export const CHALK_COLOR = "#9d9199"; // craie eteinte : le visage ne doit pas eclairer (Sylvain, 06/09)
 
 export function createCihuateotlUniforms(phase = 0): CihuateotlUniforms {
   return { uPower: { value: 1.3 }, uOpacity: { value: 0 }, uTime: { value: 0 }, uPhase: { value: phase }, uBaseY: { value: 0 }, uHeight: { value: 1.9 }, uErode: { value: 0.45 } };
@@ -51,7 +51,7 @@ const NOISE_GLSL = /* glsl */ `
   }
 `;
 
-/** Le corps : fumee noire opaque, ou, avec `color` = chaux, la tete traitee
+/** Le corps : fumee noire opaque, ou, avec `color` = craie, la tete traitee
  * exactement pareil mais blanche (Sylvain, 06/09). */
 export function createCihuateotlMaterial(uniforms: CihuateotlUniforms, color: string = CIHUATEOTL_COLOR): MeshBasicMaterial {
   const mat = new MeshBasicMaterial({ color: new Color(color), transparent: true, depthWrite: true, side: DoubleSide, fog: false, blending: NormalBlending, forceSinglePass: true });

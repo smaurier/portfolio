@@ -20,7 +20,7 @@ import { TRAVERSEE_ALPHA, avancerFonduArc, fonduArcInitial, jourDuFondu, pDuFond
 import { frostStore } from "./frost-store";
 import { approachFog, approachTint, getFogRange, type FogRange, type FogTint } from "@/lib/direction-fog";
 import { approachRig, getLightRig, rigAtArc, type LightRig } from "@/lib/direction-light";
-import { useCurrentDirection } from "./use-current-direction";
+import { alphaTraversee, useCurrentDirection } from "./use-current-direction";
 import { useAtmosphereHour } from "./use-atmosphere-hour";
 import { useSceneRefs } from "./scene-refs-context";
 import { useTheme } from "../theme-store";
@@ -30,6 +30,7 @@ import { refletStore } from "./reflet-store";
 import { nuitMobileStore } from "./nuit-mobile-store";
 import { poserArc } from "./arc-store";
 import { poserFondu } from "@/lib/presence-direction";
+import { pasDeLuminosite } from "@/lib/scene-lum";
 import { getSceneControls } from "../scene-controls-store";
 import { poserHemisphere } from "@/lib/hemisphere";
 
@@ -140,9 +141,8 @@ export default function RevealLighting({
   // derriere eux a mi-arc. Plutot que d'alourdir la nuit, le rig, qui
   // connait deja le jour de l'arc, le publie dans --scene-lum ; les panneaux
   // se densifient avec lui (globals.css). A l'Est, le gel est blanc avant
-  // que le jour se leve : la glace compte comme du jour. Ecriture seulement
-  // quand la valeur bouge de plus d'un centieme, pour ne pas toucher le DOM
-  // a chaque image.
+  // que le jour se leve : la glace compte comme du jour. Ecriture aux pas
+  // visibles seulement (lib/scene-lum, B3 : chaque ecriture restyle la page).
   const sceneLumRef = useRef(-1);
 
   useFrame(() => {
@@ -166,7 +166,7 @@ export default function RevealLighting({
     // luminance en une image. On n'easy pas le defilement, seulement la
     // BASCULE d'un arc a l'autre : une fois posee, la lecture suit la
     // molette sans retard.
-    fonduRef.current = avancerFonduArc(fonduRef.current, direction, sceneRefs?.reducedMotionRef.current ? 1 : TRAVERSEE_ALPHA);
+    fonduRef.current = avancerFonduArc(fonduRef.current, direction, sceneRefs?.reducedMotionRef.current ? 1 : alphaTraversee());
     const p = pDuFondu(fonduRef.current, rawP);
     const jour = jourDuFondu(fonduRef.current, rawP);
     // Depose pour les autres lecteurs de l'arc (arc-store) : sans ca, le
@@ -192,14 +192,12 @@ export default function RevealLighting({
     {
       const frozen = frostStore.active ? frostStore.state.frost : 0;
       const lum = Math.min(1, Math.max(jour, direction === "dore" ? frozen * 0.8 : 0));
-      if (Math.abs(lum - sceneLumRef.current) > 0.01) {
-        sceneLumRef.current = lum;
-        document.documentElement.style.setProperty("--scene-lum", lum.toFixed(2));
-      }
+      const pas = pasDeLuminosite(lum);
+      if (pas !== sceneLumRef.current) document.documentElement.style.setProperty("--scene-lum", (sceneLumRef.current = pas).toFixed(2));
     }
     lightRigRef.current = sceneRefs?.reducedMotionRef.current
       ? { ...rigTarget }
-      : approachRig(lightRigRef.current, rigTarget, TRAVERSEE_ALPHA);
+      : approachRig(lightRigRef.current, rigTarget, alphaTraversee());
     const rig = lightRigRef.current;
     // La part de reflet : snap sous mouvement reduit (la fumee ne joue pas),
     // sinon la meme cadence que le rig, sous la fumee qui couvre l'ecran.
@@ -314,7 +312,7 @@ export default function RevealLighting({
       const teintePrecedente = fogTintRef.current;
       fogTintRef.current =
         teintePrecedente && !sceneRefs?.reducedMotionRef.current
-          ? approachTint(teintePrecedente, cibleTeinte, TRAVERSEE_ALPHA)
+          ? approachTint(teintePrecedente, cibleTeinte, alphaTraversee())
           : { ...cibleTeinte };
       const fogHex = getFogColor(p, fogTintRef.current);
       if (refletStore.k > 0) {
@@ -330,7 +328,7 @@ export default function RevealLighting({
       const target = getFogRange(hour);
       fogRangeRef.current = sceneRefs?.reducedMotionRef.current
         ? { ...target }
-        : approachFog(fogRangeRef.current, target, TRAVERSEE_ALPHA);
+        : approachFog(fogRangeRef.current, target, alphaTraversee());
       // Dans le miroir, le monde se dissout plus pres (un dessin sur amate).
       const range = refletFogRange(fogRangeRef.current, refletStore.k);
       fogRef.current.near = range.near;

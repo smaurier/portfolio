@@ -12,6 +12,7 @@ import { applyCursorReveal, createCursorRevealUniforms, setCursorRevealFloor, RE
 import { SONDE } from "@/lib/sonde";
 import { refletStore } from "./reflet-store";
 import { codexStore } from "./codex-store";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * Enveloppe toute la scène 3D dans la révélation par curseur (cf
@@ -100,7 +101,7 @@ export default function CursorRevealScene({
     // (cible camera, y=1) projete a l'ecran. Meme convention que uMouse
     // (origine en bas a gauche, pixels du framebuffer).
     const mirrorTarget = direction === "obsidienne" ? 1 : 0;
-    mirrorBlendRef.current += (mirrorTarget - mirrorBlendRef.current) * 0.06;
+    mirrorBlendRef.current += (mirrorTarget - mirrorBlendRef.current) * alphaTraversee();
     uniforms.uMirror.value = mirrorBlendRef.current;
     if (mirrorBlendRef.current > 0.001 && pointerRef.current) {
       const c = centerRef.current.set(0, 1, 0).project(camera);

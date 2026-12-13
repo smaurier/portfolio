@@ -15,9 +15,8 @@ import { terrainHeightWorld } from "./cardinal-orientation";
 import { clone as cloneSkeleton } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { FROST_SWEEP_RANGE, applyFrost, frostStore, frostUniforms } from "./frost-store";
 import { addShaderModifier } from "./shader-patch";
-import { useCurrentDirection } from "./use-current-direction";
+import { alphaTraversee, useCurrentDirection } from "./use-current-direction";
 import { useSceneRefs } from "./scene-refs-context";
-import { TRAVERSEE_ALPHA } from "@/lib/arc-fondu";
 
 /**
  * FrostWorld (06/09, Est / Tlahuizcalpan, etape A « le monde gele ») :
@@ -443,7 +442,7 @@ export default function FrostWorld() {
     // l'Est (Sud vers Est 12,9, Nord vers Est 8,3, Est vers Nord -8,2). Le
     // gel se pose desormais en une demi-seconde au lieu d'un tiers, et il
     // arrive AVEC la lumiere, la brume et l'arc, au lieu de les devancer.
-    const alphaGel = Math.min(TRAVERSEE_ALPHA, dt * 60 * TRAVERSEE_ALPHA);
+    const alphaGel = Math.min(alphaTraversee(), dt * 60 * alphaTraversee());
     frostUniforms.uFrost.value += (target - frostUniforms.uFrost.value) * alphaGel;
     frostUniforms.uFrostTime.value = state.clock.elapsedTime;
     // LE BALAI (09/09) : le front traverse le champ dans l'axe du soleil de

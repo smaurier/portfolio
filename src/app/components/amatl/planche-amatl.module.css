@@ -1,0 +1,550 @@
+/*
+ * LA PLANCHE DE L'AMATL SUR LE SITE (12/12/2026, K4). Repris de la planche
+ * d'essai (amatl-essai/outils/centre8.cjs) : les memes regles, rapportees au
+ * cadre de la planche au lieu de la page (data-face, data-ciel, data-forme,
+ * data-transition, data-calme sont poses sur .amatl par animer-centre.ts).
+ * Le dessin est injecte : ses classes et ses id (prefixes am-) sont globaux.
+ */
+.amatl {
+  --papier: var(--amatl-papier);
+  --encre: var(--amatl-encre);
+  --trait: var(--amatl-encre);
+  --rouge: var(--amatl-rouge);
+  --sans: var(--font-geist), system-ui, sans-serif;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--papier);
+  transition: background-color 1.2s ease;
+}
+.amatl[data-face="nuit"] {
+  --papier: var(--amatl-papier-nuit);
+  --encre: var(--amatl-papier);
+  --trait: var(--amatl-papier);
+}
+.amatl :global(.amatl-planche) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--amatl-encre);
+  transition: color 1.2s ease;
+}
+.amatl[data-face="nuit"] :global(.amatl-planche) {
+  color: var(--amatl-trait-nuit);
+}
+/* La fibre de l'amatl : une seule image, en multiplication sur toute la planche. */
+.fibre {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(/amatl/fibre.webp) 0 0 / 384px repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  transition: opacity 1.2s ease;
+}
+.amatl[data-face="nuit"] .fibre {
+  opacity: 0.35;
+}
+.amatl :global(.lien) {
+  pointer-events: none;
+}
+/* Les cartouches de la planche nommaient ses liens. Sur le site, la cloture
+   de la page nomme deja les directions, a peu pres aux memes places : deux
+   jeux de noms se contredisaient (capture du 12/12, telephone). */
+.amatl :global(.etiquette) {
+  display: none;
+}
+
+/* In tlilli in tlapalli : la couleur attend son lavis. */
+.amatl :global(.lavis) {
+  transform: scale(0);
+}
+.amatl :global(.pinceau) {
+  stroke-dashoffset: 1;
+}
+/* La nuit garde l'encre seule. */
+.amatl[data-face="nuit"]:not([data-transition]) :global(.couleur-g) {
+  display: none;
+}
+
+/* Le ciel n'existe que la nuit : ses liaisons se tracent, ses astres viennent apres. */
+.amatl :global(#am-ciel) {
+  display: none;
+  fill: var(--amatl-trait-nuit);
+}
+.amatl[data-face="nuit"] :global(#am-ciel),
+.amatl[data-transition] :global(#am-ciel) {
+  display: inline;
+}
+.amatl :global(#am-ciel .astre) {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s),
+    opacity 0.8s ease var(--d, 0s);
+}
+.amatl:not([data-ciel="deplie"]) :global(#am-ciel .astre) {
+  transform: translate(var(--px), var(--py)) scale(0.15);
+  opacity: 0;
+}
+.amatl :global(#am-ciel .semis .astre) {
+  fill-opacity: 0.55;
+}
+.amatl :global(#am-ciel .liaison) {
+  fill: none;
+  stroke: var(--amatl-trait-nuit);
+  stroke-width: 1.3;
+  stroke-opacity: 0.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.4s ease var(--d, 0s);
+}
+.amatl[data-ciel="deplie"] :global(#am-ciel .liaison) {
+  stroke-dashoffset: 0;
+}
+.amatl:not([data-ciel="deplie"]) :global(#am-ciel .liaison) {
+  transition-delay: 0s;
+  transition-duration: 0.6s;
+}
+.amatl :global(#am-ciel text) {
+  font: italic 15px var(--sans);
+  fill: var(--amatl-nom-astre);
+  text-anchor: middle;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.amatl[data-ciel="deplie"] :global(#am-ciel text) {
+  opacity: 1;
+  transition-delay: 2.6s;
+}
+.amatl[data-ciel="deplie"]:not([data-calme]) :global(#am-ciel .semis .astre) {
+  animation: scintille var(--t) ease-in-out var(--r) infinite alternate;
+}
+.amatl[data-ciel="deplie"]:not([data-calme]) :global(#am-ciel .astres .astre) {
+  animation: luire var(--t) ease-in-out var(--r) infinite alternate;
+}
+@keyframes scintille {
+  0% { fill-opacity: 0.6; }
+  50% { fill-opacity: 0.12; }
+  100% { fill-opacity: 0.85; }
+}
+@keyframes luire {
+  from { fill-opacity: 1; }
+  to { fill-opacity: 0.55; }
+}
+
+/* Le mais et l'herbe ondulent au vent, depuis leur pied. */
+.amatl :global(#am-mais1),
+.amatl :global(#am-mais2),
+.amatl :global(#am-herbe) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.amatl:not([data-calme]) :global(#am-mais1) {
+  animation: vent 4.6s ease-in-out infinite alternate;
+}
+.amatl:not([data-calme]) :global(#am-mais2) {
+  animation: vent 5.4s ease-in-out -1.7s infinite alternate;
+}
+.amatl:not([data-calme]) :global(#am-herbe) {
+  animation: vent 3.7s ease-in-out -0.8s infinite alternate;
+}
+@keyframes vent {
+  from { transform: rotate(-1.4deg); }
+  to { transform: rotate(1.6deg); }
+}
+
+/* La croisee sur les ecrans larges, la colonne en portrait. */
+.amatl :global(.forme-colonne) {
+  display: none;
+}
+.amatl[data-forme="colonne"] :global(.forme-croix) {
+  display: none;
+}
+.amatl[data-forme="colonne"] :global(.forme-colonne) {
+  display: inline;
+}
+
+/* La nuit a sa disposition : les routes et les arbres du jour s'effacent, les chemins d'etoiles paraissent. */
+.amatl :global(.jour-seul) {
+  transition: opacity 1s ease;
+}
+.amatl[data-face="nuit"] :global(.jour-seul) {
+  opacity: 0;
+}
+.amatl :global(.chemin-nuit) {
+  opacity: 0;
+  transition: opacity 1s ease 0.6s;
+}
+.amatl[data-face="nuit"] :global(.chemin-nuit) {
+  opacity: 1;
+}
+.amatl :global(.chemin-nuit .fil) {
+  stroke-width: 1.2;
+  stroke-opacity: 0.55;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.amatl :global(.chemin-nuit circle) {
+  transition: opacity 0.5s ease;
+}
+
+/* Le papier passe par le crepuscule vers la nuit, par l'aube vers le jour. */
+.amatl[data-transition="crepuscule"] {
+  animation: crepuscule 1.4s ease forwards;
+}
+.amatl[data-transition="aube"] {
+  animation: aube 1.6s ease forwards;
+}
+@keyframes crepuscule {
+  0% { background-color: var(--amatl-papier); }
+  45% { background-color: var(--amatl-crepuscule); }
+  100% { background-color: var(--amatl-papier-nuit); }
+}
+@keyframes aube {
+  0% { background-color: var(--amatl-papier-nuit); }
+  50% { background-color: var(--amatl-aube); }
+  100% { background-color: var(--amatl-papier); }
+}
+
+/* --- L'Est (cahier, section 8) : le soleil attend sous l'horizon que le
+   script le monte ; il vacille une fois la glace rompue. */
+.amatl :global(#am-soleil-monte) {
+  transform: translateY(178px);
+}
+.amatl :global(#am-soleil-vacille) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.amatl[data-gel="eclate"]:not([data-calme]) :global(#am-soleil-vacille) {
+  animation: vacille 3.6s ease-in-out infinite alternate;
+}
+@keyframes vacille {
+  from { transform: translateX(-4px) rotate(-1.2deg); }
+  to { transform: translateX(4px) rotate(1.2deg); }
+}
+/* La glace se forme du sol vers le haut, eclate depuis le point d'impact,
+   se reforme sur place si l'on remonte. On voit le cerf a travers. */
+.amatl :global(.eclat) {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transition: opacity 0.9s ease var(--g);
+}
+.amatl[data-gel="pris"] :global(.eclat) {
+  opacity: 1;
+}
+.amatl[data-gel="eclate"] :global(.eclat) {
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+  transition:
+    transform 1.5s cubic-bezier(0.15, 0.6, 0.35, 1) var(--d),
+    opacity 0.8s ease calc(var(--d) + 0.6s);
+}
+.amatl :global(.eclat .gc) {
+  opacity: 0.5;
+}
+.amatl :global(.eclat .ge) {
+  opacity: 0.8;
+}
+/* Citlalpol : de l'encre le jour, un astre clair la nuit. A sa premiere
+   sortie, il s'eteint quatre fois (« nappan polihui », livre VII). */
+.amatl :global(#am-venus) {
+  transition: opacity 1.2s ease;
+}
+.amatl :global(#am-venus .halo) {
+  fill: currentColor;
+  opacity: 0;
+}
+.amatl :global(#am-venus .coeur) {
+  fill: currentColor;
+}
+.amatl :global(#am-venus text) {
+  font: italic 15px var(--sans);
+  fill: var(--amatl-nom-astre);
+  text-anchor: middle;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.amatl[data-face="nuit"] :global(#am-venus) {
+  color: var(--amatl-astre-clair);
+}
+.amatl[data-face="nuit"] :global(#am-venus .halo) {
+  opacity: 0.16;
+}
+.amatl[data-face="nuit"] :global(#am-venus text) {
+  opacity: 1;
+}
+.amatl :global(#am-venus.paru .coeur) {
+  animation: quatre 2.6s steps(1, end) 1;
+}
+@keyframes quatre {
+  0%, 12%, 25%, 37%, 50%, 62%, 75%, 87% { opacity: 1; }
+  6%, 18%, 31%, 43%, 56%, 68%, 81%, 93% { opacity: 0; }
+}
+/* Dans le gel, rien ne bouge : le temps y est arrete. */
+.amatl[data-gel="pris"] :global(#am-mais1),
+.amatl[data-gel="pris"] :global(#am-mais2),
+.amatl[data-gel="pris"] :global(#am-herbe) {
+  animation: none;
+}
+/* La route de la direction suivante : a droite sur ecran large, vers le bas en portrait. */
+.amatl :global(.forme-haute) {
+  display: none;
+}
+.amatl[data-forme="haute"] :global(.forme-large) {
+  display: none;
+}
+.amatl[data-forme="haute"] :global(.forme-haute) {
+  display: inline;
+}
+
+/* --- Le Sud (cahier, section 9) : les quatre cents etoiles, claires sur le
+   ciel de nuit, fuient le zenith quand le soleil monte (--u, du script). */
+.amatl[data-planche="sud"] :global(#am-etoiles) {
+  fill: var(--amatl-etoile);
+  --u: 0;
+}
+.amatl[data-planche="sud"] :global(#am-etoiles .astre) {
+  transform: translate(calc(var(--fx) * var(--u)), calc(var(--fy) * var(--u)));
+  opacity: calc(1 - var(--u));
+}
+.amatl[data-planche="sud"][data-face="nuit"]:not([data-calme]) :global(#am-etoiles .astre) {
+  animation: scintille-sud var(--t) ease-in-out var(--r) infinite alternate;
+}
+@keyframes scintille-sud {
+  0% { fill-opacity: 0.55; }
+  50% { fill-opacity: 0.15; }
+  100% { fill-opacity: 0.9; }
+}
+/* Le soleil attend derriere l'horizon, a l'est, que le script le monte. */
+.amatl[data-planche="sud"] :global(#am-soleil-monte) {
+  transform: translate(260px, 436px);
+}
+/* Le feu de la frise : chaque feu s'allume a son tour, brule, puis s'eteint ; la turquoise reste. */
+.amatl :global(.feu) {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.amatl[data-feu="trace"] :global(.feu) {
+  animation: brule 2.6s ease var(--d) 1 both;
+}
+@keyframes brule {
+  0% { opacity: 0; transform: translateY(8px); }
+  15% { opacity: 1; transform: none; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.amatl :global(#am-mosaique polygon) {
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.amatl[data-face="nuit"]:not([data-transition]) :global(#am-mosaique polygon) {
+  fill: none;
+}
+.amatl :global(.tesselle) {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.amatl[data-feu="trace"] :global(.tesselle) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.4s ease var(--d),
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.4) var(--d);
+}
+/* Les colibris planent au-dessus des fleurs. */
+.amatl :global(.plane) {
+  transform-box: fill-box;
+}
+.amatl:not([data-calme]) :global(.plane) {
+  animation: plane 1.1s ease-in-out infinite alternate;
+}
+.amatl :global(#am-colibri2 .plane) {
+  animation-delay: -0.5s;
+}
+@keyframes plane {
+  from { transform: translateY(-2.5px); }
+  to { transform: translateY(2.5px); }
+}
+.amatl[data-planche="sud"] :global(#am-herbe) {
+  animation: none;
+}
+.amatl[data-planche="sud"][data-feu="trace"]:not([data-calme]) :global(#am-herbe) {
+  animation: vent 3.7s ease-in-out -0.8s infinite alternate;
+}
+
+/* --- L'Ouest (cahier, section 10) : le soleil attend au couchant que le
+   script le place ; l'etoile du soir et les offrandes paraissent en fondu. */
+.amatl[data-planche="ouest"] :global(#am-soleil-descend) {
+  transform: translate(830px, 446px);
+}
+.amatl :global(#am-etoile-soir),
+.amatl :global(#am-offrandes-g) {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.amatl :global(#am-etoile-soir .halo) {
+  fill: currentColor;
+  opacity: 0;
+}
+.amatl :global(#am-etoile-soir .coeur) {
+  fill: currentColor;
+}
+.amatl[data-face="nuit"] :global(#am-etoile-soir) {
+  color: var(--amatl-astre-clair);
+}
+.amatl[data-face="nuit"] :global(#am-etoile-soir .halo) {
+  opacity: 0.16;
+}
+/* Le vent d'Ehecatl balaie la route vers le couchant : les feuilles traversent
+   en tournant ; le soir tombe, leur couleur s'en va. La pause les fige ou elles sont. */
+.amatl :global(.vole) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rafale var(--t) linear var(--r) infinite;
+}
+@keyframes rafale {
+  0% { transform: translate(-680px, 0) rotate(0); }
+  25% { transform: translate(-340px, calc(var(--y) * -1)) rotate(100deg); }
+  50% { transform: translate(0, var(--y)) rotate(200deg); }
+  75% { transform: translate(340px, calc(var(--y) * -0.5)) rotate(290deg); }
+  100% { transform: translate(680px, 0) rotate(360deg); }
+}
+.amatl[data-calme] :global(.vole) {
+  animation-play-state: paused;
+}
+.amatl :global(.couleur-feuille) {
+  transition: opacity 2s ease;
+}
+.amatl[data-soir] :global(.couleur-feuille) {
+  opacity: 0;
+}
+/* Le mais plie plus fort qu'ailleurs : a l'Ouest, le vent est le plus fort. */
+.amatl[data-planche="ouest"]:not([data-calme]) :global(#am-mais1) {
+  animation: vent-ouest 3.2s ease-in-out infinite alternate;
+}
+.amatl[data-planche="ouest"]:not([data-calme]) :global(#am-mais2) {
+  animation: vent-ouest 3.8s ease-in-out -1.3s infinite alternate;
+}
+@keyframes vent-ouest {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(4deg); }
+}
+
+/* --- Le Nord (cahier, section 11) : la gomme du vent, cachee tant qu'elle
+   n'a rien efface (le script la mene au defilement). */
+.amatl :global(.gomme) {
+  stroke-dashoffset: 1;
+  visibility: hidden;
+}
+/* L'eau garde le reflet ; la nuit, elle garde meme sa couleur (« ce qui a
+   voyage jusqu'ici ne s'efface pas »). Le reflet monte dans l'eau a l'arrivee. */
+.amatl :global(#am-eau) {
+  fill: var(--amatl-eau);
+  fill-opacity: 0.16;
+}
+.amatl[data-face="nuit"] :global(#am-eau) {
+  fill: var(--amatl-eau-nuit);
+  fill-opacity: 0.1;
+}
+.amatl[data-face="nuit"]:not([data-transition]) :global(#am-eau-g .couleur-g) {
+  display: inline;
+}
+.amatl :global(#am-reflet) {
+  animation: monte 2.6s ease 0.4s both;
+}
+@keyframes monte {
+  from { opacity: 0; }
+}
+.amatl :global(.rides) {
+  opacity: 0.45;
+}
+.amatl:not([data-calme]) :global(.rides) {
+  animation: rides 7s ease-in-out infinite alternate;
+}
+@keyframes rides {
+  from { transform: translateX(-7px); }
+  to { transform: translateX(7px); }
+}
+/* Les etoiles du Nord : de l'encre le jour, claires la nuit ; elles scintillent. */
+.amatl[data-planche="nord"] :global(.astre) {
+  fill: currentColor;
+  opacity: 0.75;
+}
+.amatl[data-planche="nord"]:not([data-calme]) :global(.astre) {
+  animation: scintille-nord 4.5s ease-in-out var(--d) infinite;
+}
+@keyframes scintille-nord {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 0.25; }
+}
+.amatl[data-planche="nord"][data-face="nuit"] :global(#am-etoiles) {
+  color: var(--amatl-astre-clair);
+}
+/* Les chiens paraissent a la riviere ; au IV, le jaune seul, pres du cerf. */
+.amatl :global(.chien) {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.amatl[data-chiens="deux"] :global(.blanc),
+.amatl[data-chiens="deux"] :global(.noir),
+.amatl[data-chiens="rive"] :global(.blanc),
+.amatl[data-chiens="rive"] :global(.noir),
+.amatl[data-chiens="rive"] :global(.rive),
+.amatl[data-chiens="reste"] :global(.pres) {
+  opacity: 1;
+}
+/* Les lames d'obsidienne filent de gauche a droite ; la pause les fige ou elles sont. */
+.amatl :global(#am-lames) {
+  opacity: 0;
+}
+.amatl :global(.file) {
+  animation: souffle-lames var(--t) linear var(--r) infinite;
+}
+@keyframes souffle-lames {
+  0% { transform: translate(-760px, 0); }
+  50% { transform: translate(0, var(--y)); }
+  100% { transform: translate(760px, 0); }
+}
+.amatl[data-calme] :global(.file) {
+  animation-play-state: paused;
+}
+.amatl :global(.sillage) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amatl,
+  .amatl *,
+  .amatl :global(*) {
+    transition: none !important;
+  }
+  .amatl :global(.lavis) {
+    transform: none;
+  }
+  .amatl :global(.pinceau) {
+    stroke-dashoffset: 0;
+  }
+  .amatl :global(#am-venus.paru .coeur) {
+    animation: none;
+  }
+  .amatl :global(.feu),
+  .amatl :global(.vole),
+  .amatl :global(.file),
+  .amatl :global(.rides),
+  .amatl :global(#am-reflet),
+  .amatl[data-planche="nord"] :global(.astre) {
+    animation: none !important;
+  }
+}

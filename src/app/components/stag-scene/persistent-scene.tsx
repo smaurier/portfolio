@@ -22,6 +22,9 @@ import { shouldRenderContinuously } from "@/lib/reduced-motion";
 import { getSceneControls, subscribeSceneControls } from "../scene-controls-store";
 import { getFogTint } from "@/lib/direction-fog";
 import { useReadingMode } from "@/lib/reading-mode-context";
+import { getCouche, useCoucheDuDocument } from "../couche-store";
+import { useBasculeCouche } from "./use-bascule-couche";
+import PlancheAmatl, { aUnePlanche } from "../amatl/planche-amatl";
 import XolotlCompanion from "./xolotl-companion";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
 import EhecatlWind from "./ehecatl-wind";
@@ -132,6 +135,8 @@ export default function PersistentScene() {
   const direction = useCurrentDirection();
   const hour = useAtmosphereHour();
   const readingMode = useReadingMode();
+  // K5 (12/12) : la couche RENDUE suit la couche choisie apres avoir fige ce qui s'en va.
+  const bascule = useBasculeCouche(useCoucheDuDocument(), refs?.reducedMotionRef);
   // Frameloop demand quand tab hidden (28/08 task #60 perf). Canvas
   // r3f prop frameloop "always" (defaut) tourne rAF permanent meme
   // en tab background = drain CPU/GPU + batterie. "demand" gele le
@@ -148,8 +153,14 @@ export default function PersistentScene() {
   // Detection post-hydration via useEffect pour eviter mismatch SSR.
   // Contenu overlay HTML reste servi (pas de cloaking).
   const [bot, setBot] = useState(false);
+  // B2 (12/12) : rien cote serveur. Le serveur ne connait pas la machine du
+  // visiteur et rend l'amatl par prudence (couche-store) : la scene montait
+  // la planche dans le HTML, puis la demontait pour la 3D a l'hydratation.
+  // La 3D ne se monte de toute facon que dans le navigateur.
+  const [monte, setMonte] = useState(false);
 
   useEffect(() => {
+    setMonte(true);
     if (isBot()) setBot(true);
   }, []);
 
@@ -194,18 +205,43 @@ export default function PersistentScene() {
   // Sud : ciel de midi (getFogTint deroge a la derivation, cf direction-fog.ts).
   const fogTint = useMemo(() => getFogTint(hour, deriveFogTint(climaxRimColor)), [hour, climaxRimColor]);
 
-  if (!refs) return null;
+  if (!refs || !monte) return null;
   if (bot) return null;
   // Mode recit accessible : demonte le Canvas WebGL pour une lecture
   // calme sans layer 3D. Les rAF Three.js s'arretent, gains CPU et
   // batterie. Le contenu HTML reste visible sur fond noir opaque.
   if (readingMode.active) return null;
+  // K4 (12/12) : la couche amatl monte la planche a la place du canvas, une
+  // couche a la fois. Les pages dont la planche n'est pas encore sur le site
+  // gardent la scene.
+  const planche = (
+    <PlancheAmatl key={direction} direction={direction} progressRef={refs.progressRef} reducedMotionRef={refs.reducedMotionRef} />
+  );
+  if (bascule.vue === "amatl" && aUnePlanche(direction)) {
+    return (
+      <div className={styles.stage} data-amatl={direction} aria-hidden="true">
+        {planche}
+        {/* K5 : l'image figee de la scene se degage au-dessus de la planche. */}
+        {bascule.sortante?.passage === "image" && (
+          // eslint-disable-next-line @next/next/no-img-element -- une image de passage, prise sur le canvas, jamais optimisable
+          <img className={styles.degage} data-bascule="image" src={bascule.sortante.src} alt="" />
+        )}
+      </div>
+    );
+  }
 
   return (
-    // aria-hidden (11/09, axe « region ») : la scene est decorative pour les
-    // technologies d'assistance, son equivalent textuel vit dans <main>
-    // (common.sceneDescriptions). Rien de focalisable ne vit ici : les
-    // commandes sont dans le rail, hors de la scene.
+    <>
+    {/* K5 : la planche reste au-dessus le temps que la scene se pose, puis se degage. */}
+    {bascule.sortante?.passage === "planche" && aUnePlanche(direction) && (
+      <div className={`${styles.stage} ${styles.degagePlanche}`} data-bascule="planche" aria-hidden="true">
+        {planche}
+      </div>
+    )}
+    {/* aria-hidden (11/09, axe « region ») : la scene est decorative pour les
+        technologies d'assistance, son equivalent textuel vit dans <main>
+        (common.sceneDescriptions). Rien de focalisable ne vit ici : les
+        commandes sont dans le rail, hors de la scene. */}
     <div className={styles.stage} data-direction={direction} aria-hidden="true">
       {/* R4 (09/12) : une scene qui tombe passe la main au mode recit. */}
       <FiletDeScene onErreur={readingMode.replier}>
@@ -235,7 +271,17 @@ export default function PersistentScene() {
           state.gl.toneMapping = COURBE_MOTEUR;
           // R4 (09/12) : le contexte perdu (pilote, memoire, onglet repris
           // par le systeme) passe la main au mode recit, une fois.
-          state.gl.domElement.addEventListener("webglcontextlost", () => readingMode.replier(), { once: true });
+          // K2 (12/12) : SAUF quand c'est nous qui avons quitte la scene (la
+          // truelle sur la planche ou le texte) : le canvas demonte rend son
+          // contexte, ce n'est pas une panne. Sans cette garde, passer a la
+          // planche declenchait le repli, et le mode recit l'ecrasait.
+          state.gl.domElement.addEventListener(
+            "webglcontextlost",
+            () => {
+              if (getCouche() === "scene") readingMode.replier();
+            },
+            { once: true },
+          );
           const w = window as unknown as { __nahualScene?: unknown; __nahualR3f?: unknown };
           if (SONDE) w.__nahualScene = state.scene;
           // La barre de performance (03/10) mesure la VRAIE production, sans
@@ -319,5 +365,6 @@ export default function PersistentScene() {
       </Canvas>
       </FiletDeScene>
     </div>
+    </>
   );
 }

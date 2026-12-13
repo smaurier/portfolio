@@ -337,13 +337,81 @@ changement de couche (sur le store de la tache 2). Oracle :
 
 ---
 
-### Task 4 : l'*amatl*, composee depuis les `sceneDescriptions` — a detailer
+### Task 4 : l'*amatl* — les cinq planches, posees sur le site une a une
 
-**But** : `amatl-layer.tsx` compose les 5 `sceneDescriptions` de
-`src/dictionaries/fr.json` (+ en/es) en SVG, trait puis aplats. **A lire
-avant de detailer** : la forme exacte des `sceneDescriptions` dans les
-trois dictionnaires, et comment `stag-scene.tsx` les consomme aujourd'hui
-(pour que l'equivalence reste vraie par construction, design section 2).
+Les cinq planches sont dessinees (K4, `docs/da/amatl-cahier-dessin.md`,
+sections 6 a 11) : chacune raconte la `sceneDescription` de sa page, en
+images, sur les temps de la page 3D. Elles se posent sur le site une a une.
+
+**Le Centre, fait le 12/12** :
+- `PersistentScene` monte la planche a la place du canvas quand
+  `useCouche()` rend `amatl` et que la page a sa planche (`jade` seulement
+  pour l'instant ; les autres gardent la scene). Meme calque, meme
+  `aria-hidden` : une couche a la fois.
+- Le dessin est un fichier du generateur de la planche (`centre8.cjs`,
+  sortie `SITE=<public>`) : `public/amatl/centre.svg` (premier temps, une
+  trentaine de Ko compresses) et `centre-reste.svg` (le reste, charge par le
+  navigateur via les `<use>`). Id prefixes `am-`, cartouches sans liens (le
+  calque est cache), rythmes des lavis ecrits sur leurs formes.
+- Le recit est porte en TypeScript pur et teste (`src/lib/amatl/moteur.ts`,
+  `centre.ts`, valeurs de reference prises au script d'origine) ; le
+  composant (`components/amatl/`) applique, et ne decide rien.
+- Ce que la planche d'essai avait et que le site a deja n'y est pas : sa
+  legende (le texte des chapitres), ses boutons (la face du site, la pause
+  de la barre), ses pas (la jauge), ses cartouches (la cloture de la page
+  nomme deja les directions, aux memes places).
+- Oracle : `tests/e2e/amatl-accueil.spec.ts`, vu rouge contre la production,
+  vert sur la construction locale. `mouvement-reduit-image.spec.ts` choisit
+  la scene sur l'accueil : son image fixe reste celle de qui l'a choisie.
+
+**L'Est sur Services, fait le 12/12** : meme chemin (`est1.cjs` ->
+`public/amatl/est.svg`, 54 Ko compresses avec la glace, et `est-reste.svg` ;
+la sortie est commune aux directions : `outils/site.cjs`). Recit pur dans
+`src/lib/amatl/est.ts` (le gel suit le defilement, la volee des dards, le
+regel) ; `components/amatl/animer-est.ts`. La face et le souffle du cerf sont
+communs (`face.ts`). Oracle : `tests/e2e/amatl-pages.spec.ts`.
+
+**Le mouvement reduit** : l'arc du site ne progresse pas sous mouvement
+reduit (`scene-refs-context`, choix du 28/08 pour la 3D). Une planche figee
+sur son arrivee montrerait le cerf seul sur du papier vide : elle est donc
+posee a sa FIN, une image complete (la regle des planches d'essai). La
+contemplation, demandee, refait suivre le defilement (`reducedMotionRef`).
+
+**Le Sud sur Projets, fait le 12/12** : `public/amatl/sud.svg` (51 Ko) et
+`sud-reste.svg` ; recit pur `src/lib/amatl/sud.ts` (le soleil monte au
+zenith, les quatre cents etoiles fuient, le trait de feu tombe sur la frise,
+la trace turquoise, les colibris aux fleurs du nopal) ;
+`components/amatl/animer-sud.ts`. Les regles propres a une planche sont
+cadrees par `data-planche` (les etoiles du Sud et celles du Nord portent le
+meme id). La couleur s'y retire en lavis quand on remonte (option `retrait`
+de la peinture).
+
+**L'Ouest sur Contact, fait le 12/12** : `public/amatl/ouest.svg` (44 Ko) et
+`ouest-reste.svg` ; recit pur `src/lib/amatl/ouest.ts` (le soleil descend au
+couchant, la couleur se retire element apres element, les offrandes,
+l'etoile du soir, le cerf couche) ; `components/amatl/animer-ouest.ts` ; le
+vent (les feuilles, le mais) en CSS.
+
+**Le Nord sur Memoire, fait le 12/12** : `public/amatl/nord.svg` (37 Ko) et
+`nord-reste.svg` ; recit pur `src/lib/amatl/nord.ts` (la gomme du vent, les
+lames, les trois chiens, la route du retour vers la gauche) ;
+`components/amatl/animer-nord.ts` (le reflet reprend les poses du cerf, et
+garde sa couleur la nuit).
+
+**Les cinq planches sont sur le site** (12/12, dans `dev`). Oracles :
+`amatl-accueil.spec.ts` et `amatl-pages.spec.ts` (douze tests), chacun vu
+rouge contre la production.
+
+**La truelle (K2, K3), faite le 12/12** : `components/truelle.tsx`, un
+`<input type="range">` natif a la place du bouton du mode recit (retire) ;
+oracle `truelle.spec`. **La bascule (K5, tache 5), faite le 12/12** :
+`lib/bascule-couche.ts` (pur), `stag-scene/use-bascule-couche.ts` ; oracle
+`bascule-couche.spec`. Le glissement continu de la spec (section 5,
+« pointerdown, glissement, relachement ») est devenu, avec le curseur natif
+applique au relachement, un degagement joue une fois le cran choisi.
+
+**Reste** : la rime entre la planche et la scene (la camera qui pivote
+d'environ 45 degres, K5) ; les essais NVDA et VoiceOver de la truelle.
 
 ---
 

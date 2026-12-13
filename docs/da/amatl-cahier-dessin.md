@@ -479,8 +479,11 @@ d'emploi, dans `amatl-essai/outils/`.
 
 La page (`common.seuils.turquoise`, `common.sceneDescriptions.turquoise`) :
 « Tu entres dans le midi. Ici, ce qui brûle laisse une trace » ; le Sud,
-Huitztlampa, terre des épines et des fleurs ; « Huitzilopochtli veille sur ce
-qui pousse » ; la scène prend des teintes turquoise de mosaïque. La 3D
+Huitztlampa, terre des épines et des fleurs ; « Les guerriers morts reviennent
+sur terre en colibris, butiner les fleurs » ; la scène prend des teintes de
+mosaïque de turquoise. L'annonce : « Les guerriers morts accompagnent le
+soleil jusqu'au midi ». (Jusqu'au 12/12, la page disait « Huitzilopochtli
+veille sur ce qui pousse », sans source : `adossement-sources.md`, S3.) La 3D
 (`plans/sud.md`) va de la nuit au midi : les colibris, les quatre cents
 étoiles qui se dispersent, le serpent de feu qui frappe, la pierre qui
 s'allume. Les sources sont dans `sud-sources.md`.
@@ -494,14 +497,16 @@ s'allume. Les sources sont dans `sud-sources.md`.
   sacrée, et le dessiner en style codex reviendrait à la recopier. On ne
   montre que son feu, qui tombe du soleil de midi et allume la pierre ;
 - **ce qui brûle laisse une trace, et cette trace est turquoise** : en
-  nahuatl, *xiuh* dit à la fois la turquoise, le feu et l'année
-  (`sud-sources.md`). Là où le feu est passé, la pierre se couvre de
+  nahuatl, *xihuitl* dit à la fois la turquoise, l'herbe, la comète et
+  l'année (Molina, 1571), et le feu passe dans ses composés : Xiuhtecuhtli,
+  le seigneur du feu, et le xiuhcoatl (`sud-sources.md`). Là où le feu est passé, la pierre se couvre de
   mosaïque de turquoise, tesselle après tesselle : la rime inverse de la
   glace de l'Est, qui volait en éclats ;
 - **les guerriers colibris** : au livre III du Codex de Florence (appendice,
   f. 29r), les guerriers morts deviennent après quatre ans des colibris, des
   loriots et des papillons, qui butinent les fleurs. Ils arrivent quand le
-  nopal fleurit (« ce qui pousse ») ;
+  nopal fleurit. Au livre VI (f. 141r), ce sont eux aussi qui accompagnent le
+  soleil jusqu'au midi, avant de se disperser dans les fleurs ;
 - **les épines et les fleurs** : un nopal en fleurs et un maguey, à la place
   du maïs.
 
@@ -522,7 +527,7 @@ pas de signe de l'année.
   frise de la pierre ; cinq feux s'allument l'un après l'autre le long de la
   frise, brûlent, s'éteignent, et la mosaïque de turquoise se pose derrière
   eux, tesselle après tesselle. Le cerf lève la tête.
-- **IV · « Huitzilopochtli veille sur ce qui pousse »** : deux colibris
+- **IV · « Les guerriers morts reviennent sur terre en colibris »** : deux colibris
   viennent aux fleurs du nopal et y battent des ailes, le bec sur la fleur ;
   le cerf nous regarde ; puis la route de l'Ouest s'ouvre (vers la droite sur
   écran large, vers le bas en portrait).
@@ -632,8 +637,11 @@ porteuses qui se posent au carrefour. Les sources sont dans
   (livre I) ; des feuilles sèches traversent la planche vers le couchant, le
   maïs plie plus fort qu'ailleurs, comme le vent du site, déjà le plus fort à
   l'Ouest ;
-- **les offrandes au carrefour** : on déposait aux carrefours, pour les
-  Cihuateteo, des papiers et de la nourriture (livre II, `ouest-sources.md`).
+- **les offrandes au carrefour** : on offrait aux Cihuateteo, au temple ou
+  au carrefour, des pains en forme de papillon et d'éclair, de petits tamales
+  et du maïs grillé en grains (livre I, f. 5r) ; leurs images, dans les
+  oratoires de quartier, étaient parées de papiers (livre II, chapitre 19 ;
+  `ouest-sources.md`). Les papiers posés au sol sont notre mise en scène.
   Au crépuscule, des offrandes apparaissent au pied de la pierre ; on ne
   montre pas pour qui ;
 - **l'étoile du soir**, qui s'allume au-dessus du couchant une fois le soleil
@@ -694,10 +702,25 @@ Same style as the deer: five dry autumn leaves of different shapes, scattered on
 Same style as the deer: offerings laid on the ground: a small stack of folded bark paper strips, three tamales wrapped in corn husks, two roasted corn cobs and a small clay bowl, on a short ground line. Bold black outline, flat colors, no shading. No person, no deity, no skull, no candles, no marigold flowers, no text.
 ```
 
+**Les deux épis grillés sont une licence** (relu le 12/12) : l'*izquitl* du
+livre I (f. 5r) est du maïs grillé en grains, pas des épis
+(`adossement-sources.md`, O32). Le dessin reste pour l'instant ; si la planche
+est reprise, la consigne qui suit met les grains dans le bol et ajoute les deux
+pains attestés, en papillon et en éclair :
+
+```
+Same style as the deer: offerings laid on the ground: a small stack of folded bark paper strips, three tamales wrapped in corn husks, a small clay bowl filled with toasted maize kernels, and two flat breads, one shaped like a butterfly and one shaped like a zigzag lightning bolt, on a short ground line. Bold black outline, flat colors, no shading. No person, no deity, no skull, no candles, no marigold flowers, no text.
+```
+
 **Ce qui reste** : la planche du Nord ; mettre les planches sur le site, en
 deux temps ; la bascule avec la 3D (K5).
 
-## 11. La planche du Nord, à préparer
+## 11. La planche du Nord (12/12)
+
+Essai : `Downloads/nahual-e1-e2/amatl-essai/nord.html` (d'un seul tenant) et
+`nord-deux-temps.html` (la version pour le site) ; les dessins vectorisés
+dans `amatl-essai/nord/` ; les outils (`nord-prep.py`, `nord1.cjs`), avec
+leur mode d'emploi, dans `amatl-essai/outils/`.
 
 La page (`common.seuils.obsidienne`, `common.sceneDescriptions.obsidienne`) :
 « Tu arrives là où l'on garde. Ce qui a voyagé jusqu'ici ne s'efface pas » ;
@@ -733,23 +756,69 @@ la 3D (*Temiminaloyan* appartient à cette liste, pas à Sahagún) ; pas le
 chemin de cempasúchil (aucune attestation préhispanique : c'est la fleur des
 ofrendas d'aujourd'hui) ; rien du sacrifice du chien que le texte rapporte.
 
-**Le récit proposé**, calé sur la 3D : I, l'arrivée de nuit, la lueur
-violette, le cerf sur la pierre et son reflet dans l'eau ; II, le vent
-d'obsidienne : les lames traversent, et la peinture au-dessus de l'eau
-s'efface, élément après élément, pendant que le reflet garde tout ; III, la
-rivière : trois chiens sur la rive ; le blanc et le noir détournent la tête,
-le jaune regarde le cerf ; IV, « ce qui a voyagé jusqu'ici ne s'efface pas » :
-le cerf et le chien jaune restent, le reflet garde le reste ; puis la route
-du retour au Centre, jusqu'au foyer.
+**Le récit**, calé sur les temps de la page 3D et sur les textes du site
+(`common.seuils.obsidienne`, `sceneDescriptions.obsidienne`, et le chant du
+Nord dans la traduction que le site en donne, `src/lib/cantares.ts`) :
+- **I · « Tu arrives là où l'on garde »** (jusqu'à 0,27) : la nuit, un ciel
+  violet au-dessus de l'horizon ; la planche se peint à l'arrivée, et son
+  reflet monte dans l'eau calme, au pied de la pierre.
+- **II · « Comme tu brises les obsidiennes précieuses, comme tu effaces les
+  peintures »** : le chant réunit lui-même les deux images. Les lames
+  d'obsidienne traversent la planche, au ciel et devant la pierre, jamais sur
+  le cerf ; une gomme, menée par le défilement, efface au-dessus de l'eau la
+  bande de l'horizon, l'herbe, le maïs, puis la couleur de la pierre, qui
+  garde son trait. Le cerf lève la tête dans le vent ; lui ne s'efface pas.
+- **III · La rivière** (0,6) : « le chien blanc vient de se laver, le noir de
+  se salir » ; les deux paraissent sur la rive, au pied de la pierre, la tête
+  détournée ; puis le chien jaune, sa cordelette au cou, qui regarde le cerf.
+- **IV · « Ce qui a voyagé jusqu'ici ne s'efface pas »** (0,8) : le blanc et
+  le noir s'en vont ; le jaune est sur la pierre, près du cerf, qui nous
+  regarde puis se couche. Au-dessus de l'eau, il ne reste que le trait de la
+  pierre, le cerf et le chien ; le reflet garde toute la planche, en couleur.
+  Puis la route du retour s'ouvre vers la gauche, d'où l'on vient, jusqu'au
+  feu du Centre, sous le libellé du site : « Retour au Centre ».
 
-Les consignes, dans la conversation Gemini du cerf :
+**La nuit** garde l'encre seule, comme les autres planches, sauf le reflet,
+qui garde sa couleur : c'est lui qui garde. **Vivante** : les lames filent
+avec leurs traits de vent, l'eau ride, les étoiles scintillent, le feu du
+foyer danse, le cerf relève la tête ; le même bouton fige tout. Sans
+JavaScript, la planche est à sa fin, comme les autres : la peinture effacée
+au-dessus de l'eau, le reflet entier, le chien jaune près du cerf couché, la
+route ouverte. En mouvement réduit, posée, et jouée sur demande.
 
+L'eau et le reflet sont dessinés par la planche : les mêmes dessins,
+retournés sur la ligne de l'eau et un peu tassés (on voit l'eau d'en haut),
+sans gomme ni lavis ; la gomme est l'inverse du pinceau, des passes noires
+dans le masque de chaque élément, dans le sens du vent.
+
+**Le poids** : 182 Ko compressés d'un seul tenant. En deux temps, la
+page porte l'encre de la scène d'arrivée, 43 Ko ; la couleur, les
+chiens, les lames, les autres poses et le foyer arrivent ensuite
+(146 Ko). Vérifié identique au pixel près en http.
+
+**En route** :
+- les premières lames se lisaient comme des crayons (un fût à six pans, une
+  pointe taillée) : une retouche les a faites éclats plats, pointus aux deux
+  bouts ; dans la planche, elles sont encore affinées de moitié ;
+- le chien blanc regardait vers le cerf : il est retourné en miroir ;
+- un lavis violet sur toute la planche la rendait grise et sale : le violet
+  ne tient plus que le ciel, au-dessus de l'horizon ;
+- sur téléphone, le chien jaune touchait le bord : les chiens se serrent et
+  le cadre s'élargit.
+
+Les consignes, dans la conversation Gemini du cerf (les chiens ont donné du
+premier coup, les lames à la retouche) :
+
+```
+Same style as the deer: three small dogs of the same size and the same breed (short fur, pointed ears, thin tail), sitting side by side on a short ground line, seen from the side, all three facing left. On the left a white dog, in the middle a black dog: both turn their heads away to the right. On the right a yellow-russet dog with a thin white cotton cord around its neck, looking straight ahead to the left. Bold black outline, flat colors, no shading. No person, no deity, no skull, no text. Plain off-white background.
+```
 ```
 Same style as the deer: six obsidian blades (long thin prismatic blades of black volcanic glass, each with a sharp edge and one thin grey shine line), of different lengths, scattered on the page and not touching each other. Bold black outline, flat colors, no shading. Plain off-white background, no text.
 ```
 ```
-Same style as the deer: three small dogs of the same size and the same breed (short fur, pointed ears, thin tail), sitting side by side on a short ground line, seen from the side, all three facing left. On the left a white dog, in the middle a black dog: both turn their heads away to the right. On the right a yellow-russet dog with a thin white cotton cord around its neck, looking straight ahead to the left. Bold black outline, flat colors, no shading. No person, no deity, no skull, no text. Plain off-white background.
+Edit this image: the blades must not look like pencils or crystals. Make each one a flat, thin, slightly curved sliver of black volcanic glass, a long narrow leaf shape pointed at both ends, with sharp edges and one thin grey shine line along its length. No hexagonal shaft, no sharpened pencil tip, no facets at the ends. Same six blades, same layout, same style.
 ```
 
-L'eau et son reflet sont dessinés par la planche ; le foyer du retour est
-celui du Centre.
+**Les cinq planches sont faites. Ce qui reste** : les mettre sur le site, en
+deux temps, avec la ligne de la page Crédits pour les dessins générés avec
+Gemini ; la bascule avec la 3D (K5).

@@ -4,11 +4,11 @@
  * Le site est ne dans la nuit (le voile, le foyer, l'obsidienne). L'autre
  * face n'est pas un « mode jour » d'interface : c'est le reflet, le monde
  * vu dans le tezcatl, le miroir de Tezcatlipoca que le Codex decrit deja au
- * Nord (« il ne reflete pas, il revele ou il ment »). Le couple noir / blanc
- * est cardinal dans les sources : le Tezcatlipoca noir tient le Nord, le
- * blanc, qui est Quetzalcoatl, tient l'Ouest (Historia de los mexicanos por
- * sus pinturas ; docs/da/miroir-fumant.md). Rien de sacre n'est copie : un
- * disque d'obsidienne, de la fumee.
+ * Nord (« il ne reflete pas, il revele ou il ment »). Le Tezcatlipoca noir
+ * et Quetzalcoatl sont freres et adversaires dans l'Historia de los
+ * mexicanos por sus pinturas, qui ne colore pourtant que le rouge et le
+ * noir et ne leur donne aucune direction (docs/da/miroir-fumant.md). Rien
+ * de sacre n'est copie : un disque d'obsidienne, de la fumee.
  *
  * Ce module est la partie PURE : le nom des deux faces, la memoire du
  * choix, et l'enveloppe temporelle de la fumee, testee. La partie qui
