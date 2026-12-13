@@ -305,7 +305,13 @@ Wikipédia. Voici ce qui a été lu, puis le tableau.*
 | C7 | `codex.monde.lines.venusSoir` | « Vénus est l'étoile du soir : c'est Xólotl qui accompagne le soleil sous la terre » | moderne | à nuancer (corrigé le 13/12 : « beaucoup y lisent Xólotl ») | cf. O21 ; Quetzalcoatl étoile du matin, lui, est aux Anales (p. 11) |
 | C8 | `codex.tonalpohualli` | 260 jours, Mazatl septième signe, corrélation de Caso, 1 Cōātl le 13 août 1521 julien | documenté | colle | débat dit comme tel |
 | C9 | `codex.totem` | « Mazātl relève de Tláloc » | documenté | colle (non relu le 13/12 sur un tonalamatl) | patron du jour Mazatl |
-| C10 | `sceneDescriptions.jade`, `codex.totem` | « l'essence animale que les sources anciennes appellent le tonal » ; *nahualli*, « celui qui passe » | reconstruction | à vérifier (non relu le 13/12) | à relire chez López Austin et dans Sahagún X |
+| C10 | `sceneDescriptions.jade`, `codex.totem` | « l'essence animale que les sources anciennes appellent le tonal » ; *nahualli*, « celui qui passe » | reconstruction | **en tension, à trancher par Sylvain** (laissé le 13/12) | le lexique du XVIᵉ siècle donne *naualli*, « bruja » (Molina, II, f. 63v), le sorcier qui se transforme et la forme animale qu'il prend, et *tonalli*, « calor del sol, o tiempo de estio » (Molina, II, f. 149r), le jour, le signe de naissance, le destin ([Nahuatl Dictionary](https://nahuatl.wired-humanities.org/content/nahualli), [idem](https://nahuatl.wired-humanities.org/content/tonalli)) : aucun n'y fait du tonal l'essence animale ; or le garde-fou du 27/10 (`i18n-parity.test.ts`) tient que « le canon réserve *tonal* à l'animal », au sens des ethnologues (López Austin cité) ; « sources anciennes » serait alors trop fort, mais López Austin et les sources coloniales ne sont pas relus : rien n'est changé avant ton avis |
+| L1 | `lab.loadingPhrases` | « In xochitl, in cuicatl » : « la seule vérité selon les tlamatinimeh » | moderne | à nuancer (corrigé le 13/12 : « la poésie, seule vérité sur terre pour les sages, selon León-Portilla ») | lecture de León-Portilla, *La filosofía náhuatl* (déjà dans les sources) |
+| L2 | `lab.loadingPhrases` | « Nahui Ollin » : « Quatre mouvements » | faux | **ne colle pas** (corrigé le 13/12 : « 4 Mouvement ») | la date du soleil (Anales, p. 5, § 16), cf. C4 |
+| L3 | `lab.loadingPhrases` | « In tlilli, in tlapalli » : l'encre noire, l'encre rouge, le savoir des codex | documenté | colle | le couple de mots est classique |
+| L4 | `lab.loadingPhrases` | « Ipalnemohuani » : « nom du principe suprême, dualité au-delà des dieux » | partiellement attesté | à nuancer (corrigé le 13/12 : « un nom du dieu suprême ; León-Portilla y lit la dualité au-delà des dieux ») | « celui par qui l'on vit » est le sens du nom ; la dualité est la lecture de León-Portilla |
+| L5 | `lab.loadingPhrases` | « Cempoalxochitl » : « Vingt fleurs », la fleur des ofrendas d'aujourd'hui | documenté | colle | *cempoalli* + *xochitl* |
+| G1 | `tonalpohualli.ts`, `footer-aztec-year.ts` | les vingt signes et leurs gloses, l'année en cours (1 Tochtli pour 2026) | documenté | colle | gloses usuelles ; l'année suit la corrélation de Caso (1521 = 3 Calli) |
 | N1 | `codex.mictlampa` | « la route dure quatre années (Sahagún, livre III) » | documenté | citer mieux (corrigé le 13/12 : « f. 25v-26v ») | III, f. 25v-26v |
 | N2 | `codex.mictlampa` | les neuf strates du Codex Vaticanus A | reconstruction | colle (non relu : le Vaticanus A ne se lit qu'en images) | Sahagún nomme Itzehecayan (III, f. 25v) |
 | N3 | `codex.mictlampa` | la traversée sur un petit chien jaune, la « disparition complète » | documenté | colle | III, f. 26r-26v |
@@ -313,15 +319,14 @@ Wikipédia. Voici ce qui a été lu, puis le tableau.*
 
 ## 6. Ce qui reste à relire
 
-- au Centre, le tonal et le nahualli (C10), et le patron du jour Mazatl
-  (C9) sur un tonalamatl ;
-- le Codex général : les cinq soleils, *Nahui Ollin*, le tonalpohualli, le
-  monde, les trois entités, le totem, les sources ;
-- les gloses de `tonalpohualli.ts` et de `footer-aztec-year.ts` ;
-- les phrases du chargement (`lab.loadingPhrases`) et les glyphes retirés de
-  la page Mémoire ;
-- `cihuateteo-entree-sortie.md`, qui porte la même réserve que O27 sur la
-  litière ;
+- le tonal et le nahualli (C10) : à trancher par Sylvain, après lecture de
+  López Austin et des sources coloniales ;
+- le patron du jour Mazatl (C9), sur un tonalamatl ;
+- les neuf strates du Codex Vaticanus A (N2), qui ne se lit qu'en images ;
+- la page de Smarthistory, derrière une vérification anti-robot ;
+- fait le 13/12 : le Codex général, les gloses du calendrier, les phrases du
+  chargement ; `cihuateteo-entree-sortie.md` avait levé sa réserve sur la
+  litière dès le 12/12 ;
 - plus rien de ce qui était marqué « non relu » et pouvait s'ouvrir : Seler
   a été relu le 13/12 dans son *Codex Borgia* (S8, S10, S14) ; le même jour,
   l'*Historia de los mexicanos por sus pinturas*, la notice du Met, la fiche
@@ -517,3 +522,10 @@ changent qu'à ce moment-là, dans les trois langues.
     comme une lecture ; le Nord cite ses folios. L'*Historia de los mexicanos
     por sus pinturas* entre dans la page Sources. Le garde-fou interdit les
     six anciennes formules.
+15. **Les phrases du chargement** (L1, L2, L4).
+    **Appliquée le 13/12** : elles disent « 4 Mouvement » et rendent à
+    León-Portilla ses deux lectures (« fleur et chant », la dualité
+    d'Ipalnemohuani). Le garde-fou interdit les trois anciennes formules. Le
+    *tonal* (C10) reste en suspens : le lexique du XVIᵉ siècle et le
+    garde-fou du 27/10 ne disent pas la même chose, la question est pour
+    Sylvain.
