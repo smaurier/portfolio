@@ -25,11 +25,17 @@ sens, la meme ceremonie.
   Tezcatlipoca, « le seigneur du proche et du pres ») ; le miroir
   d'obsidienne comme objet de divination, et les miroirs conserves (British
   Museum, le miroir dit de John Dee, obsidienne mexicaine).
-- **Le couple noir / blanc est cardinal** : l'*Historia de los mexicanos por
-  sus pinturas* nomme quatre Tezcatlipocas, fils d'Ometeotl : le rouge
-  (Est), le NOIR (Nord), le blanc qui est **Quetzalcoatl** (Ouest), et le
-  bleu qui est Huitzilopochtli (Sud). Le noir et le blanc sont freres et
-  adversaires ; les deux faces du monde sont deja deux directions du site.
+- **Le couple noir / Quetzalcoatl** : l'*Historia de los mexicanos por sus
+  pinturas* (ed. 1891, p. 228-229) donne a Tonacatecuhtli et Tonacacihuatl
+  quatre fils : Tlatlauhqui Tezcatlipoca, ne « colorado », Yayauhqui
+  Tezcatlipoca, ne « negro », Quetzalcoatl et Huitzilopochtli. Elle ne
+  colore que les deux premiers et ne leur donne aucune direction : le
+  « Tezcatlipoca blanc » de l'Ouest et le « bleu » du Sud sont une
+  reconstruction moderne (corrige le 13/12, `adossement-sources.md`, O8).
+  Le noir et Quetzalcoatl y sont bien freres et adversaires : Quetzalcoatl
+  abat Tezcatlipoca d'un grand baton, puis Tezcatlipoca, devenu jaguar,
+  le renverse a son tour (p. 232-233). Le Codex Borgia, lu par Seler, peint
+  le Nord en jaune et l'Ouest en bleu ou en blanc.
 - **Ometeotl, le « dieu deux », et Omeyocan, « le lieu de la dualite »**, le
   ciel le plus haut : la dualite comme principe (Leon-Portilla, *La
   filosofia nahuatl*, ch. II). Le site n'en montre rien : il en vit.

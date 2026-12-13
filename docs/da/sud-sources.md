@@ -24,7 +24,14 @@ nommees comme telles.
   Coyolxauhqui serait la lune, les quatre cents les etoiles, et le soleil
   triompherait chaque matin de la lune et des etoiles. Le texte de Sahagun
   ne le dit pas (corrige le 12/12, `adossement-sources.md`, S8 et S20).
-  Les corps precipites dans l'escalier du Templo Mayor rejouaient le mythe.
+  Les corps des sacrifies roulaient au bas des marches du temple de
+  Huitzilopochtli, a Panquetzaliztli (Sahagun, livre II, ch. 34, ed.
+  Bustamante 1829, p. 175-176) ; qu'ils rejouent Coatepec est la lecture
+  d'Eduardo Matos Moctezuma : le corps tombait sur la sculpture de
+  Coyolxauhqui, « lo ocurrido en el cerro de Coatépec se repetía año con
+  año » (« El decir de las piedras », *Arqueologia Mexicana* 134, extrait
+  en ligne : https://arqueologiamexicana.mx/mexico-antiguo/coyolxauhqui-y-la-fiesta-de-panquetzaliztli,
+  relu le 13/12).
 - Les guerriers morts au combat accompagnaient le soleil ; apres quatre
   ans ils revenaient sur terre en colibris et en papillons.
 - Sources primaires citees par Mexicolore : Sahagun (Historia General),
@@ -53,8 +60,13 @@ Objet de reference : British Museum, pierre, 1325-1521, ~75,5 cm, sans
 doute Texcoco, collection William Bullock 1823.
 - Mexicolore, Fire serpent.
   https://www.mexicolore.co.uk/aztecs/artefacts/spotlight/fire-serpent
-- Smarthistory (British Museum), Xiuhcoatl. https://smarthistory.org/xiuhcoatl-fire-serpent/
-  (miroir LibreTexts 3.14.18 consulte, la page Smarthistory renvoyant 403).
+- British Museum, Am1825,1210.1, la fiche de l'objet, relue le 13/12 : « The
+  end of the figure's tail is formed by the conventional Mexican year symbol
+  (xihuitl): a triangle, like the solar ray sign, and two entwined
+  trapezes. » Le commentaire de McEwan y voit l'eclair qui frappe d'en haut.
+  https://www.britishmuseum.org/collection/object/E_Am1825-1210-1
+  (Smarthistory, https://smarthistory.org/xiuhcoatl-fire-serpent/, est
+  derriere une verification anti-robot.)
 - Wikipedia, Xiuhcoatl. https://en.wikipedia.org/wiki/Xiuhc%C5%8D%C4%81tl
 
 Garde-fou du Codex (28/08) : evoquer par la lumiere, l'air et le
