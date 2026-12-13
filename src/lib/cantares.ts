@@ -4,8 +4,11 @@
  * Un chant par direction, tire des *Cantares mexicanos* (manuscrit du XVIe
  * siecle, Biblioteca Nacional de Mexico), dans l'edition Miguel
  * Leon-Portilla (coord.), UNAM, 2011, dont la paleographie et la traduction
- * espagnole sont en acces ouvert :
+ * espagnole sont en acces ouvert, une page par tome : cm02 (volume II,
+ * tome 1, chants I a LIX) et cm03 (tome 2, chants LX a XCII), sous
  * https://historicas.unam.mx/publicaciones/publicadigital/libros/cantares/
+ * (le dossier lui-meme repond 404 : le lien du site y menait jusqu'au
+ * 13/12/2026).
  *
  * Choix de Sylvain (11/09) : le chant est VISIBLE POUR TOUT LE MONDE, sous
  * la scene et en mode lecture, jamais en `sr-only`. L'accessibilite est un
@@ -25,7 +28,7 @@
  */
 import type { CardinalDirection } from "@/lib/direction";
 
-export const CANTARES_EDITION_URL = "https://historicas.unam.mx/publicaciones/publicadigital/libros/cantares/";
+const CANTARES_EDITION_BASE = "https://historicas.unam.mx/publicaciones/publicadigital/libros/cantares/";
 
 export type Cantar = {
   /** Numero du chant dans l'edition (romain) et son titre nahuatl. */
@@ -33,6 +36,8 @@ export type Cantar = {
   titre: string;
   strophe: number;
   folio: string;
+  /** La page du tome de l'edition qui porte le chant. */
+  tome: "cm02" | "cm03";
   /** Les vers, un par entree ; rien n'est coupe a l'interieur d'une strophe. */
   nahuatl: string[];
   es: string[];
@@ -46,6 +51,7 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
     titre: "Cuicapeuhcayotl",
     strophe: 1,
     folio: "1r",
+    tome: "cm02",
     nahuatl: [
       "Ninoyolnonotza,",
       "campa nicuiz yectli auiacaxochitl?",
@@ -80,6 +86,7 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
     titre: "Xopancuicatl",
     strophe: 10,
     folio: "2r",
+    tome: "cm02",
     nahuatl: [
       "Niyolpoxahua",
       "in nicaquia, nicuicani,",
@@ -114,6 +121,7 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
     titre: "Yaoxochicuicatl",
     strophe: 1320,
     folio: "64r-64v",
+    tome: "cm03",
     nahuatl: [
       "Yn quetzalizquixochitl aya",
       "oitzmolinico",
@@ -156,6 +164,7 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
     titre: "Ycnocuicatl",
     strophe: 180,
     folio: "12v",
+    tome: "cm02",
     nahuatl: [
       "Can niquittoa onon niquilnamiqui ye",
       "antla ye iuhqui a icnopillotl",
@@ -164,6 +173,7 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
       "mach oc onca ye nota, mach oc onca ye nonan",
       "oc nechonnechixtiez",
       "oc nechonyollocehuiz",
+      "auh yn amo niccentlamitinemiz a ycnopillotl",
     ],
     es: [
       "Sólo digo, recuerdo,",
@@ -173,6 +183,7 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
       "¿Acaso allá mi padre, acaso allá mi madre",
       "aún me estarán esperando?",
       "¿Aún darán descanso a mi corazón?",
+      "¿No por completo daré fin a mi orfandad?",
     ],
     fr: [
       "Je dis seulement, je me souviens :",
@@ -182,6 +193,7 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
       "Là-bas mon père, là-bas ma mère,",
       "m'attendent-ils encore ?",
       "Donneront-ils encore du repos à mon cœur ?",
+      "Ne mettrai-je pas tout à fait fin à mon orphelinage ?",
     ],
     en: [
       "I only say, I remember:",
@@ -191,6 +203,7 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
       "Over there my father, over there my mother,",
       "are they still waiting for me?",
       "Will they still give rest to my heart?",
+      "Shall I not put a full end to my orphanhood?",
     ],
   },
   obsidienne: {
@@ -198,6 +211,7 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
     titre: "Ycnocuicatl",
     strophe: 184,
     folio: "12v",
+    tome: "cm02",
     nahuatl: [
       "Yn can no iuhqui quetzalitztli ticxaxamania",
       "can no iuhquin tlacuilolli ticpopoloa",
@@ -230,4 +244,8 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
 
 export function cantarFor(direction: CardinalDirection): Cantar {
   return CANTARES[direction];
+}
+
+export function editionUrlFor(cantar: Cantar): string {
+  return `${CANTARES_EDITION_BASE}${cantar.tome}.html`;
 }
