@@ -15,6 +15,18 @@
  * remonte d'un cran apres 10 s a la cadence de l'ecran, un cran par 10 s au
  * plus. Entre les deux seuils, on ne bouge pas (hysteresis).
  *
+ * LA SCENE SE POSE AVANT D'ETRE JUGEE (13/12, N1). Le chronometre partait du
+ * voile leve, et l'arrivee, puis le travail qui la suit (la direction
+ * suivante montee, les pages prechargees), tenaient les images a 30 ms
+ * pendant 3 s de plus : mesure sur un Pixel 7, la qualite tombait en sobre
+ * 2,4 s apres l'arrivee et n'en remontait jamais (la scene posee tourne a
+ * 17-21 ms, autour du seuil de remontee : elle n'y reste jamais 10 s
+ * d'affilee). Un telephone de densite 2,6
+ * calculait alors un pixel pour sept affiches : le crenelage que Sylvain
+ * voyait. Desormais rien n'est juge tant que la scene ne s'est pas posee :
+ * la cadence tenue 1 s d'affilee, ou 10 s au plus tard, pour qu'une machine
+ * qui ne la tient jamais cede quand meme.
+ *
  * « A la cadence » : le ticket disait « sous 14 ms », impossible a mesurer
  * par l'ecart entre deux images (16,7 ms au mieux a 60 Hz). Le seuil est
  * 1,15 fois l'intervalle d'un ecran a 60 Hz, une reference FIXE : un minimum
@@ -40,6 +52,10 @@ export const PALIERS = {
   trouMs: 500,
   /** Lissage exponentiel de l'ecart entre images. */
   lissage: 0.1,
+  /** La scene est posee quand elle a tenu la cadence ce temps d'affilee... */
+  tenueMs: 1000,
+  /** ...ou au plus tard ce temps apres le depart du chronometre. */
+  poseeMaxMs: 10_000,
 } as const;
 
 export type EtatPaliers = {
@@ -50,12 +66,14 @@ export type EtatPaliers = {
   depuisLent: number | null;
   depuisCadence: number | null;
   dernierChangement: number;
+  /** Tant qu'elle ne l'est pas, la lenteur ne compte pas. */
+  posee: boolean;
   debut: number;
   maintenant: number;
 };
 
 export function etatInitial(maintenant: number): EtatPaliers {
-  return { palier: 0, lisse: 1000 / 60, depuisLent: null, depuisCadence: null, dernierChangement: -Infinity, debut: maintenant, maintenant };
+  return { palier: 0, lisse: 1000 / 60, depuisLent: null, depuisCadence: null, dernierChangement: -Infinity, posee: false, debut: maintenant, maintenant };
 }
 
 export function avancer(e: EtatPaliers, ecartMs: number, maintenant: number, r = PALIERS): EtatPaliers {
@@ -67,6 +85,10 @@ export function avancer(e: EtatPaliers, ecartMs: number, maintenant: number, r =
   const aCadence = lisse <= r.cadenceMs;
   let depuisLent = lent ? (e.depuisLent ?? maintenant) : null;
   let depuisCadence = aCadence ? (e.depuisCadence ?? maintenant) : null;
+  if (!e.posee) {
+    const posee = (depuisCadence !== null && maintenant - depuisCadence >= r.tenueMs) || maintenant - e.debut >= r.poseeMaxMs;
+    return { ...e, lisse, depuisLent: null, depuisCadence: posee ? null : depuisCadence, posee, maintenant };
+  }
   let { palier, dernierChangement } = e;
   const libre = maintenant - dernierChangement >= r.entreDeuxMs;
   if (libre && depuisLent !== null && maintenant - depuisLent >= r.dureeDescenteMs && palier < 2) {
@@ -78,5 +100,5 @@ export function avancer(e: EtatPaliers, ecartMs: number, maintenant: number, r =
     dernierChangement = maintenant;
     depuisCadence = null;
   }
-  return { palier, lisse, depuisLent, depuisCadence, dernierChangement, debut: e.debut, maintenant };
+  return { palier, lisse, depuisLent, depuisCadence, dernierChangement, posee: true, debut: e.debut, maintenant };
 }

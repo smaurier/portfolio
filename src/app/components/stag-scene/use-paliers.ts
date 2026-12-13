@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { whenRevealed } from "@/lib/apres-le-voile";
+import { whenArrived } from "@/lib/apres-le-voile";
 import { avancer, etatInitial, type EtatPaliers, type Palier } from "@/lib/paliers";
 import { STORAGE_KEYS } from "@/lib/scene-controls";
 import { getSceneControls, subscribeSceneControls } from "../scene-controls-store";
 
 /**
  * LES PALIERS, EN VISITE (10/12, R3, lib/paliers). Un composant mince : il
- * chronometre les images apres le voile et rend le palier courant. Rien
+ * chronometre les images apres l'arrivee (13/12, N1 : apres le voile, il
+ * comptait l'arrivee elle-meme) et rend le palier courant. Rien
  * n'est ecrit dans le stockage : chaque visite repart en pleine qualite.
  * `data-palier` sur <html> le dit (pour les tests et le debogage).
  *
@@ -45,7 +46,7 @@ export function usePaliers(): Palier {
       ecoAvant = s.eco;
     });
 
-    const desabonnerVoile = whenRevealed(() => {
+    const desabonnerArrivee = whenArrived(() => {
       if (annule) return;
       let dernier = performance.now();
       let etat: EtatPaliers = etatInitial(dernier);
@@ -67,7 +68,7 @@ export function usePaliers(): Palier {
     return () => {
       annule = true;
       cancelAnimationFrame(id);
-      desabonnerVoile();
+      desabonnerArrivee();
       desabonnerControles();
     };
   }, []);

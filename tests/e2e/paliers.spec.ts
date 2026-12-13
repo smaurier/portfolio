@@ -9,6 +9,11 @@ import { test, expect, devices, type Page } from "@playwright/test";
  * 1), un autre 10 s plus tard (eco), et on remonte quand la machine retrouve
  * la cadence. Rien n'est ecrit. Le choix du visiteur prime.
  *
+ * Depuis le 13/12 (N1), rien n'est juge avant que la scene se soit posee
+ * apres l'arrivee : la cadence tenue 1 s, ou 10 s au plus tard. Une machine
+ * toujours lente cede donc vers 12 s apres l'arrivee, et non plus 3,5 s
+ * apres le voile.
+ *
  * Une machine lente est simulee comme le faisait le test d'origine : un
  * requestAnimationFrame retarde, pose avant tout script ; ici on peut le
  * relacher en cours de visite (`__lent`). Ecran de densite 2 : la pleine
@@ -54,6 +59,25 @@ test("une machine qui tient la cadence reste en pleine qualite", async ({ page }
   await page.waitForTimeout(8000);
   await expect(html(page)).toHaveAttribute("data-palier", "0");
   expect(await ratio(page)).toBe(2);
+});
+
+test("l'arrivee et le travail qui la suit ne comptent pas : lente jusqu'a 3 s apres l'arrivee, puis a la cadence, elle reste en pleine qualite (13/12, N1)", async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.addInitScript(() => {
+    const w = window as unknown as { __pirePalier: number };
+    w.__pirePalier = 0;
+    setInterval(() => {
+      w.__pirePalier = Math.max(w.__pirePalier, Number(document.documentElement?.getAttribute("data-palier") ?? 0));
+    }, 50);
+  });
+  await arriver(page, true);
+  await page.waitForFunction(() => document.documentElement.dataset.foyer === "done", null, { timeout: 30_000 });
+  await page.waitForTimeout(3000);
+  await page.evaluate(() => ((window as unknown as { __lent: boolean }).__lent = false));
+  await page.waitForTimeout(6000);
+  await expect(html(page)).toHaveAttribute("data-palier", "0");
+  const pire = await page.evaluate(() => (window as unknown as { __pirePalier: number }).__pirePalier);
+  expect(pire, "le telephone de Sylvain tombait en sobre 2,4 s apres l'arrivee, et n'en remontait pas").toBe(0);
 });
 
 test("le choix du visiteur prime : son mode eco, meme eteint, suspend les paliers", async ({ page }) => {
