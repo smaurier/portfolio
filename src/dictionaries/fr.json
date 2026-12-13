@@ -36,7 +36,8 @@
     "cantar": {
       "label": "Un chant de cette direction",
       "source": "Cantares mexicanos, {chant} · {strophe}",
-      "editionLink": "L'édition ouverte de l'UNAM"
+      "editionLink": "L'édition ouverte de l'UNAM",
+      "excerpt": "début de la strophe"
     },
     "theme": {
       "toLight": "Retourner le miroir : le monde clair",
@@ -127,7 +128,7 @@
     },
     "sceneDescriptions": {
       "jade": "Tu entres dans le sanctuaire du cerf. Au centre d'un grand disque de pierre gravé, un cerf se tient immobile dans l'herbe sèche, le maïs autour de lui. C'est le foyer, le centre d'où partent les quatre directions : le doré de l'aube à l'est, le turquoise du midi au sud, la cendre et le corail du crépuscule à l'ouest, le violet de la nuit au nord. Le cerf est ton nahual, l'essence animale que les sources anciennes appellent le tonal.",
-      "dore": "Tu es tourné vers l'Est, Tlahuizcalpan, la maison de l'aube. Le monde est pris dans le gel d'Itztlacoliuhqui, le cerf sous la glace, le temps arrêté. Quand le soleil paraît, les dards de l'aube volent et toute la glace éclate. La lumière est neuve, la journée s'ouvre.",
+      "dore": "Tu es tourné vers l'Est, Tlahuizcalpan, là où point l'aube. Le monde est pris dans le gel d'Itztlacoliuhqui, le cerf sous la glace, le temps arrêté. Quand le soleil paraît, les dards de l'aube volent et toute la glace éclate. La lumière est neuve, la journée s'ouvre.",
       "turquoise": "Tu es tourné vers le Sud, Huitztlampa, terre des épines et des fleurs. Les guerriers morts reviennent sur terre en colibris, butiner les fleurs. La scène prend des teintes de mosaïque de turquoise.",
       "cendre": "Tu es tourné vers l'Ouest, Cihuatlampa, région du crépuscule couleur de cendre. Les Cihuateteo, femmes-mortes divinisées, portent le soleil couchant dans une litière de plumes, puis descendent au carrefour et dansent dans le vent. La scène rougeoie doucement, puis s'éteint.",
       "obsidienne": "Tu es tourné vers le Nord, Mictlampa, du côté des morts. Mictlantecuhtli, leur seigneur, garde ce qui a été vécu. La scène devient nocturne, profonde."
@@ -457,7 +458,7 @@
     },
     "tlahuizcalpan": {
       "title": "Tlahuizcalpan, les dards de l'aube",
-      "text": "L'Est est Tlahuizcalpan, la maison de l'aube, la région de Tonatiuh. Les sources la disent rouge : notre doré est une licence, l'or étant le métal du soleil. Sahagún (livre VII) raconte qu'à Teotihuacan, après que Nanahuatzin s'est jeté dans le brasier pour devenir le soleil, celui-ci reste immobile dans le ciel et brûle tout. La Leyenda de los Soles ajoute un épisode : Tlahuizcalpantecuhtli, le seigneur de la maison de l'aube, qui est Vénus étoile du matin, entre en colère et lui tire des dards au propulseur. Il le manque. Le soleil lui renvoie un dard et le change en Itztlacoliuhqui, la lame d'obsidienne courbe, le dieu du gel, celui par qui tout s'est courbé sous le froid. Puis, chez Sahagún, les dieux se sacrifient, et Ehecatl, le vent, pousse enfin le soleil sur sa route. Les Anales de Cuauhtitlan ajoutent que Vénus, au jour où elle reparaît à l'aube, blesse de ses dards les vieillards, les enfants, les seigneurs ou la pluie selon le signe du jour. Sur ce site, la page Services est cette aube. Tu arrives dans un monde pris dans le gel : le cerf de verre, la Piedra sous la glace, le temps arrêté, et lui qui respire encore. En bordure, la milpa est couchée, petite, tuée par le froid : Itztlacoliuhqui est justement le gel qui tue les plantes. Au moment où le soleil paraît face à toi, la volée de dards part de l'étoile du matin, le soleil répond d'un seul dard qui descend de son rayon, et toute la glace vole en éclats : le cerf se cabre, le vent se lève, un puits de lumière tombe sur lui, l'or emplit les gravures de la Piedra, le maïs se relève et pousse, et il ne reste du gel qu'une lame d'obsidienne courbe plantée devant lui. Si tu remontes, le gel reprend l'écran quelques instants, et le monde se fige à nouveau. Ce qui est attesté : le soleil immobile poussé par le vent, les dards de Vénus, le dard en retour et la métamorphose en gel, l'Est rouge de Tonatiuh, l'étoile du matin qui blesse. Ce qui est notre lecture : le monde entier pris dans la glace, l'explosion, la lame plantée, la couleur dorée. Et comme à l'Ouest, le site regarde le vrai ciel : quand Vénus est réellement étoile du matin, la volée est certaine, sinon une fois sur trois."
+      "text": "L'Est est Tlahuizcalpan, là où point l'aube, la région de Tonatiuh. Chez Sahagún, le ciel rougit et le soleil se lève très rouge à l'est (livre VII, f. 4v-5v), et le Codex Fejérváry-Mayer peint l'Est en rouge : notre doré est une licence, l'or étant le métal du soleil. Sahagún (livre VII, f. 2v-6v) raconte qu'à Teotihuacan, après que Nanahuatzin s'est jeté dans le brasier pour devenir le soleil, celui-ci se lève mais reste immobile dans le ciel. La Leyenda de los Soles ajoute un épisode : Tlahuizcalpantecuhtli, le seigneur de l'aube, qui est Vénus étoile du matin, entre en colère et lui tire des dards. Il le manque. Le soleil lui renvoie ses dards aux plumes rouges et lui couvre la face des neuf cieux, car, dit le texte, « Tlahuizcalpantecuhtli est le gel ». Ce gel, Sahagún le nomme Itztlacoliuhqui, la lame d'obsidienne courbe (livre VII, f. 12v). Puis, chez Sahagún, les dieux se sacrifient, et Ehecatl, le vent, pousse enfin le soleil sur sa route (f. 6r-6v). Les Anales de Cuauhtitlan ajoutent que Vénus, au jour où elle reparaît à l'aube, blesse de ses dards les vieillards, les enfants, les seigneurs ou la pluie selon le signe du jour. Sur ce site, la page Services est cette aube. Tu arrives dans un monde pris dans le gel : le cerf de verre, la Piedra sous la glace, le temps arrêté, et lui qui respire encore. En bordure, la milpa est couchée, petite, tuée par le froid : Itztlacoliuhqui est justement le gel, cent vingt jours de froid avant qu'on puisse semer (livre VII, f. 12v). Au moment où le soleil paraît face à toi, la volée de dards part de l'étoile du matin, le soleil répond d'un seul dard qui descend de son rayon, et toute la glace vole en éclats : le cerf se cabre, le vent se lève, un puits de lumière tombe sur lui, l'or emplit les gravures de la Piedra, le maïs se relève et pousse, et il ne reste du gel qu'une lame d'obsidienne courbe plantée devant lui. Si tu remontes, le gel reprend l'écran quelques instants, et le monde se fige à nouveau. Ce qui est attesté : le soleil rouge et immobile poussé par le vent, les dards de Vénus et ceux du soleil en retour, Vénus qui est le gel, le gel nommé Itztlacoliuhqui, l'étoile du matin qui blesse. Ce qui est notre lecture : le monde entier pris dans la glace, le seul dard du soleil, l'explosion, la lame plantée, la couleur dorée. Et comme à l'Ouest, le site regarde le vrai ciel : quand Vénus est réellement étoile du matin, la volée est certaine, sinon une fois sur trois."
     },
     "suns": {
       "title": "Les quatre soleils précédents",
@@ -552,7 +553,7 @@
       "list": [
         {
           "name": "Codex de Florence · Sahagún, vers 1577",
-          "text": "Bernardino de Sahagún, Historia general de las cosas de Nueva España. Livre I : Quetzalcoatl, le vent (Ehecatl), le balayeur de la route des dieux de la pluie. Livre III : la naissance de Huitzilopochtli à Coatepec (chapitre 1), les neuf étapes vers Mictlán et les guerriers morts qui reviennent en oiseaux et en papillons (appendice). Livre VI : les Cihuateteo qui portent le soleil dans une litière de plumes de quetzal. Livre VII : le soleil créé à Teotihuacan et Xolotl. Livre VII, chapitre 2 : le soleil créé à Teotihuacan, immobile jusqu'au sacrifice des dieux et au souffle d'Ehecatl. Livre IV : le livre des augures, qui déroule les vingt trecenas du tonalpohualli et dit ce que chaque jour promet. Livre VII : la ligature des années et le Feu Nouveau, les 52 ans au bout desquels on éteignait tous les feux.",
+          "text": "Bernardino de Sahagún, Historia general de las cosas de Nueva España. Livre I : Quetzalcoatl, le vent (Ehecatl), le balayeur de la route des dieux de la pluie. Livre III : la naissance de Huitzilopochtli à Coatepec (chapitre 1), les neuf étapes vers Mictlán et les guerriers morts qui reviennent en oiseaux et en papillons (appendice). Livre VI : les Cihuateteo qui portent le soleil dans une litière de plumes de quetzal. Livre VII : le soleil créé à Teotihuacan et Xolotl. Livre VII, chapitre 2 : le soleil créé à Teotihuacan, immobile jusqu'au sacrifice des dieux et au souffle d'Ehecatl. Livre VII, chapitre 6 : le gel, nommé Itztlacoliuhqui. Livre IV : le livre des augures, qui déroule les vingt trecenas du tonalpohualli et dit ce que chaque jour promet. Livre VII : la ligature des années et le Feu Nouveau, les 52 ans au bout desquels on éteignait tous les feux.",
           "online": [
             {
               "label": "Digital Florentine Codex, Getty Research Institute, livre III (nahuatl, espagnol, anglais)",
@@ -582,14 +583,18 @@
         },
         {
           "name": "Codex Chimalpopoca · Leyenda de los Soles",
-          "text": "Les quatre soleils, leur fin, et Nahui Ollin. Le récit des cinq soleils de ce Codex en vient. Les dards de Tlahuizcalpantecuhtli contre le soleil immobile, et sa métamorphose en Itztlacoliuhqui, le gel : c'est le récit de la page Services.",
+          "text": "Les quatre soleils, leur fin, et Nahui Ollin. Le récit des cinq soleils de ce Codex en vient. Les dards de Tlahuizcalpantecuhtli contre le soleil immobile, et ceux du soleil en retour : « Tlahuizcalpantecuhtli est le gel », dit le texte (trad. Velázquez, p. 122). C'est le récit de la page Services. Les Anales de Cuauhtitlan, du même manuscrit, font de Quetzalcoatl l'étoile de l'aube, qui frappe de ses dards selon le signe du jour (p. 11).",
           "online": [
+            {
+              "label": "Primo Feliciano Velázquez, Códice Chimalpopoca, UNAM, 1992, en accès libre",
+              "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/codice_chimalpopoca.html"
+            },
             {
               "label": "John Bierhorst, History and Mythology of the Aztecs: The Codex Chimalpopoca, prêt numérique sur archive.org",
               "url": "https://archive.org/details/historymythology0000unse"
             }
           ],
-          "physical": "John Bierhorst, University of Arizona Press, 1992, ISBN 9780816502455."
+          "physical": "Primo Feliciano Velázquez (trad.), Códice Chimalpopoca, UNAM, Instituto de Investigaciones Históricas, Mexico, 3e éd., 1992. En anglais : John Bierhorst, University of Arizona Press, 1992, ISBN 9780816502455."
         },
         {
           "name": "Codex Borgia",
@@ -615,11 +620,15 @@
         },
         {
           "name": "Codex Fejérváry-Mayer",
-          "text": "Sa première page, les quatre directions autour du centre, est le plan de ce site.",
+          "text": "Sa première page, les quatre directions autour du centre, est le plan de ce site. L'Est y est rouge, et le dieu du soleil y figure ; Seler note que les couleurs des directions changent d'un codex à l'autre.",
           "online": [
             {
               "label": "notice du World Museum, National Museums Liverpool",
               "url": "https://www.liverpoolmuseums.org.uk/artifact/codex-fejervary-mayer"
+            },
+            {
+              "label": "Eduard Seler, commentaire de 1901, texte intégral sur archive.org",
+              "url": "https://archive.org/details/codexfejrvrymay00englgoog"
             }
           ],
           "physical": "World Museum, Liverpool."

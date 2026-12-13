@@ -53,6 +53,33 @@ describe("les cantares (M4, 11/09)", () => {
     expect(c.en.at(-1)).toBe("Shall I not put a full end to my orphanhood?");
   });
 
+  it("la strophe 10 du chant II est entiere : ses trois derniers vers sont rendus", () => {
+    // 13/12/2026, relue dans l'edition (cm02, f. 2r) : la strophe compte huit
+    // vers ; le site s'arretait au vent, au cinquieme.
+    const c = cantarFor("dore");
+    expect(c.strophe).toBe(10);
+    expect(c.nahuatl.slice(-3)).toEqual([
+      "iniqui nalquixtia in ompa ontlatenehua",
+      "in çaquanhuitzitzil",
+      "in ilhuicatlitic",
+    ]);
+    expect(c.es.slice(-3)).toEqual([
+      "Paso allá a donde gorjea el colibrí",
+      "color de ave zacuan,",
+      "en el interior del cielo.",
+    ]);
+    expect(c.extrait).toBeUndefined();
+  });
+
+  it("une strophe trop longue pour la courte citation est donnee comme un extrait", () => {
+    // La strophe 1 du chant I compte une vingtaine de vers : le site en cite
+    // les cinq premiers, et le dit (« debut de la strophe »).
+    expect(cantarFor("jade").extrait).toBe(true);
+    for (const dir of ["dore", "turquoise", "cendre", "obsidienne"] as const) {
+      expect(cantarFor(dir).extrait, dir).toBeUndefined();
+    }
+  });
+
   it("une strophe par page, jamais plus de huit vers : la courte citation", () => {
     for (const dir of DIRECTIONS) {
       const c = cantarFor(dir);
