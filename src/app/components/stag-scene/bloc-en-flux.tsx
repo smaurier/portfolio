@@ -56,7 +56,7 @@ export default function BlocEnFlux({ fenetre: donnee, nom, children }: { fenetre
   }, []);
   // Hors provider (rendu sans scene) : pas de pilote, le bloc reste visible.
   usePiloteFenetre(ref, fenetre ?? FENETRE_ENTIERE, refs?.progressRef ?? REF_ZERO, refs?.reducedMotionRef ?? REF_PLEIN, {
-    masquer: false,
+    cacher: "visibility",
     actif: refs !== null && !bot && fenetre !== null,
   });
   const initial = bot || !refs || !fenetre ? ETAT_PLEIN : etatBloc(0, fenetre);

@@ -51,7 +51,7 @@ export default function FadingBlock({
     if (isBot()) setBot(true);
   }, []);
 
-  usePiloteFenetre(rootRef, fenetre, progressRef, reducedMotionRef, { masquer: true, actif: !bot });
+  usePiloteFenetre(rootRef, fenetre, progressRef, reducedMotionRef, { cacher: "display", actif: !bot });
 
   const initial = bot ? ETAT_PLEIN : etatBloc(0, fenetre);
   const inlineStyle = {

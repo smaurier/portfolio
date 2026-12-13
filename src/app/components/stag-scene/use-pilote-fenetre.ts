@@ -17,18 +17,24 @@ import { etatBloc, type EtatBloc, type Fenetre } from "@/lib/partition-texte";
  * et ecriture DOM directe, jamais d'etat React par image, aucune lecture
  * de mise en page (lire un attribut n'en est pas une).
  *
- * `masquer` : le calque fixe empile ses blocs en colonne, un bloc invisible
- * doit sortir du flux (display none, bug du 19/08 : le hero colle en haut)
- * ; un bloc EN flux garde sa place (visibility hidden), sinon la page
- * changerait de hauteur et l'arc avec.
+ * `cacher`, comment un bloc invisible disparait :
+ *  - "display" : le calque fixe empile ses blocs en colonne, un bloc
+ *    invisible doit sortir du flux (bug du 19/08 : le hero colle en haut) ;
+ *  - "visibility" : un bloc EN flux garde sa place, sinon la page changerait
+ *    de hauteur et l'arc avec ;
+ *  - "opacite" : une navigation reste atteignable au clavier et au lecteur
+ *    d'ecran meme invisible (la rose, 13/12, N4) ; c'est a elle de ne pas
+ *    attraper le doigt tant qu'on ne la voit pas.
  */
+export type Cacher = "display" | "visibility" | "opacite";
+
 export const ETAT_PLEIN: EtatBloc = { opacite: 1, phase: "tenue", avancement: 0 };
 
-export function appliquerEtat(el: HTMLElement, etat: EtatBloc, masquer: boolean): void {
+export function appliquerEtat(el: HTMLElement, etat: EtatBloc, cacher: Cacher): void {
   el.style.opacity = String(etat.opacite);
   el.style.pointerEvents = etat.opacite > 0.05 ? "auto" : "none";
-  if (masquer) el.style.display = etat.opacite > 0.001 ? "flex" : "none";
-  else el.style.visibility = etat.opacite > 0.001 ? "visible" : "hidden";
+  if (cacher === "display") el.style.display = etat.opacite > 0.001 ? "flex" : "none";
+  else if (cacher === "visibility") el.style.visibility = etat.opacite > 0.001 ? "visible" : "hidden";
   el.style.setProperty("--avancement", etat.avancement.toFixed(3));
   // Ecrit seulement au changement : un MutationObserver (RevealText) ecoute
   // cet attribut, et setAttribute a valeur egale le reveillerait quand meme.
@@ -40,18 +46,18 @@ export function usePiloteFenetre(
   fenetre: Fenetre,
   progressRef: MutableRefObject<number>,
   reducedMotionRef: MutableRefObject<boolean>,
-  options: { masquer: boolean; actif: boolean },
+  options: { cacher: Cacher; actif: boolean },
 ): void {
-  const { masquer, actif } = options;
+  const { cacher, actif } = options;
   useEffect(() => {
     if (!actif) return;
     let raf = 0;
     const tick = () => {
       const el = ref.current;
-      if (el) appliquerEtat(el, reducedMotionRef.current ? ETAT_PLEIN : etatBloc(progressRef.current, fenetre), masquer);
+      if (el) appliquerEtat(el, reducedMotionRef.current ? ETAT_PLEIN : etatBloc(progressRef.current, fenetre), cacher);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [ref, fenetre, progressRef, reducedMotionRef, masquer, actif]);
+  }, [ref, fenetre, progressRef, reducedMotionRef, cacher, actif]);
 }

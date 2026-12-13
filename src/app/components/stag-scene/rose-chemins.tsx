@@ -6,11 +6,12 @@ import { usePiloteFenetre } from "./use-pilote-fenetre";
 import { useDepliage } from "./use-depliage";
 import { Etincelle, vaciller } from "./etincelle";
 import { DIRECTION_COLOR_VIVID } from "./direction-colors";
-import { ROSE } from "@/lib/rose-chemins";
+import { ROSE, cibleDuFocus } from "@/lib/rose-chemins";
 import { ORDRE_DU_SOLEIL } from "@/lib/depliage";
 import type { Fenetre } from "@/lib/partition-texte";
 import { getPath, type PageKey } from "@/lib/routes";
 import type { Locale } from "../../../dictionaries";
+import { allerAuProgres } from "./aller-au-progres";
 import styles from "./rose-chemins.module.css";
 
 /** Les noms des quatre pages, tels que l'en-tete les affiche. */
@@ -51,7 +52,7 @@ export default function RoseChemins({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const volantsRef = useRef<HTMLDivElement>(null);
-  usePiloteFenetre(ref, fenetre, progressRef, reducedMotionRef, { masquer: false, actif: true });
+  usePiloteFenetre(ref, fenetre, progressRef, reducedMotionRef, { cacher: "opacite", actif: true });
   // La boussole se deplie (09/12, tranche 3) : ses quatre points viennent
   // se poser ici, dans la course du soleil (lib/depliage).
   useDepliage(ref, volantsRef, fenetre, progressRef, reducedMotionRef);
@@ -91,6 +92,20 @@ export default function RoseChemins({
       rose.removeEventListener("focusin", ranimer);
     };
   }, [reducedMotionRef]);
+  // AU CLAVIER (13/12, N4). La rose reste atteignable meme invisible (le
+  // pilote ne la cache que par l'opacite) ; un chemin qui recoit le focus
+  // avant qu'elle se voie mene a la fin du recit, ou elle se pose.
+  useEffect(() => {
+    const rose = ref.current;
+    if (!rose) return;
+    const descendre = (e: FocusEvent) => {
+      if (!(e.target instanceof Element) || !e.target.matches("a:focus-visible")) return;
+      const cible = cibleDuFocus(progressRef.current, reducedMotionRef.current, document.documentElement.dataset.finAtteinte === "true");
+      if (cible !== null) allerAuProgres(cible);
+    };
+    rose.addEventListener("focusin", descendre);
+    return () => rose.removeEventListener("focusin", descendre);
+  }, [progressRef, reducedMotionRef]);
   useEffect(() => {
     const bande = document.querySelector("footer.siteFooter");
     if (!bande) return;
