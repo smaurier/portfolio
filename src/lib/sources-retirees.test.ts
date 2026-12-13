@@ -85,6 +85,19 @@ import es from "../dictionaries/es.json";
  * nom de Huitzilopochtli : « la region du dieu colibri ». Et le livre I
  * compte cinq Cihuateteo, « five devils, whose images were of stone »
  * (f. 4v) : les quatre porteuses de la scene se disent comme notre lecture.
+ *
+ * 13/12/2026, l'Est relu (`adossement-sources.md`, section 4) :
+ * *tlahuizcalli*, l'aube, vient de *tlahuitl* et *izcalia* (Lockhart,
+ * Karttunen), pas de *calli*, la maison ; Molina : « al alua, o en
+ * amaneciendo ». Le soleil immobile ne « brule » rien, ni chez Sahagun
+ * (VII, f. 6r-6v) ni dans la Leyenda de los Soles. La Leyenda (trad.
+ * Velazquez, UNAM, p. 122) ne change pas Tlahuizcalpantecuhtli en
+ * Itztlacoliuhqui : le soleil lui renvoie ses dards, « porque
+ * Tlahuizcalpanteuctli es el hielo » ; c'est Sahagun qui nomme le gel
+ * Itztlacoliuhqui (VII, f. 12v), et il ne dit pas qu'il tue les plantes :
+ * cent vingt jours de froid, puis les semailles. L'Est rouge tient dans un
+ * codex sur trois relus (Fejervary-Mayer ; le Borgia le peint noir ou blanc)
+ * et dans l'aube rouge de Sahagun (VII, f. 4v-5v), pas dans « les sources ».
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -267,6 +280,48 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "silhouettes elles-mêmes : les corps",
     en: "the silhouettes themselves: the bodies",
     es: "las siluetas mismas: los cuerpos",
+  },
+  {
+    raison: "Tlahuizcalli vient de tlahuitl et izcalia (Lockhart, Karttunen), pas de calli, la maison ; Molina : « al alua, o en amaneciendo »",
+    fr: "la maison de l'aube",
+    en: "the house of dawn",
+    es: "la casa del alba",
+  },
+  {
+    raison: "Le soleil immobile ne brule rien, ni chez Sahagun (VII, f. 6r-6v) ni dans la Leyenda de los Soles",
+    fr: "et brûle tout",
+    en: "and burned everything",
+    es: "y lo quemaba todo",
+  },
+  {
+    raison: "La Leyenda dit que Tlahuizcalpantecuhtli « es el hielo » (trad. Velazquez, p. 122) ; Sahagun nomme le gel Itztlacoliuhqui (VII, f. 12v)",
+    fr: "le change en Itztlacoliuhqui",
+    en: "turned him into Itztlacoliuhqui",
+    es: "lo convirtió en Itztlacoliuhqui",
+  },
+  {
+    raison: "Idem, dans la notice de la Leyenda de los Soles de la page Sources",
+    fr: "métamorphose en Itztlacoliuhqui",
+    en: "metamorphosis into Itztlacoliuhqui",
+    es: "metamorfosis en Itztlacoliuhqui",
+  },
+  {
+    raison: "L'Est rouge tient dans le Codex Fejervary-Mayer et l'aube de Sahagun ; le Codex Borgia le peint noir ou blanc (Seler)",
+    fr: "Les sources la disent rouge",
+    en: "The sources call it red",
+    es: "Las fuentes la dicen roja",
+  },
+  {
+    raison: "Sahagun dit cent vingt jours de gel avant les semailles (VII, f. 12v), pas un gel qui tue les plantes",
+    fr: "le gel qui tue les plantes",
+    en: "the frost that kills plants",
+    es: "la helada que mata las plantas",
+  },
+  {
+    raison: "Le propulseur n'est pas dans la Leyenda de los Soles relue (trad. Velazquez, p. 122)",
+    fr: "dards au propulseur",
+    en: "with his spear-thrower",
+    es: "con su lanzadardos",
   },
 ];
 

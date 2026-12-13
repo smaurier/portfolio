@@ -57,7 +57,10 @@ export default function Cantar({
   newWindow: string;
 }) {
   const c = cantarFor(direction);
-  const source = texts.source.replace("{chant}", c.chant).replace("{strophe}", String(c.strophe));
+  const reference = texts.source.replace("{chant}", c.chant).replace("{strophe}", String(c.strophe));
+  // Une strophe trop longue pour la courte citation est donnee par son
+  // debut, et la reference le dit (13/12/2026).
+  const source = c.extrait ? `${reference}, ${texts.excerpt}` : reference;
   const ours = locale === "fr" ? c.fr : locale === "en" ? c.en : null;
   const editionUrl = editionUrlFor(c);
   // DEUX COUCHES, PLUS TROIS (13/09, retour Sylvain : « enleve la traduction
