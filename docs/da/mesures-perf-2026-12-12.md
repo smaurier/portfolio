@@ -61,6 +61,39 @@ sur `main` (`docs/harnais.md`, ligne 4). Reste à savoir si c'est la charge du
 poste (le serveur de dev à côté) ou un vrai recul du code du jour : à
 remesurer, poste au calme, avant toute promotion.
 
+## La remesure, poste au calme (13/12) : la première série était faussée
+
+Le 13/12, le serveur de dev arrêté (faute de mémoire) et 8,3 Go libres, la
+même barre donne d'autres chiffres. Pour savoir ce qui revient au premier
+correctif (`--scene-lum` aux pas visibles, `lib/scene-lum.ts`), le code
+d'avant a été remesuré dans les mêmes conditions, juste après.
+
+| page | code d'avant (au-delà / perdues par passe, images à 60 Hz) | avec le correctif |
+|---|---|---|
+| Accueil | 4/1, 0/0, 1/0 ; 99,4 à 100 % | 27/10, 3/1, 0/0 ; 96,1 à 100 % |
+| Services | 14/16, 1/0, 6/1 ; 98 à 99,9 % | 3/3, 0/0, 0/0 ; 99,6 à 100 % |
+| Projets | 2/10, 1/0, 3/0 ; 99,6 à 99,9 % | 2/13, 12/102, 13/14 ; 97,7 à 99,7 % |
+| Contact | 3/0, 1/1, 12/73 ; 97,9 à 99,9 % | 4/5, 1/1, 0/0 ; 99,4 à 100 % |
+| Mémoire | 9/9, 0/0, 0/1 ; 98,7 à 100 % | 1/0, 0/0, 2/0 ; 99,7 à 100 % |
+
+**Ce qu'on en tire, honnêtement :**
+- Les deux colonnes se valent : sur ce poste, avec la carte graphique, l'écart
+  est dans le bruit. Le correctif est gardé (il retire 80 % des recalculs de
+  style de toute la page, sans toucher au contraste puisqu'il arrondit vers
+  le haut), mais **son effet n'est pas mesurable ici** ; c'est sur un
+  téléphone (`perf-telephone`, processeur ralenti) qu'il faudrait le voir.
+- **La première série était faussée par la charge du poste** : au calme, le
+  défilement tient 98 à 100 % des images à 60 Hz sur les cinq pages, et le
+  voile ne recule plus (28 perdues pour un plafond de 82, avec le correctif).
+  Ce n'est donc pas une raison de bloquer une promotion.
+- **Ce qui reste, et qui saccade vraiment** : des à-coups isolés, une fois
+  par série, de 1 à 1,4 s (Projets 1 060 ms, Contact 1 375 ms) ou de 150 à
+  260 ms. C'est la piste : une compilation de shaders ou une pause du
+  ramasse-miettes en plein défilement (sur Contact, les programmes passent
+  de 60 à 70 d'une passe à l'autre). Les causes 1, 2 et 4 de l'audit.
+- Ce que Sylvain voit sur le serveur de dev est grossi par lui : chaque
+  morceau s'y compile à la première visite.
+
 ## L'audit (lecture des 61 boucles d'image, 13/12)
 
 Les cinq causes les plus probables, par effet attendu :
@@ -96,7 +129,9 @@ Les cinq causes les plus probables, par effet attendu :
 Du moins risqué au plus délicat, chacun mesuré avant et après sur cette
 barre :
 
-1. `--scene-lum` : n'écrire qu'aux pas visibles (cause 3).
+1. `--scene-lum` : n'écrire qu'aux pas visibles (cause 3). **Fait le 13/12**
+   (`lib/scene-lum.ts`, testé) ; effet non mesurable sur le bureau, à voir
+   sur téléphone.
 2. Les matériaux de Xolotl dans la chauffe (cause 2).
 3. Les allocations par image des boucles chaudes (cause 4).
 4. La politique de la chauffe pendant le défilement (cause 1) : un arbitrage
