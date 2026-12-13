@@ -49,5 +49,10 @@ test.describe("sans JavaScript", () => {
 
     // Et on explique au visiteur ce qu'il ne verra pas.
     await expect(page.getByText(/besoin de JavaScript/i)).toBeVisible();
+
+    // « Lire le site en texte » (13/12, N5) ne ferait rien sans JavaScript :
+    // il n'est pas offert. Le lien d'evitement, lui, marche sans.
+    await expect(page.getByRole("button", { name: "Lire le site en texte" })).toBeHidden();
+    await expect(page.getByRole("link", { name: "Aller au contenu principal" })).toHaveCount(1);
   });
 });
