@@ -14,7 +14,11 @@ nommees comme telles.
   freres avec « le feu d'un serpent », le xiuhcoatl, son arme. Les rares
   survivants fuient « a un lugar que se dice Huitztlanpa », vers le sud
   (Florence III, [f. 3r](https://florentinecodex.getty.edu/book/3/folio/3r)-[3v](https://florentinecodex.getty.edu/book/3/folio/3v)) : le mythe nomme le Sud de la page.
-- Lecture cosmique, celle d'Alfonso Caso (*The Aztecs: People of the Sun*,
+- Lecture cosmique, d'abord celle d'Eduard Seler (*Codex Borgia*, II, 1906,
+  p. 10-11, [archive.org](https://archive.org/details/codex-borgia_20220902) : « diese „vierhundert
+  Südlichen“ […] können nur die Sterne sein, die von der aufgehenden Sonne
+  verjagt werden […] das ist natürlich der Mond », relu le 13/12), reprise
+  par Alfonso Caso (*The Aztecs: People of the Sun*,
   1958, p. 53, cite par Anderson et Dibble en note, III,
   [f. 1r](https://florentinecodex.getty.edu/book/3/folio/1r), note 3) :
   Coyolxauhqui serait la lune, les quatre cents les etoiles, et le soleil
