@@ -63,6 +63,10 @@ EN (nous) :
 > Perhaps the precious hummingbird,
 > the hummingbird the colour of jade?
 
+Relue le 13/12/2026 : la strophe compte une vingtaine de vers ; les cinq
+premiers sont une courte citation, et la reference le dit depuis ce jour
+(« debut de la strophe », champ `extrait` de `cantares.ts`).
+
 ### Est (dore) : chant II, *Xopancuicatl* (Canto de primavera), strophe 10, fol. 2r
 
 Pourquoi : le chant du printemps pour la page du jour qui se leve ; « mes
@@ -75,6 +79,9 @@ Nahuatl :
 > ahcoquiça in notlalnamiquiliz o,
 > quinpepetlatiquiça in ilhuicame,
 > nelcicihuiliz ehecayotiuh
+> iniqui nalquixtia in ompa ontlatenehua
+> in çaquanhuitzitzil
+> in ilhuicatlitic
 
 Espagnol :
 > Se conmueve mi corazón
@@ -82,6 +89,9 @@ Espagnol :
 > Se levantan mis recuerdos,
 > hacen resplandecer los cielos;
 > mis suspiros se van con el viento.
+> Paso allá a donde gorjea el colibrí
+> color de ave zacuan,
+> en el interior del cielo.
 
 FR (nous) :
 > Mon coeur s'emeut
@@ -89,6 +99,9 @@ FR (nous) :
 > Mes souvenirs se levent,
 > ils font resplendir les cieux ;
 > mes soupirs s'en vont avec le vent.
+> Je passe la-bas ou gazouille le colibri
+> couleur d'oiseau zacuan,
+> a l'interieur du ciel.
 
 EN (nous) :
 > My heart stirs
@@ -96,6 +109,12 @@ EN (nous) :
 > My memories rise,
 > they make the skies shine;
 > my sighs go off with the wind.
+> I pass over to where the hummingbird warbles,
+> the colour of the zacuan bird,
+> within the sky.
+
+Relue le 13/12/2026 (cm02, f. 2r) : la strophe compte huit vers, le site
+s'arretait au cinquieme sans le dire ; les trois derniers sont rendus.
 
 Variante : strophe 8 (fol. 2r), « Alli donde hay lluvia con resplandores
 de rocio, donde cantan y cantan las variadas aves preciosas » ; plus

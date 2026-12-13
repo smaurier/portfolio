@@ -420,7 +420,7 @@
     "intro": "A short manual for this site. The cosmogony that structures it, the human who writes it, the family that inhabits it.",
     "cosmos": {
       "title": "The five directions",
-      "text": "In Mesoamerican thought, the universe isn't read in four cardinal points but in five · the four horizons plus the center. Each direction carries its color, its god, its animal, its time of day. This site follows that plan.",
+      "text": "In Mesoamerican thought, the universe isn't read in four cardinal points but in five · the four horizons plus the center. Each direction carries its color, its god, its animal, its time of day. This site follows that plan, with its own colors: from one codex to another, the colors of the directions change.",
       "directions": [
         {
           "name": "Center · Xiuhtecuhtli · jade",
@@ -450,7 +450,7 @@
     },
     "mictlampa": {
       "title": "Mictlampa, the descent to Mictlán",
-      "text": "The North is Mictlampa, the place of the dead, the region of obsidian and night. Ordinary dead do not get there at once: the road takes four years (Sahagún, book III). The Codex Vaticanus A divides it into nine layers before Mictlantecuhtli and Mictecacihuatl: the teyolía crosses the river Chiconahuapan with the help of a dog, passes between two mountains that clash together, faces the obsidian wind of Itzehecayan that cuts like blades, then Temiminaloyan, where one is riddled with arrows. Sahagún names only a few of these places, puts the crossing at the end of the road, on the back of a small yellow dog, and ends on a \"complete disappearance\". On this site, the Memory page is that descent. The stag stands in the black water of the tezcatl, the mirror: like Tezcatlipoca, the smoking mirror, it does not reflect, it reveals or it lies. Fog creeps in from the rim, obsidian blades sweep from east to west around the stag, and the deeper you go, the more arrows fall around him before dissolving into smoke. A path of cempasúchil, the flower of today's ofrendas, laid out for the return of the dead, stretches over the water toward the North. And Xolotl does pass, always, here: follow him with your eyes. Sahagún does not name the dog of the river; giving it the name Xolotl is our reading."
+      "text": "The North is Mictlampa, the place of the dead, the region of obsidian and night. Ordinary dead do not get there at once: the road takes four years (Sahagún, book III, f. 25v-26v). The Codex Vaticanus A divides it into nine layers before Mictlantecuhtli and Mictecacihuatl: the teyolía crosses the river Chiconahuapan with the help of a dog, passes between two mountains that clash together, faces the obsidian wind of Itzehecayan that cuts like blades, then Temiminaloyan, where one is riddled with arrows. Sahagún names only a few of these places, puts the crossing at the end of the road, on the back of a small yellow dog, and ends on a \"complete disappearance\". On this site, the Memory page is that descent. The stag stands in the black water of the tezcatl, the mirror: like Tezcatlipoca, the smoking mirror, it does not reflect, it reveals or it lies. Fog creeps in from the rim, obsidian blades sweep from east to west around the stag, and the deeper you go, the more arrows fall around him before dissolving into smoke. A path of cempasúchil, the flower of today's ofrendas, laid out for the return of the dead, stretches over the water toward the North. And Xolotl does pass, always, here: follow him with your eyes. Sahagún does not name the dog of the river; giving it the name Xolotl is our reading."
     },
     "cihuatlampa": {
       "title": "Cihuatlampa, the sun carried to its setting",
@@ -462,7 +462,7 @@
     },
     "suns": {
       "title": "The four previous suns",
-      "text": "Before Nahui Ollin, four worlds lived and perished. Each left a lesson on how to die · and therefore how to live. Nahua cosmology does not think of creation as linear but as cycles that beget one another by collapsing. Our current sun is the fifth. It is mortal like the previous ones.",
+      "text": "Before Nahui Ollin, four worlds lived and perished. The sources do not put them in the same order: we follow the Leyenda de los Soles, and the Historia de los mexicanos por sus pinturas for the gods who were those suns; the Anales de Cuauhtitlan begin with water. The lesson we read under each one, on how to die and therefore how to live, is ours, not the texts'. Nahua cosmology does not think of creation as linear but as cycles that beget one another by collapsing. Our current sun is the fifth. It is mortal like the previous ones.",
       "list": [
         {
           "name": "Nahui Ocelotl · 4 Jaguar",
@@ -484,7 +484,7 @@
     },
     "ollin": {
       "title": "Ollin, the tremor of the 5th sun",
-      "text": "We live under Nahui Ollin, the sun of the four movements. Nahua prophecy says our world endures only as long as it trembles: when Ollin ceases, the earth stills one final time, Tonatiuh dies, the Tzitzimime descend. Every breath, every heartbeat, every touch is living proof of Ollin. On this site, when you press the mouse or tap the screen, a radial wave crosses the scene: that is Ollin manifesting. The stag Mazātl, messenger between worlds, feels the vibration before your eyes do. The four guardians awaken, the central fire redistributes. You are performing a ritual whose name you did not know. The historic Ollin glyph is a central circle bordered by four cardinal rays · the same five-point cross as the compass in the bottom right. Gesture and structure answer each other."
+      "text": "We live under Nahui Ollin, the sun 4 Movement. The Anales de Cuauhtitlan say it bears that name because it set itself in motion, and that, according to the elders, under it will come the earthquakes and the famine in which we shall perish. We make our own reading of it: every breath, every heartbeat, every touch is a movement, and so a sign of Ollin. On this site, when you press the mouse or tap the screen, a radial wave crosses the scene: that is Ollin manifesting. The stag Mazātl, messenger between worlds, feels the vibration before your eyes do. The four guardians awaken, the central fire redistributes. You are performing a ritual whose name you did not know. The Ollin glyph crosses two bands around a centre: four branches and a central point, the same five-point cross as the compass in the bottom right. Gesture and structure answer each other."
     },
     "tonalpohualli": {
       "title": "Tonalpohualli, the count of destinies",
@@ -494,7 +494,7 @@
       "title": "What the world knows, right now",
       "intro": "This site does not merely tell you about the sky: it computes it on your machine, at the moment you read. Here is what it knows about this very minute.",
       "lines": {
-        "venusSoir": "Venus is the evening star: Xólotl is escorting the sun beneath the earth.",
+        "venusSoir": "Venus is the evening star: many read in it Xólotl, escorting the sun beneath the earth.",
         "venusMatin": "Venus is the morning star: Quetzalcóatl is announcing the day.",
         "annee": "The current Mexica year is {annee}.",
         "apresMidi": "Where you are, the sun has passed the meridian: the day is coming down.",
@@ -506,7 +506,7 @@
     },
     "entities": {
       "title": "The three entities of the Nahua being",
-      "text": "In Nahua thought, a person is not a single soul but three entities that coexist, each lodged in a part of the body. They separate at death and take distinct paths. Understanding this triptych is understanding why Teyolía names the Memory page of this site.",
+      "text": "In Nahua thought, as Alfredo López Austin reconstructs it, a person is not a single soul but three entities that coexist, each lodged in a part of the body. They separate at death and take distinct paths. Understanding this triptych is understanding why Teyolía names the Memory page of this site.",
       "list": [
         {
           "name": "Teyolía · heart",
@@ -584,7 +584,7 @@
         },
         {
           "name": "Codex Chimalpopoca · Leyenda de los Soles",
-          "text": "The four suns, how each ended, and Nahui Ollin. The five suns story in this Codex comes from here. The darts of Tlahuizcalpantecuhtli against the motionless sun, and the sun's darts in return: \"Tlahuizcalpantecuhtli is the frost\", the text says (Velázquez translation, p. 122). That is the story of the Services page. The Anales de Cuauhtitlan, in the same manuscript, make Quetzalcoatl the dawn star, striking with his darts according to the day sign (p. 11).",
+          "text": "The four suns, how each ended, and Nahui Ollin. The suns story in this Codex follows its order; the gods who were suns come from the Historia de los mexicanos por sus pinturas. The darts of Tlahuizcalpantecuhtli against the motionless sun, and the sun's darts in return: \"Tlahuizcalpantecuhtli is the frost\", the text says (Velázquez translation, p. 122). That is the story of the Services page. The Anales de Cuauhtitlan, in the same manuscript, make Quetzalcoatl the dawn star, striking with his darts according to the day sign (p. 11).",
           "online": [
             {
               "label": "Primo Feliciano Velázquez, Códice Chimalpopoca, UNAM, 1992, open access",
@@ -596,6 +596,17 @@
             }
           ],
           "physical": "Primo Feliciano Velázquez (transl.), Códice Chimalpopoca, UNAM, Instituto de Investigaciones Históricas, Mexico City, 3rd ed., 1992. In English: John Bierhorst, University of Arizona Press, 1992, ISBN 9780816502455."
+        },
+        {
+          "name": "Historia de los mexicanos por sus pinturas, 16th century",
+          "text": "The four sons of the creator couple, only two of whom are given a colour, the red Tezcatlipoca and the black one; the gods who were the first four suns: Tezcatlipoca, Quetzalcoatl, Tlaloc and Chalchiuhtlicue. The text gives no direction.",
+          "online": [
+            {
+              "label": "García Icazbalceta edition, 1891, full text on archive.org",
+              "url": "https://archive.org/details/historia-de-los-mexicanos-por-sus-pinturas"
+            }
+          ],
+          "physical": "Joaquín García Icazbalceta (ed.), Nueva colección de documentos para la historia de México, vol. III, Mexico City, 1891, pp. 228-263."
         },
         {
           "name": "Codex Borgia",
@@ -914,13 +925,13 @@
     "loadingPhrases": [
       {
         "phrase": "In xochitl, in cuicatl",
-        "translation": "\"Flower and song\" · the only truth according to the tlamatinimeh",
-        "source": "The \"only truth\" reading is Miguel León-Portilla's, La filosofía náhuatl (1956), in the chapter on flower and song; the phrase recurs from song to song in the Cantares mexicanos."
+        "translation": "\"Flower and song\" · poetry, the only truth on earth for the sages, according to León-Portilla",
+        "source": "Miguel León-Portilla, La filosofía náhuatl (1956), in the chapter on flower and song; the phrase recurs from song to song in the Cantares mexicanos."
       },
       {
         "phrase": "Nahui Ollin",
-        "translation": "\"Four movements\" · the name of the fifth sun, our world",
-        "source": "The day name of the fifth sun in the Leyenda de los Soles (Codex Chimalpopoca), after the suns 4 Jaguar, 4 Wind, 4 Rain and 4 Water; the Piedra del Sol bears the Ollin sign at its center."
+        "translation": "\"4 Movement\" · the name of the fifth sun, our world",
+        "source": "The day name of the fifth sun in the Codex Chimalpopoca (Anales de Cuauhtitlan, Leyenda de los Soles), after the suns 4 Jaguar, 4 Wind, 4 Rain and 4 Water; the Piedra del Sol bears the Ollin sign at its center."
       },
       {
         "phrase": "In tlilli, in tlapalli",
@@ -929,8 +940,8 @@
       },
       {
         "phrase": "Ipalnemohuani",
-        "translation": "\"He by whom we live\" · name of the supreme principle, duality beyond the gods",
-        "source": "The name recurs often in the Cantares mexicanos. The \"supreme principle\" reading is Miguel León-Portilla's, La filosofía náhuatl, and it has been debated since."
+        "translation": "\"He by whom we live\" · one name of the supreme god; León-Portilla reads in it the duality beyond the gods",
+        "source": "The name recurs often in the Cantares mexicanos. The duality beyond the gods is Miguel León-Portilla's reading, La filosofía náhuatl, debated since."
       },
       {
         "phrase": "Cempoalxochitl",

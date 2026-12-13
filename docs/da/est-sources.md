@@ -5,11 +5,27 @@ constituee le 06/09/2026, meme rigueur que le Sud et l'Ouest : chaque
 element visuel doit pouvoir citer sa source ; les licences sont nommees.
 Idee forte retenue dans les fiches de scene (05/09) : LES DARDS DE L'AUBE.
 
+## Relu le 13/12/2026 (`adossement-sources.md`, section 4)
+
+Ce fichier passait surtout par Wikipedia. Relus dans les textes : Sahagun VII
+(f. 2v-6v, 12v, Getty), la Leyenda de los Soles et les Anales de Cuauhtitlan
+(trad. Velazquez, UNAM, 1992, p. 122 et p. 11, acces libre :
+https://historicas.unam.mx/publicaciones/publicadigital/libros/000/codice_chimalpopoca.html), Molina, et le Fejervary-Mayer (Seler 1901).
+Ce qui change : *tlahuizcalli* vient de *tlahuitl* et *izcalia*, pas de
+*calli* (« la maison de l'aube » est une fausse etymologie) ; l'Est rouge tient
+au Fejervary-Mayer et a l'aube rouge de Sahagun, le Borgia le peint noir ou
+blanc ; le soleil immobile ne brule rien ; la Leyenda dit que
+Tlahuizcalpantecuhtli « es el hielo » sans le changer en Itztlacoliuhqui, nom
+que Sahagun donne au gel (VII, f. 12v) ; pas de propulseur ; la glose d'Andrews
+(« tout s'est courbe sous le froid », le tueur de plantes) n'est pas retenue.
+Les dieux qui regardent vers l'Est et le soleil rouge qui vacille sont
+CONFIRMES (VII, f. 5r-5v).
+
 ## Les noms
 
 - tlahuizcalpan = « a l'aube, au point du jour » (Molina 1571 : « al alua,
   o en amaneciendo » ; Olmos 1547). Tlahuizcalpantecuhtli = « le seigneur
-  de la maison de l'aube », Venus etoile du MATIN.
+  de l'aube » (Velazquez : « Senor del alba »), Venus etoile du MATIN.
   https://nahuatl.wired-humanities.org/content/tlahuizcalpan
 - L'Est dans les livres divinatoires (Codex Fejervary-Mayer, page 1) :
   Tlapallan / Tlapcopa, couleur ROUGE, dieu Tonatiuh, signes des jours

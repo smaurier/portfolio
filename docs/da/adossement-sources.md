@@ -216,8 +216,7 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 ## 4. L'Est · Tlahuizcalpan (page Services)
 
 *Relu le 13/12 ; les sources de `est-sources.md` passaient surtout par
-Wikipédia. Le tableau détaillé (E1-E18) reste à écrire ; voici ce qui a été
-lu et corrigé.*
+Wikipédia. Voici ce qui a été lu, puis le tableau.*
 
 - **Molina** : « tlauizcalpan. al alua, o en amaneciendo » ; *tlahuizcalli*
   vient de *tlāhuitl* et *izcalia* (Lockhart, 2001, p. 236 ; Karttunen, 1992,
@@ -248,17 +247,86 @@ lu et corrigé.*
   derniers vers (cm02, f. 2r), rendus ; la strophe 1 du chant I (Centre),
   trop longue pour la courte citation, est dite « début de la strophe ».
 
-## 5. Ce qui reste à relire
+### Les affirmations
 
-- le tableau détaillé de l'Est (E1-E18), puis le Centre et le Nord, sur le
-  même modèle ;
-- le Codex général : les cinq soleils, *Nahui Ollin*, le tonalpohualli, le
-  monde, les trois entités, le totem, les sources ;
-- les gloses de `tonalpohualli.ts` et de `footer-aztec-year.ts` ;
-- les phrases du chargement (`lab.loadingPhrases`) et les glyphes retirés de
-  la page Mémoire ;
-- `cihuateteo-entree-sortie.md`, qui porte la même réserve que O27 sur la
-  litière ;
+| N° | Où | Ce que dit le site | Niveau | Verdict | Source publique |
+|---|---|---|---|---|---|
+| E1 | `sceneDescriptions.dore`, `codex.tlahuizcalpan` | « Tlahuizcalpan, la maison de l'aube », « le seigneur de la maison de l'aube » | partiellement attesté | à nuancer (corrigé le 13/12 : « là où point l'aube », « le seigneur de l'aube ») | Molina : « al alua, o en amaneciendo » ; *tlahuizcalli* = *tlāhuitl* + *izcalia* (Lockhart, Karttunen) ; Velázquez : « Señor del alba » |
+| E2 | `codex.tlahuizcalpan` | « la région de Tonatiuh » | documenté | colle | Tonatiuh au bras de l'Est (Fejérváry-Mayer p. 1, Seler 1901, p. 22) |
+| E3 | `codex.tlahuizcalpan` | « Les sources la disent rouge » | partiellement attesté | à nuancer (corrigé le 13/12) | rouge au Fejérváry-Mayer et dans l'aube de Sahagún ([VII, f. 4v](https://florentinecodex.getty.edu/book/7/folio/4v)-[5v](https://florentinecodex.getty.edu/book/7/folio/5v)) ; noir ou blanc au Borgia |
+| E4 | `codex.tlahuizcalpan` | le soleil « reste immobile dans le ciel et brûle tout » | partiellement attesté | **ne colle pas** pour « brûle tout » (corrigé le 13/12) | [VII, f. 6r](https://florentinecodex.getty.edu/book/7/folio/6r)-[6v](https://florentinecodex.getty.edu/book/7/folio/6v) ; Leyenda, p. 121-122 : immobile, rien ne brûle |
+| E5 | `codex.tlahuizcalpan` | Tlahuizcalpantecuhtli, « qui est Vénus étoile du matin » | documenté | colle | Anales de Cuauhtitlan, [p. 11](https://historicas.unam.mx/publicaciones/publicadigital/libros/000/codice_chimalpopoca.html), § 50 |
+| E6 | `codex.tlahuizcalpan` | « lui tire des dards au propulseur » | partiellement attesté | à nuancer (corrigé le 13/12 : « lui tire des dards ») | Leyenda, p. 122 : « Le disparó y no le acertó » |
+| E7 | `codex.tlahuizcalpan`, `codex.sources` | le soleil « le change en Itztlacoliuhqui » | partiellement attesté | **ne colle pas** (corrigé le 13/12) | Leyenda, p. 122 : « porque Tlahuizcalpanteuctli es el hielo » ; Sahagún, [VII, f. 12v](https://florentinecodex.getty.edu/book/7/folio/12v) : « Cetl, mitoa: itztlacoliuhqui » |
+| E8 | `codex.tlahuizcalpan` | « celui par qui tout s'est courbé sous le froid » | moderne | à nuancer (retiré le 13/12) | glose d'Andrews (2003) venue par Wikipédia, non relue |
+| E9 | `codex.tlahuizcalpan` | les dieux se sacrifient, Ehecatl pousse le soleil | documenté | citer mieux (corrigé le 13/12 : « (f. 6r-6v) ») | VII, f. 6r-6v |
+| E10 | `codex.tlahuizcalpan` | Vénus blesse vieillards, enfants, seigneurs ou pluie selon le signe | documenté | colle | Anales, p. 11, § 51 |
+| E11 | `codex.tlahuizcalpan` | « le gel qui tue les plantes » | partiellement attesté | à nuancer (corrigé le 13/12 : « cent vingt jours de froid avant qu'on puisse semer ») | VII, f. 12v |
+| E12 | `codex.tlahuizcalpan` | l'attesté : « le dard en retour et la métamorphose en gel, l'Est rouge de Tonatiuh » | partiellement attesté | à nuancer (corrigé le 13/12) | cf. E3, E7 ; le dard unique passe dans notre lecture (la Leyenda dit « sus saetas ») |
+| E13 | `cantares.ts` (doré) | chant II, strophe 10, f. 2r | documenté | **ne colle pas** (corrigé le 13/12 : trois vers rendus) | édition UNAM, cm02 : huit vers |
+| E14 | `cantares.ts` (jade) | chant I, strophe 1, f. 1r | documenté | à nuancer (corrigé le 13/12 : « début de la strophe ») | une vingtaine de vers, cinq cités |
+| E15 | `codex.sources` | la Leyenda en prêt numérique seulement | documenté | citer mieux (corrigé le 13/12) | Velázquez, [accès libre](https://historicas.unam.mx/publicaciones/publicadigital/libros/000/codice_chimalpopoca.html) |
+| E16 | `seuils.dore`, `cardinalAnnouncement.dore` | « Tu vas vers le jour », « Tonatiuh, le soleil levant, éclaire la voie » | moderne (mise en scène) | colle | aucune affirmation savante |
+
+## 5. Le Centre, le Codex général et le Nord
+
+*Relus le 13/12.*
+
+### Ce que disent les sources primaires
+
+- **Anales de Cuauhtitlan** (trad. Velázquez, [UNAM](https://historicas.unam.mx/publicaciones/publicadigital/libros/000/codice_chimalpopoca.html), p. 5, § 12-16) :
+  les soleils dans l'ordre eau, jaguar (où vivaient des géants), pluie de feu,
+  vent ; puis le cinquième, « Olintonatiuh (sol del movimiento), porque se
+  movió, caminando. Según dejaron dicho los viejos, en éste habrá terremotos
+  y hambre general, con que hemos de perecer ».
+- **Leyenda de los Soles** (même édition, p. 119) : jaguar, vent (des
+  singes), pluie de feu (des « gallinas »), eau (des poissons), sans dieux qui
+  gouvernent.
+- **Historia de los mexicanos por sus pinturas** (1891, p. 230-234) :
+  Tezcatlipoca soleil, ses géants qui mangent des glands dévorés par les
+  jaguars ; Quetzalcoatl soleil, les hommes changés en singes ; Tlalocatecuhtli
+  soleil, à qui Quetzalcoatl fait pleuvoir le feu ; Chalchiuhtlicue, et le
+  déluge.
+- **Codex de Florence III, appendice** : les vents d'obsidienne, Itzehecayan
+  ([f. 25v](https://florentinecodex.getty.edu/book/3/folio/25v)) ; après quatre ans, les neuf lieux des morts, le
+  fleuve et les petits chiens ([f. 26r](https://florentinecodex.getty.edu/book/3/folio/26r)) ; la « complete
+  disappearance » ([f. 26v](https://florentinecodex.getty.edu/book/3/folio/26v)).
+
+### Les affirmations
+
+| N° | Où | Ce que dit le site | Niveau | Verdict | Source publique |
+|---|---|---|---|---|---|
+| C1 | `codex.cosmos` | « Chaque direction porte sa couleur […]. Ce site suit ce plan. » | partiellement attesté | à nuancer (corrigé le 13/12 : « avec ses propres couleurs : d'un codex à l'autre, celles des directions changent ») | Seler (Fejérváry-Mayer, 1901, p. 20) : « by no means the same » ; Borgia pl. 27, 32, 45 |
+| C2 | `codex.suns` | « Chacun a laissé une leçon sur la façon de mourir » | moderne | à nuancer (corrigé le 13/12 : la leçon dite nôtre ; l'ordre et les dieux rendus à leurs sources) | Leyenda p. 119 ; Anales p. 5 ; Historia p. 230-234 |
+| C3 | `codex.suns.list` | géants mangeurs de glands, singes, dindons, poissons, dieux de chaque soleil | documenté | colle | Historia (géants, glands, dieux), Leyenda (singes, « gallinas », poissons) |
+| C4 | `codex.ollin` | « le soleil des quatre mouvements » ; « notre monde tient tant qu'il tremble : quand Ollin cesse, la terre s'immobilise une dernière fois, Tonatiuh meurt, les Tzitzimime descendent » | faux | **ne colle pas** (corrigé le 13/12 : « le soleil 4 Mouvement » ; les Anales : sous lui viendront les tremblements de terre et la famine) | Anales, p. 5, § 16 : la fin vient par les tremblements, pas par leur arrêt |
+| C5 | `codex.ollin` | « Le glyphe historique d'Ollin est un cercle central bordé de quatre rayons cardinaux » | partiellement attesté | à nuancer (corrigé le 13/12 : « deux bandes autour d'un centre : quatre branches et un point central ») | le glyphe croise deux bandes en diagonale |
+| C6 | `codex.entities` | les trois entités, « dans la pensée nahua » | reconstruction | citer mieux (corrigé le 13/12 : « telle que la reconstitue Alfredo López Austin ») | López Austin, *Cuerpo humano e ideología*, 1980 (déjà dans les sources) |
+| C7 | `codex.monde.lines.venusSoir` | « Vénus est l'étoile du soir : c'est Xólotl qui accompagne le soleil sous la terre » | moderne | à nuancer (corrigé le 13/12 : « beaucoup y lisent Xólotl ») | cf. O21 ; Quetzalcoatl étoile du matin, lui, est aux Anales (p. 11) |
+| C8 | `codex.tonalpohualli` | 260 jours, Mazatl septième signe, corrélation de Caso, 1 Cōātl le 13 août 1521 julien | documenté | colle | débat dit comme tel |
+| C9 | `codex.totem` | « Mazātl relève de Tláloc » | documenté | colle (non relu le 13/12 sur un tonalamatl) | patron du jour Mazatl |
+| C10 | `sceneDescriptions.jade`, `codex.totem` | « l'essence animale que les sources anciennes appellent le tonal » ; *nahualli*, « celui qui passe » | reconstruction | **en tension, à trancher par Sylvain** (laissé le 13/12) | le lexique du XVIᵉ siècle donne *naualli*, « bruja » (Molina, II, f. 63v), le sorcier qui se transforme et la forme animale qu'il prend, et *tonalli*, « calor del sol, o tiempo de estio » (Molina, II, f. 149r), le jour, le signe de naissance, le destin ([Nahuatl Dictionary](https://nahuatl.wired-humanities.org/content/nahualli), [idem](https://nahuatl.wired-humanities.org/content/tonalli)) : aucun n'y fait du tonal l'essence animale ; or le garde-fou du 27/10 (`i18n-parity.test.ts`) tient que « le canon réserve *tonal* à l'animal », au sens des ethnologues (López Austin cité) ; « sources anciennes » serait alors trop fort, mais López Austin et les sources coloniales ne sont pas relus : rien n'est changé avant ton avis |
+| L1 | `lab.loadingPhrases` | « In xochitl, in cuicatl » : « la seule vérité selon les tlamatinimeh » | moderne | à nuancer (corrigé le 13/12 : « la poésie, seule vérité sur terre pour les sages, selon León-Portilla ») | lecture de León-Portilla, *La filosofía náhuatl* (déjà dans les sources) |
+| L2 | `lab.loadingPhrases` | « Nahui Ollin » : « Quatre mouvements » | faux | **ne colle pas** (corrigé le 13/12 : « 4 Mouvement ») | la date du soleil (Anales, p. 5, § 16), cf. C4 |
+| L3 | `lab.loadingPhrases` | « In tlilli, in tlapalli » : l'encre noire, l'encre rouge, le savoir des codex | documenté | colle | le couple de mots est classique |
+| L4 | `lab.loadingPhrases` | « Ipalnemohuani » : « nom du principe suprême, dualité au-delà des dieux » | partiellement attesté | à nuancer (corrigé le 13/12 : « un nom du dieu suprême ; León-Portilla y lit la dualité au-delà des dieux ») | « celui par qui l'on vit » est le sens du nom ; la dualité est la lecture de León-Portilla |
+| L5 | `lab.loadingPhrases` | « Cempoalxochitl » : « Vingt fleurs », la fleur des ofrendas d'aujourd'hui | documenté | colle | *cempoalli* + *xochitl* |
+| G1 | `tonalpohualli.ts`, `footer-aztec-year.ts` | les vingt signes et leurs gloses, l'année en cours (1 Tochtli pour 2026) | documenté | colle | gloses usuelles ; l'année suit la corrélation de Caso (1521 = 3 Calli) |
+| N1 | `codex.mictlampa` | « la route dure quatre années (Sahagún, livre III) » | documenté | citer mieux (corrigé le 13/12 : « f. 25v-26v ») | III, f. 25v-26v |
+| N2 | `codex.mictlampa` | les neuf strates du Codex Vaticanus A | reconstruction | colle (non relu : le Vaticanus A ne se lit qu'en images) | Sahagún nomme Itzehecayan (III, f. 25v) |
+| N3 | `codex.mictlampa` | la traversée sur un petit chien jaune, la « disparition complète » | documenté | colle | III, f. 26r-26v |
+| N4 | `sceneDescriptions.obsidienne`, `cardinalAnnouncement.obsidienne` | « Mictlantecuhtli garde ce qui a été vécu » | moderne (mise en scène) | colle | aucune affirmation savante |
+
+## 6. Ce qui reste à relire
+
+- le tonal et le nahualli (C10) : à trancher par Sylvain, après lecture de
+  López Austin et des sources coloniales ;
+- le patron du jour Mazatl (C9), sur un tonalamatl ;
+- les neuf strates du Codex Vaticanus A (N2), qui ne se lit qu'en images ;
+- la page de Smarthistory, derrière une vérification anti-robot ;
+- fait le 13/12 : le Codex général, les gloses du calendrier, les phrases du
+  chargement ; `cihuateteo-entree-sortie.md` avait levé sa réserve sur la
+  litière dès le 12/12 ;
 - plus rien de ce qui était marqué « non relu » et pouvait s'ouvrir : Seler
   a été relu le 13/12 dans son *Codex Borgia* (S8, S10, S14) ; le même jour,
   l'*Historia de los mexicanos por sus pinturas*, la notice du Met, la fiche
@@ -267,7 +335,7 @@ lu et corrigé.*
   la page de Smarthistory n'a pas été ouverte (vérification anti-robot) :
   l'objet du British Museum la remplace.
 
-## 6. Les corrections proposées
+## 7. Les corrections proposées
 
 Par ordre d'importance. Chacune se tranche seule ; les textes du site ne
 changent qu'à ce moment-là, dans les trois langues.
@@ -439,3 +507,25 @@ changent qu'à ce moment-là, dans les trois langues.
     et le cahier de l'amatl (§ 9). « Couleur de cendre » reste dans la
     description, qui dit l'écran. Le garde-fou interdit « la région du
     colibri. » et l'ancienne lecture des silhouettes.
+13. **L'Est relu** (E1, E3, E4, E6-E8, E11-E15).
+    **Appliquée le 13/12** (PR #198) : « là où point l'aube », l'aube rouge de
+    Sahagún et du Fejérváry-Mayer, le soleil immobile qui ne brûle plus rien,
+    les dards du soleil en retour et « Tlahuizcalpantecuhtli est le gel »,
+    puis le nom que Sahagún donne au gel ; strophe 10 du chant II entière,
+    chant I dit « début de la strophe ».
+14. **Le Centre, le Codex général et le Nord** (C1, C2, C4-C7, N1).
+    **Appliquée le 13/12** : la table du cosmos dit ses propres couleurs ;
+    les soleils disent leur ordre et que leur leçon est la nôtre ; Ollin
+    retrouve les Anales de Cuauhtitlan (« le soleil 4 Mouvement », les
+    tremblements de terre et la famine sous lui) et son glyphe croisé ; les
+    trois entités sont rendues à López Austin ; Xolotl étoile du soir est dit
+    comme une lecture ; le Nord cite ses folios. L'*Historia de los mexicanos
+    por sus pinturas* entre dans la page Sources. Le garde-fou interdit les
+    six anciennes formules.
+15. **Les phrases du chargement** (L1, L2, L4).
+    **Appliquée le 13/12** : elles disent « 4 Mouvement » et rendent à
+    León-Portilla ses deux lectures (« fleur et chant », la dualité
+    d'Ipalnemohuani). Le garde-fou interdit les trois anciennes formules. Le
+    *tonal* (C10) reste en suspens : le lexique du XVIᵉ siècle et le
+    garde-fou du 27/10 ne disent pas la même chose, la question est pour
+    Sylvain.
