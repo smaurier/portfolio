@@ -242,6 +242,50 @@ graphique) n'ont donc plus de pic à expliquer au bureau : elles ne se
 rouvrent que si un pic revient poste au calme. Reste le profil téléphone,
 jamais mesuré.
 
+## Le vrai téléphone (13/12, soir)
+
+Redmi Note 9 Pro (Android 12, Chrome 158, écran 60 Hz, 392 px, densité
+2,75), piloté depuis le PC par le débogage sans fil ; il lit le build de
+production de `dev` (36a3ddf) servi par le PC. Couche scène (celle de ce
+téléphone, rien n'est forcé), téléphone froid (27 °C). Le scénario de la
+barre : arrivée, puis balayage de six secondes, mesuré deux fois : tôt (de
+3 à 9 s, avant que les paliers de `lib/paliers` aient le droit de juger) et
+après 30 s (paliers posés : éco sur toutes les pages).
+
+| page | à l'arrivée, images/s | pire image | après 30 s (éco), images/s | pire image |
+|---|---|---|---|---|
+| Accueil | 11 | 268 ms | 17 (une passe figée 7 s, non expliquée) | 201 ms |
+| Services | 10 | 251 ms | 16 | 284 ms |
+| Projets | 11 | 284 ms | 18 | 167 ms |
+| Contact | 13 à 14 | 317 ms | 21 | 234 ms |
+| Mémoire | 9 | 334 ms | 14 | 301 ms |
+
+**Ce qu'on en tire :**
+- **Le téléphone saccade vraiment, et c'est sa carte graphique.** L'émulé du
+  même soir (Pixel 7, processeur divisé par quatre, carte du PC) tient 30 à
+  60 images/s sur les mêmes pages : il ne sert pas à juger le mobile.
+- C'est pire que le 04/10 : le 5e centile était de 8 à 10 images/s, il est
+  de 4 à 7 à l'arrivée.
+- Les paliers font leur travail (éco partout après 30 s, la cadence à peu
+  près doublée), mais **l'éco ne suffit pas à cette carte** : 14 à
+  21 images/s. Et les dix premières secondes, celles de la première
+  impression, se passent en pleine qualité, à 10 images/s.
+- L'émulé a rougi sur Services (de 0 à 2 images perdues à 45 à 117, une
+  image de 179 ms dont 82 ms de recalcul de styles) : noté, pas enquêté,
+  `perf-telephone` rapporte sans bloquer.
+
+**Les suites possibles, à trancher :**
+1. Partir bas sur un téléphone : commencer en sobre ou en éco et remonter si
+   la cadence tient, au lieu de juger dix secondes en pleine qualité. La
+   première impression passerait de 10 à 15-20 images/s, pour peu de code
+   (`lib/paliers`).
+2. L'A/B de la PR #199 sur ce téléphone : sur une carte à tuiles, conserver
+   le tampon peut coûter ; la branche est gardée.
+3. Ce que coûte l'éco sur cette carte, élément par élément : les temps
+   graphiques par passe, sur le téléphone cette fois.
+4. Quand même l'éco ne tient pas 30 images/s, proposer la couche amatl :
+   c'est une décision de DA, pas de performance.
+
 ## B2 vérifié (13/12)
 
 Sur la construction de production, carte graphique allumée, navigation
