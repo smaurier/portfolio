@@ -88,6 +88,15 @@ verifies le 06/09/2026 (fetch ou requete API) sauf mention contraire.
   psychopompe n'est atteste qu'en litterature secondaire ; Sahagun (Codex de
   Florence III, f. 26r-26v) parle d'un petit chien jaune qui fait traverser
   le fleuve, sans le nommer. Le site le dit comme une lecture.
+- **Relu le 13/12/2026** : ce que Sahagun dit de Xolotl lui-meme est au
+  livre VII ([f. 6r](https://florentinecodex.getty.edu/book/7/folio/6r)-[6v](https://florentinecodex.getty.edu/book/7/folio/6v)) :
+  a Teotihuacan, quand le vent (Ecatl) tue les dieux pour mettre le soleil
+  en marche, Xolotl refuse de mourir, pleure jusqu'a avoir les yeux
+  gonfles, fuit, se change en mais double (xolotl), en maguey double
+  (mexolotl), puis entre dans l'eau et devient l'axolotl, ou on le prend.
+  Tout ce qu'il devient est double : le « jumeau » a une racine dans le
+  texte, pas le jumeau de Quetzalcoatl. Le Codex du site le dit depuis le
+  13/12 (`adossement-sources.md`, O20, O21).
 - Les Mexica savaient que l'etoile du matin et l'etoile du soir sont le
   meme astre.
 - ASTRONOMIE REELLE : en septembre 2026 Venus est etoile du soir, plus

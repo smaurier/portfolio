@@ -42,6 +42,11 @@ import es from "../dictionaries/es.json";
  * II, chapitre 19) ; la nourriture leur etait offerte au temple ou au
  * carrefour (Florence I, f. 5r). Rien ne dit qu'on laissait des papiers au
  * carrefour : la scene les y pose, et le texte le range dans notre lecture.
+ *
+ * 13/12/2026 (O20, O21) : Xolotl jumeau de Quetzalcoatl, chien du soleil
+ * sous la terre et Venus du soir est une lecture savante, dite comme un fait.
+ * Le texte, lui, le montre refusant de mourir a Teotihuacan, change en mais
+ * double, en maguey double, puis en axolotl (Florence VII, f. 6r-6v).
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -152,6 +157,12 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "les papiers et les offrandes, le visage",
     en: "the papers and offerings, the chalk",
     es: "los papeles y las ofrendas, el rostro",
+  },
+  {
+    raison: "Jumeau de Quetzalcoatl, chien du soleil sous la terre, Venus du soir : une lecture savante, pas un texte (Florence VII, f. 6r-6v, donne un autre Xolotl)",
+    fr: "Frère jumeau de Quetzalcoatl, Xolotl est",
+    en: "Twin brother of Quetzalcoatl, Xolotl is",
+    es: "Hermano gemelo de Quetzalcoatl, Xolotl es",
   },
 ];
 
