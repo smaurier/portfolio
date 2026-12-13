@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { pageKeys, slugs, type PageKey } from "@/lib/routes";
+import { directionDuChemin } from "@/lib/direction-du-chemin";
 import type { DirectionKey } from "./direction-colors";
 // La rampe des fondus a la bascule (12/12, lib/rampe-traversee) : la direction et l'instant ou elle change.
 import { useNoterBascule } from "./bascule-store";
@@ -23,38 +23,8 @@ export { alphaTraversee } from "./bascule-store";
  * Fallback jade si pathname non reconnu (404, edge cases).
  */
 
-const DIRECTION_BY_KEY: Record<PageKey, DirectionKey> = {
-  services: "dore",
-  projets: "turquoise",
-  contact: "cendre",
-  memoire: "obsidienne",
-  codex: "jade",
-  mentionsLegales: "jade",
-  planDuSite: "jade",
-  accessibilite: "jade",
-  confidentialite: "jade",
-  credits: "jade",
-};
-
 export function useCurrentDirection(): DirectionKey {
   const direction = directionDuChemin(usePathname());
   useNoterBascule(direction);
   return direction;
-}
-
-function directionDuChemin(pathname: string | null): DirectionKey {
-  if (!pathname) return "jade";
-
-  // Racine locale /xx ou /xx/
-  if (/^\/[a-z]{2}\/?$/i.test(pathname)) return "jade";
-
-  const match = pathname.match(/^\/[a-z]{2}\/([^/?#]+)/i);
-  if (!match) return "jade";
-  const slug = match[1];
-  for (const key of pageKeys) {
-    for (const locale of ["fr", "en", "es"] as const) {
-      if (slugs[key][locale] === slug) return DIRECTION_BY_KEY[key];
-    }
-  }
-  return "jade";
 }

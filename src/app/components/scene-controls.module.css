@@ -189,21 +189,43 @@
 /* Toast : « Lien copie », « Reprendre ou vous etiez ». */
 .toast {
   position: fixed;
-  left: 50%;
+  /* Centree par les marges, pas par left 50 % + translate : ainsi placee,
+     une bulle fixe ne pouvait pas s'elargir au-dela de la moitie de l'ecran,
+     et la phrase du retour s'ecrasait sur quatre lignes au telephone. */
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
   bottom: 1.4rem;
-  transform: translateX(-50%);
   z-index: 9250;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  /* La phrase du retour (13/12, O3) devant le bouton : au telephone, la
+     bulle passe a la ligne ; des angles arrondis plutot qu'une pilule, qui
+     se deformerait sur deux lignes. */
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: min(92vw, 40rem);
+  gap: 0.4rem 0.6rem;
   padding: 0.55rem 0.9rem;
-  border-radius: 999px;
+  border-radius: 1.2rem;
   border: 1px solid rgba(var(--ink-rgb), 0.25);
   background: rgba(var(--panel-rgb), 0.85);
   color: var(--ink);
   font-size: var(--t-corps);
   backdrop-filter: blur(8px);
   animation: sceneToastIn 0.25s ease-out;
+}
+.toastMessage {
+  text-align: center;
+}
+/* Au telephone, sous le bandeau, dans le ciel : en bas, la bulle couvrait
+   la colonne d'outils, la boussole et le bas de la carte d'accueil. */
+@media (max-width: 767px) {
+  .toast {
+    bottom: auto;
+    top: calc(var(--header-height, 64px) + 0.8rem);
+  }
 }
 .toastAction {
   background: none;
