@@ -1,5 +1,6 @@
 import { DoubleSide, MeshStandardMaterial, Vector2, type Material, type Object3D } from "three";
 import { addShaderModifier } from "./shader-patch";
+import { FRANGE } from "@/lib/frange-revelation";
 
 /**
  * Révélation par curseur : retour de Sylvain le 18/08 : "au départ, tous
@@ -122,7 +123,7 @@ export function createCursorRevealUniforms(): CursorRevealUniforms {
     uRevealRadius: { value: 400 },
     uMinOpacity: { value: MIN_OPACITY_START },
     uMinSaturation: { value: MIN_SATURATION_START },
-    uRevealWobble: { value: 0.22 },
+    uRevealWobble: { value: FRANGE.amplitude },
     uRevealObsidienne: { value: 1 },
     uCodex: { value: 0 },
     uCodexFront: { value: 0 },
@@ -221,7 +222,10 @@ export function applyCursorReveal(root: Object3D, uniforms: CursorRevealUniforms
             // s'arrete plus sur un cercle. L'amplitude est une fraction du
             // rayon : la frange grandit avec le halo, elle ne se detache
             // jamais de lui.
-            vec2 nahualFibre = gl_FragCoord.xy / 46.0;
+            // La case du bruit en part du rayon (13/12, N7, lib/frange-revelation) :
+            // fixe en pixels, elle se resserrait sur un ecran dense et le bord
+            // suivait sa grille, en equerres.
+            vec2 nahualFibre = gl_FragCoord.xy / (uRevealRadius * ${FRANGE.case.toFixed(4)});
             float nahualGrain = nahualNoise(nahualFibre) * 0.65 + nahualNoise(nahualFibre * 2.7) * 0.35;
             float nahualFrange = (nahualGrain - 0.5) * uRevealRadius * uRevealWobble;
             float distToCursor = distance(gl_FragCoord.xy, uMouse) + nahualFrange;
