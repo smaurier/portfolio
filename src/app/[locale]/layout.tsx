@@ -339,7 +339,7 @@ export default async function LocaleLayout({
           {/* Skip nav a11y (28/08 task #49) : premier element focusable,
               premier tab depuis top = "aller au contenu principal".
               Sr-only par defaut, visible au focus. */}
-          <SkipNav label={dict.common.skipNav} />
+          <SkipNav label={dict.common.skipNav} lireEnTexte={dict.common.lireEnTexte} />
           {/* Le focus sur le titre de chaque nouvelle page (RGAA 12.8) :
               c'est lui seul qui dit le titre au lecteur d'ecran (09/12). */}
           <RouteFocus />
