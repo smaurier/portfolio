@@ -26,6 +26,23 @@ test("de la scene a la planche : l'image de la scene se degage, puis s'en va", a
   await truelle(page).focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('[data-bascule="image"]')).toBeAttached({ timeout: 5_000 });
+  // L'image degagee est bien celle de la scene, pas un tampon vide (B3, 13/12 :
+  // sans preserveDrawingBuffer, une lecture hors du rendu rend une image noire).
+  const ecart = await page.locator('[data-bascule="image"]').evaluate(async (img: HTMLImageElement) => {
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = 64;
+    c.height = 40;
+    const x = c.getContext("2d")!;
+    x.drawImage(img, 0, 0, 64, 40);
+    const d = x.getImageData(0, 0, 64, 40).data;
+    let s = 0, s2 = 0;
+    for (let i = 0; i < d.length; i += 4) { const l = (d[i] + d[i + 1] + d[i + 2]) / 3; s += l; s2 += l * l; }
+    const n = d.length / 4, m = s / n;
+    return { moyenne: m, ecartType: Math.sqrt(s2 / n - m * m) };
+  });
+  expect(ecart.moyenne, "une image de la scene, pas un tampon noir").toBeGreaterThan(20);
+  expect(ecart.ecartType, "une image de la scene, pas un aplat").toBeGreaterThan(4);
   await expect(page.locator('[data-amatl="jade"] svg.amatl-planche')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator("[data-bascule]")).toHaveCount(0, { timeout: 5_000 });
   await expect(page.locator("[data-direction] canvas")).toHaveCount(0);

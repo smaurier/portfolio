@@ -4,6 +4,7 @@ import { useEffect, useState, type MutableRefObject } from "react";
 import { ATTENTE_SCENE, DUREE_DEGAGEMENT, passage } from "@/lib/bascule-couche";
 import type { Couche } from "@/lib/couche";
 import { getCouche } from "../couche-store";
+import { lireLaScene } from "./lire-scene";
 
 /**
  * LA BASCULE ENTRE LES COUCHES (K5, 12/12/2026), cote composant. La regle
@@ -12,9 +13,9 @@ import { getCouche } from "../couche-store";
  * couche choisie qu'apres avoir fige ce qui s'en va (`sortante`).
  *
  * De la scene a la planche, l'image est prise sur le canvas AVANT son
- * demontage (le rendu suit `vue`, pas la couche) : le tampon est conserve
- * (`preserveDrawingBuffer`, deja la pour la photo). Si la capture echoue,
- * la bascule est directe, sans morph.
+ * demontage (le rendu suit `vue`, pas la couche), juste apres le rendu de
+ * l'image suivante (lire-scene : le tampon n'est plus conserve, B3). Si la
+ * capture echoue, la bascule est directe, sans morph.
  *
  * Interruptible : une autre couche choisie en plein passage recommence le
  * calcul depuis la couche rendue, et le passage en cours s'efface.
@@ -33,17 +34,17 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
   useEffect(() => {
     if (couche === etat.vue) return;
     const p = passage(etat.vue, couche, reducedMotionRef?.current ?? true);
-    let sortante: Sortante | null = null;
     if (p === "image") {
-      try {
-        const src = document.querySelector<HTMLCanvasElement>("[data-direction] canvas")?.toDataURL("image/jpeg", 0.85);
-        if (src && src.length > 64) sortante = { passage: "image", src };
-      } catch {
-        // Un canvas qui refuse sa lecture : la bascule est directe.
-      }
+      // Le canvas reste monte le temps d'une image : on le lit juste apres son rendu.
+      let annule = false;
+      void lireLaScene((c) => c.toDataURL("image/jpeg", 0.85)).then((src) => {
+        if (!annule) setEtat({ vue: couche, sortante: src && src.length > 64 ? { passage: "image", src } : null });
+      });
+      return () => {
+        annule = true;
+      };
     }
-    if (p === "planche") sortante = { passage: "planche" };
-    setEtat({ vue: couche, sortante });
+    setEtat({ vue: couche, sortante: p === "planche" ? { passage: "planche" } : null });
   }, [couche, etat.vue, reducedMotionRef]);
 
   // Ce qui s'en va se retire de lui-meme une fois degage.

@@ -11,6 +11,7 @@ import { arcScrollHeight } from "@/lib/reveal-arc";
 import { isShortcutsEnabled, subscribeShortcuts } from "@/lib/shortcuts";
 import { useReadingMode } from "../../lib/reading-mode-context";
 import { getSceneControls, hydrateSceneControls, setSceneControls, subscribeSceneControls, type SceneControlsState } from "./scene-controls-store";
+import { lireLaScene } from "./stag-scene/lire-scene";
 import TracesPanel, { type TracesLabels } from "./traces-panel";
 import { OutilsTiroir, type BoutonOutil } from "./outils-tiroir";
 
@@ -251,10 +252,9 @@ export default function SceneControls({ labels, traces, locale }: { labels: Scen
   }, [state.cinematic, stopCinematic]);
 
   const takePhoto = useCallback(() => {
-    const canvas = document.querySelector("canvas");
-    if (!canvas) return;
+    // B3 (13/12) : lu juste apres un rendu (lire-scene), sur le canvas de la scene.
     setFlashKey((k) => k + 1);
-    canvas.toBlob((blob) => {
+    void lireLaScene((canvas) => new Promise<Blob | null>((rendre) => canvas.toBlob(rendre, "image/png"))).then((blob) => {
       if (!blob) return;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -264,7 +264,7 @@ export default function SceneControls({ labels, traces, locale }: { labels: Scen
       a.download = `nahual-${dir}-${stamp}.png`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
-    }, "image/png");
+    });
   }, []);
 
   const toggleFullscreen = useCallback(() => {
