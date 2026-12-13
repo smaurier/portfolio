@@ -112,6 +112,12 @@ import { RETIREES } from "./sources-retirees.data";
  * 13/12/2026, derniers points : les phrases du chargement disent
  * 4 Mouvement, et rendent a Leon-Portilla
  * ses deux lectures (fleur et chant, la dualite d'Ipalnemohuani).
+ *
+ * 13/12/2026, le tonal (C10) : l'animal compagnon s'appelle tonal
+ * dans bien des villages nahuas d'aujourd'hui et chez les ethnologues
+ * depuis Foster (1944), pas dans les sources anciennes, ou nahualli
+ * est le sorcier qui se transforme et la forme qu'il prend
+ * (Florence I, f. 1r ; Martinez Gonzalez, El nahualismo, 2011).
  */
 
 const DICOS = { fr, en, es } as const;
