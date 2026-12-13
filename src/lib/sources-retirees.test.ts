@@ -118,6 +118,11 @@ import { RETIREES } from "./sources-retirees.data";
  * depuis Foster (1944), pas dans les sources anciennes, ou nahualli
  * est le sorcier qui se transforme et la forme qu'il prend
  * (Florence I, f. 1r ; Martinez Gonzalez, El nahualismo, 2011).
+ *
+ * 13/12/2026, le Nord (N2) : vu sur l'image du Vaticanus A, les neuf
+ * strates tiennent sur une page (f. 2r), le couple des morts au verso ;
+ * l'eau s'y nomme Apanohuayan, avec une tete de chien. Le fleuve
+ * Chiconahuapan et le chien porteur sont chez Sahagun (III, f. 25v-26r).
  */
 
 const DICOS = { fr, en, es } as const;

@@ -304,7 +304,7 @@ Wikipédia. Voici ce qui a été lu, puis le tableau.*
 | C6 | `codex.entities` | les trois entités, « dans la pensée nahua » | reconstruction | citer mieux (corrigé le 13/12 : « telle que la reconstitue Alfredo López Austin ») | López Austin, *Cuerpo humano e ideología*, 1980 (déjà dans les sources) |
 | C7 | `codex.monde.lines.venusSoir` | « Vénus est l'étoile du soir : c'est Xólotl qui accompagne le soleil sous la terre » | moderne | à nuancer (corrigé le 13/12 : « beaucoup y lisent Xólotl ») | cf. O21 ; Quetzalcoatl étoile du matin, lui, est aux Anales (p. 11) |
 | C8 | `codex.tonalpohualli` | 260 jours, Mazatl septième signe, corrélation de Caso, 1 Cōātl le 13 août 1521 julien | documenté | colle | débat dit comme tel |
-| C9 | `codex.totem` | « Mazātl relève de Tláloc » | documenté | colle (non relu le 13/12 sur un tonalamatl) | patron du jour Mazatl |
+| C9 | `codex.totem` | « Mazātl relève de Tláloc » | documenté | colle (relu le 13/12) | Seler, [*Gesammelte Abhandlungen*, t. I](https://archive.org/details/gesammelteabhan01selegoog), p. 425-426 : « Der Patron dieses Zeichens ist Tlaloc » ; son commentaire du Codex Borgia fait de Tlaloc, dans la série des vingt signes, « die Verkörperung des Tageszeichens maçatl » |
 | C10 | `sceneDescriptions.jade`, `codex.totem` | « l'essence animale que les sources anciennes appellent le tonal » ; « les sources anciennes l'appellent le tonal, et réservent nahualli à celui qui passe » | faux | **ne colle pas** (corrigé le 13/12 : « l'essence animale que bien des villages nahuas appellent aussi le tonal » ; le totem rend au XVIᵉ siècle *nahualli*, sorcier qui se transforme et forme qu'il prend, et *tonalli*, chaleur et destin du jour de naissance) | Roberto Martínez González, [*El nahualismo*](https://historicas.unam.mx/publicaciones/publicadigital/libros/el/nahualismo.html), UNAM, 2011, p. 126-131 : le partage « tonal pour l'animal, nahual pour le sorcier » vient de George Foster (1944), suivi par la plupart des ethnologues, et l'auteur le conteste ; les Nahuas de Puebla et de Veracruz disent *tonal* pour l'animal compagnon, et bien des communautés nahuas disent indifféremment *in nauale* ou *in tonale* (Soustelle) ; le même auteur, [*Dimensión Antropológica* 38](https://web.archive.org/web/20210618064601/https://www.dimensionantropologica.inah.gob.mx/wp-content/uploads/01Dimen38.pdf), 2006, p. 7-11 : dans les sources anciennes, *nahualli* est aussi le double animal ; [Florence I, f. 1r](https://florentinecodex.getty.edu/book/1/folio/1r) : Huitzilopochtli *xiuhcoanaoale*, « his disguise was the fire serpent » ; Molina : *naualli*, « bruja » (II, f. 63v), *tonalli*, « calor del sol » (II, f. 149r) ([Nahuatl Dictionary](https://nahuatl.wired-humanities.org/content/nahualli)) |
 | L1 | `lab.loadingPhrases` | « In xochitl, in cuicatl » : « la seule vérité selon les tlamatinimeh » | moderne | à nuancer (corrigé le 13/12 : « la poésie, seule vérité sur terre pour les sages, selon León-Portilla ») | lecture de León-Portilla, *La filosofía náhuatl* (déjà dans les sources) |
 | L2 | `lab.loadingPhrases` | « Nahui Ollin » : « Quatre mouvements » | faux | **ne colle pas** (corrigé le 13/12 : « 4 Mouvement ») | la date du soleil (Anales, p. 5, § 16), cf. C4 |
@@ -313,16 +313,16 @@ Wikipédia. Voici ce qui a été lu, puis le tableau.*
 | L5 | `lab.loadingPhrases` | « Cempoalxochitl » : « Vingt fleurs », la fleur des ofrendas d'aujourd'hui | documenté | colle | *cempoalli* + *xochitl* |
 | G1 | `tonalpohualli.ts`, `footer-aztec-year.ts` | les vingt signes et leurs gloses, l'année en cours (1 Tochtli pour 2026) | documenté | colle | gloses usuelles ; l'année suit la corrélation de Caso (1521 = 3 Calli) |
 | N1 | `codex.mictlampa` | « la route dure quatre années (Sahagún, livre III) » | documenté | citer mieux (corrigé le 13/12 : « f. 25v-26v ») | III, f. 25v-26v |
-| N2 | `codex.mictlampa` | les neuf strates du Codex Vaticanus A | reconstruction | colle (non relu : le Vaticanus A ne se lit qu'en images) | Sahagún nomme Itzehecayan (III, f. 25v) |
+| N2 | `codex.mictlampa`, sources | les neuf strates du Codex Vaticanus A ; « le fleuve Chiconahuapan avec l'aide d'un chien » ; « peintes folio par folio » | documenté | **à nuancer** (corrigé le 13/12 : « franchit l'eau d'Apanohuayan, où le peintre a mis une tête de chien » ; « place la traversée du fleuve Chiconahuapan à la fin de la route » ; « peintes sur une seule page (f. 2r), les seigneurs des morts au verso ») | [Vat. lat. 3738, f. 2r-2v](https://digi.vatlib.it/view/MSS_Vat.lat.3738), vu sur l'image : neuf étages de *Tlalticpac*, « la terra », à *Izmictlan Apochcalocan*, glosés « il passaggio dell'acqua » (une tête de chien sort de l'eau), « montagne che si congiungono », « montagne de' rasori », *yee hecaya*, « luogo donde si freccia » ; au verso, *Miquitlan tecotle*, « il signor dell'Inferno », et *Miquitecacigua* ; traduction anglaise des gloses dans [Kingsborough, vol. 6](https://archive.org/details/AntiquitiesMexi6King), p. 161-162 ; le fleuve *chicunaoapan* et le petit chien porteur sont chez [Sahagún, III, f. 25v-26r](https://florentinecodex.getty.edu/book/3/folio/25v) |
 | N3 | `codex.mictlampa` | la traversée sur un petit chien jaune, la « disparition complète » | documenté | colle | III, f. 26r-26v |
 | N4 | `sceneDescriptions.obsidienne`, `cardinalAnnouncement.obsidienne` | « Mictlantecuhtli garde ce qui a été vécu » | moderne (mise en scène) | colle | aucune affirmation savante |
 
 ## 6. Ce qui reste à relire
 
-- le patron du jour Mazatl (C9), sur un tonalamatl ;
-- les neuf strates du Codex Vaticanus A (N2), qui ne se lit qu'en images ;
-- la page de Smarthistory, derrière une vérification anti-robot ;
-- fait le 13/12 : le tonal et le nahualli (C10), le Codex général, les gloses du calendrier, les phrases du
+- la page de Smarthistory, derrière une vérification anti-robot : le site ne
+  la cite pas, et le British Museum porte seul S15 ;
+- fait le 13/12 : le patron de Mazatl (C9), les neuf strates du Vaticanus A
+  (N2), le tonal et le nahualli (C10), le Codex général, les gloses du calendrier, les phrases du
   chargement ; `cihuateteo-entree-sortie.md` avait levé sa réserve sur la
   litière dès le 12/12 ;
 - plus rien de ce qui était marqué « non relu » et pouvait s'ouvrir : Seler
@@ -537,3 +537,11 @@ changent qu'à ce moment-là, dans les trois langues.
     *El nahualismo* entre dans la page Sources. Le garde-fou du 27/10
     tient toujours (les trois mots restent) ; son commentaire est corrigé.
     Le nouveau garde-fou interdit les deux anciennes formules.
+17. **Le Nord et le patron du cerf** (N2, C9).
+    **Appliquée le 13/12** : vu sur l'image du Vaticanus A, la description
+    du Nord dit que la teyolía « franchit l'eau d'Apanohuayan, où le peintre
+    a mis une tête de chien », et rend à Sahagún le nom du fleuve
+    Chiconahuapan ; la fiche source dit les neuf strates « peintes sur une
+    seule page (f. 2r) », les seigneurs des morts au verso. C9 colle : Seler
+    fait de Tlaloc le patron du signe Mazatl. Le garde-fou interdit les
+    deux anciennes formules.
