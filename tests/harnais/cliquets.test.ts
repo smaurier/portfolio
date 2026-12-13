@@ -21,6 +21,10 @@ import { compterLignes } from "../../scripts/compter-lignes.mjs";
  * eslint lui-meme qui le garde, pas ce test.
  */
 const REGENERER = "lance pnpm run harnais:baseline";
+// 13/12/2026 : 60 s ont expire une fois au hook de poussee (64,7 s), sur le
+// poste pro charge par d'autres sessions ; seul, le fichier passe en 18 s.
+// Meme raison que lints.test.ts au 07/12, meme reponse : le delai s'elargit.
+const DELAI_ESLINT = 120_000;
 
 describe("le cliquet de la boucle d'image", () => {
   it("chaque fichier gele est exactement a son meilleur connu", async () => {
@@ -46,7 +50,7 @@ describe("le cliquet de la boucle d'image", () => {
       expect(n, `${chemin} : ${n} violation(s), meilleur connu ${base} -- le cliquet ne recule pas`).toBeLessThanOrEqual(base);
       expect(n, `${chemin} : ${n} violation(s), meilleur connu ${base} -- un progres s'acquiert, ${REGENERER}`).toBeGreaterThanOrEqual(base);
     }
-  }, 60_000);
+  }, DELAI_ESLINT);
 
   it("une derogation sur un chemin a crochets s'applique, grace a l'echappement", async () => {
     // minimatch lit [locale] comme une classe de caracteres : sans
@@ -71,7 +75,7 @@ export function Essai() {
     expect(motifFichier(chemin)).toBe("src/app/\\[locale\\]/essai-harnais.tsx");
     expect(await severite(chemin), "sans echappement la derogation est ignoree").toBe(2);
     expect(await severite(motifFichier(chemin)), "avec echappement elle s'applique").toBe(1);
-  }, 60_000);
+  }, DELAI_ESLINT);
 });
 
 describe("le cliquet des tailles de fichier", () => {
