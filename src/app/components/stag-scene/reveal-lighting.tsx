@@ -30,6 +30,7 @@ import { refletStore } from "./reflet-store";
 import { nuitMobileStore } from "./nuit-mobile-store";
 import { poserArc } from "./arc-store";
 import { poserFondu } from "@/lib/presence-direction";
+import { pasDeLuminosite } from "@/lib/scene-lum";
 import { getSceneControls } from "../scene-controls-store";
 import { poserHemisphere } from "@/lib/hemisphere";
 
@@ -140,9 +141,8 @@ export default function RevealLighting({
   // derriere eux a mi-arc. Plutot que d'alourdir la nuit, le rig, qui
   // connait deja le jour de l'arc, le publie dans --scene-lum ; les panneaux
   // se densifient avec lui (globals.css). A l'Est, le gel est blanc avant
-  // que le jour se leve : la glace compte comme du jour. Ecriture seulement
-  // quand la valeur bouge de plus d'un centieme, pour ne pas toucher le DOM
-  // a chaque image.
+  // que le jour se leve : la glace compte comme du jour. Ecriture aux pas
+  // visibles seulement (lib/scene-lum, B3 : chaque ecriture restyle la page).
   const sceneLumRef = useRef(-1);
 
   useFrame(() => {
@@ -192,10 +192,8 @@ export default function RevealLighting({
     {
       const frozen = frostStore.active ? frostStore.state.frost : 0;
       const lum = Math.min(1, Math.max(jour, direction === "dore" ? frozen * 0.8 : 0));
-      if (Math.abs(lum - sceneLumRef.current) > 0.01) {
-        sceneLumRef.current = lum;
-        document.documentElement.style.setProperty("--scene-lum", lum.toFixed(2));
-      }
+      const pas = pasDeLuminosite(lum);
+      if (pas !== sceneLumRef.current) document.documentElement.style.setProperty("--scene-lum", (sceneLumRef.current = pas).toFixed(2));
     }
     lightRigRef.current = sceneRefs?.reducedMotionRef.current
       ? { ...rigTarget }
