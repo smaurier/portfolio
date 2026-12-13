@@ -7,7 +7,7 @@
   "src/app/components/stag-scene/frost-world.tsx": 650,
   "src/app/components/stag-scene/mictlan-fluid-sim.ts": 457,
   "src/app/components/stag-scene/orbit-camera.tsx": 497,
-  "src/app/components/stag-scene/reveal-lighting.tsx": 410,
+  "src/app/components/stag-scene/reveal-lighting.tsx": 408,
   "src/app/components/stag-scene/shader-warmup.tsx": 510,
   "src/app/components/stag-scene/stag-model.tsx": 473,
   "src/app/components/stag-scene/sud-sky.tsx": 424,
