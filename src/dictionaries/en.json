@@ -36,7 +36,8 @@
     "cantar": {
       "label": "A song for this direction",
       "source": "Cantares mexicanos, {chant} · {strophe}",
-      "editionLink": "The UNAM open edition"
+      "editionLink": "The UNAM open edition",
+      "excerpt": "opening of the stanza"
     },
     "theme": {
       "toLight": "Turn the mirror: the bright world",
@@ -127,7 +128,7 @@
     },
     "sceneDescriptions": {
       "jade": "You are entering the deer's sanctuary. At the center of a great carved stone disc, a stag stands still in the dry grass, maize around him. This is the hearth, the centre the four directions run from: the gold of dawn to the east, the turquoise of noon to the south, the ash and coral of dusk to the west, the violet of night to the north. The deer is your nahual, the animal essence older sources call the tonal.",
-      "dore": "You face the East, Tlahuizcalpan, the house of dawn. The world is caught in the frost of Itztlacoliuhqui, the stag under ice, time stopped. When the sun appears, the darts of dawn fly and all the ice shatters. The light is new, the day opens.",
+      "dore": "You face the East, Tlahuizcalpan, where the dawn breaks. The world is caught in the frost of Itztlacoliuhqui, the stag under ice, time stopped. When the sun appears, the darts of dawn fly and all the ice shatters. The light is new, the day opens.",
       "turquoise": "You face the South, Huitztlampa, land of thorns and flowers. The dead warriors come back to earth as hummingbirds, to sip the flowers. The scene takes on the tones of turquoise mosaic.",
       "cendre": "You face the West, Cihuatlampa, region of the ash-coloured twilight. The Cihuateteo, deified dead women, carry the setting sun in a litter of feathers, then come down to the crossroads and dance in the wind. The scene glows softly red, then goes dark.",
       "obsidienne": "You face the North, Mictlampa, toward the dead. Mictlantecuhtli, their lord, keeps what has been lived. The scene turns nocturnal, deep."
@@ -457,7 +458,7 @@
     },
     "tlahuizcalpan": {
       "title": "Tlahuizcalpan, the darts of dawn",
-      "text": "The East is Tlahuizcalpan, the house of dawn, the region of Tonatiuh. The sources call it red: our gold is a licence, gold being the metal of the sun. Sahagún (book VII) tells that at Teotihuacan, after Nanahuatzin threw himself into the fire to become the sun, the sun stood still in the sky and burned everything. The Leyenda de los Soles adds an episode: Tlahuizcalpantecuhtli, the lord of the house of dawn, who is Venus the morning star, grew angry and shot darts at him with his spear-thrower. He missed. The sun shot a dart back and turned him into Itztlacoliuhqui, the curved obsidian blade, the god of frost, the one through whom everything bent under the cold. Then, in Sahagún, the gods sacrificed themselves, and Ehecatl, the wind, finally pushed the sun along its road. The Anales de Cuauhtitlan add that Venus, on the day she reappears at dawn, wounds with her darts the old, the children, the lords or the rain, depending on the day sign. On this site, the Services page is that dawn. You arrive in a world caught in frost: the stag turned to glass, the Piedra under ice, time stopped, and he still breathing. At the edge the milpa lies flattened and small, killed by the cold: Itztlacoliuhqui is precisely the frost that kills plants. The moment the sun appears before you, the volley of darts leaves the morning star, the sun answers with a single dart falling from its shaft of light, and all the ice flies apart: the stag rears, the wind rises, a shaft of light falls on him, gold fills the carvings of the Piedra, the maize straightens and grows, and all that remains of the frost is a curved obsidian blade planted before him. If you scroll back up, the frost takes the screen for a few moments, and the world freezes again. What is attested: the motionless sun pushed by the wind, the darts of Venus, the dart in return and the metamorphosis into frost, the red East of Tonatiuh, the morning star that wounds. What is our reading: the whole world caught in ice, the explosion, the planted blade, the golden colour. And as in the West, the site watches the real sky: when Venus truly is the morning star, the volley is certain, otherwise one time in three."
+      "text": "The East is Tlahuizcalpan, where the dawn breaks, the region of Tonatiuh. In Sahagún, the sky reddens and the sun rises very red in the east (book VII, f. 4v-5v), and the Codex Fejérváry-Mayer paints the East red: our gold is a licence, gold being the metal of the sun. Sahagún (book VII, f. 2v-6v) tells that at Teotihuacan, after Nanahuatzin threw himself into the fire to become the sun, the sun rose but stood still in the sky. The Leyenda de los Soles adds an episode: Tlahuizcalpantecuhtli, the lord of dawn, who is Venus the morning star, grew angry and shot darts at him. He missed. The sun shot back its red-feathered darts and covered his face with the nine heavens, for, the text says, \"Tlahuizcalpantecuhtli is the frost\". That frost Sahagún names Itztlacoliuhqui, the curved obsidian blade (book VII, f. 12v). Then, in Sahagún, the gods sacrificed themselves, and Ehecatl, the wind, finally pushed the sun along its road (f. 6r-6v). The Anales de Cuauhtitlan add that Venus, on the day she reappears at dawn, wounds with her darts the old, the children, the lords or the rain, depending on the day sign. On this site, the Services page is that dawn. You arrive in a world caught in frost: the stag turned to glass, the Piedra under ice, time stopped, and he still breathing. At the edge the milpa lies flattened and small, killed by the cold: Itztlacoliuhqui is precisely the frost, a hundred and twenty days of cold before any sowing (book VII, f. 12v). The moment the sun appears before you, the volley of darts leaves the morning star, the sun answers with a single dart falling from its shaft of light, and all the ice flies apart: the stag rears, the wind rises, a shaft of light falls on him, gold fills the carvings of the Piedra, the maize straightens and grows, and all that remains of the frost is a curved obsidian blade planted before him. If you scroll back up, the frost takes the screen for a few moments, and the world freezes again. What is attested: the red, motionless sun pushed by the wind, the darts of Venus and the sun's darts in return, Venus who is the frost, the frost named Itztlacoliuhqui, the morning star that wounds. What is our reading: the whole world caught in ice, the sun's single dart, the explosion, the planted blade, the golden colour. And as in the West, the site watches the real sky: when Venus truly is the morning star, the volley is certain, otherwise one time in three."
     },
     "suns": {
       "title": "The four previous suns",
@@ -552,7 +553,7 @@
       "list": [
         {
           "name": "Florentine Codex · Sahagún, around 1577",
-          "text": "Bernardino de Sahagún, Historia general de las cosas de Nueva España. Book I: Quetzalcoatl, the wind (Ehecatl), sweeper of the road of the rain gods. Book III: the birth of Huitzilopochtli at Coatepec (chapter 1), the nine stages toward Mictlán and the dead warriors returning as birds and butterflies (appendix). Book VI: the Cihuateteo carrying the sun in a litter of quetzal feathers. Book VII: the sun created at Teotihuacan, and Xolotl. Book VII, chapter 2: the sun created at Teotihuacan, motionless until the gods' sacrifice and Ehecatl's breath. Book IV: the book of omens, which unfolds the twenty trecenas of the tonalpohualli and tells what each day promises. Book VII: the binding of the years and the New Fire, the 52 years after which every fire was put out.",
+          "text": "Bernardino de Sahagún, Historia general de las cosas de Nueva España. Book I: Quetzalcoatl, the wind (Ehecatl), sweeper of the road of the rain gods. Book III: the birth of Huitzilopochtli at Coatepec (chapter 1), the nine stages toward Mictlán and the dead warriors returning as birds and butterflies (appendix). Book VI: the Cihuateteo carrying the sun in a litter of quetzal feathers. Book VII: the sun created at Teotihuacan, and Xolotl. Book VII, chapter 2: the sun created at Teotihuacan, motionless until the gods' sacrifice and Ehecatl's breath. Book VII, chapter 6: the frost, named Itztlacoliuhqui. Book IV: the book of omens, which unfolds the twenty trecenas of the tonalpohualli and tells what each day promises. Book VII: the binding of the years and the New Fire, the 52 years after which every fire was put out.",
           "online": [
             {
               "label": "Digital Florentine Codex, Getty Research Institute, Book III (Nahuatl, Spanish, English)",
@@ -582,14 +583,18 @@
         },
         {
           "name": "Codex Chimalpopoca · Leyenda de los Soles",
-          "text": "The four suns, how each ended, and Nahui Ollin. The five suns story in this Codex comes from here. The darts of Tlahuizcalpantecuhtli against the motionless sun, and his metamorphosis into Itztlacoliuhqui, the frost: that is the story of the Services page.",
+          "text": "The four suns, how each ended, and Nahui Ollin. The five suns story in this Codex comes from here. The darts of Tlahuizcalpantecuhtli against the motionless sun, and the sun's darts in return: \"Tlahuizcalpantecuhtli is the frost\", the text says (Velázquez translation, p. 122). That is the story of the Services page. The Anales de Cuauhtitlan, in the same manuscript, make Quetzalcoatl the dawn star, striking with his darts according to the day sign (p. 11).",
           "online": [
+            {
+              "label": "Primo Feliciano Velázquez, Códice Chimalpopoca, UNAM, 1992, open access",
+              "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/codice_chimalpopoca.html"
+            },
             {
               "label": "John Bierhorst, History and Mythology of the Aztecs: The Codex Chimalpopoca, digital lending on archive.org",
               "url": "https://archive.org/details/historymythology0000unse"
             }
           ],
-          "physical": "John Bierhorst, University of Arizona Press, 1992, ISBN 9780816502455."
+          "physical": "Primo Feliciano Velázquez (transl.), Códice Chimalpopoca, UNAM, Instituto de Investigaciones Históricas, Mexico City, 3rd ed., 1992. In English: John Bierhorst, University of Arizona Press, 1992, ISBN 9780816502455."
         },
         {
           "name": "Codex Borgia",
@@ -615,11 +620,15 @@
         },
         {
           "name": "Codex Fejérváry-Mayer",
-          "text": "Its first page, the four directions around the centre, is the plan of this site.",
+          "text": "Its first page, the four directions around the centre, is the plan of this site. The East is red there, and the sun god appears in it; Seler notes that the colours of the directions change from one codex to another.",
           "online": [
             {
               "label": "World Museum record, National Museums Liverpool",
               "url": "https://www.liverpoolmuseums.org.uk/artifact/codex-fejervary-mayer"
+            },
+            {
+              "label": "Eduard Seler, 1901 commentary, full text on archive.org",
+              "url": "https://archive.org/details/codexfejrvrymay00englgoog"
             }
           ],
           "physical": "World Museum, Liverpool."

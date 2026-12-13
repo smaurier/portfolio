@@ -213,9 +213,45 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O31 | amatl § 10 | « Ce qu'on ne dessine pas : […] la litière de plumes (aucun folio relu ne la donne) » | faux | **ne colle pas** (corrigé le 12/12) | VI, f. 141r ; la dessiner ou non reste un choix de DA |
 | O32 | amatl § 10 | les offrandes « (livre II) » ; la consigne : papiers pliés, tamales, « two roasted corn cobs », un bol | partiellement attesté | à nuancer (texte corrigé le 12/12 ; le dessin garde les épis, notés comme licence) | *izquitl* est du maïs grillé en grains, pas des épis ; les tortillas en papillon et en éclair sont attestées (I, f. 5r) et se dessinent |
 
-## 4. Ce qui reste à relire
+## 4. L'Est · Tlahuizcalpan (page Services)
 
-- l'Est, le Centre et le Nord, sur le même modèle ;
+*Relu le 13/12 ; les sources de `est-sources.md` passaient surtout par
+Wikipédia. Le tableau détaillé (E1-E18) reste à écrire ; voici ce qui a été
+lu et corrigé.*
+
+- **Molina** : « tlauizcalpan. al alua, o en amaneciendo » ; *tlahuizcalli*
+  vient de *tlāhuitl* et *izcalia* (Lockhart, 2001, p. 236 ; Karttunen, 1992,
+  p. 270), pas de *calli* : « la maison de l'aube » devient « là où point
+  l'aube », « le seigneur de l'aube » (Velázquez : « Señor del alba »).
+- **Codex de Florence VII, ch. 2** : le ciel rougit, le soleil sort « muy
+  colorado » à l'est et se balance (f. 4v-5v) ; immobile, il ne bouge
+  qu'après la mort des dieux, au souffle du vent (f. 6r-6v). Rien n'y
+  brûle : « et brûle tout » est retiré.
+- **Codex de Florence VII, ch. 6** : « Cetl, mitoa: itztlacoliuhqui » ; cent
+  vingt jours de gel, puis les semailles (f. 12v) : « le gel qui tue les
+  plantes » est retiré.
+- **Leyenda de los Soles** (trad. Velázquez, *Códice Chimalpopoca*, UNAM,
+  1992, p. 122, [accès libre](https://historicas.unam.mx/publicaciones/publicadigital/libros/000/codice_chimalpopoca.html)) :
+  Tlahuizcalpanteuctli tire et manque ; le soleil lui renvoie « sus saetas de
+  cañones de plumas rojas », lui couvre la face des neuf cieux, « porque
+  Tlahuizcalpanteuctli es el hielo ». Ni Itztlacoliuhqui ni propulseur : la
+  « métamorphose en Itztlacoliuhqui » et le propulseur sont retirés ; le Codex
+  dit le gel de la Leyenda, puis le nom que lui donne Sahagún.
+- **Anales de Cuauhtitlan** (même édition, p. 11, § 50-51) : l'étoile de
+  l'aube et ses dards selon le signe du jour, comme le site le dit.
+- **Codex Fejérváry-Mayer, p. 1** (Seler, 1901, p. 20-22,
+  [archive.org](https://archive.org/details/codexfejrvrymay00englgoog)) : l'Est
+  rouge, Tonatiuh au bras de l'Est ; le Borgia le peint noir ou blanc :
+  « Les sources la disent rouge » devient l'aube rouge de Sahagún et le
+  Fejérváry-Mayer.
+- **Cantares** : la strophe 10 du chant II (Est) avait perdu ses trois
+  derniers vers (cm02, f. 2r), rendus ; la strophe 1 du chant I (Centre),
+  trop longue pour la courte citation, est dite « début de la strophe ».
+
+## 5. Ce qui reste à relire
+
+- le tableau détaillé de l'Est (E1-E18), puis le Centre et le Nord, sur le
+  même modèle ;
 - le Codex général : les cinq soleils, *Nahui Ollin*, le tonalpohualli, le
   monde, les trois entités, le totem, les sources ;
 - les gloses de `tonalpohualli.ts` et de `footer-aztec-year.ts` ;
@@ -231,7 +267,7 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
   la page de Smarthistory n'a pas été ouverte (vérification anti-robot) :
   l'objet du British Museum la remplace.
 
-## 5. Les corrections proposées
+## 6. Les corrections proposées
 
 Par ordre d'importance. Chacune se tranche seule ; les textes du site ne
 changent qu'à ce moment-là, dans les trois langues.

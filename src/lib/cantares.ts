@@ -38,7 +38,13 @@ export type Cantar = {
   folio: string;
   /** La page du tome de l'edition qui porte le chant. */
   tome: "cm02" | "cm03";
-  /** Les vers, un par entree ; rien n'est coupe a l'interieur d'une strophe. */
+  /**
+   * Vrai quand la strophe depasse les huit vers de la courte citation : le
+   * site en donne le debut et le dit (« debut de la strophe »). Sinon la
+   * strophe est entiere.
+   */
+  extrait?: true;
+  /** Les vers, un par entree ; rien n'est coupe a l'interieur d'une strophe, sauf extrait dit. */
   nahuatl: string[];
   es: string[];
   fr: string[];
@@ -52,6 +58,7 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
     strophe: 1,
     folio: "1r",
     tome: "cm02",
+    extrait: true,
     nahuatl: [
       "Ninoyolnonotza,",
       "campa nicuiz yectli auiacaxochitl?",
@@ -93,6 +100,9 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
       "ahcoquiça in notlalnamiquiliz o,",
       "quinpepetlatiquiça in ilhuicame,",
       "nelcicihuiliz ehecayotiuh",
+      "iniqui nalquixtia in ompa ontlatenehua",
+      "in çaquanhuitzitzil",
+      "in ilhuicatlitic",
     ],
     es: [
       "Se conmueve mi corazón",
@@ -100,6 +110,9 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
       "Se levantan mis recuerdos,",
       "hacen resplandecer los cielos;",
       "mis suspiros se van con el viento.",
+      "Paso allá a donde gorjea el colibrí",
+      "color de ave zacuan,",
+      "en el interior del cielo.",
     ],
     fr: [
       "Mon cœur s'émeut",
@@ -107,6 +120,9 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
       "Mes souvenirs se lèvent,",
       "ils font resplendir les cieux ;",
       "mes soupirs s'en vont avec le vent.",
+      "Je passe là-bas où gazouille le colibri",
+      "couleur d'oiseau zacuan,",
+      "à l'intérieur du ciel.",
     ],
     en: [
       "My heart stirs",
@@ -114,6 +130,9 @@ export const CANTARES: Record<CardinalDirection, Cantar> = {
       "My memories rise,",
       "they make the skies shine;",
       "my sighs go off with the wind.",
+      "I pass over to where the hummingbird warbles,",
+      "the colour of the zacuan bird,",
+      "within the sky.",
     ],
   },
   turquoise: {
