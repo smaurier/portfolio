@@ -16,8 +16,8 @@ import { getRimColorBlend } from "@/lib/reveal-arc";
 import { CARDINAL_VECTORS, useCardinalTransition } from "./cardinal-transition-context";
 import { useFigeUneFois } from "./use-fige-une-fois";
 import { useLibereAuDemontage } from "./use-libere";
-import { TRAVERSEE_ALPHA } from "@/lib/arc-fondu";
 import { useSceneRefs } from "./scene-refs-context";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * Pétales de cempasúchil qui accompagnent le cerf (26/08, Phase 3
@@ -171,7 +171,7 @@ export default function SpiritParticles({
     // la ou on en veut un seul.
     // Mouvement reduit : la teinte est celle de l'arc tout de suite, comme
     // les autres traversees. La convention du site, pas une exception ici.
-    const alpha = sceneRefs?.reducedMotionRef.current ? 1 : TRAVERSEE_ALPHA;
+    const alpha = sceneRefs?.reducedMotionRef.current ? 1 : alphaTraversee();
     (uniforms.uColor.value as Color).lerp(cibleColor, alpha);
     (uniforms.uAccentColor.value as Color).lerp(cibleAccent, alpha);
     // Meme motif que sun-beam et foyer-column (16/09) : hors fenetre d'arc,

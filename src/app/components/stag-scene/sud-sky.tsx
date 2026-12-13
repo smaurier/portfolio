@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { BackSide, Color, LinearFilter, RepeatWrapping, ShaderMaterial, SRGBColorSpace, Texture, TextureLoader, type Fog, type Mesh } from "three";
-import { useCurrentDirection } from "./use-current-direction";
+import { alphaTraversee, useCurrentDirection } from "./use-current-direction";
 import { REFLET_PAPER, refletSkyMix } from "@/lib/reflet";
 import { refletStore } from "./reflet-store";
 import { lireArcJour } from "./arc-store";
@@ -332,7 +332,7 @@ export default function SudSky() {
     const enPassage = fonduStore.affichee === direction && fonduStore.sortante !== null;
     const lookSortant = enPassage && fonduStore.sortante && skyPhotoNeeded(fonduStore.sortante) ? SKY_LOOK[fonduStore.sortante] : undefined;
     const look = croiserLooks(lookSortant, lookRoute, enPassage ? fonduStore.melange : 1, lookCroise);
-    blendRef.current += ((lookRoute ? 1 : 0) - blendRef.current) * 0.06;
+    blendRef.current += ((lookRoute ? 1 : 0) - blendRef.current) * alphaTraversee();
     const blend = blendRef.current;
     // Souffle chaud : monte avec le midi, Sud seulement, rien en reduced-motion.
     const reduced = sceneRefs?.reducedMotionRef.current ?? false;

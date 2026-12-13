@@ -3,6 +3,9 @@
 import { usePathname } from "next/navigation";
 import { pageKeys, slugs, type PageKey } from "@/lib/routes";
 import type { DirectionKey } from "./direction-colors";
+// La rampe des fondus a la bascule (12/12, lib/rampe-traversee) : la direction et l'instant ou elle change.
+import { useNoterBascule } from "./bascule-store";
+export { alphaTraversee } from "./bascule-store";
 
 /**
  * Hook client qui dérive la direction cardinale courante depuis le
@@ -34,7 +37,12 @@ const DIRECTION_BY_KEY: Record<PageKey, DirectionKey> = {
 };
 
 export function useCurrentDirection(): DirectionKey {
-  const pathname = usePathname();
+  const direction = directionDuChemin(usePathname());
+  useNoterBascule(direction);
+  return direction;
+}
+
+function directionDuChemin(pathname: string | null): DirectionKey {
   if (!pathname) return "jade";
 
   // Racine locale /xx ou /xx/

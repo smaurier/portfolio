@@ -5,8 +5,8 @@ import { useMemo, useRef, type MutableRefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, BackSide, Color, type Mesh, type ShaderMaterial } from "three";
 import { getRimColorBlend } from "@/lib/reveal-arc";
-import { TRAVERSEE_ALPHA } from "@/lib/arc-fondu";
 import { useSceneRefs } from "./scene-refs-context";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * Halo diffus autour du cerf (26/08, cf memory project-nahual-da :
@@ -71,7 +71,7 @@ export default function StagAura({
     // Meme alpha que le fondu d'arc, pour arriver avec les autres etages.
     // Mouvement reduit : la teinte est celle de l'arc tout de suite, comme
     // les autres traversees. La convention du site, pas une exception ici.
-    const alpha = sceneRefs?.reducedMotionRef.current ? 1 : TRAVERSEE_ALPHA;
+    const alpha = sceneRefs?.reducedMotionRef.current ? 1 : alphaTraversee();
     (uniforms.uColor.value as Color).lerp(cibleColor, alpha);
     // ETEINDRE PLUTOT QUE DESSINER DU NOIR (16/09). Hors de la fenetre
     // d'arc, `blend` vaut zero : le halo est invisible, mais la sphere

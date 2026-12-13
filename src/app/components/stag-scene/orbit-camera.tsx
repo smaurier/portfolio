@@ -11,7 +11,7 @@ import { swingAzimuth, swingSpeed } from "@/lib/nepantla";
 import { arrivalCamera } from "@/lib/foyer";
 import { foyerStore } from "./foyer-store";
 import { useCardinalTransition } from "./cardinal-transition-context";
-import { useCurrentDirection } from "./use-current-direction";
+import { alphaTraversee, useCurrentDirection } from "./use-current-direction";
 import { useSceneRefs } from "./scene-refs-context";
 import { xiuhcoatlStore } from "./xiuhcoatl-store";
 import { solarCamera } from "@/lib/solar-camera";
@@ -252,16 +252,16 @@ export default function OrbitCamera({
     const isMobile = largeurRef.current < 768;
     // Blend Nord crossfadé (même cadence que fog/rig/grade).
     const northTarget = direction === "obsidienne" ? 1 : 0;
-    northBlendRef.current += (northTarget - northBlendRef.current) * 0.06;
+    northBlendRef.current += (northTarget - northBlendRef.current) * alphaTraversee();
     const nb = northBlendRef.current;
     const southTarget = direction === "turquoise" ? 1 : 0;
-    southBlendRef.current += (southTarget - southBlendRef.current) * 0.06;
+    southBlendRef.current += (southTarget - southBlendRef.current) * alphaTraversee();
     const sb = southBlendRef.current;
     const westTarget = direction === "cendre" ? 1 : 0;
-    westBlendRef.current += (westTarget - westBlendRef.current) * 0.06;
+    westBlendRef.current += (westTarget - westBlendRef.current) * alphaTraversee();
     const wb = westBlendRef.current;
     const jadeTarget = direction === "jade" ? 1 : 0;
-    jadeBlendRef.current += (jadeTarget - jadeBlendRef.current) * 0.06;
+    jadeBlendRef.current += (jadeTarget - jadeBlendRef.current) * alphaTraversee();
     const jb = jadeBlendRef.current;
     // Le poids de la camera solaire : Sud ou Ouest.
     const solarBlend = Math.min(1, sb + wb);
