@@ -104,14 +104,14 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | S4 | `sceneDescriptions.turquoise` | « teintes turquoise de mosaïque Xiuhtecuhtli » | partiellement attesté | à nuancer (corrigé le 12/12 : « teintes de mosaïque de turquoise ») | le bleu du Sud est attesté (propulseur et rayures bleus, III, f. 3r) ; Xiuhtecuhtli est le feu, et le Centre du Codex du site |
 | S5 | `codex.cosmos` | « Sud · Huitzilopochtli · turquoise », « le colibri guerrier » | documenté, avec variantes | colle | *Historia de los mexicanos por sus pinturas* (non relu) ; III, f. 3r |
 | S6 | `codex.huitztlampa` | « le lieu des épines, la région du colibri » | partiellement attesté | à nuancer (léger) | *huitztli* (épine) n'est pas *huitzilin* (colibri) : « région du colibri » est une association, pas l'étymologie |
-| S7 | `codex.huitztlampa` | Coatepec, Coatlicue qui balaie, la boule de plumes, Coyolxauhqui et les quatre cents | documenté | citer mieux | III, [f. 1r](https://florentinecodex.getty.edu/book/3/folio/1r) et [f. 1v](https://florentinecodex.getty.edu/book/3/folio/1v) |
-| S8 | `codex.huitztlampa` | les quatre cents Huitznahua, « les étoiles du Sud » | moderne | à nuancer (corrigé le 12/12 : « ceux du Sud ») | lecture de Caso (1958), citée en note f. 1r ; le texte dit « les quatre cents du sud » |
+| S7 | `codex.huitztlampa` | Coatepec, Coatlicue qui balaie, la boule de plumes, Coyolxauhqui et les quatre cents | documenté | citer mieux (corrigé le 13/12 : « livre III, f. 1r-3v ») | III, [f. 1r](https://florentinecodex.getty.edu/book/3/folio/1r) et [f. 1v](https://florentinecodex.getty.edu/book/3/folio/1v) |
+| S8 | `codex.huitztlampa` | les quatre cents Huitznahua, « les étoiles du Sud » | moderne | à nuancer (corrigé le 12/12 : « ceux du Sud ») | lecture d'abord de Seler (*Codex Borgia*, II, 1906, p. 10-11, relu le 13/12), reprise par Caso (1958), cité en note f. 1r ; le texte dit « les quatre cents du sud » |
 | S9 | `codex.huitztlampa` | né armé au sommet, le coup du xiuhcoatl, les quatre cents dispersés | documenté | citer mieux (corrigé le 13/12 : « les rares qui lui échappèrent s'enfuirent vers le sud, à Huitztlampa ») | III, [f. 3r](https://florentinecodex.getty.edu/book/3/folio/3r) et [f. 3v](https://florentinecodex.getty.edu/book/3/folio/3v) ; les survivants fuient vers le sud, Uitztlampa (f. 3v) : le texte nomme le Sud de la page |
-| S10 | `codex.huitztlampa` | « C'est le lever du soleil : chaque aube, la lune est vaincue et les étoiles s'effacent » | moderne | à nuancer (corrigé le 12/12 : « Alfonso Caso y voyait le lever du soleil ») | lecture de Caso (1958), citée en note f. 1r ; dite ici comme un fait |
+| S10 | `codex.huitztlampa` | « C'est le lever du soleil : chaque aube, la lune est vaincue et les étoiles s'effacent » | moderne | à nuancer (corrigé le 12/12, puis le 13/12 : « Eduard Seler, puis Alfonso Caso, y voyaient le lever du soleil ») | lecture de Seler (1906, II, p. 10-11), puis de Caso (1958), cité en note f. 1r ; dite ici comme un fait |
 | S11 | `codex.huitztlampa` | « Ce qui est attesté : […] la lune vaincue » | moderne | **ne colle pas** (corrigé le 12/12 : « Coyolxauhqui vaincue ») | Coyolxauhqui vaincue est attesté (f. 3r) ; qu'elle soit la lune ne l'est pas (note f. 1r) |
 | S12 | `codex.huitztlampa` | les colibris, « dans lesquels reviennent les guerriers », chassent les étoiles une à une | partiellement attesté | à nuancer | le retour en colibris est attesté (III, f. 29r) ; l'escorte du matin est le fait des guerriers, pas des colibris (VI, f. 141r) ; la chasse aux étoiles est notre mise en scène, absente de la liste « notre lecture » |
-| S13 | `codex.huitztlampa` | *xihuitl* dit la turquoise, l'herbe, la comète et l'année | documenté | citer mieux | Molina, 1571, II, f. 159v |
-| S14 | `codex.huitztlampa` | le serpent qui se raidit en trait, « Seler y voyait le rayon du soleil » | moderne | citer mieux | le rayon de lumière est chez Caso (1958, p. 53), cité par Anderson et Dibble (f. 1r, note 3) ; chez Seler, non relu |
+| S13 | `codex.huitztlampa` | *xihuitl* dit la turquoise, l'herbe, la comète et l'année | documenté | citer mieux (corrigé le 13/12 : « (Molina, 1571) ») | Molina, 1571, II, f. 159v |
+| S14 | `codex.huitztlampa` | le serpent qui se raidit en trait, « Seler y voyait le rayon du soleil » | moderne | **ne colle pas** (corrigé le 13/12 : « Seler y voyait le feu qui descend du ciel, Caso un rayon de lumière ») | le rayon de lumière est chez Caso (1958, p. 53), cité par Anderson et Dibble (f. 1r, note 3) ; Seler, relu le 13/12, voit dans le xiuhcouatl « das Abbild des von oben herabkommenden Feuers » (*Codex Borgia*, I, 1904, p. 26, [archive.org](https://archive.org/details/codex-borgia_202209)) et l'éclair, pas le rayon du soleil |
 | S15 | `codex.huitztlampa` | la queue du xiuhcoatl porte le signe de l'année | documenté (par l'objet) | colle | British Museum, Xiuhcoatl, via [Smarthistory](https://smarthistory.org/xiuhcoatl-fire-serpent/) (non relu) |
 | S16 | `codex.huitztlampa` | des pierres écrivent l'année, autant que le chiffre, et le porteur | documenté | colle | la numération par points des monuments |
 | S17 | `codex.sources` | la pierre de Coyolxauhqui, 1978, « la lune démembrée au bas de Coatepec » | partiellement attesté | à nuancer (léger) (corrigé le 12/12 : « Coyolxauhqui démembrée ») | démembrée : III, f. 3r ; « la lune » : cf. S8 |
@@ -187,7 +187,7 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O7 | `cardinalAnnouncement.cendre` | « Les Cihuateteo raccompagnent le soleil » | documenté | colle | VI, f. 141r (*uica* : porter ou accompagner) |
 | O8 | `codex.cosmos` | « Ouest · Ehecatl · cendre », « le souffle du vent » | partiellement attesté | à nuancer (laissé le 13/12 : le nom que le site donne à la direction ; le Codex de l'Ouest dit maintenant qu'Ehecatl est Quetzalcoatl en vent) | l'ouest est blanc, à Quetzalcoatl (*Historia de los mexicanos por sus pinturas*, non relu) ; Ehecatl est Quetzalcoatl en vent (I, f. 2r) ; chez Sahagún, les figures de l'ouest sont les Cihuateteo (VI, f. 141r) |
 | O9 | `codex.cihuatlampa` | « le lieu des femmes, la région du crépuscule » | documenté | colle | VI, f. 141r ; Molina : « ciuatlampa, hazia la parte de poniente » |
-| O10 | `codex.cihuatlampa` | reçu au zénith, accompagné jusqu'au couchant, pris pour la nuit par les gens de Mictlán | documenté | citer mieux | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) et [f. 141v](https://florentinecodex.getty.edu/book/6/folio/141v) |
+| O10 | `codex.cihuatlampa` | reçu au zénith, accompagné jusqu'au couchant, pris pour la nuit par les gens de Mictlán | documenté | citer mieux (corrigé le 13/12 : « livre VI, f. 141r-141v ») | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) et [f. 141v](https://florentinecodex.getty.edu/book/6/folio/141v) |
 | O11 | `codex.cihuatlampa`, `codex.sources` | « Le livre I nomme Ehecatl, le vent, le balayeur » | documenté | à nuancer (léger) (corrigé le 13/12 : « Le livre I dit de Quetzalcoatl qu'il était le vent, Ehecatl… (f. 2r) ») | le texte nomme Quetzalcoatl : « il était le vent » (I, [f. 2r](https://florentinecodex.getty.edu/book/1/folio/2r)) |
 | O12 | `codex.cihuatlampa` | à certains jours, elles descendaient aux carrefours, où l'on redoutait leur passage | documenté | colle | I, f. 4v-5r ; Dibble, 1982, p. 95 |
 | O13 | `codex.cihuatlampa` | « on leur laissait des papiers et des offrandes » | partiellement attesté | à nuancer (corrigé le 12/12 : les oratoires, les images parées de papiers, la nourriture au temple ou au carrefour) | la nourriture, au temple ou au carrefour (I, f. 5r) ; les papiers paraient leurs images dans leurs oratoires, bâtis dans chaque quartier (II, ch. 19, signe *ce quiahuitl*, Bustamante 1829 : « en estos días las adornaban con papeles, que llamaban amatetehuitl ») |
@@ -199,7 +199,7 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O19 | `codex.cihuatlampa` | la couleur cendre et corail, l'ouest blanc des sources ; la danse, le vent visible, les silhouettes, dits « notre lecture » | moderne | colle (la danse cite depuis le 13/12) | honnête ; la danse peut citer mieux (O6) |
 | O20 | `codex.xolotl` | « Frère jumeau de Quetzalcoatl » | reconstruction | à nuancer (léger) (corrigé le 13/12 : « Beaucoup de savants voient en Xolotl… ») | littérature savante (Milbrath, 2013), aucun texte primaire relu |
 | O21 | `codex.xolotl` | « le chien qui accompagne le soleil sous la terre, et il est aussi Vénus du soir » | moderne | à nuancer (corrigé le 13/12 : « c'est une lecture, très partagée, pas un texte ») | interprétation majoritaire (Milbrath), contestée (Šprajc, Taube) ; dite ici comme un fait, alors que `ouest-sources.md` la dit lecture depuis le 07/12 |
-| O22 | `codex.xolotl` | le chien qui fait traverser le fleuve, prêté à Xolotl, « notre lecture » | documenté | citer mieux | III, [f. 26r](https://florentinecodex.getty.edu/book/3/folio/26r) : un petit chien jaune |
+| O22 | `codex.xolotl` | le chien qui fait traverser le fleuve, prêté à Xolotl, « notre lecture » | documenté | citer mieux (corrigé le 13/12 : « livre III, f. 26r-26v ») | III, [f. 26r](https://florentinecodex.getty.edu/book/3/folio/26r)-[26v](https://florentinecodex.getty.edu/book/3/folio/26v) : un petit chien jaune |
 | O23 | `codex.sources` | « Livre VI : les Cihuateteo qui portent le soleil dans une litière de plumes de quetzal » | documenté | colle | VI, f. 141r ; contredit à tort par O18 jusqu'au 12/12 |
 | O24 | `codex.sources` | la Cihuateotl du Met : agenouillée, bras levés, mains en griffes, cheveux défaits, jupe à ceinture nouée | documenté (par l'objet) | colle | [Met, 00.5.30](https://www.metmuseum.org/art/collection/search/307634) (non relu le 12/12) |
 | O25 | `cantares.ts` (cendre) | chant XVIII, *Ycnocuicatl*, strophe 180, f. 12v | documenté | colle | édition León-Portilla, UNAM, 2011 (non relu le 12/12) ; un *icnocuicatl*, un chant d'orphelinage (Johansson, *ECN* 48, 2014) |
@@ -223,7 +223,7 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
   litière ;
 - les points marqués « non relu » ci-dessus : l'*Historia de los mexicanos
   por sus pinturas*, la notice du Met, les deux chants dans l'édition de
-  l'UNAM, Seler.
+  l'UNAM. Seler a été relu le 13/12 dans son *Codex Borgia* (S8, S10, S14).
 
 ## 5. Les corrections proposées
 
@@ -251,6 +251,12 @@ changent qu'à ce moment-là, dans les trois langues.
    Le garde-fou interdit les quatre formules qui disaient la lecture comme
    un fait. La lune de la scène reste : c'est la mise en scène (S19). Reste
    au même paragraphe le rayon de lumière prêté à Seler (S14, correction 10).
+   **Complétée le 13/12**, Seler relu : la lecture astrale est d'abord la
+   sienne (*Codex Borgia*, II, 1906, p. 10-11), Caso la reprend. Le Codex dit
+   « Eduard Seler, puis Alfonso Caso, y voyaient le lever du soleil » ; une
+   entrée « Eduard Seler, Codex Borgia, 1904-1909 » rejoint les sources, avec
+   les deux tomes en texte intégral sur archive.org ; la notice de Caso dit
+   « après Eduard Seler ». Le garde-fou interdit Caso seul.
 3. **« Huitzilopochtli veille sur ce qui pousse »** (S3, S4) : la phrase de la
    description, de l'annonce et du temps IV de la planche du Sud n'a pas de
    source ; les fleurs sont celles des guerriers revenus en colibris.
@@ -349,6 +355,15 @@ changent qu'à ce moment-là, dans les trois langues.
    Ehecatl » et « Livre I : Ehecatl, ».
 10. **Les folios** (S7, S13, S14, O10, O22) : remplacer « livre III » ou
     « livre VI » par le folio, et Seler par Caso pour le rayon de lumière.
+    **Appliquée le 13/12, révisée après lecture de Seler** : le Codex du Sud
+    dit « livre III, f. 1r-3v » et « (Molina, 1571) » ; celui de l'Ouest,
+    « livre VI, f. 141r-141v » et « livre III, f. 29r » ; celui de Xolotl,
+    « livre III, f. 26r-26v ». Seler n'est pas retiré : il voit dans le
+    xiuhcouatl « l'image du feu qui descend d'en haut » (*Codex Borgia*, I,
+    1904, p. 26), et le Codex dit désormais « Seler y voyait le feu qui
+    descend du ciel, Caso un rayon de lumière ». C'est aussi ce que fait la
+    planche du Sud : un trait de feu qui tombe du soleil. Le garde-fou
+    interdit « Seler y voyait le rayon du soleil » et « livre III, appendice ».
 11. **Les nuances légères** : « couleur de cendre » dans la description (O3),
     « région du colibri » (S6), quatre porteuses pour cinq (O15), *xiuh* et le
     feu dans les documents (S22).
