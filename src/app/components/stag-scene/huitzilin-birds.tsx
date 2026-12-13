@@ -16,6 +16,10 @@ import { addShaderModifier } from "./shader-patch";
 import { useCurrentDirection } from "./use-current-direction";
 import { useSceneRefs } from "./scene-refs-context";
 import { alphaTraversee } from "./bascule-store";
+import { colibriSonStore } from "./colibri-son-store";
+
+/** La place a l'ecran de l'oiseau le plus proche, pour le bourdon (rien d'alloue par image). */
+const projete = new Vector3();
 
 /**
  * HuitzilinBirds (04/09, contre-chant du Sud). Cinq colibris, un par
@@ -211,6 +215,11 @@ export default function HuitzilinBirds() {
     };
   }, [birds]);
   useEffect(() => () => haloMaterial.dispose(), [haloMaterial]);
+  // Hors du Sud, plus d'oiseau a entendre (le bourdon lit ce magasin).
+  useEffect(() => () => {
+    colibriSonStore.distance = Number.POSITIVE_INFINITY;
+    colibriSonStore.vitesse = 0;
+  }, []);
 
   useFrame((state, delta) => {
     const south = direction === "turquoise";
@@ -282,6 +291,8 @@ export default function HuitzilinBirds() {
       // Le point suit la camera (parallaxe, scroll) : il reste devant l'oeil.
       statesRef.current[visiteur] = suivreVisite(statesRef.current[visiteur], pointDevantLaCamera(camPos, camQ, fov, aspect, PASSAGE));
     }
+    let plusProche = Number.POSITIVE_INFINITY;
+    let iProche = -1;
     for (let i = 0; i < birds.length; i++) {
       const mesh = birds[i];
       const s = (statesRef.current[i] = dt > 0 ? stepBird(statesRef.current[i], dt, p, HUITZILIN_SPEC, pickPrey) : statesRef.current[i]);
@@ -306,6 +317,11 @@ export default function HuitzilinBirds() {
         }
       }
       mesh.position.set(s.x, s.y, s.z);
+      const dCam = mesh.position.distanceTo(cam.position);
+      if (dCam < plusProche) {
+        plusProche = dCam;
+        iProche = i;
+      }
       // Le modele regarde +z : cap = rotation autour de Y telle que +z -> tangente.
       const d = birdTangent(s);
       const yaw = Math.atan2(d.x, d.z);
@@ -356,6 +372,13 @@ export default function HuitzilinBirds() {
       if (!mat.transparent) mat.transparent = true;
       mat.opacity = blend;
     }
+    // LE BOURDON (13/12, DA-1, lib/bourdon-colibri) : la distance, la vitesse
+    // vers l'objectif et la place a l'ecran de l'oiseau le plus proche.
+    const son = colibriSonStore;
+    const precedente = son.distance;
+    son.distance = blend > 0.5 && iProche >= 0 ? plusProche : Number.POSITIVE_INFINITY;
+    son.vitesse = dt > 0 && Number.isFinite(precedente) && Number.isFinite(son.distance) ? (precedente - son.distance) / dt : 0;
+    if (iProche >= 0) son.xEcran = projete.copy(birds[iProche].position).project(cam).x;
   });
 
   return <group ref={groupRef} visible={false} />;

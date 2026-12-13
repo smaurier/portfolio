@@ -20,6 +20,7 @@ import { copalIntensity } from "@/lib/copal";
 import { xiuhcoatlStore } from "./stag-scene/xiuhcoatl-store";
 import { tezcatlStore } from "./stag-scene/tezcatl-store";
 import { SOUND_CHOICE_EVENT } from "./stag-scene/veil-sound-choice";
+import { useBourdonColibri } from "./bourdon-colibri";
 
 /**
  * Sound design cardinal (28/08 task #46). Sons génératifs Web Audio
@@ -786,11 +787,10 @@ export default function SoundDesign({ label }: { label: { on: string; off: strin
     return () => window.removeEventListener(MIROIR_EVENT, onMiroir);
   }, [muted]);
 
-  // LE SUD, LA CHALEUR (11/09). Un bourdon de midi : deux sinus graves un
-  // peu desaccordes sous un passe-bas, dont le volume MONTE AVEC LE JOUR de
-  // l'arc (lib/sud-arc via dayAtArc : la nuit de Coatepec, puis le zenith).
-  // La nuit il est inaudible ; a midi il chauffe. Meme motif de vie que le
-  // vent de l'Ouest : cree a l'arrivee, fondu au depart.
+  useBourdonColibri(ctxRef, masterGainRef, !muted && soundDirection === "turquoise"); // le colibri du Sud (DA-1)
+  // LE SUD, LA CHALEUR (11/09). Un bourdon de midi : deux sinus graves un peu desaccordes sous un passe-bas, dont le
+  // volume MONTE AVEC LE JOUR de l'arc (lib/sud-arc via dayAtArc : la nuit de Coatepec, puis le zenith). Inaudible
+  // la nuit, chaud a midi ; meme motif de vie que le vent de l'Ouest : cree a l'arrivee, fondu au depart.
   const heatRef = useRef<{ oscs: OscillatorNode[]; gain: GainNode } | null>(null);
   useEffect(() => {
     const ctx = ctxRef.current;
