@@ -483,19 +483,33 @@ body.nahual-lab-reveal .header {
   color: var(--ink-warm);
 }
 
+/* Les petites cibles du menu (13/12, N6) : 17 px de haut a l'audit. Les
+   liens externes remplissent leur pas de 40 px (l'ecart passe dans la
+   cible, le menu ne bouge pas) ; les langues font 44 px, comme les
+   chemins de la rose, et l'ecart de 20 px passe dans leur largeur. */
 .mobileExternal {
-  gap: 14px;
+  gap: 0;
   font-size: var(--t-corps);
   opacity: 0.85;
+}
+.mobileExternal li > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
 }
 
 .mobileLangSwitcher {
   flex-direction: row;
-  gap: 20px;
+  gap: 0;
   font-weight: 600;
 }
 
 .mobileLangSwitcher a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   opacity: 0.55;
 }
 
@@ -988,6 +1002,12 @@ body.nahual-lab-reveal .ctaButton {
 
 .footerLiens li {
   line-height: 24px;
+}
+/* Le lien remplit sa ligne (13/12, N6) : en ligne, il ne mesurait que son
+   texte, 14 px de haut. `vertical-align: top` : la ligne ne grandit pas. */
+.footerLink {
+  display: inline-block;
+  vertical-align: top;
 }
 
 .footerBottom {
