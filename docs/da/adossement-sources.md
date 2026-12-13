@@ -305,7 +305,7 @@ Wikipédia. Voici ce qui a été lu, puis le tableau.*
 | C7 | `codex.monde.lines.venusSoir` | « Vénus est l'étoile du soir : c'est Xólotl qui accompagne le soleil sous la terre » | moderne | à nuancer (corrigé le 13/12 : « beaucoup y lisent Xólotl ») | cf. O21 ; Quetzalcoatl étoile du matin, lui, est aux Anales (p. 11) |
 | C8 | `codex.tonalpohualli` | 260 jours, Mazatl septième signe, corrélation de Caso, 1 Cōātl le 13 août 1521 julien | documenté | colle | débat dit comme tel |
 | C9 | `codex.totem` | « Mazātl relève de Tláloc » | documenté | colle (non relu le 13/12 sur un tonalamatl) | patron du jour Mazatl |
-| C10 | `sceneDescriptions.jade`, `codex.totem` | « l'essence animale que les sources anciennes appellent le tonal » ; *nahualli*, « celui qui passe » | reconstruction | **en tension, à trancher par Sylvain** (laissé le 13/12) | le lexique du XVIᵉ siècle donne *naualli*, « bruja » (Molina, II, f. 63v), le sorcier qui se transforme et la forme animale qu'il prend, et *tonalli*, « calor del sol, o tiempo de estio » (Molina, II, f. 149r), le jour, le signe de naissance, le destin ([Nahuatl Dictionary](https://nahuatl.wired-humanities.org/content/nahualli), [idem](https://nahuatl.wired-humanities.org/content/tonalli)) : aucun n'y fait du tonal l'essence animale ; or le garde-fou du 27/10 (`i18n-parity.test.ts`) tient que « le canon réserve *tonal* à l'animal », au sens des ethnologues (López Austin cité) ; « sources anciennes » serait alors trop fort, mais López Austin et les sources coloniales ne sont pas relus : rien n'est changé avant ton avis |
+| C10 | `sceneDescriptions.jade`, `codex.totem` | « l'essence animale que les sources anciennes appellent le tonal » ; « les sources anciennes l'appellent le tonal, et réservent nahualli à celui qui passe » | faux | **ne colle pas** (corrigé le 13/12 : « l'essence animale que bien des villages nahuas appellent aussi le tonal » ; le totem rend au XVIᵉ siècle *nahualli*, sorcier qui se transforme et forme qu'il prend, et *tonalli*, chaleur et destin du jour de naissance) | Roberto Martínez González, [*El nahualismo*](https://historicas.unam.mx/publicaciones/publicadigital/libros/el/nahualismo.html), UNAM, 2011, p. 126-131 : le partage « tonal pour l'animal, nahual pour le sorcier » vient de George Foster (1944), suivi par la plupart des ethnologues, et l'auteur le conteste ; les Nahuas de Puebla et de Veracruz disent *tonal* pour l'animal compagnon, et bien des communautés nahuas disent indifféremment *in nauale* ou *in tonale* (Soustelle) ; le même auteur, [*Dimensión Antropológica* 38](https://web.archive.org/web/20210618064601/https://www.dimensionantropologica.inah.gob.mx/wp-content/uploads/01Dimen38.pdf), 2006, p. 7-11 : dans les sources anciennes, *nahualli* est aussi le double animal ; [Florence I, f. 1r](https://florentinecodex.getty.edu/book/1/folio/1r) : Huitzilopochtli *xiuhcoanaoale*, « his disguise was the fire serpent » ; Molina : *naualli*, « bruja » (II, f. 63v), *tonalli*, « calor del sol » (II, f. 149r) ([Nahuatl Dictionary](https://nahuatl.wired-humanities.org/content/nahualli)) |
 | L1 | `lab.loadingPhrases` | « In xochitl, in cuicatl » : « la seule vérité selon les tlamatinimeh » | moderne | à nuancer (corrigé le 13/12 : « la poésie, seule vérité sur terre pour les sages, selon León-Portilla ») | lecture de León-Portilla, *La filosofía náhuatl* (déjà dans les sources) |
 | L2 | `lab.loadingPhrases` | « Nahui Ollin » : « Quatre mouvements » | faux | **ne colle pas** (corrigé le 13/12 : « 4 Mouvement ») | la date du soleil (Anales, p. 5, § 16), cf. C4 |
 | L3 | `lab.loadingPhrases` | « In tlilli, in tlapalli » : l'encre noire, l'encre rouge, le savoir des codex | documenté | colle | le couple de mots est classique |
@@ -319,12 +319,10 @@ Wikipédia. Voici ce qui a été lu, puis le tableau.*
 
 ## 6. Ce qui reste à relire
 
-- le tonal et le nahualli (C10) : à trancher par Sylvain, après lecture de
-  López Austin et des sources coloniales ;
 - le patron du jour Mazatl (C9), sur un tonalamatl ;
 - les neuf strates du Codex Vaticanus A (N2), qui ne se lit qu'en images ;
 - la page de Smarthistory, derrière une vérification anti-robot ;
-- fait le 13/12 : le Codex général, les gloses du calendrier, les phrases du
+- fait le 13/12 : le tonal et le nahualli (C10), le Codex général, les gloses du calendrier, les phrases du
   chargement ; `cihuateteo-entree-sortie.md` avait levé sa réserve sur la
   litière dès le 12/12 ;
 - plus rien de ce qui était marqué « non relu » et pouvait s'ouvrir : Seler
@@ -529,3 +527,13 @@ changent qu'à ce moment-là, dans les trois langues.
     *tonal* (C10) reste en suspens : le lexique du XVIᵉ siècle et le
     garde-fou du 27/10 ne disent pas la même chose, la question est pour
     Sylvain.
+16. **Le tonal et le nahualli** (C10), sur le go de Sylvain du 13/12.
+    **Appliquée le 13/12** : la description du Centre dit « l'essence
+    animale que bien des villages nahuas appellent aussi le tonal » ; le
+    totem garde *nahual* comme le mot de la maison, dit qu'on dit aussi
+    *tonal* dans bien des villages nahuas, et rend au XVIᵉ siècle
+    *nahualli*, celui qui passe et la forme qu'il prend (Florence I,
+    f. 1r), et *tonalli*, la chaleur et le destin du jour de naissance.
+    *El nahualismo* entre dans la page Sources. Le garde-fou du 27/10
+    tient toujours (les trois mots restent) ; son commentaire est corrigé.
+    Le nouveau garde-fou interdit les deux anciennes formules.

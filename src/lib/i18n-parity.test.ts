@@ -147,6 +147,14 @@ describe("i18n : le lexique nahua ne s'inverse pas", () => {
    * vivant. Mais il doit alors le DIRE : sans la phrase, un lecteur qui
    * connait ne lit pas un choix, il lit une contradiction interne.
    *
+   * Corrige le 13/12/2026 (adossement, C10) : ce « canon » est celui des
+   * ethnologues depuis Foster (1944) et de bien des villages nahuas
+   * d'aujourd'hui, pas celui des textes anciens. Au XVIe siecle, nahualli
+   * est le sorcier qui se transforme ET la forme qu'il prend (Florence I,
+   * f. 1r : le serpent de feu, nahual de Huitzilopochtli) ; tonalli, la
+   * chaleur et le destin du jour de naissance (Martinez Gonzalez,
+   * El nahualismo, 2011). L'oracle tient toujours : les trois mots restent.
+   *
    * D'ou cet oracle : la clarification ne peut plus disparaitre d'une langue
    * sans faire rougir la suite. C'est la seule garantie qu'elle soit
    * structurelle et pas une retouche de decembre.
