@@ -57,22 +57,21 @@ Trois couches, qui ne font pas le même travail :
   (Berlinist).
 - Trois sites primés pour leur bande son, à relever (pas encore cherchés).
 
-## L'haptique (HAP-1, HAP-2)
+## Le retour sonore de l'interface (SON-8)
 
-- **Rare et lié au sens** : la frappe du serpent, le gel qui casse, les pas
-  de Xolotl dans l'eau, la bascule de couche, les crans de la truelle.
-  Jamais continu, jamais au défilement.
-- **Le support, vérifié le 13/12** : l'API Vibration fonctionne sur Chrome
-  Android ; Safari iOS ne l'a pas et WebKit y est opposé (batterie, abus).
-  Sur iPhone, seul un vrai interrupteur de formulaire
-  (`<input type=checkbox switch>`, depuis Safari 18) vibre au toucher ; le
-  déclencher par programme est une astuce qu'Apple aurait fermée en iOS 26.5
-  (une seule source, non vérifiée). Conséquence probable : l'iPhone ne
-  vibre que sur les vrais interrupteurs que le visiteur touche (le miroir,
-  le son), jamais sur les événements de la scène.
-- Un réglage pour la couper, et rien sous mouvement réduit.
+Sylvain, 13/12 : « je ne pensais pas à haptique en fait, mais juste un
+feedback sonore sur les boutons ». Chaque bouton répond à l'oreille : les
+outils, le miroir, le son, le menu, la boussole et la rose, la truelle et ses
+crans, les liens de clôture. Le survol et le focus au clavier aussi, plus bas
+qu'un clic. Des sons courts, de la même famille que la bande son (une matière
+par direction, ou une seule pour toute l'interface : à trancher), jamais sur
+le seul défilement, coupés avec le reste du son.
 
-## Les questions pour Sylvain
+La vibration est écartée (vérifiée le 13/12 au cas où on y revienne : l'API
+Vibration fonctionne sur Chrome Android, pas sur Safari iOS ; sur iPhone,
+seul un vrai interrupteur de formulaire vibre au toucher ; sources en bas).
+
+## Les questions pour Sylvain (à trancher quand on y arrivera)
 
 1. La musique de fond joue-t-elle **tout le temps**, ou par moments (à
    l'arrivée, aux climax), le reste étant fait d'ambiances et de silence ?
@@ -80,8 +79,9 @@ Trois couches, qui ne font pas le même travail :
    qui s'en inspire (cordes, synthés, voix) ?
 3. Des **voix** (les cantares lus ou chantés, M5) ?
 4. Qui la fait (SON-2) : toi, un compositeur, une banque sous licence ?
+5. Le retour des boutons : une matière par direction, ou une seule pour toute l'interface ?
 
-## Sources de la partie haptique
+## Sources sur la vibration (écartée)
 
 - Can I use, Vibration API : https://caniuse.com/vibration
 - MDN, Vibration API : https://developer.mozilla.org/en-US/docs/Web/API/Vibration_API
