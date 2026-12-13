@@ -185,10 +185,10 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O5 | `sceneDescriptions.cendre` | « puis descendent au carrefour » | documenté | colle | VI, f. 141v (elles descendent sur la terre) ; I, f. 4v-5r (les carrefours) |
 | O6 | `sceneDescriptions.cendre` | « et dansent dans le vent » | moderne | citer mieux (laissé le 13/12 : la description dit ce qu'on voit à l'écran ; c'est le Codex qui cite) | aucune danse dans les sources ; ce qu'elles font est attesté : cris de guerre, combat pour rire, fête au soleil (VI, f. 141r-141v ; éd. 1829, t. II, p. 188) |
 | O7 | `cardinalAnnouncement.cendre` | « Les Cihuateteo raccompagnent le soleil » | documenté | colle | VI, f. 141r (*uica* : porter ou accompagner) |
-| O8 | `codex.cosmos` | « Ouest · Ehecatl · cendre », « le souffle du vent » | partiellement attesté | à nuancer | l'ouest est blanc, à Quetzalcoatl (*Historia de los mexicanos por sus pinturas*, non relu) ; Ehecatl est Quetzalcoatl en vent (I, f. 2r) ; chez Sahagún, les figures de l'ouest sont les Cihuateteo (VI, f. 141r) |
+| O8 | `codex.cosmos` | « Ouest · Ehecatl · cendre », « le souffle du vent » | partiellement attesté | à nuancer (laissé le 13/12 : le nom que le site donne à la direction ; le Codex de l'Ouest dit maintenant qu'Ehecatl est Quetzalcoatl en vent) | l'ouest est blanc, à Quetzalcoatl (*Historia de los mexicanos por sus pinturas*, non relu) ; Ehecatl est Quetzalcoatl en vent (I, f. 2r) ; chez Sahagún, les figures de l'ouest sont les Cihuateteo (VI, f. 141r) |
 | O9 | `codex.cihuatlampa` | « le lieu des femmes, la région du crépuscule » | documenté | colle | VI, f. 141r ; Molina : « ciuatlampa, hazia la parte de poniente » |
 | O10 | `codex.cihuatlampa` | reçu au zénith, accompagné jusqu'au couchant, pris pour la nuit par les gens de Mictlán | documenté | citer mieux | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) et [f. 141v](https://florentinecodex.getty.edu/book/6/folio/141v) |
-| O11 | `codex.cihuatlampa`, `codex.sources` | « Le livre I nomme Ehecatl, le vent, le balayeur » | documenté | à nuancer (léger) | le texte nomme Quetzalcoatl : « il était le vent » (I, [f. 2r](https://florentinecodex.getty.edu/book/1/folio/2r)) |
+| O11 | `codex.cihuatlampa`, `codex.sources` | « Le livre I nomme Ehecatl, le vent, le balayeur » | documenté | à nuancer (léger) (corrigé le 13/12 : « Le livre I dit de Quetzalcoatl qu'il était le vent, Ehecatl… (f. 2r) ») | le texte nomme Quetzalcoatl : « il était le vent » (I, [f. 2r](https://florentinecodex.getty.edu/book/1/folio/2r)) |
 | O12 | `codex.cihuatlampa` | à certains jours, elles descendaient aux carrefours, où l'on redoutait leur passage | documenté | colle | I, f. 4v-5r ; Dibble, 1982, p. 95 |
 | O13 | `codex.cihuatlampa` | « on leur laissait des papiers et des offrandes » | partiellement attesté | à nuancer (corrigé le 12/12 : les oratoires, les images parées de papiers, la nourriture au temple ou au carrefour) | la nourriture, au temple ou au carrefour (I, f. 5r) ; les papiers paraient leurs images dans leurs oratoires, bâtis dans chaque quartier (II, ch. 19, signe *ce quiahuitl*, Bustamante 1829 : « en estos días las adornaban con papeles, que llamaban amatetehuitl ») |
 | O14 | `codex.cihuatlampa` | « Leurs sculptures les montrent le visage peint à la chaux, les cheveux défaits, les mains en griffes, une jupe simple à ceinture nouée » | partiellement attesté | à nuancer (corrigé le 12/12 : « Sahagún décrit leur image le visage blanchi à la craie (livre I, f. 5r) ; leurs sculptures les montrent… ») | le visage blanchi vient des textes qui décrivent leur image (I, f. 5r : craie, « tízatl ») ; les sculptures montrent un visage décharné ; la pose, les griffes et la jupe viennent des sculptures (Met, 00.5.30, non relu) |
@@ -339,6 +339,14 @@ changent qu'à ce moment-là, dans les trois langues.
    dispersion qui s'arrête sans le lieu.
 9. **Ehecatl et l'Ouest** (O8, O11) : le livre I nomme Quetzalcoatl ; le dieu
    de l'ouest des sources est Quetzalcoatl, en blanc.
+   **Appliquée le 13/12** : le Codex de l'Ouest dit « Le livre I dit de
+   Quetzalcoatl qu'il était le vent, Ehecatl, le balayeur qui ouvre la route
+   aux dieux de la pluie (f. 2r) » ; la notice du Codex de Florence, « Livre I :
+   Quetzalcoatl, le vent (Ehecatl)… ». Le nahuatl : « Quetzalcoatl: yn ehecatl
+   ynteiacancauh yntlachpancauh in tlaloque » ([I, f. 2r](https://florentinecodex.getty.edu/book/1/folio/2r)).
+   L'étiquette du cosmos « Ouest · Ehecatl · cendre » reste : c'est le nom
+   que le site donne à la direction. Le garde-fou interdit « Le livre I nomme
+   Ehecatl » et « Livre I : Ehecatl, ».
 10. **Les folios** (S7, S13, S14, O10, O22) : remplacer « livre III » ou
     « livre VI » par le folio, et Seler par Caso pour le rayon de lumière.
 11. **Les nuances légères** : « couleur de cendre » dans la description (O3),
