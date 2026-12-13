@@ -51,7 +51,8 @@ Anatomie attestee (British Museum via Smarthistory/LibreTexts ; Mexicolore) :
 - corps segmente ;
 - courtes pattes anterieures a griffes ;
 - queue : bandes paralleles puis un trapeze et un motif rayonnant = le signe
-  de l'annee (xihuitl), premier element du nom (xiuh = turquoise, feu, annee).
+  de l'annee (xihuitl), premier element du nom (xihuitl : turquoise, herbe, comete, annee, Molina 1571, II,
+  f. 159v ; le feu vient des composes, Xiuhtecuhtli, xiuhcoatl).
 Role : arme de Huitzilopochtli a Coatepec ; forme-esprit de Xiuhtecuhtli
 (feu) ; ornement dorsal des deux dieux ; les deux xiuhcoatl de l'anneau
 exterieur de la Piedra del Sol portent le soleil du lever au coucher
