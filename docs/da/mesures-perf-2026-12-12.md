@@ -132,11 +132,26 @@ barre :
 1. `--scene-lum` : n'écrire qu'aux pas visibles (cause 3). **Fait le 13/12**
    (`lib/scene-lum.ts`, testé) ; effet non mesurable sur le bureau, à voir
    sur téléphone.
-2. Les matériaux de Xolotl dans la chauffe (cause 2).
-3. Les allocations par image des boucles chaudes (cause 4).
+2. Les matériaux de Xolotl dans la chauffe (cause 2). **Vérifiée et écartée
+   le 13/12** : sur une construction de production avec les sondes
+   (`NEXT_PUBLIC_NAHUAL_SONDE=1`), Xolotl forcé (`?xolotl=1`), le passage de
+   Contact à Mémoire ne fait naître aucun programme au rendu (les programmes
+   nouveaux comptés par leur identifiant, moins ceux de la chauffe ; un
+   simple compte trompe, la page quittée libérant les siens). Rien à
+   corriger ici.
+3. Les allocations par image des boucles chaudes (cause 4). **Pas en tête
+   des pires images** : aucune pause du ramasse-miettes n'apparaît dans leur
+   décompte ; des pauses de cette taille (1 à 1,4 s) ne viennent pas de là.
+   Gardée pour plus tard, surtout pour l'Ouest et les téléphones.
 4. La politique de la chauffe pendant le défilement (cause 1) : un arbitrage
    entre la vitesse de la navigation et la douceur du défilement, à trancher
-   avec Sylvain.
+   avec Sylvain. **La piste la plus probable des à-coups de 1 à 1,4 s** :
+   le balayage de la barre dure six secondes, et la chauffe compile malgré
+   tout après 2,5 s de défilement continu les programmes de la direction
+   suivante, pré-montée trois secondes après le voile. La reco (13/12) :
+   pré-monter la direction suivante à la fin de la page (quand la clôture
+   paraît) ou à l'intention (survol, focus d'un lien), plus trois secondes
+   après le voile ; garder la patience comme filet.
 5. Le cache de vent de l'herbe et le moment du démontage (cause 5).
 
 Et à ajouter à la barre : le défilement des cinq pages sur la couche amatl.
