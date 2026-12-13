@@ -500,7 +500,8 @@
         "apresMidi": "Donde estás, el sol ya pasó el meridiano: el día baja.",
         "matin": "Donde estás, el sol aún no pasó el meridiano: el día sube.",
         "jour": "Tu primera visita aquí llevaba el nombre de {jour}, {glose}.",
-        "foyer": "Tu hogar ya estaba encendido al llegar: viniste aquí en los últimos cuatro días, así que el fuego no se apagó y la ceremonia de entrada no volvió a jugarse. Por eso tu velo fue corto."
+        "foyer": "Tu hogar ya estaba encendido al llegar: viniste aquí en los últimos cuatro días, así que el fuego no se apagó y la ceremonia de entrada no volvió a jugarse. Por eso tu velo fue corto.",
+        "phraseDuJour": "La frase del día, la de tu velo hoy: {phrase}, {traduction}. Su fuente: {source}"
       }
     },
     "entities": {
@@ -924,23 +925,28 @@
     "loadingPhrases": [
       {
         "phrase": "In xochitl, in cuicatl",
-        "translation": "«Flor y canto» · la poesía, única verdad en la tierra para los sabios, según León-Portilla"
+        "translation": "«Flor y canto» · la poesía, única verdad en la tierra para los sabios, según León-Portilla",
+        "source": "Miguel León-Portilla, La filosofía náhuatl (1956), en el capítulo de la flor y el canto; la expresión vuelve de canto en canto en los Cantares mexicanos."
       },
       {
         "phrase": "Nahui Ollin",
-        "translation": "«4 Movimiento» · el nombre del quinto sol, nuestro mundo"
+        "translation": "«4 Movimiento» · el nombre del quinto sol, nuestro mundo",
+        "source": "El nombre de día del quinto sol en el Códice Chimalpopoca (Anales de Cuauhtitlan, Leyenda de los Soles), después de los soles 4 Jaguar, 4 Viento, 4 Lluvia y 4 Agua; la Piedra del Sol lleva el signo Ollin en su centro."
       },
       {
         "phrase": "In tlilli, in tlapalli",
-        "translation": "«La tinta negra, la tinta roja» · el saber escrito en los códices"
+        "translation": "«La tinta negra, la tinta roja» · el saber escrito en los códices",
+        "source": "El retrato del sabio, el tlamatini, por los informantes de Sahagún (Códice Matritense de la Real Academia): suya es la tinta negra y roja, suyos son los códices. Citado por Miguel León-Portilla, La filosofía náhuatl."
       },
       {
         "phrase": "Ipalnemohuani",
-        "translation": "«Aquel por quien vivimos» · un nombre del dios supremo; León-Portilla lee en él la dualidad más allá de los dioses"
+        "translation": "«Aquel por quien vivimos» · un nombre del dios supremo; León-Portilla lee en él la dualidad más allá de los dioses",
+        "source": "El nombre vuelve a menudo en los Cantares mexicanos. La dualidad más allá de los dioses es la lectura de Miguel León-Portilla, La filosofía náhuatl, discutida desde entonces."
       },
       {
         "phrase": "Cempoalxochitl",
-        "translation": "«Veinte flores» · el cempasúchil, la flor de las ofrendas de hoy"
+        "translation": "«Veinte flores» · el cempasúchil, la flor de las ofrendas de hoy",
+        "source": "Frances Karttunen, An Analytical Dictionary of Nahuatl (1992, p. 30): cempōhualli «veinte», xōchitl «flor»; el compuesto es transparente."
       }
     ],
     "loadingLabel": "Cargando la escena",

@@ -296,6 +296,18 @@
   z-index: 1;
 }
 
+/* LA PHRASE DU JOUR (13/12, O4, lib/phrase-du-jour) : les cinq phrases sont
+   dans le HTML, le script d'avant le premier paint nomme celle du jour sur
+   <html>, et seule celle-la s'affiche ; sans script, la premiere. */
+:global(html:not([data-phrase-du-jour])) .stage [data-phrase]:not([data-phrase="0"]),
+:global(html[data-phrase-du-jour="0"]) .stage [data-phrase]:not([data-phrase="0"]),
+:global(html[data-phrase-du-jour="1"]) .stage [data-phrase]:not([data-phrase="1"]),
+:global(html[data-phrase-du-jour="2"]) .stage [data-phrase]:not([data-phrase="2"]),
+:global(html[data-phrase-du-jour="3"]) .stage [data-phrase]:not([data-phrase="3"]),
+:global(html[data-phrase-du-jour="4"]) .stage [data-phrase]:not([data-phrase="4"]) {
+  display: none;
+}
+
 .translation {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 0.9rem;
