@@ -57,6 +57,11 @@ import es from "../dictionaries/es.json";
  * Centzonhuitznahua qui echappent a Huitzilopochtli fuient « a un lugar que
  * se dice Huitztlanpa » (Florence III, f. 3r-3v). La phrase qui s'arretait a
  * la dispersion, sans dire ou ils fuient, ne revient pas.
+ *
+ * 13/12/2026 (O8, O11) : le livre I nomme Quetzalcoatl, pas Ehecatl :
+ * « Quetzalcoatl: yn ehecatl ynteiacancauh yntlachpancauh in tlaloque », il
+ * etait le vent, le balayeur de la route des dieux de la pluie (Florence I,
+ * f. 2r). Le site garde Ehecatl pour l'Ouest, et dit qui il est.
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -185,6 +190,18 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "et dispersa les quatre cents.",
     en: "and scattered the four hundred.",
     es: "y dispersó a los cuatrocientos.",
+  },
+  {
+    raison: "Le livre I nomme Quetzalcoatl, qui « etait le vent » (Florence I, f. 2r)",
+    fr: "Le livre I nomme Ehecatl",
+    en: "Book I names Ehecatl",
+    es: "El libro I nombra a Ehecatl",
+  },
+  {
+    raison: "Idem, dans la notice du Codex de Florence de la page Sources",
+    fr: "Livre I : Ehecatl,",
+    en: "Book I: Ehecatl,",
+    es: "Libro I: Ehecatl,",
   },
 ];
 
