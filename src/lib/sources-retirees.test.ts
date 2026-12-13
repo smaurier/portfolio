@@ -79,6 +79,12 @@ import es from "../dictionaries/es.json";
  * (pl. 45, II p. 70). Et la notice du Met (00.5.30) ne dit pas les quatre
  * statues de Mexico « trouvees ensemble » : avec la sienne, elles formaient
  * « peut-etre » un ensemble de cinq.
+ *
+ * 13/12/2026 (S6, O15) : Huitztlampa porte l'epine, *uitztli* (Molina, II,
+ * f. 157v, i bref), pas le colibri, *huitzilin* (i long), qui est dans le
+ * nom de Huitzilopochtli : « la region du dieu colibri ». Et le livre I
+ * compte cinq Cihuateteo, « five devils, whose images were of stone »
+ * (f. 4v) : les quatre porteuses de la scene se disent comme notre lecture.
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -249,6 +255,18 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "Cihuateteo trouvées ensemble",
     en: "Cihuateteo found together",
     es: "Cihuateteo halladas juntas",
+  },
+  {
+    raison: "Huitztlampa porte l'epine (uitztli, Molina II f. 157v), pas le colibri (huitzilin), qui est dans le nom de Huitzilopochtli",
+    fr: "la région du colibri.",
+    en: "the region of the hummingbird.",
+    es: "la región del colibrí.",
+  },
+  {
+    raison: "Le livre I compte cinq Cihuateteo (Florence I, f. 4v) : les quatre porteuses se disent comme notre lecture",
+    fr: "silhouettes elles-mêmes : les corps",
+    en: "the silhouettes themselves: the bodies",
+    es: "las siluetas mismas: los cuerpos",
   },
 ];
 

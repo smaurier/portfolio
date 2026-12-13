@@ -497,8 +497,9 @@ s'allume. Les sources sont dans `sud-sources.md`.
   sacrée, et le dessiner en style codex reviendrait à la recopier. On ne
   montre que son feu, qui tombe du soleil de midi et allume la pierre ;
 - **ce qui brûle laisse une trace, et cette trace est turquoise** : en
-  nahuatl, *xiuh* dit à la fois la turquoise, le feu et l'année
-  (`sud-sources.md`). Là où le feu est passé, la pierre se couvre de
+  nahuatl, *xihuitl* dit à la fois la turquoise, l'herbe, la comète et
+  l'année (Molina, 1571), et le feu passe dans ses composés : Xiuhtecuhtli,
+  le seigneur du feu, et le xiuhcoatl (`sud-sources.md`). Là où le feu est passé, la pierre se couvre de
   mosaïque de turquoise, tesselle après tesselle : la rime inverse de la
   glace de l'Est, qui volait en éclats ;
 - **les guerriers colibris** : au livre III du Codex de Florence (appendice,
