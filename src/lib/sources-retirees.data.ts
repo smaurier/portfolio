@@ -294,4 +294,16 @@ export const RETIREES: Retiree[] = [
     en: "Older sources call it the tonal",
     es: "Las fuentes antiguas la llaman el tonal",
   },
+  {
+    raison: "Au Vaticanus A l'eau est Apanohuayan ; le fleuve Chiconahuapan est chez Sahagun (III, f. 25v-26r)",
+    fr: "le fleuve Chiconahuapan avec l'aide d'un chien",
+    en: "the river Chiconahuapan with the help of a dog",
+    es: "el río Chiconahuapan con la ayuda de un perro",
+  },
+  {
+    raison: "Les neuf strates du Vaticanus A tiennent sur une seule page (f. 2r)",
+    fr: "peintes folio par folio",
+    en: "painted folio by folio",
+    es: "pintados folio a folio",
+  },
 ];
