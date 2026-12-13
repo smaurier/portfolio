@@ -13,6 +13,7 @@ import { getMictlanSky } from "./mictlan-sky";
 import { useCurrentDirection } from "./use-current-direction";
 import { useSceneRefs } from "./scene-refs-context";
 import { useLibereAuDemontage } from "./use-libere";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * PiedraXiuhcoatlRing (04/09, VOIE B du Sud, rappel de Sylvain : « ne pas
@@ -94,7 +95,7 @@ export default function PiedraXiuhcoatlRing() {
 
   useFrame((state) => {
     const south = direction === "turquoise";
-    blendRef.current += ((south ? 1 : 0) - blendRef.current) * 0.06;
+    blendRef.current += ((south ? 1 : 0) - blendRef.current) * alphaTraversee();
     const blend = blendRef.current;
     const p = sceneRefs?.progressRef.current ?? 0;
     // Embrasement avec l'arc : l'anneau s'allume quand le midi monte.

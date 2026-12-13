@@ -16,6 +16,7 @@ const BOITE = new Box3();
 const TAILLE = new Vector3();
 const CENTRE = new Vector3();
 import { getMilpaGrowth } from "@/lib/reveal-arc";
+import { alphaTraversee } from "./bascule-store";
 
 const MODEL_PATH = "/models/corn.glb";
 // 0.85 -> 1.35 (18/08, retour Sylvain : "on pourrait mettre le maïs plus
@@ -260,7 +261,7 @@ export default function Milpa({ progressRef }: { progressRef: MutableRefObject<n
   const rootRef = useRef<Group>(null);
   useFrame(() => {
     const target = direction === "obsidienne" ? 0 : 1;
-    northFadeRef.current += (target - northFadeRef.current) * 0.06;
+    northFadeRef.current += (target - northFadeRef.current) * alphaTraversee();
     if (rootRef.current) {
       rootRef.current.visible = northFadeRef.current > 0.02;
       rootRef.current.scale.set(1, Math.max(0.001, northFadeRef.current), 1);

@@ -20,7 +20,7 @@ import { TRAVERSEE_ALPHA, avancerFonduArc, fonduArcInitial, jourDuFondu, pDuFond
 import { frostStore } from "./frost-store";
 import { approachFog, approachTint, getFogRange, type FogRange, type FogTint } from "@/lib/direction-fog";
 import { approachRig, getLightRig, rigAtArc, type LightRig } from "@/lib/direction-light";
-import { useCurrentDirection } from "./use-current-direction";
+import { alphaTraversee, useCurrentDirection } from "./use-current-direction";
 import { useAtmosphereHour } from "./use-atmosphere-hour";
 import { useSceneRefs } from "./scene-refs-context";
 import { useTheme } from "../theme-store";
@@ -166,7 +166,7 @@ export default function RevealLighting({
     // luminance en une image. On n'easy pas le defilement, seulement la
     // BASCULE d'un arc a l'autre : une fois posee, la lecture suit la
     // molette sans retard.
-    fonduRef.current = avancerFonduArc(fonduRef.current, direction, sceneRefs?.reducedMotionRef.current ? 1 : TRAVERSEE_ALPHA);
+    fonduRef.current = avancerFonduArc(fonduRef.current, direction, sceneRefs?.reducedMotionRef.current ? 1 : alphaTraversee());
     const p = pDuFondu(fonduRef.current, rawP);
     const jour = jourDuFondu(fonduRef.current, rawP);
     // Depose pour les autres lecteurs de l'arc (arc-store) : sans ca, le
@@ -199,7 +199,7 @@ export default function RevealLighting({
     }
     lightRigRef.current = sceneRefs?.reducedMotionRef.current
       ? { ...rigTarget }
-      : approachRig(lightRigRef.current, rigTarget, TRAVERSEE_ALPHA);
+      : approachRig(lightRigRef.current, rigTarget, alphaTraversee());
     const rig = lightRigRef.current;
     // La part de reflet : snap sous mouvement reduit (la fumee ne joue pas),
     // sinon la meme cadence que le rig, sous la fumee qui couvre l'ecran.
@@ -314,7 +314,7 @@ export default function RevealLighting({
       const teintePrecedente = fogTintRef.current;
       fogTintRef.current =
         teintePrecedente && !sceneRefs?.reducedMotionRef.current
-          ? approachTint(teintePrecedente, cibleTeinte, TRAVERSEE_ALPHA)
+          ? approachTint(teintePrecedente, cibleTeinte, alphaTraversee())
           : { ...cibleTeinte };
       const fogHex = getFogColor(p, fogTintRef.current);
       if (refletStore.k > 0) {
@@ -330,7 +330,7 @@ export default function RevealLighting({
       const target = getFogRange(hour);
       fogRangeRef.current = sceneRefs?.reducedMotionRef.current
         ? { ...target }
-        : approachFog(fogRangeRef.current, target, TRAVERSEE_ALPHA);
+        : approachFog(fogRangeRef.current, target, alphaTraversee());
       // Dans le miroir, le monde se dissout plus pres (un dessin sur amate).
       const range = refletFogRange(fogRangeRef.current, refletStore.k);
       fogRef.current.near = range.near;

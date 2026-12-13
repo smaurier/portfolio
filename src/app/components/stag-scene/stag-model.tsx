@@ -14,7 +14,7 @@ import {
 import { centerAndScale } from "./center-model";
 import { applyHeadLook } from "./head-look";
 import { applyRimLight, setBodyTintAmount, setEdgeIntensity, setEdgePulse, setNorthDark, setRimLightColor, setRimLightIntensity, type RimLightUniforms } from "./rim-light";
-import { useCurrentDirection } from "./use-current-direction";
+import { alphaTraversee, useCurrentDirection } from "./use-current-direction";
 import { frostStore } from "./frost-store";
 import { distributePitch, STAG_NECK_LIMITS } from "@/lib/neck-look";
 import { Quaternion as SunQuaternion, Vector3 as SunVector3, type Object3D as SunObject3D } from "three";
@@ -309,7 +309,7 @@ export default function StagModel({
     const darkTarget = direction === "obsidienne" ? 1 : 0;
     northDarkRef.current = sceneRefs?.reducedMotionRef.current
       ? darkTarget
-      : northDarkRef.current + (darkTarget - northDarkRef.current) * 0.06;
+      : northDarkRef.current + (darkTarget - northDarkRef.current) * alphaTraversee();
     setNorthDark(rimUniforms, northDarkRef.current);
   });
 

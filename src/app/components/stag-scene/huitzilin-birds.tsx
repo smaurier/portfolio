@@ -15,6 +15,7 @@ import { refletStore } from "./reflet-store";
 import { addShaderModifier } from "./shader-patch";
 import { useCurrentDirection } from "./use-current-direction";
 import { useSceneRefs } from "./scene-refs-context";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * HuitzilinBirds (04/09, contre-chant du Sud). Cinq colibris, un par
@@ -213,7 +214,7 @@ export default function HuitzilinBirds() {
 
   useFrame((state, delta) => {
     const south = direction === "turquoise";
-    blendRef.current += ((south ? 1 : 0) - blendRef.current) * 0.06;
+    blendRef.current += ((south ? 1 : 0) - blendRef.current) * alphaTraversee();
     const blend = blendRef.current;
     const g = groupRef.current;
     if (!g) return;

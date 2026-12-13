@@ -177,7 +177,14 @@ const TRAJETS: { de: string; vers: string; quoi: string; marche: boolean; seuil?
   { de: "fr/contact", vers: "fr", quoi: "Ouest vers Centre", marche: true, seuil: 0.1 },
   { de: "fr/contact", vers: "fr/services", quoi: "Ouest vers Est", marche: true, seuil: 0.16 },
   { de: "fr/contact", vers: "fr/projets", quoi: "Ouest vers Sud", marche: true, seuil: 0.09 },
-  { de: "fr/memoire", vers: "fr/services", quoi: "Nord vers Est", marche: true, seuil: 0.15 },
+  /**
+   * NORD VERS EST, RESSERRE A 0,10 (12/12, la rampe des fondus,
+   * lib/rampe-traversee). Mesure sur nahual.fr avant elle : 0,118 a 0,131 en
+   * quatre passes, sous 0,15 mais au ras : tout assombrissement du Nord (la
+   * nuit de F4e, #170) le faisait passer au-dessus. La marche venait de la
+   * FORME des fondus (le premier pas exponentiel de tous, a la meme image).
+   */
+  { de: "fr/memoire", vers: "fr/services", quoi: "Nord vers Est", marche: true, seuil: 0.1 },
   { de: "fr/memoire", vers: "fr/projets", quoi: "Nord vers Sud", marche: true, seuil: 0.32 },
   { de: "fr/memoire", vers: "fr/contact", quoi: "Nord vers Ouest", marche: true, seuil: 0.17 },
 ];
