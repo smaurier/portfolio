@@ -6,6 +6,8 @@ import styles from "./scene-controls.module.css";
 import { shortcutAction, type SceneAction } from "@/lib/scene-controls";
 import { contemplationStep } from "@/lib/contemplation";
 import { buildInstantSearch, parseInstant, shouldOfferResume, type LastVisit } from "@/lib/instant-link";
+import type { Langue } from "@/lib/depuis-quand";
+import ResumeToast from "./resume-toast";
 import { tenochtitlanNow } from "@/lib/solar";
 import { arcScrollHeight } from "@/lib/reveal-arc";
 import { isShortcutsEnabled, subscribeShortcuts } from "@/lib/shortcuts";
@@ -428,22 +430,17 @@ export default function SceneControls({ labels, traces, locale }: { labels: Scen
         </div>
       )}
       {resume && (
-        <div className={styles.toast} role="status">
-          <button
-            type="button"
-            className={styles.toastAction}
-            onClick={() => {
-              const v = resume;
-              setResume(null);
-              router.push(`${v.path}${buildInstantSearch({ t: v.t, sceneOnly: false })}`);
-            }}
-          >
-            {labels.resume}
-          </button>
-          <button type="button" className={styles.toastDismiss} onClick={() => setResume(null)} aria-label={labels.resumeDismiss}>
-            ×
-          </button>
-        </div>
+        <ResumeToast
+          visite={resume}
+          langue={locale as Langue}
+          libelle={labels.resume}
+          libelleFermer={labels.resumeDismiss}
+          onReprendre={() => {
+            setResume(null);
+            router.push(`${resume.path}${buildInstantSearch({ t: resume.t, sceneOnly: false })}`);
+          }}
+          onFermer={() => setResume(null)}
+        />
       )}
       {flashKey > 0 && <div key={flashKey} className={styles.flash} aria-hidden="true" />}
       {tracesOpen && <TracesPanel labels={traces} locale={locale} onClose={() => setTracesOpen(false)} />}
