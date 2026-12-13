@@ -316,9 +316,9 @@ export default function PersistentScene() {
         // projettent. La passe d'ombre grossit donc, et c'est mesure plus bas
         // dans le message du commit.
         shadows={{ type: VSMShadowMap }}
-        // Photo (05/09, controles de scene) : canvas.toBlob a besoin que le
-        // tampon soit conserve apres la composition.
-        gl={{ preserveDrawingBuffer: true }}
+        // B3 (13/12) : le tampon n'est plus conserve (une copie de l'image a chaque
+        // frame) ; la photo et la bascule lisent la scene juste apres un rendu (lire-scene).
+        gl={{ preserveDrawingBuffer: false }}
         camera={{ fov: 45, near: 0.1, far: 100 }}
         dpr={[1, refs.perfProfile.dprCap]}
         frameloop={frameloop}
