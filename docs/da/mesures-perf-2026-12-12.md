@@ -178,6 +178,45 @@ devient une note) s'applique : la suite est **une trace du processus
 graphique** (trace Chrome avec les catégories GPU, sur la construction de
 production, un défilement de Contact), bornée dans le temps, un autre jour
 qu'une passe de DA. Et la mesure du profil téléphone, qui reste à faire.
+
+## La trace du processus graphique (13/12, bornée à une demi-heure)
+
+Construction de production, carte graphique (`--use-angle=d3d11`),
+défilement de Contact (le scénario de la barre), trace Chrome avec les
+catégories graphiques. Douze images longues de 67 à 233 ms côté page.
+
+- Côté page, le fil principal ne porte qu'une tâche longue (un rappel
+  d'image de 120 ms).
+- **Côté processus graphique, 16 tâches longues sur son fil principal,
+  jusqu'à 238 ms, 1,76 s en tout sur six secondes** : toutes des
+  exécutions de commandes WebGL (`CommandBuffer::Flush`, catégorie
+  `WebGL`). Sous ANGLE (décodeur passthrough), la trace ne détaille pas
+  l'intérieur : le temps est dans le pilote, à exécuter les dessins d'une
+  image, par pics irréguliers (14 pics de 42 à 238 ms).
+
+**Conclusion** : les à-coups sont du travail graphique par pics (le coût de
+certaines images pour la carte graphique), ni du JavaScript, ni une
+compilation de la chauffe. Les pistes, pour une prochaine session :
+1. **`preserveDrawingBuffer: true`** sur le canvas (`persistent-scene.tsx`) :
+   il oblige le navigateur à copier toute l'image à chaque frame au lieu de
+   l'échanger. Il servait au bouton photo, retiré le 02/11 ; il sert
+   désormais à la capture de la bascule (K5), qui peut se faire autrement
+   (lire l'image juste après un rendu). A/B simple à mesurer.
+2. Des mesures de temps graphique par passe (requêtes de temps
+   `EXT_disjoint_timer_query`) : l'ombre VSM et son flou, la chaîne de
+   post-traitement, les particules et les mèches de l'Ouest, pour savoir
+   laquelle fait les pics.
+3. La mémoire graphique : sur ce poste, la carte est probablement
+   intégrée et partage la mémoire vive ; une pression mémoire ferait des
+   pics de ce genre.
+
+## B2 vérifié (13/12)
+
+Sur la construction de production, carte graphique allumée, navigation
+par le menu de page en page en 3D (Accueil, Services, Projets, Contact,
+Mémoire, Accueil) : le cerf est là à chaque arrivée. Le défaut de montage
+corrigé le 12/12 (PR #177) était la cause ; ce que Sylvain voyait sur le
+serveur de dev s'y ajoutait.
 5. Le cache de vent de l'herbe et le moment du démontage (cause 5).
 
 Et à ajouter à la barre : le défilement des cinq pages sur la couche amatl.
