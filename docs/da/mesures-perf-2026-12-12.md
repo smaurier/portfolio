@@ -151,7 +151,33 @@ barre :
    suivante, pré-montée trois secondes après le voile. La reco (13/12) :
    pré-monter la direction suivante à la fin de la page (quand la clôture
    paraît) ou à l'intention (survol, focus d'un lien), plus trois secondes
-   après le voile ; garder la patience comme filet.
+   après le voile ; garder la patience comme filet. **Vérifiée et écartée
+   le 13/12, la reco retirée** : depuis le 16/09, la direction suivante se
+   pré-monte surtout derrière le voile (`PRET_EVENT`, le seul moment
+   gratuit d'une visite), les trois secondes ne sont qu'un filet ; la
+   déplacer en bas de page serait pire. Et surtout, rejoué sur la
+   construction avec les sondes (trois passes sur Contact, le scénario de
+   la barre), le journal de la chauffe montre ses compilations environ
+   3,5 s AVANT le défilement, et AUCUNE pendant : toutes les images longues
+   du défilement (100 à 1 050 ms) sont « sans action », zéro programme
+   créé.
+
+## Ce qui reste, et la suite (13/12)
+
+Les trois causes « logicielles » de l'audit sont écartées par la mesure
+pour les à-coups. Sur leurs pires images, le fil principal ne travaille que
+quelques millisecondes (la boucle de la 3D, 10 à 30 ms) : le temps se perd
+hors du JavaScript, probablement dans le processus graphique (premiers
+dessins d'un programme ou d'un état, travail du pilote D3D11 sous ANGLE,
+envoi de textures au premier usage). Les à-coups changent de place d'une
+passe à l'autre (au début du défilement, ou à la fin), ce qui va avec un
+travail asynchrone.
+
+La règle du dépôt (CLAUDE.md, 3 : un rouge sans cause en trente minutes
+devient une note) s'applique : la suite est **une trace du processus
+graphique** (trace Chrome avec les catégories GPU, sur la construction de
+production, un défilement de Contact), bornée dans le temps, un autre jour
+qu'une passe de DA. Et la mesure du profil téléphone, qui reste à faire.
 5. Le cache de vent de l'herbe et le moment du démontage (cause 5).
 
 Et à ajouter à la barre : le défilement des cinq pages sur la couche amatl.
