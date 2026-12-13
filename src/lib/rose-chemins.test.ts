@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ROSE } from "./rose-chemins";
+import { PARTITION_CENTRE } from "./partition-texte";
+import { ROSE, cibleDuFocus } from "./rose-chemins";
 
 /**
  * LA ROSE DES CHEMINS (08/12, E1). Ce qui ne doit pas bouger sans decision :
@@ -31,5 +32,24 @@ describe("la rose des chemins", () => {
 
   it("se lit les taches d'abord : projets, puis contact", () => {
     expect(ROSE.map((c) => c.page).slice(0, 2)).toEqual(["projets", "contact"]);
+  });
+});
+
+describe("le focus clavier sur la rose (13/12, N4)", () => {
+  const { debut } = PARTITION_CENTRE.cloture;
+
+  it("tant que la rose ne se voit pas, mene a la fin du recit, ou elle se pose", () => {
+    expect(cibleDuFocus(0, false, false)).toBe(1);
+    expect(cibleDuFocus(0.5, false, false)).toBe(1);
+    expect(cibleDuFocus(debut, false, false), "elle commence a peine a paraitre").toBe(1);
+  });
+
+  it("quand elle se voit tout entiere, ne bouge rien", () => {
+    expect(cibleDuFocus(1, false, false)).toBeNull();
+  });
+
+  it("en mouvement reduit, elle attend le bas de la page : seul le bas compte, pas le progres", () => {
+    expect(cibleDuFocus(1, true, false)).toBe(1);
+    expect(cibleDuFocus(0, true, true)).toBeNull();
   });
 });
