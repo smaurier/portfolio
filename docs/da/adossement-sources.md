@@ -183,7 +183,7 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O3 | `sceneDescriptions.cendre` | « couleur de cendre » | moderne | à nuancer | licence du site : les sources donnent l'ouest blanc ; le Codex du site le dit, la description non |
 | O4 | `sceneDescriptions.cendre` | elles « portent le soleil couchant dans une litière de plumes » | documenté | colle | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) ; elles le portent dès midi |
 | O5 | `sceneDescriptions.cendre` | « puis descendent au carrefour » | documenté | colle | VI, f. 141v (elles descendent sur la terre) ; I, f. 4v-5r (les carrefours) |
-| O6 | `sceneDescriptions.cendre` | « et dansent dans le vent » | moderne | citer mieux | aucune danse dans les sources ; ce qu'elles font est attesté : cris de guerre, combat pour rire, fête au soleil (VI, f. 141r-141v ; éd. 1829, t. II, p. 188) |
+| O6 | `sceneDescriptions.cendre` | « et dansent dans le vent » | moderne | citer mieux (laissé le 13/12 : la description dit ce qu'on voit à l'écran ; c'est le Codex qui cite) | aucune danse dans les sources ; ce qu'elles font est attesté : cris de guerre, combat pour rire, fête au soleil (VI, f. 141r-141v ; éd. 1829, t. II, p. 188) |
 | O7 | `cardinalAnnouncement.cendre` | « Les Cihuateteo raccompagnent le soleil » | documenté | colle | VI, f. 141r (*uica* : porter ou accompagner) |
 | O8 | `codex.cosmos` | « Ouest · Ehecatl · cendre », « le souffle du vent » | partiellement attesté | à nuancer | l'ouest est blanc, à Quetzalcoatl (*Historia de los mexicanos por sus pinturas*, non relu) ; Ehecatl est Quetzalcoatl en vent (I, f. 2r) ; chez Sahagún, les figures de l'ouest sont les Cihuateteo (VI, f. 141r) |
 | O9 | `codex.cihuatlampa` | « le lieu des femmes, la région du crépuscule » | documenté | colle | VI, f. 141r ; Molina : « ciuatlampa, hazia la parte de poniente » |
@@ -196,7 +196,7 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O16 | `codex.cihuatlampa` | les papillons qui s'échappent d'elles, dits « notre lecture » | moderne | citer mieux (corrigé le 12/12 : le Codex cite les pains en papillon) | honnête tel quel ; un papillon attesté chez elles existe : les tortillas en forme de papillon qu'on leur offrait (I, f. 5r) |
 | O17 | `codex.cihuatlampa` | « Ce qui est attesté : la descente aux carrefours, les papiers et les offrandes, le visage à la chaux, et les papillons pour les guerriers » | partiellement attesté | à nuancer (corrigé le 12/12 : la craie, puis « leurs images parées de papiers et les offrandes ») | cf. O13 (les papiers) et O14 (la craie, pas la chaux) |
 | O18 | `codex.cihuatlampa` | « Ce qui est notre lecture : la litière de plumes, qu'aucun folio relu ne confirme encore » | **faux** | **ne colle pas** (corrigé le 12/12) | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) : « a litter of quetzal feathers » |
-| O19 | `codex.cihuatlampa` | la couleur cendre et corail, l'ouest blanc des sources ; la danse, le vent visible, les silhouettes, dits « notre lecture » | moderne | colle | honnête ; la danse peut citer mieux (O6) |
+| O19 | `codex.cihuatlampa` | la couleur cendre et corail, l'ouest blanc des sources ; la danse, le vent visible, les silhouettes, dits « notre lecture » | moderne | colle (la danse cite depuis le 13/12) | honnête ; la danse peut citer mieux (O6) |
 | O20 | `codex.xolotl` | « Frère jumeau de Quetzalcoatl » | reconstruction | à nuancer (léger) (corrigé le 13/12 : « Beaucoup de savants voient en Xolotl… ») | littérature savante (Milbrath, 2013), aucun texte primaire relu |
 | O21 | `codex.xolotl` | « le chien qui accompagne le soleil sous la terre, et il est aussi Vénus du soir » | moderne | à nuancer (corrigé le 13/12 : « c'est une lecture, très partagée, pas un texte ») | interprétation majoritaire (Milbrath), contestée (Šprajc, Taube) ; dite ici comme un fait, alors que `ouest-sources.md` la dit lecture depuis le 07/12 |
 | O22 | `codex.xolotl` | le chien qui fait traverser le fleuve, prêté à Xolotl, « notre lecture » | documenté | citer mieux | III, [f. 26r](https://florentinecodex.getty.edu/book/3/folio/26r) : un petit chien jaune |
@@ -206,7 +206,7 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O26 | `traces.lines`, `xolotlSeen` | Xolotl est passé | moderne (mise en scène) | colle | dépend de O21 |
 | O27 | `ouest-sources.md` (complément du 06/09) | la litière barrée, « Non confirmé (07/12/2026) » | faux | **ne colle pas** (corrigé le 12/12) | VI, f. 141r |
 | O28 | `ouest-sources.md` | « on leur déposait des papiers (*amatetehuitl*) et des offrandes (tamales, maïs grillé, pains en forme de papillon et d'éclair) » | partiellement attesté | à nuancer (corrigé le 12/12) | cf. O13 : les papiers sur les images (II, ch. 19), la nourriture au temple ou au carrefour (I, f. 5r) |
-| O29 | `ouest-sources.md` | « Danse : aucune source ne décrit une danse » | documenté | citer mieux | juste ; ajouter les cris de guerre et la fête (VI, f. 141r-141v) |
+| O29 | `ouest-sources.md` | « Danse : aucune source ne décrit une danse » | documenté | citer mieux (corrigé le 13/12) | juste ; ajouter les cris de guerre et la fête (VI, f. 141r-141v) |
 | O30 | amatl § 10 | l'escorte du zénith au couchant, « livre I, f. 4v, et livre VI » | documenté | à nuancer | le f. 4v n'en parle pas ; l'escorte est au livre VI, f. 141r |
 | O31 | amatl § 10 | « Ce qu'on ne dessine pas : […] la litière de plumes (aucun folio relu ne la donne) » | faux | **ne colle pas** (corrigé le 12/12) | VI, f. 141r ; la dessiner ou non reste un choix de DA |
 | O32 | amatl § 10 | les offrandes « (livre II) » ; la consigne : papiers pliés, tamales, « two roasted corn cobs », un bol | partiellement attesté | à nuancer (texte corrigé le 12/12 ; le dessin garde les épis, notés comme licence) | *izquitl* est du maïs grillé en grains, pas des épis ; les tortillas en papillon et en éclair sont attestées (I, f. 5r) et se dessinent |
@@ -318,6 +318,15 @@ changent qu'à ce moment-là, dans les trois langues.
    désignation. Le garde-fou interdit l'ancienne ouverture.
 7. **La danse peut citer mieux** (O6, O19, O29) : cris de guerre et fête,
    attestés.
+   **Appliquée le 13/12** : l'attesté du Codex de l'Ouest dit « la litière de
+   plumes de quetzal et les cris de guerre dont elles fêtent le soleil (livre
+   VI, f. 141r-141v) » ; notre lecture, « la danse, là où le texte dit des
+   cris de joie et des combats de fête » (en espagnol, la citation de
+   Sahagún : « dando voces de alegría y peleando, haciéndole fiesta »).
+   La description de la scène (`sceneDescriptions.cendre`) garde « dansent
+   dans le vent » : elle dit ce qu'on voit, et une description pour lecteur
+   d'écran ne cite pas de folio. `ouest-sources.md` suit ; le garde-fou
+   interdit la danse sans source dans notre lecture.
 8. **Le Sud nommé par le texte** (S9) : les survivants fuient vers Uitztlampa.
 9. **Ehecatl et l'Ouest** (O8, O11) : le livre I nomme Quetzalcoatl ; le dieu
    de l'ouest des sources est Quetzalcoatl, en blanc.

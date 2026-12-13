@@ -47,6 +47,11 @@ import es from "../dictionaries/es.json";
  * sous la terre et Venus du soir est une lecture savante, dite comme un fait.
  * Le texte, lui, le montre refusant de mourir a Teotihuacan, change en mais
  * double, en maguey double, puis en axolotl (Florence VII, f. 6r-6v).
+ *
+ * 13/12/2026 (O6, O19, O29) : aucune source ne fait danser les Cihuateteo ;
+ * elles escortent le soleil « dando voces de alegria y peleando, haciendole
+ * fiesta » (Florence VI, f. 141r-141v). La danse reste notre lecture, mais
+ * plus seule : elle dit ce que le texte dit a sa place.
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -163,6 +168,12 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "Frère jumeau de Quetzalcoatl, Xolotl est",
     en: "Twin brother of Quetzalcoatl, Xolotl is",
     es: "Hermano gemelo de Quetzalcoatl, Xolotl es",
+  },
+  {
+    raison: "La danse nue dans notre lecture : le texte dit des cris de guerre et des combats de fete (Florence VI, f. 141r-141v), a dire a cote",
+    fr: "la danse, le vent visible",
+    en: "the dance, the visible wind",
+    es: "el baile, el viento visible",
   },
 ];
 
