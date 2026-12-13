@@ -98,6 +98,15 @@ import es from "../dictionaries/es.json";
  * cent vingt jours de froid, puis les semailles. L'Est rouge tient dans un
  * codex sur trois relus (Fejervary-Mayer ; le Borgia le peint noir ou blanc)
  * et dans l'aube rouge de Sahagun (VII, f. 4v-5v), pas dans « les sources ».
+ *
+ * 13/12/2026, le Centre, le Codex general et le Nord : les Anales de
+ * Cuauhtitlan (trad. Velazquez, p. 5, § 16) disent que le cinquieme soleil
+ * s'appelle Ollin « porque se movio, caminando » et qu'il finira dans les
+ * tremblements de terre et la famine : le monde ne « tient » pas « tant qu'il
+ * tremble ». Nahui Ollin est la date 4 Mouvement, pas « quatre mouvements ».
+ * Les soleils n'ont pas le meme ordre d'une source a l'autre et leurs
+ * « lecons » sont celles du site. Xolotl etoile du soir est une lecture
+ * (cf. O21). Le Nord cite ses folios (Florence III, f. 25v-26v).
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -322,6 +331,42 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "dards au propulseur",
     en: "with his spear-thrower",
     es: "con su lanzadardos",
+  },
+  {
+    raison: "Les Anales de Cuauhtitlan disent que le cinquieme soleil finira dans les tremblements de terre et la famine (p. 5, § 16), pas qu'il tient tant qu'il tremble",
+    fr: "notre monde tient tant qu'il tremble",
+    en: "our world endures only as long as it trembles",
+    es: "nuestro mundo perdura mientras tiembla",
+  },
+  {
+    raison: "Nahui Ollin est la date 4 Mouvement, pas « quatre mouvements »",
+    fr: "le soleil des quatre mouvements",
+    en: "the sun of the four movements",
+    es: "el sol de los cuatro movimientos",
+  },
+  {
+    raison: "Les lecons des soleils sont la lecture du site, pas celle des textes",
+    fr: "Chacun a laissé une leçon sur la façon de mourir",
+    en: "Each left a lesson on how to die",
+    es: "Cada uno dejó una lección sobre cómo morir",
+  },
+  {
+    raison: "Xolotl etoile du soir est une lecture savante, pas un texte (cf. O21)",
+    fr: "Vénus est l'étoile du soir : c'est Xólotl",
+    en: "Venus is the evening star: Xólotl is",
+    es: "Venus es la estrella de la tarde: es Xólotl",
+  },
+  {
+    raison: "Le Nord cite ses folios : Florence III, f. 25v-26v",
+    fr: "quatre années (Sahagún, livre III).",
+    en: "four years (Sahagún, book III).",
+    es: "cuatro años (Sahagún, libro III).",
+  },
+  {
+    raison: "Le glyphe d'Ollin croise deux bandes en diagonale autour d'un centre : ses branches ne sont pas cardinales",
+    fr: "bordé de quatre rayons cardinaux",
+    en: "bordered by four cardinal rays",
+    es: "bordeado por cuatro rayos cardinales",
   },
 ];
 
