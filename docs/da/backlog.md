@@ -207,11 +207,11 @@ quel ; `pas.ps1` attend un paramètre `-Url`.
 | K2 | **La truelle en `<input type="range">` natif**, décidé par Sylvain le 07/12 (#D285 : le slider sur mesure est un motif à risque ; le natif expose le rôle slider de la décision du 02/11) : `min=0 max=2 step=1`, `aria-valuetext`, horizontal, appliqué au relâchement, clic direct sur chaque cran, `touch-action: none` sur la poignée seulement. Repli si VoiceOver déçoit : un `radiogroup` | **fait le 12/12** (`components/truelle.tsx`, sur `dev`) : à la place du bouton du mode récit, à droite du bouton son ; trois crans « Scène · Planche · Texte », le cran du texte EST le mode récit (le bouton est retiré, comme décidé le 02/11) ; appliqué au relâchement (`change`), un clic sur la piste va au cran ; le choix persiste. Oracle `truelle.spec`, vu rouge contre la production. ⚠️ **Défaut trouvé par l’oracle et corrigé** : le canvas démonté (passage à la planche) rendait son contexte WebGL, et le repli R4 le prenait pour une panne : le mode récit écrasait la planche ; le repli ne joue plus que sur la couche scène | N7, V4 |
 | K3 | Focus et annonce au changement de couche (tâche T3 du plan) | **fait le 12/12 avec K2** : la truelle vit dans le layout, hors de ce que le mode récit cache ; le focus reste sur elle quand la couche change, et le lecteur d’écran dit la nouvelle valeur du curseur (`aria-valuetext`), sans région vivante de plus qui doublerait l’annonce. Oracle : `truelle.spec` (le focus reste sur la truelle à chaque cran) | N7 |
 
-### 7. Le son et l'haptique, à refaire (ouvert le 13/12)
+### 7. Le design sonore, à refaire en entier (ouvert le 13/12)
 
 Sylvain, 13/12, après le bourdon du colibri : « il faut tout retravailler sur
 le site, réellement il faut tout refaire ! Avec une vraie bande son
-travaillée, autant dans la musique de fond que pour l'haptique. » Le point de
+travaillée, autant dans la musique de fond que pour l'haptique », précisé aussitôt : « je ne pensais pas à haptique en fait, mais juste un feedback sonore sur les boutons. Bref, le design sonore dans sa globalité ! » Les questions de la bible se trancheront quand on y arrivera. Le point de
 départ : `docs/da/son-etat-des-lieux.md` (dix-sept couches, toutes
 synthétisées par oscillateurs, aucun fichier audio, aucune haptique). Ce qui
 se garde quoi qu'on refasse : le son coupé par défaut et le choix au voile,
@@ -228,8 +228,8 @@ déclencheurs déjà branchés sur la scène.
 | SON-5 | **Le mixage** : des bus (musique, ambiances, gestes, interface), la musique qui s'efface sous un geste, une cible de sonie commune, le limiteur (existe), l'écoute sur téléphone et petits haut-parleurs | à faire, avec SON-3 et SON-4 | |
 | SON-6 | **L'entrée et l'accès** : l'invite au voile et le volume (existent), RGAA 4.10 (aucun son automatique de plus de 3 s sans moyen de l'arrêter), le mouvement réduit, le son dans les trois couches (la scène, l'amatl, la parole) | à faire | |
 | SON-7 | **Le poids et la vie du son** : décodage, mémoire, un seul contexte audio, l'onglet en arrière-plan, la batterie du téléphone | à faire, avec SON-3 | |
-| HAP-1 | **L'haptique** : quels gestes vibrent (la frappe, le gel qui casse, les pas de Xolotl, la bascule de couche, les crans de la truelle, l'arrivée), leurs motifs, un réglage pour la couper, le mouvement réduit | à faire, après SON-4 : le son et la vibration se dessinent ensemble | |
-| HAP-2 | **Le support de l'haptique** : l'API Vibration existe sur Chrome Android, pas sur Safari iOS ; décider ce que reçoit l'iPhone | **vérifié le 13/12** (sources dans la bible) : Safari iOS n'a pas l'API Vibration et WebKit y est opposé ; sur iPhone, seul un vrai interrupteur de formulaire (`<input type=checkbox switch>`, Safari 18) vibre au toucher, le déclenchement par programme serait fermé en iOS 26.5 (une seule source). Probable : l'iPhone ne vibre que sur les interrupteurs touchés (le miroir, le son) | |
+| SON-8 | **Le retour sonore de l'interface** : chaque bouton qui répond à l'oreille (les outils, le miroir, le son, le menu, la boussole et la rose, la truelle et ses crans, les liens de clôture), le survol et le focus au clavier, discret et cohérent avec la bande son ; jamais sur le seul défilement | à faire, avec SON-4 | les boutons écoutés un à un, souris et clavier |
+| HAP | ~~L'haptique (la vibration)~~ **Écarté le 13/12** : Sylvain parlait du retour sonore des boutons (SON-8), pas de vibration. Si on y revient : l'API Vibration fonctionne sur Chrome Android, pas sur Safari iOS (WebKit y est opposé), sources dans la bible | écarté | |
 
 ## P2 · la candidature
 
