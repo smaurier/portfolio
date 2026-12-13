@@ -106,7 +106,7 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | S6 | `codex.huitztlampa` | « le lieu des épines, la région du colibri » | partiellement attesté | à nuancer (léger) | *huitztli* (épine) n'est pas *huitzilin* (colibri) : « région du colibri » est une association, pas l'étymologie |
 | S7 | `codex.huitztlampa` | Coatepec, Coatlicue qui balaie, la boule de plumes, Coyolxauhqui et les quatre cents | documenté | citer mieux | III, [f. 1r](https://florentinecodex.getty.edu/book/3/folio/1r) et [f. 1v](https://florentinecodex.getty.edu/book/3/folio/1v) |
 | S8 | `codex.huitztlampa` | les quatre cents Huitznahua, « les étoiles du Sud » | moderne | à nuancer (corrigé le 12/12 : « ceux du Sud ») | lecture de Caso (1958), citée en note f. 1r ; le texte dit « les quatre cents du sud » |
-| S9 | `codex.huitztlampa` | né armé au sommet, le coup du xiuhcoatl, les quatre cents dispersés | documenté | citer mieux | III, [f. 3r](https://florentinecodex.getty.edu/book/3/folio/3r) et [f. 3v](https://florentinecodex.getty.edu/book/3/folio/3v) ; les survivants fuient vers le sud, Uitztlampa (f. 3v) : le texte nomme le Sud de la page |
+| S9 | `codex.huitztlampa` | né armé au sommet, le coup du xiuhcoatl, les quatre cents dispersés | documenté | citer mieux (corrigé le 13/12 : « les rares qui lui échappèrent s'enfuirent vers le sud, à Huitztlampa ») | III, [f. 3r](https://florentinecodex.getty.edu/book/3/folio/3r) et [f. 3v](https://florentinecodex.getty.edu/book/3/folio/3v) ; les survivants fuient vers le sud, Uitztlampa (f. 3v) : le texte nomme le Sud de la page |
 | S10 | `codex.huitztlampa` | « C'est le lever du soleil : chaque aube, la lune est vaincue et les étoiles s'effacent » | moderne | à nuancer (corrigé le 12/12 : « Alfonso Caso y voyait le lever du soleil ») | lecture de Caso (1958), citée en note f. 1r ; dite ici comme un fait |
 | S11 | `codex.huitztlampa` | « Ce qui est attesté : […] la lune vaincue » | moderne | **ne colle pas** (corrigé le 12/12 : « Coyolxauhqui vaincue ») | Coyolxauhqui vaincue est attesté (f. 3r) ; qu'elle soit la lune ne l'est pas (note f. 1r) |
 | S12 | `codex.huitztlampa` | les colibris, « dans lesquels reviennent les guerriers », chassent les étoiles une à une | partiellement attesté | à nuancer | le retour en colibris est attesté (III, f. 29r) ; l'escorte du matin est le fait des guerriers, pas des colibris (VI, f. 141r) ; la chasse aux étoiles est notre mise en scène, absente de la liste « notre lecture » |
@@ -328,6 +328,15 @@ changent qu'à ce moment-là, dans les trois langues.
    d'écran ne cite pas de folio. `ouest-sources.md` suit ; le garde-fou
    interdit la danse sans source dans notre lecture.
 8. **Le Sud nommé par le texte** (S9) : les survivants fuient vers Uitztlampa.
+   **Appliquée le 13/12** : le Codex du Sud dit « …et dispersa les quatre
+   cents : les rares qui lui échappèrent s'enfuirent vers le sud, à
+   Huitztlampa (livre III, f. 3r-3v) ». L'espagnol de Sahagún : « muy pocos
+   escaparon y salieron huyendo de sus manos, y fueron a un lugar que se dice
+   Huitztlanpa » ; le nahuatl : « Those who escaped his hands went there to
+   the south », glosé par le manuscrit du Palais royal « This [place] is
+   known as Uitztlampa » (note 16). Le paragraphe s'ouvre sur le nom du Sud
+   et se referme sur le texte qui le donne. Le garde-fou interdit la
+   dispersion qui s'arrête sans le lieu.
 9. **Ehecatl et l'Ouest** (O8, O11) : le livre I nomme Quetzalcoatl ; le dieu
    de l'ouest des sources est Quetzalcoatl, en blanc.
 10. **Les folios** (S7, S13, S14, O10, O22) : remplacer « livre III » ou
