@@ -268,7 +268,7 @@ déclencheurs déjà branchés sur la scène.
 | id | Quoi | Statut |
 |---|---|---|
 | R1d | Restes de R1, parqués le 08/12 sur reco acceptée par Sylvain : (1) la patine qui absorberait grain de nuit, halation et vignette (esthétique, plus aucun gain de mémoire depuis R1b, et toucherait la nuit validée) ; (2) la passe de patine du bureau recopie l'image la nuit sans rien faire (moins d'une milliseconde ; la couper demande de réorganiser la fin de chaîne, c'est la dernière passe, celle qui écrit à l'écran) | parqué |
-| O3 | Le retour d'un visiteur connu : dire depuis quand | à faire |
+| O3 | Le retour d'un visiteur connu : dire depuis quand | **fait sur dev le 13/12** : la bulle de reprise de l'accueil dit « Hier, tu marchais au Nord. » (fr, en, es ; `lib/depuis-quand`), et passe sous le bandeau au téléphone ; ⛔ **la phrase est un brouillon dans la voix de Sylvain, à relire AVANT le prochain go main** |
 | O4 | La phrase du jour | à faire |
 | O6 | Le geste du don de la veille, trop discret | attend une décision |
 | O7 | La contemplation, introuvable : la lier à la veille ou au Codex | **absorbé par E4 le 09/12** (vérifié le 10/12) : la contemplation porte désormais son nom écrit dans le tiroir des outils (« Contemplation : la scène déroule seule ») ; la lier aussi au Codex reste possible |
