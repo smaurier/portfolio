@@ -420,7 +420,7 @@
     "intro": "Petit manuel de ce site. La cosmogonie qui le structure, l'humain qui l'écrit, la famille qui l'habite.",
     "cosmos": {
       "title": "Les cinq directions",
-      "text": "Dans la pensée mésoaméricaine, l'univers ne se lit pas en quatre points cardinaux mais en cinq · les quatre horizons plus le centre. Chaque direction porte sa couleur, son dieu, son animal, son moment du jour. Ce site suit ce plan.",
+      "text": "Dans la pensée mésoaméricaine, l'univers ne se lit pas en quatre points cardinaux mais en cinq · les quatre horizons plus le centre. Chaque direction porte sa couleur, son dieu, son animal, son moment du jour. Ce site suit ce plan, avec ses propres couleurs : d'un codex à l'autre, celles des directions changent.",
       "directions": [
         {
           "name": "Centre · Xiuhtecuhtli · jade",
@@ -450,7 +450,7 @@
     },
     "mictlampa": {
       "title": "Mictlampa, la descente vers Mictlán",
-      "text": "Le Nord est Mictlampa, le lieu des morts, la région de l'obsidienne et de la nuit. Les morts ordinaires n'y arrivent pas d'un coup : la route dure quatre années (Sahagún, livre III). Le Codex Vaticanus A la découpe en neuf strates avant Mictlantecuhtli et Mictecacihuatl : la teyolía traverse le fleuve Chiconahuapan avec l'aide d'un chien, passe entre deux montagnes qui s'entrechoquent, affronte le vent d'obsidienne d'Itzehecayan qui coupe comme des lames, puis Temiminaloyan, où l'on est criblé de flèches. Sahagún ne nomme que quelques-uns de ces lieux, place la traversée à la fin de la route, sur le dos d'un petit chien jaune, et termine sur une « disparition complète ». Sur ce site, la page Mémoire est cette descente. Le cerf a les pattes dans l'eau noire du tezcatl, le miroir : à la manière de Tezcatlipoca, le miroir fumant, il ne reflète pas, il révèle ou il ment. Le brouillard rampe depuis la margelle, les lames d'obsidienne passent d'est en ouest en contournant le cerf, et plus tu descends, plus les flèches tombent autour de lui avant de se dissoudre en fumée. Un chemin de cempasúchil, la fleur des ofrendas d'aujourd'hui, celle qu'on dispose pour le retour des morts, s'allonge sur l'eau vers le Nord. Et Xolotl passe, toujours, ici : suis-le des yeux. Sahagún ne nomme pas le chien du fleuve ; lui donner le nom de Xolotl, c'est notre lecture."
+      "text": "Le Nord est Mictlampa, le lieu des morts, la région de l'obsidienne et de la nuit. Les morts ordinaires n'y arrivent pas d'un coup : la route dure quatre années (Sahagún, livre III, f. 25v-26v). Le Codex Vaticanus A la découpe en neuf strates avant Mictlantecuhtli et Mictecacihuatl : la teyolía traverse le fleuve Chiconahuapan avec l'aide d'un chien, passe entre deux montagnes qui s'entrechoquent, affronte le vent d'obsidienne d'Itzehecayan qui coupe comme des lames, puis Temiminaloyan, où l'on est criblé de flèches. Sahagún ne nomme que quelques-uns de ces lieux, place la traversée à la fin de la route, sur le dos d'un petit chien jaune, et termine sur une « disparition complète ». Sur ce site, la page Mémoire est cette descente. Le cerf a les pattes dans l'eau noire du tezcatl, le miroir : à la manière de Tezcatlipoca, le miroir fumant, il ne reflète pas, il révèle ou il ment. Le brouillard rampe depuis la margelle, les lames d'obsidienne passent d'est en ouest en contournant le cerf, et plus tu descends, plus les flèches tombent autour de lui avant de se dissoudre en fumée. Un chemin de cempasúchil, la fleur des ofrendas d'aujourd'hui, celle qu'on dispose pour le retour des morts, s'allonge sur l'eau vers le Nord. Et Xolotl passe, toujours, ici : suis-le des yeux. Sahagún ne nomme pas le chien du fleuve ; lui donner le nom de Xolotl, c'est notre lecture."
     },
     "cihuatlampa": {
       "title": "Cihuatlampa, le soleil porté au couchant",
@@ -462,7 +462,7 @@
     },
     "suns": {
       "title": "Les quatre soleils précédents",
-      "text": "Avant Nahui Ollin, quatre mondes ont vécu et péri. Chacun a laissé une leçon sur la façon de mourir · donc de vivre. La cosmologie nahua ne pense pas en une création linéaire mais en cycles qui s'engendrent en s'effondrant. Notre soleil actuel est le cinquième. Il est mortel comme les précédents.",
+      "text": "Avant Nahui Ollin, quatre mondes ont vécu et péri. Les sources ne les rangent pas dans le même ordre : nous suivons la Leyenda de los Soles, et l'Historia de los mexicanos por sus pinturas pour les dieux qui furent ces soleils ; les Anales de Cuauhtitlan commencent par l'eau. La leçon que nous lisons sous chacun, sur la façon de mourir et donc de vivre, est la nôtre, pas celle des textes. La cosmologie nahua ne pense pas en une création linéaire mais en cycles qui s'engendrent en s'effondrant. Notre soleil actuel est le cinquième. Il est mortel comme les précédents.",
       "list": [
         {
           "name": "Nahui Ocelotl · 4 Jaguar",
@@ -484,7 +484,7 @@
     },
     "ollin": {
       "title": "Ollin, le tremblement du 5ᵉ soleil",
-      "text": "Nous vivons sous Nahui Ollin, le soleil des quatre mouvements. La prophétie nahua dit que notre monde tient tant qu'il tremble : quand Ollin cesse, la terre s'immobilise une dernière fois, Tonatiuh meurt, les Tzitzimime descendent. Chaque respiration, chaque battement, chaque toucher est preuve vivante d'Ollin. Sur ce site, quand tu presses la souris ou touches l'écran, une onde radiale traverse la scène : c'est Ollin qui se manifeste. Le cerf Mazātl, messager entre mondes, sent la vibration avant tes yeux. Les quatre gardiens s'éveillent, le feu central redistribue. Tu accomplis un rituel dont tu ignorais le nom. Le glyphe historique d'Ollin est un cercle central bordé de quatre rayons cardinaux · la même croix à cinq points que la boussole en bas à droite. Le geste et la structure se répondent."
+      "text": "Nous vivons sous Nahui Ollin, le soleil 4 Mouvement. Les Anales de Cuauhtitlan disent qu'il porte ce nom parce qu'il s'est mis en mouvement, et que, selon les vieux, c'est sous lui que viendront les tremblements de terre et la famine où nous périrons. Nous en faisons notre lecture : chaque respiration, chaque battement, chaque toucher est un mouvement, donc un signe d'Ollin. Sur ce site, quand tu presses la souris ou touches l'écran, une onde radiale traverse la scène : c'est Ollin qui se manifeste. Le cerf Mazātl, messager entre mondes, sent la vibration avant tes yeux. Les quatre gardiens s'éveillent, le feu central redistribue. Tu accomplis un rituel dont tu ignorais le nom. Le glyphe d'Ollin croise deux bandes autour d'un centre : quatre branches et un point central, la même croix à cinq points que la boussole en bas à droite. Le geste et la structure se répondent."
     },
     "tonalpohualli": {
       "title": "Tonalpohualli, le compte des destins",
@@ -494,7 +494,7 @@
       "title": "Ce que le monde sait, maintenant",
       "intro": "Ce site ne se contente pas de raconter le ciel : il le calcule chez toi, à l'instant où tu lis. Voici ce qu'il sait de cette minute-ci.",
       "lines": {
-        "venusSoir": "Vénus est l'étoile du soir : c'est Xólotl qui accompagne le soleil sous la terre.",
+        "venusSoir": "Vénus est l'étoile du soir : beaucoup y lisent Xólotl, qui accompagne le soleil sous la terre.",
         "venusMatin": "Vénus est l'étoile du matin : c'est Quetzalcóatl qui annonce le jour.",
         "annee": "L'année mexica en cours est {annee}.",
         "apresMidi": "Chez toi, le soleil a passé le méridien : le jour redescend.",
@@ -505,7 +505,7 @@
     },
     "entities": {
       "title": "Les trois entités de l'être nahua",
-      "text": "Dans la pensée nahua, une personne n'est pas une âme unique mais trois entités qui cohabitent, chacune logée dans une partie du corps. Elles se séparent à la mort et prennent des chemins distincts. Comprendre ce triptyque, c'est comprendre pourquoi Teyolía nomme la page Mémoire de ce site.",
+      "text": "Dans la pensée nahua, telle que la reconstitue Alfredo López Austin, une personne n'est pas une âme unique mais trois entités qui cohabitent, chacune logée dans une partie du corps. Elles se séparent à la mort et prennent des chemins distincts. Comprendre ce triptyque, c'est comprendre pourquoi Teyolía nomme la page Mémoire de ce site.",
       "list": [
         {
           "name": "Teyolía · cœur",
@@ -583,7 +583,7 @@
         },
         {
           "name": "Codex Chimalpopoca · Leyenda de los Soles",
-          "text": "Les quatre soleils, leur fin, et Nahui Ollin. Le récit des cinq soleils de ce Codex en vient. Les dards de Tlahuizcalpantecuhtli contre le soleil immobile, et ceux du soleil en retour : « Tlahuizcalpantecuhtli est le gel », dit le texte (trad. Velázquez, p. 122). C'est le récit de la page Services. Les Anales de Cuauhtitlan, du même manuscrit, font de Quetzalcoatl l'étoile de l'aube, qui frappe de ses dards selon le signe du jour (p. 11).",
+          "text": "Les quatre soleils, leur fin, et Nahui Ollin. Le récit des soleils de ce Codex en suit l'ordre ; les dieux qui furent soleil viennent de l'Historia de los mexicanos por sus pinturas. Les dards de Tlahuizcalpantecuhtli contre le soleil immobile, et ceux du soleil en retour : « Tlahuizcalpantecuhtli est le gel », dit le texte (trad. Velázquez, p. 122). C'est le récit de la page Services. Les Anales de Cuauhtitlan, du même manuscrit, font de Quetzalcoatl l'étoile de l'aube, qui frappe de ses dards selon le signe du jour (p. 11).",
           "online": [
             {
               "label": "Primo Feliciano Velázquez, Códice Chimalpopoca, UNAM, 1992, en accès libre",
@@ -595,6 +595,17 @@
             }
           ],
           "physical": "Primo Feliciano Velázquez (trad.), Códice Chimalpopoca, UNAM, Instituto de Investigaciones Históricas, Mexico, 3e éd., 1992. En anglais : John Bierhorst, University of Arizona Press, 1992, ISBN 9780816502455."
+        },
+        {
+          "name": "Historia de los mexicanos por sus pinturas, XVIᵉ siècle",
+          "text": "Les quatre fils du couple créateur, dont deux seulement sont colorés, le Tezcatlipoca rouge et le noir ; les dieux qui furent les quatre premiers soleils : Tezcatlipoca, Quetzalcoatl, Tlaloc et Chalchiuhtlicue. Le texte ne donne aucune direction.",
+          "online": [
+            {
+              "label": "édition García Icazbalceta, 1891, texte intégral sur archive.org",
+              "url": "https://archive.org/details/historia-de-los-mexicanos-por-sus-pinturas"
+            }
+          ],
+          "physical": "Joaquín García Icazbalceta (éd.), Nueva colección de documentos para la historia de México, t. III, Mexico, 1891, p. 228-263."
         },
         {
           "name": "Codex Borgia",
