@@ -1,0 +1,107 @@
+# Les saccades, mesurées (12 et 13/12/2026, B3 et B4)
+
+Sylvain, 12/12 : « j'ai toujours l'impression que le site saccade beaucoup ;
+tu dois tester et enregistrer tout ça ». Puis : « tous les éléments ne sont
+pas chargés à temps aussi ». Cette fiche garde les chiffres et l'audit, pour
+comparer avant et après chaque correction.
+
+## Les conditions
+
+- La barre du dépôt (`pnpm run perf`, projet `perf-bureau`) : construction de
+  production de `dev` (`487f066`, les cinq planches, la truelle, la bascule,
+  le correctif B2), servie sur le port 3100 ; Chromium avec la carte
+  graphique (`--use-angle=d3d11`) ; trois passes par moment, un balayage de
+  six secondes du haut au bas de chaque page, après trois secondes
+  d'arrivée.
+- Le poste pro (P-E2026-34), chargé : le serveur de dev tournait à côté, la
+  mémoire libre entre 5,9 et 6,9 Go. Les chiffres sont donc plutôt
+  pessimistes ; ils se comparent entre eux sur ce poste, pas à la
+  production.
+- La couche mesurée est la scène 3D. Les planches de l'amatl ne sont pas
+  encore dans la barre.
+- L'accueil et Services manquent : la relance qui devait les mesurer a été
+  arrêtée par Claude Code, la machine manquant de mémoire (13/12).
+
+## Le défilement (perf-bureau)
+
+« Au-delà » : images au-delà du budget ; « perdues » : images manquées ;
+p5 : le 5e centile des images par seconde.
+
+| page | passe | images à 60 Hz | au-delà | perdues | pire image | p5 | programmes de shaders |
+|---|---|---|---|---|---|---|---|
+| Projets | 1 | 92,2 % | 49 | 21 | 69,4 ms | 36,4 fps | 53 |
+| Projets | 2 | 92,5 % | 47 | 28 | 85,8 ms | 35,7 fps | 53 |
+| Projets | 3 | 92,7 % | 47 | 26 | 53,2 ms | 37 fps | 53 |
+| Contact | 1 | 96,8 % | 22 | 18 | 184,1 ms | 42,8 fps | 61 |
+| Contact | 2 | 94,4 % | 36 | 23 | 63,5 ms | 39,4 fps | 72 |
+| Contact | 3 | 94 % | 39 | 22 | 83,8 ms | 38,8 fps | 67 |
+| Mémoire | 1 | 87,1 % | 72 | 35 | 176,4 ms | 31,2 fps | 67 |
+| Mémoire | 2 | 89,5 % | 62 | 19 | 45,4 ms | 33,8 fps | 67 |
+| Mémoire | 3 | 89,4 % | 61 | 20 | 45,5 ms | 33,7 fps | 67 |
+
+Les trois pages tiennent leur cliquet (sous le plafond connu), mais aucune
+n'approche la cible (zéro image au-delà, zéro perdue).
+
+**Ce que disent les pires images** (temps propre du fil principal) :
+- Projets (85,8 ms) : 52,2 ms dans la boucle d'image de React Three Fiber
+  (la fonction qui appelle les `useFrame` et le rendu), 12,7 ms de peinture,
+  9,9 ms de recalcul de style.
+- Contact (184,1 ms) : 88,8 ms dans la même boucle.
+- Mémoire (176,4 ms) : 22 ms dans la boucle, 15,1 ms de recalcul de style.
+- Sur Contact, le nombre de programmes de shaders passe de 61 à 72 d'une
+  passe à l'autre : des shaders se compilent pendant le défilement.
+
+## Le voile d'arrivée : un RECUL
+
+`voile-attente` : au-delà 32 (meilleur connu 47), perdues **89** (meilleur
+connu 58, plafond 82). Passes : 85,3 %, 80,8 %, 85,3 % d'images à 60 Hz ;
+pire image 153,9 ms, entièrement dans une fonction d'un morceau du
+voile. Le plafond est dépassé : en l'état, la barre bloquerait une poussée
+sur `main` (`docs/harnais.md`, ligne 4). Reste à savoir si c'est la charge du
+poste (le serveur de dev à côté) ou un vrai recul du code du jour : à
+remesurer, poste au calme, avant toute promotion.
+
+## L'audit (lecture des 61 boucles d'image, 13/12)
+
+Les cinq causes les plus probables, par effet attendu :
+
+1. **Des shaders compilés en plein défilement.** La chauffe compile malgré
+   tout après 2,5 s de défilement continu (`shader-warmup.tsx:352-357`),
+   nourrie par le pré-montage de la direction suivante
+   (`mount-for-direction.tsx:309-321`) et par les recompilations au retour
+   sur une direction dont les matériaux ont été libérés. Une compilation
+   coûte 20 à 120 ms (le commentaire du code). C'est ce que montre la hausse
+   des programmes sur Contact.
+2. **Les matériaux de Xolotl hors de la chauffe** : changés à la volée selon
+   la direction (`xolotl-companion.tsx:376, 707, 725`), et leur couche de
+   chauffe écrasée (l. 378, 728) ; un matériau physique à squelette compile
+   alors à la première image visible, au passage de l'Ouest au Nord.
+3. **`--scene-lum` écrit sur la racine du document depuis la boucle
+   d'image**, dès que la luminosité bouge de 0,01, donc pendant tout le
+   défilement (`reveal-lighting.tsx:197`) : un recalcul de style de tout le
+   document, et la repeinture des panneaux en `backdrop-filter` qui la
+   lisent. C'est ce que montrent les 10 à 15 ms de recalcul de style.
+4. **La pression sur le ramasse-miettes** : environ mille objets par image à
+   l'Ouest (`cihuateteo.tsx:669-709`), les feuilles (`west-leaves.tsx:151`),
+   les étoiles du Sud (`centzon-stars.tsx:199`), et une signature de chaîne
+   par matériau à chaque image sur toutes les pages
+   (`shader-warmup.tsx:254`).
+5. **La reconstruction du cache de vent de l'herbe** sur une seule image, à
+   la fin de chaque rotation cardinale (`grass.tsx:290-305`) ; et le
+   démontage de la direction quittée, 2,5 s après la navigation, souvent
+   pendant le premier défilement.
+
+## L'ordre de correction proposé
+
+Du moins risqué au plus délicat, chacun mesuré avant et après sur cette
+barre :
+
+1. `--scene-lum` : n'écrire qu'aux pas visibles (cause 3).
+2. Les matériaux de Xolotl dans la chauffe (cause 2).
+3. Les allocations par image des boucles chaudes (cause 4).
+4. La politique de la chauffe pendant le défilement (cause 1) : un arbitrage
+   entre la vitesse de la navigation et la douceur du défilement, à trancher
+   avec Sylvain.
+5. Le cache de vent de l'herbe et le moment du démontage (cause 5).
+
+Et à ajouter à la barre : le défilement des cinq pages sur la couche amatl.
