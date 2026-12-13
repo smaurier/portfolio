@@ -127,7 +127,7 @@
       "obsidienne": "Memoria · dirección Norte"
     },
     "sceneDescriptions": {
-      "jade": "Entras en el santuario del venado. En el centro de un gran disco de piedra grabado, un venado permanece inmóvil en la hierba seca, con el maíz a su alrededor. Es el hogar, el centro del que parten las cuatro direcciones: el dorado del alba al este, el turquesa del mediodía al sur, la ceniza y el coral del crepúsculo al oeste, el violeta de la noche al norte. El venado es tu nahual, la esencia animal que las fuentes antiguas llaman el tonal.",
+      "jade": "Entras en el santuario del venado. En el centro de un gran disco de piedra grabado, un venado permanece inmóvil en la hierba seca, con el maíz a su alrededor. Es el hogar, el centro del que parten las cuatro direcciones: el dorado del alba al este, el turquesa del mediodía al sur, la ceniza y el coral del crepúsculo al oeste, el violeta de la noche al norte. El venado es tu nahual, la esencia animal que muchos pueblos nahuas también llaman el tonal.",
       "dore": "Estás orientado hacia el Este, Tlahuizcalpan, donde despunta el alba. El mundo está preso en la helada de Itztlacoliuhqui, el venado bajo el hielo, el tiempo detenido. Cuando aparece el sol, vuelan los dardos del alba y todo el hielo estalla. La luz es nueva, el día se abre.",
       "turquoise": "Estás orientado hacia el Sur, Huitztlampa, tierra de espinas y flores. Los guerreros muertos vuelven a la tierra como colibríes, a libar las flores. La escena toma tonos de mosaico de turquesa.",
       "cendre": "Estás orientado hacia el Oeste, Cihuatlampa, región del crepúsculo color ceniza. Las Cihuateteo, mujeres muertas divinizadas, llevan el sol poniente en unas andas de plumas, luego bajan a la encrucijada y bailan en el viento. La escena arde suavemente en rojo, luego se apaga.",
@@ -527,7 +527,7 @@
     },
     "totem": {
       "title": "El ciervo, Mazātl",
-      "text": "En el México de hoy se llama nahual a esa esencia animal, y es la palabra que se dice en casa. Las fuentes antiguas la llaman el tonal, y reservan nahualli para quien cruza: este sitio conserva la palabra viva. Elegí el venado antes que el águila o el jaguar, evitando deliberadamente el cliché de «imaginería azteca» para quedarme en el registro más discreto de la presencia. En la cuenta de los días, Mazātl pertenece a Tláloc, la lluvia. Mensajero entre los mundos, gracia, vigilancia, el arte de ocultar su verdadera naturaleza · ese registro es mi lectura, no una atribución recibida."
+      "text": "En el México de hoy se llama nahual a esa esencia animal, y es la palabra que se dice en casa; en muchos pueblos nahuas también se le dice tonal. En los textos del siglo XVI, nahualli es quien cruza, el brujo que se transforma, y también la forma que toma: el Códice Florentino da a Huitzilopochtli la serpiente de fuego por nahual (libro I, f. 1r). El tonalli, en cambio, es la parte de calor y de destino que da el día de nacimiento. Este sitio conserva la palabra viva. Elegí el venado antes que el águila o el jaguar, evitando deliberadamente el cliché de «imaginería azteca» para quedarme en el registro más discreto de la presencia. En la cuenta de los días, Mazātl pertenece a Tláloc, la lluvia. Mensajero entre los mundos, gracia, vigilancia, el arte de ocultar su verdadera naturaleza · ese registro es mi lectura, no una atribución recibida."
     },
     "human": {
       "title": "Quién escribe",
@@ -671,6 +671,17 @@
           "text": "El estudio de referencia sobre teyolía, tonalli e ihíyotl, las tres entidades del ser nahua.",
           "online": [],
           "physical": "UNAM, Instituto de Investigaciones Antropológicas, México, 1980. En inglés: The Human Body and Ideology, University of Utah Press, 1988, ISBN 9780874802603."
+        },
+        {
+          "name": "Roberto Martínez González · El nahualismo",
+          "text": "El nahualli en los textos antiguos, brujo que se transforma y doble animal, y el tonal de los pueblos nahuas de hoy; el autor discute la separación entre tonal y nahual que los etnólogos toman de George Foster (1944).",
+          "online": [
+            {
+              "label": "texto completo, UNAM, Instituto de Investigaciones Históricas",
+              "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/el/nahualismo.html"
+            }
+          ],
+          "physical": "UNAM, Instituto de Investigaciones Históricas e Instituto de Investigaciones Antropológicas, México, 2011."
         },
         {
           "name": "Miguel León-Portilla · La filosofía náhuatl",

@@ -127,7 +127,7 @@
       "obsidienne": "Mémoire · direction Nord"
     },
     "sceneDescriptions": {
-      "jade": "Tu entres dans le sanctuaire du cerf. Au centre d'un grand disque de pierre gravé, un cerf se tient immobile dans l'herbe sèche, le maïs autour de lui. C'est le foyer, le centre d'où partent les quatre directions : le doré de l'aube à l'est, le turquoise du midi au sud, la cendre et le corail du crépuscule à l'ouest, le violet de la nuit au nord. Le cerf est ton nahual, l'essence animale que les sources anciennes appellent le tonal.",
+      "jade": "Tu entres dans le sanctuaire du cerf. Au centre d'un grand disque de pierre gravé, un cerf se tient immobile dans l'herbe sèche, le maïs autour de lui. C'est le foyer, le centre d'où partent les quatre directions : le doré de l'aube à l'est, le turquoise du midi au sud, la cendre et le corail du crépuscule à l'ouest, le violet de la nuit au nord. Le cerf est ton nahual, l'essence animale que bien des villages nahuas appellent aussi le tonal.",
       "dore": "Tu es tourné vers l'Est, Tlahuizcalpan, là où point l'aube. Le monde est pris dans le gel d'Itztlacoliuhqui, le cerf sous la glace, le temps arrêté. Quand le soleil paraît, les dards de l'aube volent et toute la glace éclate. La lumière est neuve, la journée s'ouvre.",
       "turquoise": "Tu es tourné vers le Sud, Huitztlampa, terre des épines et des fleurs. Les guerriers morts reviennent sur terre en colibris, butiner les fleurs. La scène prend des teintes de mosaïque de turquoise.",
       "cendre": "Tu es tourné vers l'Ouest, Cihuatlampa, région du crépuscule couleur de cendre. Les Cihuateteo, femmes-mortes divinisées, portent le soleil couchant dans une litière de plumes, puis descendent au carrefour et dansent dans le vent. La scène rougeoie doucement, puis s'éteint.",
@@ -527,7 +527,7 @@
     },
     "totem": {
       "title": "Le cerf, Mazātl",
-      "text": "Au Mexique d'aujourd'hui, on appelle nahual cette essence animale, et c'est le mot qu'on dit à la maison. Les sources anciennes l'appellent le tonal, et réservent nahualli à celui qui passe : ce site garde le mot vivant. J'ai choisi le cerf plutôt que l'aigle ou le jaguar, en évitant volontairement le cliché « imagerie aztèque » pour rester dans le registre plus discret de la présence. Dans le compte des jours, Mazātl relève de Tláloc, la pluie. Messager entre les mondes, grâce, vigilance, art de cacher sa vraie nature · ce registre est ma lecture, pas une attribution reçue."
+      "text": "Au Mexique d'aujourd'hui, on appelle nahual cette essence animale, et c'est le mot qu'on dit à la maison ; dans bien des villages nahuas, on dit aussi tonal. Dans les textes du XVIᵉ siècle, nahualli est celui qui passe, le sorcier qui se transforme, et aussi la forme qu'il prend : le Codex de Florence donne à Huitzilopochtli le serpent de feu pour nahual (livre I, f. 1r). Le tonalli, lui, est la part de chaleur et de destin que donne le jour de naissance. Ce site garde le mot vivant. J'ai choisi le cerf plutôt que l'aigle ou le jaguar, en évitant volontairement le cliché « imagerie aztèque » pour rester dans le registre plus discret de la présence. Dans le compte des jours, Mazātl relève de Tláloc, la pluie. Messager entre les mondes, grâce, vigilance, art de cacher sa vraie nature · ce registre est ma lecture, pas une attribution reçue."
     },
     "human": {
       "title": "Qui écrit",
@@ -671,6 +671,17 @@
           "text": "L'étude de référence sur teyolía, tonalli et ihíyotl, les trois entités de l'être nahua.",
           "online": [],
           "physical": "UNAM, Instituto de Investigaciones Antropológicas, Mexico, 1980. En anglais : The Human Body and Ideology, University of Utah Press, 1988, ISBN 9780874802603."
+        },
+        {
+          "name": "Roberto Martínez González · El nahualismo",
+          "text": "Le nahualli dans les textes anciens, sorcier qui se transforme et double animal, et le tonal des villages nahuas d'aujourd'hui ; l'auteur discute le partage entre tonal et nahual que les ethnologues tirent de George Foster (1944).",
+          "online": [
+            {
+              "label": "texte intégral, UNAM, Instituto de Investigaciones Históricas",
+              "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/el/nahualismo.html"
+            }
+          ],
+          "physical": "UNAM, Instituto de Investigaciones Históricas et Instituto de Investigaciones Antropológicas, Mexico, 2011."
         },
         {
           "name": "Miguel León-Portilla · La filosofía náhuatl",

@@ -282,4 +282,16 @@ export const RETIREES: Retiree[] = [
     en: "name of the supreme principle, duality beyond the gods",
     es: "nombre del principio supremo, dualidad más allá de los dioses",
   },
+  {
+    raison: "Le tonal animal vient des villages nahuas et des ethnologues, pas des sources anciennes (scene)",
+    fr: "que les sources anciennes appellent le tonal",
+    en: "older sources call the tonal",
+    es: "que las fuentes antiguas llaman el tonal",
+  },
+  {
+    raison: "Dans les textes anciens, nahualli est aussi le double animal (Florence I, f. 1r)",
+    fr: "Les sources anciennes l'appellent le tonal",
+    en: "Older sources call it the tonal",
+    es: "Las fuentes antiguas la llaman el tonal",
+  },
 ];

@@ -127,7 +127,7 @@
       "obsidienne": "Memory · North direction"
     },
     "sceneDescriptions": {
-      "jade": "You are entering the deer's sanctuary. At the center of a great carved stone disc, a stag stands still in the dry grass, maize around him. This is the hearth, the centre the four directions run from: the gold of dawn to the east, the turquoise of noon to the south, the ash and coral of dusk to the west, the violet of night to the north. The deer is your nahual, the animal essence older sources call the tonal.",
+      "jade": "You are entering the deer's sanctuary. At the center of a great carved stone disc, a stag stands still in the dry grass, maize around him. This is the hearth, the centre the four directions run from: the gold of dawn to the east, the turquoise of noon to the south, the ash and coral of dusk to the west, the violet of night to the north. The deer is your nahual, the animal essence many Nahua villages also call the tonal.",
       "dore": "You face the East, Tlahuizcalpan, where the dawn breaks. The world is caught in the frost of Itztlacoliuhqui, the stag under ice, time stopped. When the sun appears, the darts of dawn fly and all the ice shatters. The light is new, the day opens.",
       "turquoise": "You face the South, Huitztlampa, land of thorns and flowers. The dead warriors come back to earth as hummingbirds, to sip the flowers. The scene takes on the tones of turquoise mosaic.",
       "cendre": "You face the West, Cihuatlampa, region of the ash-coloured twilight. The Cihuateteo, deified dead women, carry the setting sun in a litter of feathers, then come down to the crossroads and dance in the wind. The scene glows softly red, then goes dark.",
@@ -527,7 +527,7 @@
     },
     "totem": {
       "title": "The stag, Mazātl",
-      "text": "In Mexico today that animal essence is called a nahual, and it is the word spoken at home. Older sources call it the tonal, and keep nahualli for the one who crosses over: this site keeps the living word. I chose the stag over the eagle or the jaguar, deliberately avoiding the \"Aztec imagery\" cliché to stay in the more discreet register of presence. In the count of days, Mazātl belongs to Tláloc, the rain. Messenger between worlds, grace, vigilance, the art of hiding one's true nature · that register is my reading, not a received attribution."
+      "text": "In Mexico today that animal essence is called a nahual, and it is the word spoken at home; in many Nahua villages it is also called the tonal. In sixteenth-century texts, nahualli is the one who crosses over, the sorcerer who transforms, and also the shape he takes: the Florentine Codex gives Huitzilopochtli the fire serpent as his nahual (book I, f. 1r). The tonalli is the share of heat and destiny that the day of birth gives. This site keeps the living word. I chose the stag over the eagle or the jaguar, deliberately avoiding the \"Aztec imagery\" cliché to stay in the more discreet register of presence. In the count of days, Mazātl belongs to Tláloc, the rain. Messenger between worlds, grace, vigilance, the art of hiding one's true nature · that register is my reading, not a received attribution."
     },
     "human": {
       "title": "Who writes",
@@ -671,6 +671,17 @@
           "text": "The reference study on teyolía, tonalli and ihíyotl, the three entities of the Nahua person.",
           "online": [],
           "physical": "UNAM, Instituto de Investigaciones Antropológicas, Mexico City, 1980. In English: The Human Body and Ideology, University of Utah Press, 1988, ISBN 9780874802603."
+        },
+        {
+          "name": "Roberto Martínez González · El nahualismo",
+          "text": "The nahualli in the early texts, sorcerer who transforms and animal double, and the tonal of today's Nahua villages; the author discusses the split between tonal and nahual that ethnologists draw from George Foster (1944).",
+          "online": [
+            {
+              "label": "full text, UNAM, Instituto de Investigaciones Históricas",
+              "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/el/nahualismo.html"
+            }
+          ],
+          "physical": "UNAM, Instituto de Investigaciones Históricas and Instituto de Investigaciones Antropológicas, Mexico City, 2011."
         },
         {
           "name": "Miguel León-Portilla · La filosofía náhuatl",
