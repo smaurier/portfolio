@@ -248,3 +248,46 @@ for (const cadrage of CADRAGES) {
     });
   });
 }
+
+/**
+ * LES PETITES CIBLES DU MENU ET DE LA BANDE (13/12, N6).
+ *
+ * L'audit du 13/12 : les langues du menu du telephone a 21 x 17 px, ses
+ * liens externes a 17 px de haut, les liens de la bande a 14 px de haut.
+ * L'espacement les sauvait au sens de 2.5.8, pas sous le doigt. Desormais,
+ * sans compter sur aucune exception : les langues font 44 px, comme les
+ * chemins de la rose (le panel : « petits sous le doigt ») ; les liens
+ * externes remplissent leur pas de 40 px, et la bande sa ligne de 24 px :
+ * ni le menu (il deborde deja de 10 px sur un iPhone SE) ni la bande ne
+ * grandissent pour eux.
+ */
+const taille = (page: Page, selecteur: string) =>
+  page.locator(selecteur).evaluateAll((els) =>
+    els
+      .map((el) => ({ nom: (el.textContent ?? "").trim().slice(0, 20), r: el.getBoundingClientRect() }))
+      .filter(({ r }) => r.width > 0 && r.height > 0)
+      .map(({ nom, r }) => ({ nom, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 })),
+  );
+
+test.describe("N6, telephone", () => {
+  test.use(PIXEL_7);
+
+  test("dans le menu, les langues font 44 px et les liens externes 24 au moins", async ({ page }) => {
+    await arriver(page);
+    await page.getByRole("button", { name: "Ouvrir le menu" }).click();
+    await expect(page.locator("#mobile-menu-panel")).toBeVisible();
+    const langues = await taille(page, "#mobile-menu-panel .mobileLangSwitcher a");
+    const externes = await taille(page, "#mobile-menu-panel .mobileExternal li > *");
+    expect(langues.length, "trois langues").toBe(3);
+    expect(externes.length, "trois liens externes").toBe(3);
+    expect(langues.filter((c) => c.w < 44 || c.h < 44), JSON.stringify(langues)).toEqual([]);
+    expect(externes.filter((c) => c.w < MINIMUM || c.h < MINIMUM), JSON.stringify(externes)).toEqual([]);
+  });
+
+  test("dans la bande, chaque lien remplit sa ligne de 24 px", async ({ page }) => {
+    await arriver(page);
+    const liens = await taille(page, "footer.siteFooter .footerLink");
+    expect(liens.length).toBe(7);
+    expect(liens.filter((c) => c.w < MINIMUM || c.h < MINIMUM), JSON.stringify(liens)).toEqual([]);
+  });
+});
