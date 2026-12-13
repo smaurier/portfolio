@@ -70,6 +70,15 @@ import es from "../dictionaries/es.json";
  * Caso (1958, p. 53). Et la lecture astrale de Coatepec est d'abord la
  * sienne (II, 1906, p. 10-11), avant Caso : la lui retirer, c'etait
  * crediter le second.
+ *
+ * 13/12/2026 (O3, O8, O24) : les sources « non relu » ouvertes. L'Historia
+ * de los mexicanos por sus pinturas (ed. 1891, p. 228-229) ne donne aucune
+ * direction : elle colore deux fils, le Tezcatlipoca rouge et le noir. Pas
+ * d'Ouest blanc « region de Quetzalcoatl ». Le Codex Borgia, lu par Seler,
+ * peint l'Ouest en bleu (pl. 27, I p. 348 ; pl. 32, II p. 10) ou en blanc
+ * (pl. 45, II p. 70). Et la notice du Met (00.5.30) ne dit pas les quatre
+ * statues de Mexico « trouvees ensemble » : avec la sienne, elles formaient
+ * « peut-etre » un ensemble de cinq.
  */
 
 const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
@@ -228,6 +237,18 @@ const RETIREES: { raison: string; fr: string; en: string; es: string }[] = [
     fr: "livre III, appendice",
     en: "book III, appendix",
     es: "libro III, apéndice",
+  },
+  {
+    raison: "L'Historia de los mexicanos por sus pinturas ne donne aucune direction ; le Codex Borgia peint l'Ouest en bleu ou en blanc (Seler, I p. 348, II p. 10 et 70)",
+    fr: "les sources donnent l'Ouest blanc",
+    en: "the sources give the West as white",
+    es: "las fuentes dan el Oeste blanco",
+  },
+  {
+    raison: "La notice du Met (00.5.30) dit que les cinq statues formaient peut-etre un ensemble, pas qu'elles ont ete trouvees ensemble",
+    fr: "Cihuateteo trouvées ensemble",
+    en: "Cihuateteo found together",
+    es: "Cihuateteo halladas juntas",
   },
 ];
 

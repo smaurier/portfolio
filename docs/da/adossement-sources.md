@@ -90,9 +90,11 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
   ([f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r)).
 - **Molina, 1571** : « xiuitl. año, cometa, turquesa e yerua » (II, f. 159v),
   [Nahuatl Dictionary, *xihuitl*](https://nahuatl.wired-humanities.org/content/xihuitl).
-- **Les couleurs des directions** varient selon les sources. L'*Historia de
-  los mexicanos por sus pinturas* donne le sud bleu, à Huitzilopochtli
-  (non relu le 12/12).
+- **Les couleurs des directions** varient selon les sources. L'[*Historia de los mexicanos por sus pinturas*](https://archive.org/details/historia-de-los-mexicanos-por-sus-pinturas), éd. García Icazbalceta, 1891, relue
+  le 13/12, ne donne aucune direction : elle ne colore que deux des quatre
+  fils, le Tezcatlipoca « colorado » et le « negro » (p. 228-229). Le
+  Codex Borgia lu par Seler : pl. 27 (I, p. 348), pl. 32 (II, p. 10), pl. 45 (II, p. 70), peint le Sud en rouge sur les trois planches ; le bleu du Sud
+  est celui de Huitzilopochtli (III, f. 3r).
 
 ### Les affirmations
 
@@ -102,7 +104,7 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | S2 | `sceneDescriptions.turquoise` | « Huitztlampa, terre des épines et des fleurs » | partiellement attesté | colle | *huitztli*, l'épine ; là où demeurent les guerriers morts, « there were the magueys, the *tziuactli* plants, the mesquite groves » ([III, f. 29r](https://florentinecodex.getty.edu/book/3/folio/29r)) ; les fleurs sont celles des guerriers revenus (même folio) |
 | S3 | `sceneDescriptions.turquoise`, `cardinalAnnouncement.turquoise`, amatl § 9 (temps IV) | « Huitzilopochtli veille sur ce qui pousse » | moderne | à nuancer (corrigé le 12/12 : les guerriers morts, en colibris dans la description, jusqu'au midi dans l'annonce) | aucune source relue ne donne à Huitzilopochtli ce qui pousse ; ce qui touche aux fleurs, ce sont les guerriers devenus colibris (III, f. 29r ; VI, f. 141r) |
 | S4 | `sceneDescriptions.turquoise` | « teintes turquoise de mosaïque Xiuhtecuhtli » | partiellement attesté | à nuancer (corrigé le 12/12 : « teintes de mosaïque de turquoise ») | le bleu du Sud est attesté (propulseur et rayures bleus, III, f. 3r) ; Xiuhtecuhtli est le feu, et le Centre du Codex du site |
-| S5 | `codex.cosmos` | « Sud · Huitzilopochtli · turquoise », « le colibri guerrier » | documenté, avec variantes | colle | *Historia de los mexicanos por sus pinturas* (non relu) ; III, f. 3r |
+| S5 | `codex.cosmos` | « Sud · Huitzilopochtli · turquoise », « le colibri guerrier » | documenté, avec variantes | à nuancer (léger), à reprendre avec la table du cosmos | l'*Historia de los mexicanos por sus pinturas*, relue le 13/12, ne donne aucune direction ; le Codex Borgia peint le Sud en rouge (Seler, I p. 348, II p. 10 et 70) ; la turquoise est la couleur de Huitzilopochtli (III, f. 3r), pas celle du Sud dans les sources relues |
 | S6 | `codex.huitztlampa` | « le lieu des épines, la région du colibri » | partiellement attesté | à nuancer (léger) | *huitztli* (épine) n'est pas *huitzilin* (colibri) : « région du colibri » est une association, pas l'étymologie |
 | S7 | `codex.huitztlampa` | Coatepec, Coatlicue qui balaie, la boule de plumes, Coyolxauhqui et les quatre cents | documenté | citer mieux (corrigé le 13/12 : « livre III, f. 1r-3v ») | III, [f. 1r](https://florentinecodex.getty.edu/book/3/folio/1r) et [f. 1v](https://florentinecodex.getty.edu/book/3/folio/1v) |
 | S8 | `codex.huitztlampa` | les quatre cents Huitznahua, « les étoiles du Sud » | moderne | à nuancer (corrigé le 12/12 : « ceux du Sud ») | lecture d'abord de Seler (*Codex Borgia*, II, 1906, p. 10-11, relu le 13/12), reprise par Caso (1958), cité en note f. 1r ; le texte dit « les quatre cents du sud » |
@@ -112,13 +114,13 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | S12 | `codex.huitztlampa` | les colibris, « dans lesquels reviennent les guerriers », chassent les étoiles une à une | partiellement attesté | à nuancer | le retour en colibris est attesté (III, f. 29r) ; l'escorte du matin est le fait des guerriers, pas des colibris (VI, f. 141r) ; la chasse aux étoiles est notre mise en scène, absente de la liste « notre lecture » |
 | S13 | `codex.huitztlampa` | *xihuitl* dit la turquoise, l'herbe, la comète et l'année | documenté | citer mieux (corrigé le 13/12 : « (Molina, 1571) ») | Molina, 1571, II, f. 159v |
 | S14 | `codex.huitztlampa` | le serpent qui se raidit en trait, « Seler y voyait le rayon du soleil » | moderne | **ne colle pas** (corrigé le 13/12 : « Seler y voyait le feu qui descend du ciel, Caso un rayon de lumière ») | le rayon de lumière est chez Caso (1958, p. 53), cité par Anderson et Dibble (f. 1r, note 3) ; Seler, relu le 13/12, voit dans le xiuhcouatl « das Abbild des von oben herabkommenden Feuers » (*Codex Borgia*, I, 1904, p. 26, [archive.org](https://archive.org/details/codex-borgia_202209)) et l'éclair, pas le rayon du soleil |
-| S15 | `codex.huitztlampa` | la queue du xiuhcoatl porte le signe de l'année | documenté (par l'objet) | colle | British Museum, Xiuhcoatl, via [Smarthistory](https://smarthistory.org/xiuhcoatl-fire-serpent/) (non relu) |
+| S15 | `codex.huitztlampa` | la queue du xiuhcoatl porte le signe de l'année | documenté (par l'objet) | colle | [British Museum, Am1825,1210.1](https://www.britishmuseum.org/collection/object/E_Am1825-1210-1), relu le 13/12 : « The end of the figure's tail is formed by the conventional Mexican year symbol (xihuitl) » ; Smarthistory, derrière une vérification anti-robot, n'a pas été ouvert |
 | S16 | `codex.huitztlampa` | des pierres écrivent l'année, autant que le chiffre, et le porteur | documenté | colle | la numération par points des monuments |
 | S17 | `codex.sources` | la pierre de Coyolxauhqui, 1978, « la lune démembrée au bas de Coatepec » | partiellement attesté | à nuancer (léger) (corrigé le 12/12 : « Coyolxauhqui démembrée ») | démembrée : III, f. 3r ; « la lune » : cf. S8 |
-| S18 | `cantares.ts` (turquoise) | chant LXXV, *Yaoxochicuicatl*, strophe 1320, f. 64r-64v | documenté | colle | édition León-Portilla, UNAM, 2011 (non relu le 12/12) ; un chant de guerre fleurie, l'aigle et le jaguar sont les guerriers |
+| S18 | `cantares.ts` (turquoise) | chant LXXV, *Yaoxochicuicatl*, strophe 1320, f. 64r-64v | documenté | colle | édition León-Portilla, UNAM, 2011, [tome 2](https://historicas.unam.mx/publicaciones/publicadigital/libros/cantares/cm03.html), relue le 13/12 : strophe, folio et traduction exacts ; un chant de guerre fleurie, l'aigle et le jaguar sont les guerriers |
 | S19 | `traces.lines`, `seuilsNuit.turquoise` | les étoiles jetées, le colibri qui prend une étoile, la lune qui veille | moderne (mise en scène) | colle | aucune affirmation savante ; le colibri qui prend une étoile dépend de S12 |
 | S20 | `sud-sources.md` | « Lecture cosmique : le soleil qui triomphe chaque matin de la lune et des étoiles » | moderne | citer mieux (corrigé le 12/12 : Caso nommé, avec la note f. 1r) | dit « lecture », à juste titre ; nommer Caso (1958) |
-| S21 | `sud-sources.md` | « Les corps précipités dans l'escalier du Templo Mayor rejouaient le mythe » | reconstruction | à nuancer | interprétation archéologique (Matos Moctezuma), non relue |
+| S21 | `sud-sources.md` | « Les corps précipités dans l'escalier du Templo Mayor rejouaient le mythe » | reconstruction | citer mieux (corrigé le 13/12 dans `sud-sources.md`) | les corps roulés au bas des marches sont attestés : à Panquetzaliztli, au temple de Huitzilopochtli (II, ch. 34, éd. 1829, p. 175-176) ; qu'ils rejouent Coatepec est la lecture de Matos : le corps tombait sur la sculpture de Coyolxauhqui, « lo ocurrido en el cerro de Coatépec se repetía año con año » ([Matos Moctezuma, « El decir de las piedras »](https://arqueologiamexicana.mx/mexico-antiguo/coyolxauhqui-y-la-fiesta-de-panquetzaliztli), *Arqueología Mexicana* 134, extrait en ligne, relu le 13/12) |
 | S22 | `sud-sources.md`, amatl § 9 | « *xiuh* dit à la fois la turquoise, le feu et l'année » | partiellement attesté | à nuancer | Molina donne l'année, la comète, la turquoise et l'herbe, pas le feu ; le feu vient des composés (Xiuhtecuhtli, xiuhcoatl) |
 | S23 | amatl § 9 | « le feu, pas le serpent » | documenté | citer mieux | l'espagnol de Sahagún fait du xiuhcoatl « un serpent fait de torches » (III, f. 3r) : le choix de montrer le feu est dans le texte |
 | S24 | amatl § 9 | les guerriers colibris, III, appendice, f. 29r | documenté | colle | [f. 29r](https://florentinecodex.getty.edu/book/3/folio/29r) |
@@ -180,29 +182,29 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 |---|---|---|---|---|---|
 | O1 | `seuils.cendre` | « Tu suis le soleil qui descend. Ce que tu portes descend avec lui » | documenté | colle | VI, f. 141r : le soleil est porté vers le couchant |
 | O2 | `sceneDescriptions.cendre` | « Cihuatlampa, région du crépuscule » | documenté | colle | VI, f. 141r |
-| O3 | `sceneDescriptions.cendre` | « couleur de cendre » | moderne | à nuancer | licence du site : les sources donnent l'ouest blanc ; le Codex du site le dit, la description non |
+| O3 | `sceneDescriptions.cendre` | « couleur de cendre » | moderne | à nuancer | licence du site ; les sources ne s'accordent pas : le Codex Borgia peint l'Ouest en bleu (pl. 27, 32) ou en blanc (pl. 45) ; le Codex du site le dit depuis le 13/12, la description non |
 | O4 | `sceneDescriptions.cendre` | elles « portent le soleil couchant dans une litière de plumes » | documenté | colle | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) ; elles le portent dès midi |
 | O5 | `sceneDescriptions.cendre` | « puis descendent au carrefour » | documenté | colle | VI, f. 141v (elles descendent sur la terre) ; I, f. 4v-5r (les carrefours) |
 | O6 | `sceneDescriptions.cendre` | « et dansent dans le vent » | moderne | citer mieux (laissé le 13/12 : la description dit ce qu'on voit à l'écran ; c'est le Codex qui cite) | aucune danse dans les sources ; ce qu'elles font est attesté : cris de guerre, combat pour rire, fête au soleil (VI, f. 141r-141v ; éd. 1829, t. II, p. 188) |
 | O7 | `cardinalAnnouncement.cendre` | « Les Cihuateteo raccompagnent le soleil » | documenté | colle | VI, f. 141r (*uica* : porter ou accompagner) |
-| O8 | `codex.cosmos` | « Ouest · Ehecatl · cendre », « le souffle du vent » | partiellement attesté | à nuancer (laissé le 13/12 : le nom que le site donne à la direction ; le Codex de l'Ouest dit maintenant qu'Ehecatl est Quetzalcoatl en vent) | l'ouest est blanc, à Quetzalcoatl (*Historia de los mexicanos por sus pinturas*, non relu) ; Ehecatl est Quetzalcoatl en vent (I, f. 2r) ; chez Sahagún, les figures de l'ouest sont les Cihuateteo (VI, f. 141r) |
+| O8 | `codex.cosmos` | « Ouest · Ehecatl · cendre », « le souffle du vent » | partiellement attesté | à nuancer (laissé le 13/12 : le nom que le site donne à la direction ; le Codex de l'Ouest dit maintenant qu'Ehecatl est Quetzalcoatl en vent) | l'*Historia de los mexicanos por sus pinturas*, relue le 13/12, ne donne aucune direction ni d'Ouest blanc ; le Codex Borgia peint l'Ouest en bleu ou en blanc (Seler, I p. 348, II p. 10 et 70) ; Ehecatl est Quetzalcoatl en vent (I, f. 2r) ; chez Sahagún, les figures de l'ouest sont les Cihuateteo (VI, f. 141r) |
 | O9 | `codex.cihuatlampa` | « le lieu des femmes, la région du crépuscule » | documenté | colle | VI, f. 141r ; Molina : « ciuatlampa, hazia la parte de poniente » |
 | O10 | `codex.cihuatlampa` | reçu au zénith, accompagné jusqu'au couchant, pris pour la nuit par les gens de Mictlán | documenté | citer mieux (corrigé le 13/12 : « livre VI, f. 141r-141v ») | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) et [f. 141v](https://florentinecodex.getty.edu/book/6/folio/141v) |
 | O11 | `codex.cihuatlampa`, `codex.sources` | « Le livre I nomme Ehecatl, le vent, le balayeur » | documenté | à nuancer (léger) (corrigé le 13/12 : « Le livre I dit de Quetzalcoatl qu'il était le vent, Ehecatl… (f. 2r) ») | le texte nomme Quetzalcoatl : « il était le vent » (I, [f. 2r](https://florentinecodex.getty.edu/book/1/folio/2r)) |
 | O12 | `codex.cihuatlampa` | à certains jours, elles descendaient aux carrefours, où l'on redoutait leur passage | documenté | colle | I, f. 4v-5r ; Dibble, 1982, p. 95 |
 | O13 | `codex.cihuatlampa` | « on leur laissait des papiers et des offrandes » | partiellement attesté | à nuancer (corrigé le 12/12 : les oratoires, les images parées de papiers, la nourriture au temple ou au carrefour) | la nourriture, au temple ou au carrefour (I, f. 5r) ; les papiers paraient leurs images dans leurs oratoires, bâtis dans chaque quartier (II, ch. 19, signe *ce quiahuitl*, Bustamante 1829 : « en estos días las adornaban con papeles, que llamaban amatetehuitl ») |
-| O14 | `codex.cihuatlampa` | « Leurs sculptures les montrent le visage peint à la chaux, les cheveux défaits, les mains en griffes, une jupe simple à ceinture nouée » | partiellement attesté | à nuancer (corrigé le 12/12 : « Sahagún décrit leur image le visage blanchi à la craie (livre I, f. 5r) ; leurs sculptures les montrent… ») | le visage blanchi vient des textes qui décrivent leur image (I, f. 5r : craie, « tízatl ») ; les sculptures montrent un visage décharné ; la pose, les griffes et la jupe viennent des sculptures (Met, 00.5.30, non relu) |
-| O15 | `codex.cihuatlampa` | « quatre silhouettes noires portent sa litière » | moderne (mise en scène) | à nuancer (léger) | le livre I en compte cinq (f. 4v) ; quatre statues trouvées ensemble au Museo Nacional de Antropología |
+| O14 | `codex.cihuatlampa` | « Leurs sculptures les montrent le visage peint à la chaux, les cheveux défaits, les mains en griffes, une jupe simple à ceinture nouée » | partiellement attesté | à nuancer (corrigé le 12/12 : « Sahagún décrit leur image le visage blanchi à la craie (livre I, f. 5r) ; leurs sculptures les montrent… ») | le visage blanchi vient des textes qui décrivent leur image (I, f. 5r : craie, « tízatl ») ; les sculptures montrent un visage décharné ; la pose, les griffes et la jupe viennent des sculptures ([Met, 00.5.30](https://www.metmuseum.org/art/collection/search/307634), relu le 13/12 : « a plain skirt and a simple knotted belt », « unkempt hair », « her fearsome talons are raised to the sides of her chest ») |
+| O15 | `codex.cihuatlampa` | « quatre silhouettes noires portent sa litière » | moderne (mise en scène) | à nuancer (léger) | le livre I en compte cinq, « five devils, whose images were of stone » (f. 4v) ; quatre statues au Museo Nacional de Antropología et celle du Met formaient « peut-être » un ensemble de cinq (notice du Met) |
 | O16 | `codex.cihuatlampa` | les papillons qui s'échappent d'elles, dits « notre lecture » | moderne | citer mieux (corrigé le 12/12 : le Codex cite les pains en papillon) | honnête tel quel ; un papillon attesté chez elles existe : les tortillas en forme de papillon qu'on leur offrait (I, f. 5r) |
 | O17 | `codex.cihuatlampa` | « Ce qui est attesté : la descente aux carrefours, les papiers et les offrandes, le visage à la chaux, et les papillons pour les guerriers » | partiellement attesté | à nuancer (corrigé le 12/12 : la craie, puis « leurs images parées de papiers et les offrandes ») | cf. O13 (les papiers) et O14 (la craie, pas la chaux) |
 | O18 | `codex.cihuatlampa` | « Ce qui est notre lecture : la litière de plumes, qu'aucun folio relu ne confirme encore » | **faux** | **ne colle pas** (corrigé le 12/12) | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) : « a litter of quetzal feathers » |
-| O19 | `codex.cihuatlampa` | la couleur cendre et corail, l'ouest blanc des sources ; la danse, le vent visible, les silhouettes, dits « notre lecture » | moderne | colle (la danse cite depuis le 13/12) | honnête ; la danse peut citer mieux (O6) |
+| O19 | `codex.cihuatlampa` | la couleur cendre et corail, l'ouest blanc des sources ; la danse, le vent visible, les silhouettes, dits « notre lecture » | moderne | à nuancer (corrigé le 13/12 : « les sources ne s'accordent pas : le Codex Borgia peint l'Ouest tantôt en bleu, tantôt en blanc » ; la danse cite depuis le 13/12) | « l'Ouest blanc des sources » s'appuyait sur l'*Historia de los mexicanos por sus pinturas*, qui ne le dit pas (cf. O8) |
 | O20 | `codex.xolotl` | « Frère jumeau de Quetzalcoatl » | reconstruction | à nuancer (léger) (corrigé le 13/12 : « Beaucoup de savants voient en Xolotl… ») | littérature savante (Milbrath, 2013), aucun texte primaire relu |
 | O21 | `codex.xolotl` | « le chien qui accompagne le soleil sous la terre, et il est aussi Vénus du soir » | moderne | à nuancer (corrigé le 13/12 : « c'est une lecture, très partagée, pas un texte ») | interprétation majoritaire (Milbrath), contestée (Šprajc, Taube) ; dite ici comme un fait, alors que `ouest-sources.md` la dit lecture depuis le 07/12 |
 | O22 | `codex.xolotl` | le chien qui fait traverser le fleuve, prêté à Xolotl, « notre lecture » | documenté | citer mieux (corrigé le 13/12 : « livre III, f. 26r-26v ») | III, [f. 26r](https://florentinecodex.getty.edu/book/3/folio/26r)-[26v](https://florentinecodex.getty.edu/book/3/folio/26v) : un petit chien jaune |
 | O23 | `codex.sources` | « Livre VI : les Cihuateteo qui portent le soleil dans une litière de plumes de quetzal » | documenté | colle | VI, f. 141r ; contredit à tort par O18 jusqu'au 12/12 |
-| O24 | `codex.sources` | la Cihuateotl du Met : agenouillée, bras levés, mains en griffes, cheveux défaits, jupe à ceinture nouée | documenté (par l'objet) | colle | [Met, 00.5.30](https://www.metmuseum.org/art/collection/search/307634) (non relu le 12/12) |
-| O25 | `cantares.ts` (cendre) | chant XVIII, *Ycnocuicatl*, strophe 180, f. 12v | documenté | colle | édition León-Portilla, UNAM, 2011 (non relu le 12/12) ; un *icnocuicatl*, un chant d'orphelinage (Johansson, *ECN* 48, 2014) |
+| O24 | `codex.sources` | la Cihuateotl du Met : agenouillée, bras levés, mains en griffes, cheveux défaits, jupe à ceinture nouée | documenté (par l'objet) | à nuancer (léger) (corrigé le 13/12 : la ligne « physique » ne dit plus les quatre statues de Mexico « trouvées ensemble » ; « agenouillée » laissé) | [Met, 00.5.30](https://www.metmuseum.org/art/collection/search/307634), relu le 13/12 : la pose, la jupe, les cheveux et les griffes sont ceux de la notice, qui dit « seated » là où la photo montre les jambes repliées ; elle ne dit pas les statues trouvées ensemble, mais qu'avec la sienne, porteuse de Ce Calli, elles « may have originally formed a set » |
+| O25 | `cantares.ts` (cendre) | chant XVIII, *Ycnocuicatl*, strophe 180, f. 12v | documenté | **ne colle pas** (corrigé le 13/12 : la strophe a retrouvé son huitième vers) | édition León-Portilla, UNAM, 2011, [tome 1](https://historicas.unam.mx/publicaciones/publicadigital/libros/cantares/cm02.html), relue le 13/12 : la strophe 180 finit sur « auh yn amo niccentlamitinemiz a ycnopillotl ohuaya » / « ¿No por completo daré fin a mi orfandad? », que le site coupait ; et le lien « L'édition ouverte de l'UNAM » menait au dossier `.../cantares/`, en 404 ; un *icnocuicatl*, un chant d'orphelinage (Johansson, *ECN* 48, 2014) |
 | O26 | `traces.lines`, `xolotlSeen` | Xolotl est passé | moderne (mise en scène) | colle | dépend de O21 |
 | O27 | `ouest-sources.md` (complément du 06/09) | la litière barrée, « Non confirmé (07/12/2026) » | faux | **ne colle pas** (corrigé le 12/12) | VI, f. 141r |
 | O28 | `ouest-sources.md` | « on leur déposait des papiers (*amatetehuitl*) et des offrandes (tamales, maïs grillé, pains en forme de papillon et d'éclair) » | partiellement attesté | à nuancer (corrigé le 12/12) | cf. O13 : les papiers sur les images (II, ch. 19), la nourriture au temple ou au carrefour (I, f. 5r) |
@@ -221,9 +223,13 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
   la page Mémoire ;
 - `cihuateteo-entree-sortie.md`, qui porte la même réserve que O27 sur la
   litière ;
-- les points marqués « non relu » ci-dessus : l'*Historia de los mexicanos
-  por sus pinturas*, la notice du Met, les deux chants dans l'édition de
-  l'UNAM. Seler a été relu le 13/12 dans son *Codex Borgia* (S8, S10, S14).
+- plus rien de ce qui était marqué « non relu » et pouvait s'ouvrir : Seler
+  a été relu le 13/12 dans son *Codex Borgia* (S8, S10, S14) ; le même jour,
+  l'*Historia de los mexicanos por sus pinturas*, la notice du Met, la fiche
+  du xiuhcoatl au British Museum, les deux chants dans l'édition de l'UNAM et
+  Matos Moctezuma (S5, S15, S18, S21, O3, O8, O14, O15, O19, O24, O25). Seule
+  la page de Smarthistory n'a pas été ouverte (vérification anti-robot) :
+  l'objet du British Museum la remplace.
 
 ## 5. Les corrections proposées
 
@@ -364,6 +370,28 @@ changent qu'à ce moment-là, dans les trois langues.
     descend du ciel, Caso un rayon de lumière ». C'est aussi ce que fait la
     planche du Sud : un trait de feu qui tombe du soleil. Le garde-fou
     interdit « Seler y voyait le rayon du soleil » et « livre III, appendice ».
-11. **Les nuances légères** : « couleur de cendre » dans la description (O3),
+11. **Ce que la relecture des sources « non relu » fait tomber** (O8, O19,
+    O24, O25).
+    **Appliquée le 13/12** : le Codex de l'Ouest dit « (les sources ne
+    s'accordent pas : le Codex Borgia peint l'Ouest tantôt en bleu, tantôt en
+    blanc) » au lieu de « (les sources donnent l'Ouest blanc, la région de
+    Quetzalcoatl) » : l'*Historia de los mexicanos por sus pinturas* ne donne
+    aucune direction. La strophe 180 du chant XVIII retrouve son huitième vers
+    (« Ne mettrai-je pas tout à fait fin à mon orphelinage ? » dans notre
+    traduction), et le lien de l'édition mène au tome qui porte le chant
+    (`cm02.html`, `cm03.html`). La notice du Met, dans la page Sources, dit
+    « Quatre statues presque identiques sont au Museo Nacional de
+    Antropología, salle Mexica ; chacune ne se distingue que par le jour
+    gravé sur sa tête. Celle du Met porte Ce Calli, 1 Maison, un des cinq
+    jours où elles descendaient. Les cinq formaient peut-être un
+    ensemble. » ; « agenouillée » reste, la photo montrant les jambes
+    repliées. Le garde-fou interdit « les sources donnent l'Ouest blanc »
+    et « Cihuateteo trouvées ensemble » ; deux tests tiennent la strophe
+    entière et le lien par tome. `sud-sources.md` cite le British Museum et
+    Matos ; `miroir-fumant.md` et un commentaire de `theme.ts` ne prêtent
+    plus à l'*Historia* les couleurs du blanc et du bleu. L'Est, qui dit
+    « Les sources la disent rouge », sera relu à son tour : le Codex Borgia
+    peint l'Est en noir (pl. 27) ou en blanc (pl. 32, 45).
+12. **Les nuances légères** : « couleur de cendre » dans la description (O3),
     « région du colibri » (S6), quatre porteuses pour cinq (O15), *xiuh* et le
     feu dans les documents (S22).
