@@ -4,7 +4,6 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { useFrame } from "@react-three/fiber";
 import type { Group, Object3D } from "three";
 import { endormirDecor, reveillerDecor } from "@/lib/freeze-decor";
-import { TRAVERSEE_ALPHA } from "@/lib/arc-fondu";
 import { avancerPresenceMonde, enfoncementMonde, mondeSeDessine } from "@/lib/depart-du-monde";
 import { useSceneRefs } from "./scene-refs-context";
 import { useGLTF, useProgress } from "@react-three/drei";
@@ -15,6 +14,7 @@ import { SHADERS_WARM_EVENT, WARMUP_FALLBACK_MS, getWarmDirection } from "./shad
 import { NEXT_DIRECTION, addIntent, hasIntent, requestMountSlot, useIntentVersion } from "./direction-intent";
 import { PRET_EVENT } from "./reveal-trigger";
 import { whenRevealed } from "@/lib/apres-le-voile";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * MountForDirection (08/09) : ne monte ses enfants que sur les directions
@@ -152,7 +152,7 @@ export default function MountForDirection({
   useFrame(() => {
     const g = groupRef.current;
     if (!g) return;
-    const alpha = sceneRefs?.reducedMotionRef.current ? 1 : TRAVERSEE_ALPHA;
+    const alpha = sceneRefs?.reducedMotionRef.current ? 1 : alphaTraversee();
     presence.current = avancerPresenceMonde(presence.current, visible ? 1 : 0, alpha);
     const dessine = mondeSeDessine(presence.current);
 

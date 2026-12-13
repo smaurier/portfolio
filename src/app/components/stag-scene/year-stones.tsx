@@ -15,6 +15,7 @@ import { terrainHeightWorld } from "./cardinal-orientation";
 import { getRevealFloor } from "@/lib/reveal-arc";
 import { useSceneRefs } from "./scene-refs-context";
 import { markTrace } from "../traces-store";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * YearStones (05/09, v3 apres deux retours de Sylvain : « vire la stele
@@ -150,7 +151,7 @@ export default function YearStones() {
     // Mouvement reduit (RGAA 13.6, meme convention que la portee du
     // brouillard et le rig) : la pierre est la, ou elle n'est pas.
     if (sceneRefs?.reducedMotionRef.current) blendRef.current = cible;
-    else blendRef.current += (cible - blendRef.current) * 0.06;
+    else blendRef.current += (cible - blendRef.current) * alphaTraversee();
     const blend = blendRef.current;
     const g = groupRef.current;
     if (!g) return;

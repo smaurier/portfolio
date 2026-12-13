@@ -19,6 +19,7 @@ import { useSceneRefs } from "./scene-refs-context";
 import { markTrace } from "../traces-store";
 import { getSceneControls } from "../scene-controls-store";
 import { useLibereAuDemontage } from "./use-libere";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * SudSkyBodies (05/09, Sylvain en direct). Deux corps dans le ciel du Sud :
@@ -126,7 +127,7 @@ export default function SudSkyBodies() {
     // n'est que du Sud.
     const east = direction === "dore";
     const solar = south || direction === "cendre" || east;
-    blendRef.current += ((solar ? 1 : 0) - blendRef.current) * 0.06;
+    blendRef.current += ((solar ? 1 : 0) - blendRef.current) * alphaTraversee();
     const blend = blendRef.current;
     const g = groupRef.current;
     if (!g) return;

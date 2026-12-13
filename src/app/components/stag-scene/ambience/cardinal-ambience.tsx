@@ -9,6 +9,7 @@ import { useSceneRefs } from "../scene-refs-context";
 import WestEhecatl from "./west-ehecatl";
 import NorthMictlantecuhtli from "./north-mictlantecuhtli";
 import CenterXiuhtecuhtli from "./center-xiuhtecuhtli";
+import { alphaTraversee } from "../bascule-store";
 
 /**
  * Ambiances mytho par direction (28/08, task #43 audit SOTY). Chaque
@@ -26,8 +27,6 @@ import CenterXiuhtecuhtli from "./center-xiuhtecuhtli";
  * d'entre eux ont uAlpha ~= 0 la plupart du temps donc leurs frags
  * sont discardés très vite dans le shader.
  */
-
-const FADE_SPEED = 0.06; // ~800ms pour aller de 0 à 1 (60fps × 0.06 = 3.6/frame, capé)
 
 export default function CardinalAmbience() {
   // Heure atmospherique (03/09 etage 3 Nepantla) : pendant un passage
@@ -77,7 +76,7 @@ export default function CardinalAmbience() {
         alphaRefs[key].current = target;
       } else {
          
-        alphaRefs[key].current = cur + Math.sign(diff) * Math.min(Math.abs(diff), FADE_SPEED);
+        alphaRefs[key].current = cur + Math.sign(diff) * Math.min(Math.abs(diff), alphaTraversee());
       }
     }
   });
