@@ -197,8 +197,8 @@ général (soleils, tonalpohualli, entités, sources) et les gloses du calendrie
 | O17 | `codex.cihuatlampa` | « Ce qui est attesté : la descente aux carrefours, les papiers et les offrandes, le visage à la chaux, et les papillons pour les guerriers » | partiellement attesté | à nuancer (corrigé le 12/12 : la craie, puis « leurs images parées de papiers et les offrandes ») | cf. O13 (les papiers) et O14 (la craie, pas la chaux) |
 | O18 | `codex.cihuatlampa` | « Ce qui est notre lecture : la litière de plumes, qu'aucun folio relu ne confirme encore » | **faux** | **ne colle pas** (corrigé le 12/12) | VI, [f. 141r](https://florentinecodex.getty.edu/book/6/folio/141r) : « a litter of quetzal feathers » |
 | O19 | `codex.cihuatlampa` | la couleur cendre et corail, l'ouest blanc des sources ; la danse, le vent visible, les silhouettes, dits « notre lecture » | moderne | colle | honnête ; la danse peut citer mieux (O6) |
-| O20 | `codex.xolotl` | « Frère jumeau de Quetzalcoatl » | reconstruction | à nuancer (léger) | littérature savante (Milbrath, 2013), aucun texte primaire relu |
-| O21 | `codex.xolotl` | « le chien qui accompagne le soleil sous la terre, et il est aussi Vénus du soir » | moderne | à nuancer | interprétation majoritaire (Milbrath), contestée (Šprajc, Taube) ; dite ici comme un fait, alors que `ouest-sources.md` la dit lecture depuis le 07/12 |
+| O20 | `codex.xolotl` | « Frère jumeau de Quetzalcoatl » | reconstruction | à nuancer (léger) (corrigé le 13/12 : « Beaucoup de savants voient en Xolotl… ») | littérature savante (Milbrath, 2013), aucun texte primaire relu |
+| O21 | `codex.xolotl` | « le chien qui accompagne le soleil sous la terre, et il est aussi Vénus du soir » | moderne | à nuancer (corrigé le 13/12 : « c'est une lecture, très partagée, pas un texte ») | interprétation majoritaire (Milbrath), contestée (Šprajc, Taube) ; dite ici comme un fait, alors que `ouest-sources.md` la dit lecture depuis le 07/12 |
 | O22 | `codex.xolotl` | le chien qui fait traverser le fleuve, prêté à Xolotl, « notre lecture » | documenté | citer mieux | III, [f. 26r](https://florentinecodex.getty.edu/book/3/folio/26r) : un petit chien jaune |
 | O23 | `codex.sources` | « Livre VI : les Cihuateteo qui portent le soleil dans une litière de plumes de quetzal » | documenté | colle | VI, f. 141r ; contredit à tort par O18 jusqu'au 12/12 |
 | O24 | `codex.sources` | la Cihuateotl du Met : agenouillée, bras levés, mains en griffes, cheveux défaits, jupe à ceinture nouée | documenté (par l'objet) | colle | [Met, 00.5.30](https://www.metmuseum.org/art/collection/search/307634) (non relu le 12/12) |
@@ -304,6 +304,18 @@ changent qu'à ce moment-là, dans les trois langues.
    laissait des papiers et des offrandes » et l'ancienne ligne de l'attesté.
 6. **Xolotl, Vénus du soir et passeur du soleil, dits comme une lecture**
    (O20, O21), comme `ouest-sources.md` le fait déjà.
+   **Appliquée le 13/12** : le Codex ouvre sur « Beaucoup de savants voient
+   en Xolotl le frère jumeau de Quetzalcoatl, le chien qui accompagne le
+   soleil sous la terre, et Vénus du soir : c'est une lecture, très
+   partagée, pas un texte », puis donne le Xolotl du texte : à
+   Teotihuacan, il refuse de mourir, pleure, fuit, se change en maïs
+   double, en maguey double, puis en axolotl, et c'est dans l'eau qu'on le
+   prend (livre VII, [f. 6r](https://florentinecodex.getty.edu/book/7/folio/6r)-[6v](https://florentinecodex.getty.edu/book/7/folio/6v)).
+   Tout ce qu'il devient est double : le « jumeau » a une racine dans le
+   texte, pas le jumeau de Quetzalcoatl. Le passage de Xolotl à l'Ouest
+   quand Vénus brille reste : il repose sur une lecture désormais dite
+   telle. Les crédits gardent « le chien-frère de Quetzalcoatl », une
+   désignation. Le garde-fou interdit l'ancienne ouverture.
 7. **La danse peut citer mieux** (O6, O19, O29) : cris de guerre et fête,
    attestés.
 8. **Le Sud nommé par le texte** (S9) : les survivants fuient vers Uitztlampa.
