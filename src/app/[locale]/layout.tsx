@@ -37,6 +37,7 @@ import Veille from "../components/veille";
 import GrainAmate from "../components/grain-amate";
 import { SCRIPT_THEME_AVANT_PAINT } from "@/lib/theme";
 import { SCRIPT_COUCHE_AVANT_PAINT } from "@/lib/couche";
+import { SCRIPT_PHRASE_DU_JOUR_AVANT_PAINT } from "@/lib/phrase-du-jour";
 import { CSS_SANS_JAVASCRIPT } from "@/lib/sans-javascript";
 import PersistentScene from "../components/stag-scene/persistent-scene";
 import { SceneRefsProvider } from "../components/stag-scene/scene-refs-context";
@@ -157,20 +158,6 @@ export default async function LocaleLayout({
   const locale: Locale = rawLocale;
   const dict = getDictionary(locale);
 
-  // Pick server-side d'une phrase random parmi les 5 mantras nahuas
-  // (30/08 refactor SOTY). Math.random en SSR : nouvelle valeur a chaque
-  // render dynamique. En prod SSG (generateStaticParams), la phrase serait
-  // figee au build → si Sylvain veut rotation par visite en prod, ajouter
-  // `export const dynamic = "force-dynamic"` OU basculer le pick client
-  // (avec suppressHydrationWarning + fade-in pour eviter le flash SSR→client).
-  // react-hooks/purity : Math.random est intentionnel ici, le lint interdit
-  // les impures dans les components pour la garantie de re-render stable,
-  // mais un Server Component est render une seule fois par request : la
-  // valeur est incluse dans le HTML SSR, jamais re-run cote client.
-  const loadingPhrase =
-    // eslint-disable-next-line react-hooks/purity
-    dict.lab.loadingPhrases[Math.floor(Math.random() * dict.lab.loadingPhrases.length)];
-
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -233,13 +220,13 @@ export default async function LocaleLayout({
             scrollbar sombre + form controls sombres AVANT que le CSS
             parse, evite le flash de scrollbar blanche sur fond noir. */}
         <meta name="color-scheme" content="light dark" />
-        {/* LA FACE ET LA COUCHE, posees sur <html> AVANT le premier paint :
-            sans ca on verrait un eclair de la mauvaise face (13/09) ou de la
-            mauvaise couche (02/11). Les deux regles et leurs scripts vivent
-            dans lib/theme.ts et lib/couche.ts ; reunis en un seul script le
-            02/11, parce qu'ils font la meme chose au meme instant et que ce
-            fichier est au plafond du cliquet de lignes. */}
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME_AVANT_PAINT + SCRIPT_COUCHE_AVANT_PAINT }} />
+        {/* LA FACE, LA COUCHE ET LA PHRASE DU JOUR, posees sur <html> AVANT le
+            premier paint : sans ca on verrait un eclair de la mauvaise face
+            (13/09), de la mauvaise couche (02/11) ou une autre phrase au voile
+            (13/12). Regles et scripts dans lib/theme.ts, lib/couche.ts et
+            lib/phrase-du-jour.ts ; un seul script, ce fichier est au plafond
+            du cliquet de lignes. */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME_AVANT_PAINT + SCRIPT_COUCHE_AVANT_PAINT + SCRIPT_PHRASE_DU_JOUR_AVANT_PAINT }} />
         {/* JSON-LD structuré (28/08) : Person + WebSite + ProfessionalService.
             Injecté dans <head> plutôt que <body> pour être détecté par les
             crawlers dès le premier byte. Un script par entité (schema.org
@@ -333,8 +320,7 @@ export default async function LocaleLayout({
             LoadingSync et NahualIntro, tous deux remplaces et non montes,
             ont ete supprimes le 08/09. */}
         <PiedraSkeleton
-          phrase={loadingPhrase.phrase}
-          translation={loadingPhrase.translation}
+          phrases={dict.lab.loadingPhrases}
           hearthLine={dict.lab.hearthLine}
           label={dict.lab.loadingLabel}
           enter={{ label: dict.lab.enterLabel, hint: dict.lab.enterHint }}
