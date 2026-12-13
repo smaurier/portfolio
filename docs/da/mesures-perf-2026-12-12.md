@@ -210,6 +210,38 @@ compilation de la chauffe. Les pistes, pour une prochaine session :
    intégrée et partage la mémoire vive ; une pression mémoire ferait des
    pics de ce genre.
 
+## La piste 1 mesurée : le tampon conservé n'y est pour rien (13/12, soir)
+
+PR #199 (`perf/b3-tampon-non-conserve`) : la photo et la bascule lisent
+l'image juste après un rendu (`lire-scene.ts`), ce qui permet
+`preserveDrawingBuffer: false`. Mesure en passes alternées sur une seule
+construction de production (un interrupteur temporaire, jamais commité,
+rendait le tampon conservé), Contact et Mémoire, cinq tours, six secondes
+de défilement par passage, carte graphique. Poste au calme : aucune autre
+session au travail, processeur à 10 %, la machine virtuelle WSL arrêtée.
+
+| variante | images | images longues (plus de 50 ms) | excès total | médiane du pire |
+|---|---|---|---|---|
+| tampon conservé (le site actuel) | 3 599 | 0 | 0 ms | 33 ms |
+| tampon non conservé (#199) | 3 588 | 3 | 183 ms | 33 ms |
+
+Les trois images longues tombent toutes sur Contact, au premier passage
+des tours 1 et 3 ; trois contre zéro sur 3 600 images, le hasard le fait
+une fois sur quatre. **Aucun écart mesurable : #199 est fermée sans
+fusion**, comme décidé avant la mesure. Elle se rouvre si un téléphone
+saccade : c'est sur les cartes graphiques à tuiles des téléphones que
+conserver le tampon coûte, en théorie.
+
+**Ce que la mesure dit de plus** : au calme, les deux pages tiennent
+60 images par seconde (354 à 362 images en six secondes à chaque passage,
+pire image de 17 à 67 ms, une seule à 100 ms). Les pics de 67 à 233 ms de
+la trace ci-dessus, prise sur le poste chargé, ne reviennent pas : ils
+venaient, au moins en partie, des autres travaux qui se partageaient la
+carte graphique. Les pistes 2 (temps graphique par passe) et 3 (mémoire
+graphique) n'ont donc plus de pic à expliquer au bureau : elles ne se
+rouvrent que si un pic revient poste au calme. Reste le profil téléphone,
+jamais mesuré.
+
 ## B2 vérifié (13/12)
 
 Sur la construction de production, carte graphique allumée, navigation
