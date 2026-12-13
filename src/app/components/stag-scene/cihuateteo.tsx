@@ -50,8 +50,8 @@ import { useSceneRefs } from "./scene-refs-context";
  * docs/da/ouest-sources.md). Quatre femmes noires qui portent le soleil
  * vers l'ouest « dans une litiere de plumes de quetzal » (Codex de
  * Florence, livre VI), puis, quand il est entre dans la terre, se posent en
- * arc au carrefour, face au cerf. Visage peint a la chaux (Primeros
- * Memoriales) : la tete traitee exactement comme le corps, en blanc mat,
+ * arc au carrefour, face au cerf. Visage blanchi a la craie (tizatl,
+ * Codex de Florence I, f. 5r) : la tete traitee exactement comme le corps, en blanc mat,
  * sans bandeau (Sylvain, 06/09).
  * Chevelures noires MASSIVES : 90 meches par tete plantees sur le crane,
  * chacune une chaine de points a longueur contrainte (le principe des
@@ -182,7 +182,7 @@ function collectBones(root: Object3D, animatedNames: Set<string>): Record<string
 }
 
 /** Habille un clone : fumee noire sur le corps, la meme matiere en blanc
- * de chaux sur la tete, cheveux modelises caches (remplaces par les
+ * de craie sur la tete, cheveux modelises caches (remplaces par les
  * meches) ; echelle normalisee a BEARER_HEIGHT, pieds a y = 0. */
 function dressBearer(root: Object3D, uniforms: CihuateotlUniforms): void {
   const body = createCihuateotlMaterial(uniforms);

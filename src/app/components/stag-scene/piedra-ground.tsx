@@ -11,6 +11,7 @@ import { addShaderModifier } from "./shader-patch";
 import { useSceneRefs } from "./scene-refs-context";
 import { useFigeUneFois } from "./use-fige-une-fois";
 import { useLibereAuDemontage } from "./use-libere";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * PiedraGround (30/08). Gravure de la Piedra del Sol au sol, sous le
@@ -156,7 +157,7 @@ export default function PiedraGround() {
     const frozen = frostStore.active ? frostStore.state.frost : 0;
     const base = direction === "obsidienne" ? PIEDRA_TEZCATL : PIEDRA_NEUTRAL;
     const target = frozen > 0.001 ? { roughness: base.roughness + (PIEDRA_ICE.roughness - base.roughness) * frozen, metalness: base.metalness + (PIEDRA_ICE.metalness - base.metalness) * frozen, opacity: base.opacity + (PIEDRA_ICE.opacity - base.opacity) * frozen, clearcoat: base.clearcoat + (PIEDRA_ICE.clearcoat - base.clearcoat) * frozen, envMapIntensity: base.envMapIntensity + (PIEDRA_ICE.envMapIntensity - base.envMapIntensity) * frozen } : base;
-    const alpha = sceneRefs?.reducedMotionRef.current ? 1 : 0.06;
+    const alpha = sceneRefs?.reducedMotionRef.current ? 1 : alphaTraversee();
     mat.roughness += (target.roughness - mat.roughness) * alpha;
     mat.metalness += (target.metalness - mat.metalness) * alpha;
     mat.opacity += (target.opacity - mat.opacity) * alpha;

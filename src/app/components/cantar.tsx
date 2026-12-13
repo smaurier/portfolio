@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import type { CardinalDirection } from "./stag-scene/cardinal-transition-context";
 import type { Dictionary } from "@/dictionaries";
 import type { Locale } from "@/dictionaries/locales";
-import { CANTARES_EDITION_URL, cantarFor } from "@/lib/cantares";
+import { cantarFor, editionUrlFor } from "@/lib/cantares";
 import { renderWithNahuatl } from "@/lib/nahuatl";
 
 /**
@@ -57,8 +57,12 @@ export default function Cantar({
   newWindow: string;
 }) {
   const c = cantarFor(direction);
-  const source = texts.source.replace("{chant}", c.chant).replace("{strophe}", String(c.strophe));
+  const reference = texts.source.replace("{chant}", c.chant).replace("{strophe}", String(c.strophe));
+  // Une strophe trop longue pour la courte citation est donnee par son
+  // debut, et la reference le dit (13/12/2026).
+  const source = c.extrait ? `${reference}, ${texts.excerpt}` : reference;
   const ours = locale === "fr" ? c.fr : locale === "en" ? c.en : null;
+  const editionUrl = editionUrlFor(c);
   // DEUX COUCHES, PLUS TROIS (13/09, retour Sylvain : « enleve la traduction
   // espagnole sur tous les points, on ne va garder que la langue du visiteur
   // en plus du texte traditionnel [...] bien sur, s'il a choisi ES, la
@@ -70,20 +74,20 @@ export default function Cantar({
   const montrerEspagnol = locale === "es";
   return (
     <figure className="cantar" data-cantar={direction} aria-label={texts.label}>
-      <blockquote lang="nah" className="cantarNahuatl" cite={CANTARES_EDITION_URL}>
+      <blockquote lang="nah" className="cantarNahuatl" cite={editionUrl}>
         <p>
           <NahuatlLines lines={c.nahuatl} />
         </p>
       </blockquote>
       {montrerEspagnol ? (
-        <blockquote lang="es" className="cantarEs" cite={CANTARES_EDITION_URL}>
+        <blockquote lang="es" className="cantarEs" cite={editionUrl}>
           <p>
             <Lines lines={c.es} />
           </p>
         </blockquote>
       ) : null}
       {ours ? (
-        <blockquote className="cantarOurs" cite={CANTARES_EDITION_URL}>
+        <blockquote className="cantarOurs" cite={editionUrl}>
           <p>
             <Lines lines={ours} />
           </p>
@@ -96,7 +100,7 @@ export default function Cantar({
       <figcaption className="cantarSource">
         <cite>{source}</cite>
         {" · "}
-        <a href={CANTARES_EDITION_URL} target="_blank" rel="noopener noreferrer" hrefLang="es">
+        <a href={editionUrl} target="_blank" rel="noopener noreferrer" hrefLang="es">
           {texts.editionLink} ({newWindow})
         </a>
       </figcaption>

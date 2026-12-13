@@ -8,7 +8,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { LECTURE_INITIALE, aMemoriser, basculer, lectureActive, replier as replierLecture } from "./repli-scene";
+import { LECTURE_INITIALE, aMemoriser, basculer, lectureActive, lectureSelonCouche, replier as replierLecture } from "./repli-scene";
+import type { Couche } from "./couche";
 
 /**
  * Mode "recit accessible", opt-in (29/08 chantier a11y). Signature
@@ -39,6 +40,8 @@ type ReadingModeApi = {
   toggle: () => void;
   /** La scene est tombee (R4, lib/repli-scene) : le recit prend le relais, sans memoire. */
   replier: () => void;
+  /** La truelle (K2) : la parole choisit le mode recit, l'amatl et la scene le quittent. */
+  suivreCouche: (couche: Couche) => void;
 };
 
 const ReadingModeContext = createContext<ReadingModeApi | null>(null);
@@ -75,13 +78,14 @@ export function ReadingModeProvider({ children, annonceRepli }: { children: Reac
   }, [memoire]);
 
   const toggle = useCallback(() => setEtat(basculer), []);
+  const suivreCouche = useCallback((couche: Couche) => setEtat((e) => lectureSelonCouche(e, couche)), []);
   const replier = useCallback(() => {
     setEtat(replierLecture);
     if (annonceRepli) setAnnonce(annonceRepli);
   }, [annonceRepli]);
 
   return (
-    <ReadingModeContext.Provider value={{ active, toggle, replier }}>
+    <ReadingModeContext.Provider value={{ active, toggle, replier, suivreCouche }}>
       {children}
       <p role="status" className="sr-only">
         {annonce}
@@ -96,7 +100,7 @@ export function useReadingMode(): ReadingModeApi {
     // Fallback safe si consomme hors provider (ex : test unit sans
     // wrapper). Retourne un no-op plutot que throw pour ne pas casser
     // le rendu.
-    return { active: false, toggle: () => {}, replier: () => {} };
+    return { active: false, toggle: () => {}, replier: () => {}, suivreCouche: () => {} };
   }
   return ctx;
 }

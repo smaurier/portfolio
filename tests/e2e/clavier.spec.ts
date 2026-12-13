@@ -99,17 +99,18 @@ for (const bas of [false, true]) {
  * directement sa bordure focalisee a celle du bouton son : meme famille
  * de composant, meme traitement attendu.
  */
-test("le bouton mode recit porte le meme anneau de focus que le bouton son", async ({ page }) => {
+// 12/12 (K2) : le bouton du mode recit est devenu le cran du texte de la truelle ; c'est elle qui prend sa place.
+test("la truelle porte le meme anneau de focus que le bouton son", async ({ page }) => {
   test.setTimeout(150_000);
   await page.goto("/fr/services");
   await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90_000 });
   await page.waitForTimeout(1500);
 
-  const lecture = page.getByRole("button", { name: /mode récit accessible/i });
+  const lecture = page.getByRole("slider", { name: "Couche du site" });
   const son = page.getByRole("button", { name: /le son/i });
 
   await lecture.focus();
-  const bordureLecture = await lecture.evaluate((el) => getComputedStyle(el).borderColor);
+  const bordureLecture = await lecture.evaluate((el) => getComputedStyle(el.parentElement!).borderColor);
   await son.focus();
   const bordureSon = await son.evaluate((el) => getComputedStyle(el).borderColor);
 

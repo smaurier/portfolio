@@ -36,7 +36,8 @@
     "cantar": {
       "label": "A song for this direction",
       "source": "Cantares mexicanos, {chant} · {strophe}",
-      "editionLink": "The UNAM open edition"
+      "editionLink": "The UNAM open edition",
+      "excerpt": "opening of the stanza"
     },
     "theme": {
       "toLight": "Turn the mirror: the bright world",
@@ -93,9 +94,10 @@
       }
     },
     "repliScene": "The 3D scene stopped: the reading mode takes over.",
-    "readingMode": {
-      "on": "Enable accessible reading mode",
-      "off": "Disable accessible reading mode"
+    "truelle": {
+      "nom": "Site layer",
+      "crans": ["Scene", "Plate", "Text"],
+      "valeurs": ["The 3D scene", "The drawn plate", "Text only, the reading mode"]
     },
     "compass": {
       "trueNorth": "Cardinal compass, aligned with true north",
@@ -125,16 +127,16 @@
       "obsidienne": "Memory · North direction"
     },
     "sceneDescriptions": {
-      "jade": "You are entering the deer's sanctuary. At the center of a great carved stone disc, a stag stands still in the dry grass, maize around him. This is the hearth, the centre the four directions run from: the gold of dawn to the east, the turquoise of noon to the south, the ash and coral of dusk to the west, the violet of night to the north. The deer is your nahual, the animal essence older sources call the tonal.",
-      "dore": "You face the East, Tlahuizcalpan, the house of dawn. The world is caught in the frost of Itztlacoliuhqui, the stag under ice, time stopped. When the sun appears, the darts of dawn fly and all the ice shatters. The light is new, the day opens.",
-      "turquoise": "You face the South, Huitztlampa, land of thorns and flowers. Huitzilopochtli watches over what grows. The scene takes on turquoise tones of Xiuhtecuhtli mosaic.",
+      "jade": "You are entering the deer's sanctuary. At the center of a great carved stone disc, a stag stands still in the dry grass, maize around him. This is the hearth, the centre the four directions run from: the gold of dawn to the east, the turquoise of noon to the south, the ash and coral of dusk to the west, the violet of night to the north. The deer is your nahual, the animal essence many Nahua villages also call the tonal.",
+      "dore": "You face the East, Tlahuizcalpan, where the dawn breaks. The world is caught in the frost of Itztlacoliuhqui, the stag under ice, time stopped. When the sun appears, the darts of dawn fly and all the ice shatters. The light is new, the day opens.",
+      "turquoise": "You face the South, Huitztlampa, land of thorns and flowers. The dead warriors come back to earth as hummingbirds, to sip the flowers. The scene takes on the tones of turquoise mosaic.",
       "cendre": "You face the West, Cihuatlampa, region of the ash-coloured twilight. The Cihuateteo, deified dead women, carry the setting sun in a litter of feathers, then come down to the crossroads and dance in the wind. The scene glows softly red, then goes dark.",
       "obsidienne": "You face the North, Mictlampa, toward the dead. Mictlantecuhtli, their lord, keeps what has been lived. The scene turns nocturnal, deep."
     },
     "cardinalAnnouncement": {
       "jade": "You return to the Center. The deer's sanctuary welcomes you.",
       "dore": "You head East. Tonatiuh, the rising sun, lights the way.",
-      "turquoise": "You head South. Huitzilopochtli watches over what grows.",
+      "turquoise": "You head South. The dead warriors escort the sun up to noon.",
       "cendre": "You head West. The Cihuateteo escort the sun back.",
       "obsidienne": "You head North. Mictlantecuhtli keeps what has been lived."
     },
@@ -418,7 +420,7 @@
     "intro": "A short manual for this site. The cosmogony that structures it, the human who writes it, the family that inhabits it.",
     "cosmos": {
       "title": "The five directions",
-      "text": "In Mesoamerican thought, the universe isn't read in four cardinal points but in five · the four horizons plus the center. Each direction carries its color, its god, its animal, its time of day. This site follows that plan.",
+      "text": "In Mesoamerican thought, the universe isn't read in four cardinal points but in five · the four horizons plus the center. Each direction carries its color, its god, its animal, its time of day. This site follows that plan, with its own colors: from one codex to another, the colors of the directions change.",
       "directions": [
         {
           "name": "Center · Xiuhtecuhtli · jade",
@@ -444,23 +446,23 @@
     },
     "huitztlampa": {
       "title": "Huitztlampa, the birth of the sun at Coatepec",
-      "text": "The South is Huitztlampa, the place of thorns, the region of the hummingbird. The Florentine Codex (Sahagún, book III) tells that at Coatepec, the serpent mountain, Coatlicue was sweeping the temple when a ball of feathers made her pregnant. Her children, Coyolxauhqui and the four hundred Huitznahua, the stars of the South, took the affront for a disgrace and climbed to kill her. Huitzilopochtli was born armed at the summit, struck Coyolxauhqui with the xiuhcoatl, the fire serpent, and scattered the four hundred. This is sunrise: every dawn, the moon is defeated and the stars fade. On this site, the Projects page replays that gesture. You arrive at night: the four hundred stars are thrown into the sky as you enter, the moon still keeps watch, high in the sky. As you scroll down, the hummingbirds, into which the warriors fallen in battle return, hunt the stars one by one · the sun rises in the east, red then white, and the moon sets. The xiuhcoatl prowls the sky, a mosaic of turquoise with embers at the joints, and at the top of the arc it strikes the stone, whose ring catches fire. Its tail carries the sign of the current year: in Nahuatl, xihuitl means turquoise, grass, comet and year at once. The fire serpent is also the serpent of time. In front of the stag, in the grass, stones write the year as monuments do: as many standing stones as the number, and a stele bearing the year-bearer glyph. What is attested: the blow of the xiuhcoatl, the defeated moon, the four hundred scattered, the count in dots. What is our reading: the serpent stiffening into a shaft (Seler saw in it the ray of the sun), the trembling mountain, the ring lifting, the turquoise flash, the stones catching fire."
+      "text": "The South is Huitztlampa, the place of thorns, the region of the hummingbird god. The Florentine Codex (Sahagún, book III, f. 1r-3v) tells that at Coatepec, the serpent mountain, Coatlicue was sweeping the temple when a ball of feathers made her pregnant. Her children, Coyolxauhqui and the four hundred Huitznahua, those of the South, took the affront for a disgrace and climbed to kill her. Huitzilopochtli was born armed at the summit, struck Coyolxauhqui with the xiuhcoatl, the fire serpent, and scattered the four hundred: the few who escaped him fled to the south, to Huitztlampa (book III, f. 3r-3v). Eduard Seler, then Alfonso Caso, saw in it the sunrise: every dawn, the moon is defeated and the stars fade. On this site, the Projects page replays that gesture. You arrive at night: the four hundred stars are thrown into the sky as you enter, the moon still keeps watch, high in the sky. As you scroll down, the hummingbirds, into which the warriors fallen in battle return, hunt the stars one by one · the sun rises in the east, red then white, and the moon sets. The xiuhcoatl prowls the sky, a mosaic of turquoise with embers at the joints, and at the top of the arc it strikes the stone, whose ring catches fire. Its tail carries the sign of the current year: in Nahuatl, xihuitl means turquoise, grass, comet and year at once (Molina, 1571). The fire serpent is also the serpent of time. In front of the stag, in the grass, stones write the year as monuments do: as many standing stones as the number, and a stele bearing the year-bearer glyph. What is attested: the blow of the xiuhcoatl, Coyolxauhqui defeated, the four hundred scattered, the count in dots. What is our reading: the serpent stiffening into a shaft (Seler saw in it fire coming down from the sky, Caso a ray of light), the trembling mountain, the ring lifting, the turquoise flash, the stones catching fire."
     },
     "mictlampa": {
       "title": "Mictlampa, the descent to Mictlán",
-      "text": "The North is Mictlampa, the place of the dead, the region of obsidian and night. Ordinary dead do not get there at once: the road takes four years (Sahagún, book III). The Codex Vaticanus A divides it into nine layers before Mictlantecuhtli and Mictecacihuatl: the teyolía crosses the river Chiconahuapan with the help of a dog, passes between two mountains that clash together, faces the obsidian wind of Itzehecayan that cuts like blades, then Temiminaloyan, where one is riddled with arrows. Sahagún names only a few of these places, puts the crossing at the end of the road, on the back of a small yellow dog, and ends on a \"complete disappearance\". On this site, the Memory page is that descent. The stag stands in the black water of the tezcatl, the mirror: like Tezcatlipoca, the smoking mirror, it does not reflect, it reveals or it lies. Fog creeps in from the rim, obsidian blades sweep from east to west around the stag, and the deeper you go, the more arrows fall around him before dissolving into smoke. A path of cempasúchil, the flower of today's ofrendas, laid out for the return of the dead, stretches over the water toward the North. And Xolotl does pass, always, here: follow him with your eyes. Sahagún does not name the dog of the river; giving it the name Xolotl is our reading."
+      "text": "The North is Mictlampa, the place of the dead, the region of obsidian and night. Ordinary dead do not get there at once: the road takes four years (Sahagún, book III, f. 25v-26v). The Codex Vaticanus A divides it into nine layers before Mictlantecuhtli and Mictecacihuatl: the teyolía crosses the river Chiconahuapan with the help of a dog, passes between two mountains that clash together, faces the obsidian wind of Itzehecayan that cuts like blades, then Temiminaloyan, where one is riddled with arrows. Sahagún names only a few of these places, puts the crossing at the end of the road, on the back of a small yellow dog, and ends on a \"complete disappearance\". On this site, the Memory page is that descent. The stag stands in the black water of the tezcatl, the mirror: like Tezcatlipoca, the smoking mirror, it does not reflect, it reveals or it lies. Fog creeps in from the rim, obsidian blades sweep from east to west around the stag, and the deeper you go, the more arrows fall around him before dissolving into smoke. A path of cempasúchil, the flower of today's ofrendas, laid out for the return of the dead, stretches over the water toward the North. And Xolotl does pass, always, here: follow him with your eyes. Sahagún does not name the dog of the river; giving it the name Xolotl is our reading."
     },
     "cihuatlampa": {
       "title": "Cihuatlampa, the sun carried to its setting",
-      "text": "The West is Cihuatlampa, the place of women, the region of dusk. Sahagún (book VI) tells that the sun, once at its zenith, is received by the Cihuateteo, the women who died in childbirth, deified like warriors fallen in battle, and that they accompany it down to the sunset, where the people of Mictlán take it for the night. Book I names Ehecatl, the wind, the sweeper who opens the road for the rain gods. The Cihuateteo were no gentle figures: on certain days of the calendar they came down to the crossroads, where people dreaded their passing and left them papers and offerings. Their sculptures show them with faces painted in chalk, unbound hair, clawed hands, a plain skirt with a knotted belt. On this site, the Contact page is that evening road. You arrive in full daylight, and the further you go down, the further the sun falls toward the hills, on the right of the frame, while four black silhouettes carry its litter of feathers. When it enters the earth, they settle at the crossroads, facing the stag, and dance in the wind that sweeps everything toward the West. Papers remain on the ground, and butterflies escape from them: Sahagún (book III, appendix) says that dead warriors come back after four years as birds and butterflies; the Cihuateteo, deified like them (book VI), are given the same return here. That is our reading, not the letter of the text. What is attested: the litter of quetzal feathers (book VI, f. 141r), the descent to the crossroads, the papers and offerings, the chalk faces, and the butterflies for the warriors. What is our reading: the ash and coral colour (the sources give the West as white, the region of Quetzalcoatl), the dance, the visible wind, and the silhouettes themselves: the bodies are black and the faces stay patches of dimmed chalk, featureless, borrowing nothing from the faces of the sculptures."
+      "text": "The West is Cihuatlampa, the place of women, the region of dusk. Sahagún (book VI, f. 141r-141v) tells that the sun, once at its zenith, is received by the Cihuateteo, the women who died in childbirth, deified like warriors fallen in battle, and that they accompany it down to the sunset, where the people of Mictlán take it for the night. Book I says of Quetzalcoatl that he was the wind, Ehecatl, the sweeper who opens the road for the rain gods (f. 2r). The Cihuateteo were no gentle figures: on certain days of the calendar they came down to the crossroads, where people dreaded their passing. Every neighbourhood had built them an oratory, where their images were adorned with papers on those days (book II, chapter 19), and they were offered, at the temple or at the crossroads, bread shaped like butterflies and lightning, small tamales and toasted maize (book I, f. 5r). Sahagún describes their image with faces whitened with chalk (book I, f. 5r); their sculptures show them with unbound hair, clawed hands, a plain skirt with a knotted belt. On this site, the Contact page is that evening road. You arrive in full daylight, and the further you go down, the further the sun falls toward the hills, on the right of the frame, while four black silhouettes carry its litter of feathers. When it enters the earth, they settle at the crossroads, facing the stag, and dance in the wind that sweeps everything toward the West. Papers remain on the ground, and butterflies escape from them: Sahagún (book III, f. 29r) says that dead warriors come back after four years as birds and butterflies; the Cihuateteo, deified like them (book VI), are given the same return here. That is our reading, not the letter of the text. What is attested: the litter of quetzal feathers and the war cries with which they celebrate the sun (book VI, f. 141r-141v), the descent to the crossroads, their images adorned with papers and the offerings, the chalk faces, and the butterflies for the warriors. What is our reading: the ash and coral colour (the sources disagree: the Codex Borgia paints the West now blue, now white), the papers left on the ground, the dance, where the text speaks of joyful shouts and festive fighting, the visible wind, and the silhouettes themselves, four where book I counts five (f. 4v): the bodies are black and the faces stay patches of dimmed chalk, featureless, borrowing nothing from the faces of the sculptures."
     },
     "tlahuizcalpan": {
       "title": "Tlahuizcalpan, the darts of dawn",
-      "text": "The East is Tlahuizcalpan, the house of dawn, the region of Tonatiuh. The sources call it red: our gold is a licence, gold being the metal of the sun. Sahagún (book VII) tells that at Teotihuacan, after Nanahuatzin threw himself into the fire to become the sun, the sun stood still in the sky and burned everything. The Leyenda de los Soles adds an episode: Tlahuizcalpantecuhtli, the lord of the house of dawn, who is Venus the morning star, grew angry and shot darts at him with his spear-thrower. He missed. The sun shot a dart back and turned him into Itztlacoliuhqui, the curved obsidian blade, the god of frost, the one through whom everything bent under the cold. Then, in Sahagún, the gods sacrificed themselves, and Ehecatl, the wind, finally pushed the sun along its road. The Anales de Cuauhtitlan add that Venus, on the day she reappears at dawn, wounds with her darts the old, the children, the lords or the rain, depending on the day sign. On this site, the Services page is that dawn. You arrive in a world caught in frost: the stag turned to glass, the Piedra under ice, time stopped, and he still breathing. At the edge the milpa lies flattened and small, killed by the cold: Itztlacoliuhqui is precisely the frost that kills plants. The moment the sun appears before you, the volley of darts leaves the morning star, the sun answers with a single dart falling from its shaft of light, and all the ice flies apart: the stag rears, the wind rises, a shaft of light falls on him, gold fills the carvings of the Piedra, the maize straightens and grows, and all that remains of the frost is a curved obsidian blade planted before him. If you scroll back up, the frost takes the screen for a few moments, and the world freezes again. What is attested: the motionless sun pushed by the wind, the darts of Venus, the dart in return and the metamorphosis into frost, the red East of Tonatiuh, the morning star that wounds. What is our reading: the whole world caught in ice, the explosion, the planted blade, the golden colour. And as in the West, the site watches the real sky: when Venus truly is the morning star, the volley is certain, otherwise one time in three."
+      "text": "The East is Tlahuizcalpan, where the dawn breaks, the region of Tonatiuh. In Sahagún, the sky reddens and the sun rises very red in the east (book VII, f. 4v-5v), and the Codex Fejérváry-Mayer paints the East red: our gold is a licence, gold being the metal of the sun. Sahagún (book VII, f. 2v-6v) tells that at Teotihuacan, after Nanahuatzin threw himself into the fire to become the sun, the sun rose but stood still in the sky. The Leyenda de los Soles adds an episode: Tlahuizcalpantecuhtli, the lord of dawn, who is Venus the morning star, grew angry and shot darts at him. He missed. The sun shot back its red-feathered darts and covered his face with the nine heavens, for, the text says, \"Tlahuizcalpantecuhtli is the frost\". That frost Sahagún names Itztlacoliuhqui, the curved obsidian blade (book VII, f. 12v). Then, in Sahagún, the gods sacrificed themselves, and Ehecatl, the wind, finally pushed the sun along its road (f. 6r-6v). The Anales de Cuauhtitlan add that Venus, on the day she reappears at dawn, wounds with her darts the old, the children, the lords or the rain, depending on the day sign. On this site, the Services page is that dawn. You arrive in a world caught in frost: the stag turned to glass, the Piedra under ice, time stopped, and he still breathing. At the edge the milpa lies flattened and small, killed by the cold: Itztlacoliuhqui is precisely the frost, a hundred and twenty days of cold before any sowing (book VII, f. 12v). The moment the sun appears before you, the volley of darts leaves the morning star, the sun answers with a single dart falling from its shaft of light, and all the ice flies apart: the stag rears, the wind rises, a shaft of light falls on him, gold fills the carvings of the Piedra, the maize straightens and grows, and all that remains of the frost is a curved obsidian blade planted before him. If you scroll back up, the frost takes the screen for a few moments, and the world freezes again. What is attested: the red, motionless sun pushed by the wind, the darts of Venus and the sun's darts in return, Venus who is the frost, the frost named Itztlacoliuhqui, the morning star that wounds. What is our reading: the whole world caught in ice, the sun's single dart, the explosion, the planted blade, the golden colour. And as in the West, the site watches the real sky: when Venus truly is the morning star, the volley is certain, otherwise one time in three."
     },
     "suns": {
       "title": "The four previous suns",
-      "text": "Before Nahui Ollin, four worlds lived and perished. Each left a lesson on how to die · and therefore how to live. Nahua cosmology does not think of creation as linear but as cycles that beget one another by collapsing. Our current sun is the fifth. It is mortal like the previous ones.",
+      "text": "Before Nahui Ollin, four worlds lived and perished. The sources do not put them in the same order: we follow the Leyenda de los Soles, and the Historia de los mexicanos por sus pinturas for the gods who were those suns; the Anales de Cuauhtitlan begin with water. The lesson we read under each one, on how to die and therefore how to live, is ours, not the texts'. Nahua cosmology does not think of creation as linear but as cycles that beget one another by collapsing. Our current sun is the fifth. It is mortal like the previous ones.",
       "list": [
         {
           "name": "Nahui Ocelotl · 4 Jaguar",
@@ -482,7 +484,7 @@
     },
     "ollin": {
       "title": "Ollin, the tremor of the 5th sun",
-      "text": "We live under Nahui Ollin, the sun of the four movements. Nahua prophecy says our world endures only as long as it trembles: when Ollin ceases, the earth stills one final time, Tonatiuh dies, the Tzitzimime descend. Every breath, every heartbeat, every touch is living proof of Ollin. On this site, when you press the mouse or tap the screen, a radial wave crosses the scene: that is Ollin manifesting. The stag Mazātl, messenger between worlds, feels the vibration before your eyes do. The four guardians awaken, the central fire redistributes. You are performing a ritual whose name you did not know. The historic Ollin glyph is a central circle bordered by four cardinal rays · the same five-point cross as the compass in the bottom right. Gesture and structure answer each other."
+      "text": "We live under Nahui Ollin, the sun 4 Movement. The Anales de Cuauhtitlan say it bears that name because it set itself in motion, and that, according to the elders, under it will come the earthquakes and the famine in which we shall perish. We make our own reading of it: every breath, every heartbeat, every touch is a movement, and so a sign of Ollin. On this site, when you press the mouse or tap the screen, a radial wave crosses the scene: that is Ollin manifesting. The stag Mazātl, messenger between worlds, feels the vibration before your eyes do. The four guardians awaken, the central fire redistributes. You are performing a ritual whose name you did not know. The Ollin glyph crosses two bands around a centre: four branches and a central point, the same five-point cross as the compass in the bottom right. Gesture and structure answer each other."
     },
     "tonalpohualli": {
       "title": "Tonalpohualli, the count of destinies",
@@ -492,18 +494,19 @@
       "title": "What the world knows, right now",
       "intro": "This site does not merely tell you about the sky: it computes it on your machine, at the moment you read. Here is what it knows about this very minute.",
       "lines": {
-        "venusSoir": "Venus is the evening star: Xólotl is escorting the sun beneath the earth.",
+        "venusSoir": "Venus is the evening star: many read in it Xólotl, escorting the sun beneath the earth.",
         "venusMatin": "Venus is the morning star: Quetzalcóatl is announcing the day.",
         "annee": "The current Mexica year is {annee}.",
         "apresMidi": "Where you are, the sun has passed the meridian: the day is coming down.",
         "matin": "Where you are, the sun has not passed the meridian yet: the day is rising.",
         "jour": "Your first visit here bore the name {jour}, {glose}.",
-        "foyer": "Your hearth was already lit when you arrived: you came here within the last four days, so the fire never went out and the entry ceremony did not play again. That is why your veil was short."
+        "foyer": "Your hearth was already lit when you arrived: you came here within the last four days, so the fire never went out and the entry ceremony did not play again. That is why your veil was short.",
+        "phraseDuJour": "The phrase of the day, the one on your veil today: {phrase}, {traduction}. Its source: {source}"
       }
     },
     "entities": {
       "title": "The three entities of the Nahua being",
-      "text": "In Nahua thought, a person is not a single soul but three entities that coexist, each lodged in a part of the body. They separate at death and take distinct paths. Understanding this triptych is understanding why Teyolía names the Memory page of this site.",
+      "text": "In Nahua thought, as Alfredo López Austin reconstructs it, a person is not a single soul but three entities that coexist, each lodged in a part of the body. They separate at death and take distinct paths. Understanding this triptych is understanding why Teyolía names the Memory page of this site.",
       "list": [
         {
           "name": "Teyolía · heart",
@@ -521,11 +524,11 @@
     },
     "xolotl": {
       "title": "Xolotl, the dog of dusk",
-      "text": "Twin brother of Quetzalcoatl, Xolotl is the dog who accompanies the sun under the earth, and he is also the evening Venus. The one who carries the dead across the river is a dog sacrificed with them (Sahagún, book III, appendix): the site lends that crossing to Xolotl, and that is our reading. Skeletal, silent, he crosses the worlds without ever stopping · except for those who know how to look. On this site, he always passes in the North (the Memory page, the natural road to Mictlán). In the West, he obeys the real sky: when Venus truly shines after sunset, he comes without fail once the sun has entered the earth, and the evening star lights up above the sunset; the rest of the year, one time in three. Never on the home page, nor in the East, nor in the South. If you saw him pass, the scene judged you worthy of his attention."
+      "text": "Many scholars see in Xolotl the twin brother of Quetzalcoatl, the dog who accompanies the sun under the earth, and the evening Venus: a reading, widely shared, not a text. The text shows him refusing to die: at Teotihuacan, when the gods sacrifice themselves to set the sun moving, Xolotl weeps, flees, turns into a double maize stalk, a double maguey, then an axolotl, and it is in the water that he is caught (Sahagún, book VII, f. 6r-6v). The one who carries the dead across the river is a dog sacrificed with them (book III, f. 26r-26v): the site lends that crossing to Xolotl, and that is our reading. Skeletal, silent, he crosses the worlds without ever stopping · except for those who know how to look. On this site, he always passes in the North (the Memory page, the natural road to Mictlán). In the West, he obeys the real sky: when Venus truly shines after sunset, he comes without fail once the sun has entered the earth, and the evening star lights up above the sunset; the rest of the year, one time in three. Never on the home page, nor in the East, nor in the South. If you saw him pass, the scene judged you worthy of his attention."
     },
     "totem": {
       "title": "The stag, Mazātl",
-      "text": "In Mexico today that animal essence is called a nahual, and it is the word spoken at home. Older sources call it the tonal, and keep nahualli for the one who crosses over: this site keeps the living word. I chose the stag over the eagle or the jaguar, deliberately avoiding the \"Aztec imagery\" cliché to stay in the more discreet register of presence. In the count of days, Mazātl belongs to Tláloc, the rain. Messenger between worlds, grace, vigilance, the art of hiding one's true nature · that register is my reading, not a received attribution."
+      "text": "In Mexico today that animal essence is called a nahual, and it is the word spoken at home; in many Nahua villages it is also called the tonal. In sixteenth-century texts, nahualli is the one who crosses over, the sorcerer who transforms, and also the shape he takes: the Florentine Codex gives Huitzilopochtli the fire serpent as his nahual (book I, f. 1r). The tonalli is the share of heat and destiny that the day of birth gives. This site keeps the living word. I chose the stag over the eagle or the jaguar, deliberately avoiding the \"Aztec imagery\" cliché to stay in the more discreet register of presence. In the count of days, Mazātl belongs to Tláloc, the rain. Messenger between worlds, grace, vigilance, the art of hiding one's true nature · that register is my reading, not a received attribution."
     },
     "human": {
       "title": "Who writes",
@@ -551,7 +554,7 @@
       "list": [
         {
           "name": "Florentine Codex · Sahagún, around 1577",
-          "text": "Bernardino de Sahagún, Historia general de las cosas de Nueva España. Book I: Ehecatl, sweeper of the road of the rain gods. Book III: the birth of Huitzilopochtli at Coatepec (chapter 1), the nine stages toward Mictlán and the dead warriors returning as birds and butterflies (appendix). Book VI: the Cihuateteo carrying the sun in a litter of quetzal feathers. Book VII: the sun created at Teotihuacan, and Xolotl. Book VII, chapter 2: the sun created at Teotihuacan, motionless until the gods' sacrifice and Ehecatl's breath. Book IV: the book of omens, which unfolds the twenty trecenas of the tonalpohualli and tells what each day promises. Book VII: the binding of the years and the New Fire, the 52 years after which every fire was put out.",
+          "text": "Bernardino de Sahagún, Historia general de las cosas de Nueva España. Book I: Quetzalcoatl, the wind (Ehecatl), sweeper of the road of the rain gods. Book III: the birth of Huitzilopochtli at Coatepec (chapter 1), the nine stages toward Mictlán and the dead warriors returning as birds and butterflies (appendix). Book VI: the Cihuateteo carrying the sun in a litter of quetzal feathers. Book VII: the sun created at Teotihuacan, and Xolotl. Book VII, chapter 2: the sun created at Teotihuacan, motionless until the gods' sacrifice and Ehecatl's breath. Book VII, chapter 6: the frost, named Itztlacoliuhqui. Book IV: the book of omens, which unfolds the twenty trecenas of the tonalpohualli and tells what each day promises. Book VII: the binding of the years and the New Fire, the 52 years after which every fire was put out.",
           "online": [
             {
               "label": "Digital Florentine Codex, Getty Research Institute, Book III (Nahuatl, Spanish, English)",
@@ -581,14 +584,29 @@
         },
         {
           "name": "Codex Chimalpopoca · Leyenda de los Soles",
-          "text": "The four suns, how each ended, and Nahui Ollin. The five suns story in this Codex comes from here. The darts of Tlahuizcalpantecuhtli against the motionless sun, and his metamorphosis into Itztlacoliuhqui, the frost: that is the story of the Services page.",
+          "text": "The four suns, how each ended, and Nahui Ollin. The suns story in this Codex follows its order; the gods who were suns come from the Historia de los mexicanos por sus pinturas. The darts of Tlahuizcalpantecuhtli against the motionless sun, and the sun's darts in return: \"Tlahuizcalpantecuhtli is the frost\", the text says (Velázquez translation, p. 122). That is the story of the Services page. The Anales de Cuauhtitlan, in the same manuscript, make Quetzalcoatl the dawn star, striking with his darts according to the day sign (p. 11).",
           "online": [
+            {
+              "label": "Primo Feliciano Velázquez, Códice Chimalpopoca, UNAM, 1992, open access",
+              "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/000/codice_chimalpopoca.html"
+            },
             {
               "label": "John Bierhorst, History and Mythology of the Aztecs: The Codex Chimalpopoca, digital lending on archive.org",
               "url": "https://archive.org/details/historymythology0000unse"
             }
           ],
-          "physical": "John Bierhorst, University of Arizona Press, 1992, ISBN 9780816502455."
+          "physical": "Primo Feliciano Velázquez (transl.), Códice Chimalpopoca, UNAM, Instituto de Investigaciones Históricas, Mexico City, 3rd ed., 1992. In English: John Bierhorst, University of Arizona Press, 1992, ISBN 9780816502455."
+        },
+        {
+          "name": "Historia de los mexicanos por sus pinturas, 16th century",
+          "text": "The four sons of the creator couple, only two of whom are given a colour, the red Tezcatlipoca and the black one; the gods who were the first four suns: Tezcatlipoca, Quetzalcoatl, Tlaloc and Chalchiuhtlicue. The text gives no direction.",
+          "online": [
+            {
+              "label": "García Icazbalceta edition, 1891, full text on archive.org",
+              "url": "https://archive.org/details/historia-de-los-mexicanos-por-sus-pinturas"
+            }
+          ],
+          "physical": "Joaquín García Icazbalceta (ed.), Nueva colección de documentos para la historia de México, vol. III, Mexico City, 1891, pp. 228-263."
         },
         {
           "name": "Codex Borgia",
@@ -610,22 +628,26 @@
               "url": "https://www.metmuseum.org/art/collection/search/307634"
             }
           ],
-          "physical": "Metropolitan Museum of Art, New York, gallery 360. The four Cihuateteo found together in Mexico City are at the Museo Nacional de Antropología, Mexica hall."
+          "physical": "Metropolitan Museum of Art, New York, gallery 360. Four nearly identical statues are at the Museo Nacional de Antropología, Mexica hall; each differs only by the day carved on its head. The Met's bears Ce Calli, 1 House, one of the five days on which they came down. The five may once have formed a set."
         },
         {
           "name": "Codex Fejérváry-Mayer",
-          "text": "Its first page, the four directions around the centre, is the plan of this site.",
+          "text": "Its first page, the four directions around the centre, is the plan of this site. The East is red there, and the sun god appears in it; Seler notes that the colours of the directions change from one codex to another.",
           "online": [
             {
               "label": "World Museum record, National Museums Liverpool",
               "url": "https://www.liverpoolmuseums.org.uk/artifact/codex-fejervary-mayer"
+            },
+            {
+              "label": "Eduard Seler, 1901 commentary, full text on archive.org",
+              "url": "https://archive.org/details/codexfejrvrymay00englgoog"
             }
           ],
           "physical": "World Museum, Liverpool."
         },
         {
           "name": "The Coyolxauhqui stone",
-          "text": "The monolith found in 1978 at the foot of the Templo Mayor, the dismembered moon at the bottom of Coatepec. The gesture the Projects page replays.",
+          "text": "The monolith found in 1978 at the foot of the Templo Mayor, Coyolxauhqui dismembered at the bottom of Coatepec. The gesture the Projects page replays.",
           "online": [
             {
               "label": "Museo del Templo Mayor, INAH",
@@ -650,6 +672,17 @@
           "text": "The reference study on teyolía, tonalli and ihíyotl, the three entities of the Nahua person.",
           "online": [],
           "physical": "UNAM, Instituto de Investigaciones Antropológicas, Mexico City, 1980. In English: The Human Body and Ideology, University of Utah Press, 1988, ISBN 9780874802603."
+        },
+        {
+          "name": "Roberto Martínez González · El nahualismo",
+          "text": "The nahualli in the early texts, sorcerer who transforms and animal double, and the tonal of today's Nahua villages; the author discusses the split between tonal and nahual that ethnologists draw from George Foster (1944).",
+          "online": [
+            {
+              "label": "full text, UNAM, Instituto de Investigaciones Históricas",
+              "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/el/nahualismo.html"
+            }
+          ],
+          "physical": "UNAM, Instituto de Investigaciones Históricas and Instituto de Investigaciones Antropológicas, Mexico City, 2011."
         },
         {
           "name": "Miguel León-Portilla · La filosofía náhuatl",
@@ -678,6 +711,36 @@
             }
           ],
           "physical": "Alfonso Caso, Los calendarios prehispánicos, Universidad Nacional Autónoma de México, 1967."
+        },
+        {
+          "name": "Eduard Seler, Codex Borgia, 1904-1909",
+          "text": "The commentary on the Codex Borgia, in German. Seler reads Coatepec in the sky: the four hundred of the South, chased southward, \"can only be the stars driven away by the rising sun\", and their elder sister, Coyolxauhqui, the moon (volume II, pp. 10-11). In the xiuhcoatl he sees \"the image of fire coming down from above\" (volume I, p. 26).",
+          "online": [
+            {
+              "label": "Volume I (1904), full text on archive.org",
+              "url": "https://archive.org/details/codex-borgia_202209"
+            },
+            {
+              "label": "Volume II (1906), full text on archive.org",
+              "url": "https://archive.org/details/codex-borgia_20220902"
+            }
+          ],
+          "physical": "Eduard Seler, Codex Borgia. Eine altmexikanische Bilderschrift der Bibliothek der Congregatio de Propaganda Fide, Berlin, 1904-1909, 3 volumes. In Spanish: Comentarios al Códice Borgia, Fondo de Cultura Económica, Mexico City, 1963."
+        },
+        {
+          "name": "Alfonso Caso, El pueblo del Sol, 1953",
+          "text": "The astral reading of Coatepec, after Eduard Seler: Coyolxauhqui would be the moon, the four hundred the stars, and Huitzilopochtli the sun who kills them every morning. The translators of the Florentine Codex cite it in a note. Sahagún's text does not say so: it is a reading, and the Projects page follows it.",
+          "online": [
+            {
+              "label": "Alfonso Caso, The Aztecs: People of the Sun, digital lending on archive.org",
+              "url": "https://archive.org/details/aztecspeopleofsu0000caso"
+            },
+            {
+              "label": "Digital Florentine Codex, Getty Research Institute, Book III, f. 1r, translators' note 3",
+              "url": "https://florentinecodex.getty.edu/book/3/folio/1r"
+            }
+          ],
+          "physical": "Alfonso Caso, El pueblo del Sol, Fondo de Cultura Económica, Mexico City, 1953. In English: The Aztecs: People of the Sun, University of Oklahoma Press, 1958, ISBN 9780806104140."
         }
       ]
     }
@@ -848,6 +911,10 @@
         "text": "The stag and part of the flora come from Quaternius open-source packs (CC0 license). Xolotl (the dog-brother of Quetzalcoatl who sometimes crosses the scene) uses the Xoloitzcuintle model by Nyilonelycompany, purchased on Fab.com, tinted obsidian. Complementary models (ocotillo, vines) are procedurally generated. The cempasúchil flowers of the North are modelled procedurally. The hummingbirds of the South use the Hummingbird model from Poly by Google (CC BY 3.0 licence), recoloured per species; the fire serpent Xiuhcoatl was modelled by Blender script for this site. The South daytime sky is the photograph “Kloofendal 48d Partly Cloudy (Pure Sky)” by Greg Zaal and Jarod Guest, Poly Haven, CC0 licence, tinted for the scene. The bearers of the West use a Quaternius model (CC0 licence), dressed for this site. The nopal `nopal-google.glb` comes from the Poly by Google archive, like the hummingbird, and is credited as CC BY 3.0 accordingly. A file-by-file record is kept in the repository (docs/credits-modeles.md)."
       },
       {
+        "title": "Drawings",
+        "text": "The drawn plates (the amatl layer, which replaces the 3D scene when motion is reduced or the device cannot run it) start from images generated with Gemini (Google), then vectorised and animated for this site. The trees of the directions follow the Codex Fejérváry-Mayer, without its gods; the night sky of the Centre follows two constellations from Book VII of the Florentine Codex, in our reading."
+      },
+      {
         "title": "Fonts",
         "text": "Geist Sans and Geist Mono, created by Vercel (SIL Open Font license)."
       },
@@ -869,23 +936,28 @@
     "loadingPhrases": [
       {
         "phrase": "In xochitl, in cuicatl",
-        "translation": "\"Flower and song\" · the only truth according to the tlamatinimeh"
+        "translation": "\"Flower and song\" · poetry, the only truth on earth for the sages, according to León-Portilla",
+        "source": "Miguel León-Portilla, La filosofía náhuatl (1956), in the chapter on flower and song; the phrase recurs from song to song in the Cantares mexicanos."
       },
       {
         "phrase": "Nahui Ollin",
-        "translation": "\"Four movements\" · the name of the fifth sun, our world"
+        "translation": "\"4 Movement\" · the name of the fifth sun, our world",
+        "source": "The day name of the fifth sun in the Codex Chimalpopoca (Anales de Cuauhtitlan, Leyenda de los Soles), after the suns 4 Jaguar, 4 Wind, 4 Rain and 4 Water; the Piedra del Sol bears the Ollin sign at its center."
       },
       {
         "phrase": "In tlilli, in tlapalli",
-        "translation": "\"The black ink, the red ink\" · knowledge written in the codices"
+        "translation": "\"The black ink, the red ink\" · knowledge written in the codices",
+        "source": "The portrait of the sage, the tlamatini, by Sahagún's informants (Códice Matritense de la Real Academia): his are the black and red ink, his are the codices. Quoted by Miguel León-Portilla, La filosofía náhuatl."
       },
       {
         "phrase": "Ipalnemohuani",
-        "translation": "\"He by whom we live\" · name of the supreme principle, duality beyond the gods"
+        "translation": "\"He by whom we live\" · one name of the supreme god; León-Portilla reads in it the duality beyond the gods",
+        "source": "The name recurs often in the Cantares mexicanos. The duality beyond the gods is Miguel León-Portilla's reading, La filosofía náhuatl, debated since."
       },
       {
         "phrase": "Cempoalxochitl",
-        "translation": "\"Twenty flowers\" · the marigold, the flower of today's ofrendas"
+        "translation": "\"Twenty flowers\" · the marigold, the flower of today's ofrendas",
+        "source": "Frances Karttunen, An Analytical Dictionary of Nahuatl (1992, p. 30): cempōhualli \"twenty\", xōchitl \"flower\"; the compound is transparent."
       }
     ],
     "loadingLabel": "Loading the scene",

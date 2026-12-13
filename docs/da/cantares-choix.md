@@ -2,9 +2,11 @@
 
 **Ecrit le 11/09/2026.** Source unique : *Cantares mexicanos*, edition
 Miguel Leon-Portilla (coord.), UNAM, 2011, paleographie et traduction
-espagnole ; tomes en acces ouvert (scans) sur
-https://historicas.unam.mx/publicaciones/publicadigital/libros/cantares/
-(cm02 : chants I a LIX ; cm03 : chants LX a XCII). Les pages ont ete lues
+espagnole ; tomes en acces ouvert (scans), une page par tome :
+https://historicas.unam.mx/publicaciones/publicadigital/libros/cantares/cm02.html
+(chants I a LIX) et .../cm03.html (chants LX a XCII). Le dossier
+`.../cantares/` lui-meme repond 404 : le lien du site y menait jusqu'au
+13/12/2026, il mene depuis au tome du chant. Les pages ont ete lues
 en image, strophe par strophe ; les numeros de strophe et les folios sont
 ceux de l'edition.
 
@@ -61,6 +63,10 @@ EN (nous) :
 > Perhaps the precious hummingbird,
 > the hummingbird the colour of jade?
 
+Relue le 13/12/2026 : la strophe compte une vingtaine de vers ; les cinq
+premiers sont une courte citation, et la reference le dit depuis ce jour
+(« debut de la strophe », champ `extrait` de `cantares.ts`).
+
 ### Est (dore) : chant II, *Xopancuicatl* (Canto de primavera), strophe 10, fol. 2r
 
 Pourquoi : le chant du printemps pour la page du jour qui se leve ; « mes
@@ -73,6 +79,9 @@ Nahuatl :
 > ahcoquiça in notlalnamiquiliz o,
 > quinpepetlatiquiça in ilhuicame,
 > nelcicihuiliz ehecayotiuh
+> iniqui nalquixtia in ompa ontlatenehua
+> in çaquanhuitzitzil
+> in ilhuicatlitic
 
 Espagnol :
 > Se conmueve mi corazón
@@ -80,6 +89,9 @@ Espagnol :
 > Se levantan mis recuerdos,
 > hacen resplandecer los cielos;
 > mis suspiros se van con el viento.
+> Paso allá a donde gorjea el colibrí
+> color de ave zacuan,
+> en el interior del cielo.
 
 FR (nous) :
 > Mon coeur s'emeut
@@ -87,6 +99,9 @@ FR (nous) :
 > Mes souvenirs se levent,
 > ils font resplendir les cieux ;
 > mes soupirs s'en vont avec le vent.
+> Je passe la-bas ou gazouille le colibri
+> couleur d'oiseau zacuan,
+> a l'interieur du ciel.
 
 EN (nous) :
 > My heart stirs
@@ -94,6 +109,12 @@ EN (nous) :
 > My memories rise,
 > they make the skies shine;
 > my sighs go off with the wind.
+> I pass over to where the hummingbird warbles,
+> the colour of the zacuan bird,
+> within the sky.
+
+Relue le 13/12/2026 (cm02, f. 2r) : la strophe compte huit vers, le site
+s'arretait au cinquieme sans le dire ; les trois derniers sont rendus.
 
 Variante : strophe 8 (fol. 2r), « Alli donde hay lluvia con resplandores
 de rocio, donde cantan y cantan las variadas aves preciosas » ; plus
@@ -161,6 +182,7 @@ Nahuatl :
 > mach oc onca ye nota, mach oc onca ye nonan
 > oc nechonnechixtiez
 > oc nechonyollocehuiz
+> auh yn amo niccentlamitinemiz a ycnopillotl
 
 Espagnol :
 > Sólo digo, recuerdo,
@@ -170,6 +192,7 @@ Espagnol :
 > ¿Acaso allá mi padre, acaso allá mi madre
 > aún me estarán esperando?
 > ¿Aún darán descanso a mi corazón?
+> ¿No por completo daré fin a mi orfandad?
 
 FR (nous) :
 > Je dis seulement, je me souviens :
@@ -179,6 +202,7 @@ FR (nous) :
 > La-bas mon pere, la-bas ma mere,
 > m'attendent-ils encore ?
 > Donneront-ils encore du repos a mon coeur ?
+> Ne mettrai-je pas tout a fait fin a mon orphelinage ?
 
 EN (nous) :
 > I only say, I remember:
@@ -188,6 +212,14 @@ EN (nous) :
 > Over there my father, over there my mother,
 > are they still waiting for me?
 > Will they still give rest to my heart?
+> Shall I not put a full end to my orphanhood?
+
+Relue le 13/12/2026 dans l'edition (cm02, f. 12v) : la strophe compte huit
+vers, et le huitieme manquait ici comme sur le site (« auh yn amo
+niccentlamitinemiz a ycnopillotl ohuaya » / « ¿No por completo daré fin a
+mi orfandad? »). Il est rendu, sans le « ohuaya » final, comme les autres
+vocables. *Icnopillotl* est rendu « miseria » au deuxieme vers et
+« orfandad » au huitieme par l'edition : notre traduction la suit.
 
 ### Nord (obsidienne) : chant XVIII, *Ycnocuicatl*, strophe 184, fol. 12v
 

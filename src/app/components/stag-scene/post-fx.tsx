@@ -18,6 +18,7 @@ import OllinShockwave from "./ollin-shockwave";
 import NepantlaBlur from "./nepantla-blur";
 import XiuhcoatlHeat from "./xiuhcoatl-heat";
 import Patine from "./patine";
+import { alphaTraversee } from "./bascule-store";
 
 /**
  * Post-processing : retour de Sylvain le 18/08, après audit comparé à des
@@ -125,7 +126,7 @@ export default function PostFX() {
     const gradeTarget = getGradeRig(hour);
     gradeRef.current = refs?.reducedMotionRef.current
       ? { ...gradeTarget }
-      : approachGrade(gradeRef.current, gradeTarget, 0.06);
+      : approachGrade(gradeRef.current, gradeTarget, alphaTraversee());
     // Le reflet (13/09, miroir lot 2) se compose par-dessus le grade de la
     // direction : couleurs rabattues, cadre ouvert, rien ne brille.
     const grade = refletGrade(gradeRef.current, refletStore.k);
