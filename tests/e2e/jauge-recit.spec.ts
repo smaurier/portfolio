@@ -8,8 +8,10 @@ import { test, expect, devices, type Page } from "@playwright/test";
  * bas : le chapitre courant, et un geste pour aller a chacun.
  */
 const { defaultBrowserType: _p, ...PIXEL_7 } = devices["Pixel 7"];
+const { defaultBrowserType: _e, ...ETROIT } = devices["Galaxy S9+"];
 const { defaultBrowserType: _d, ...BUREAU } = devices["Desktop Chrome"];
 void _p;
+void _e;
 void _d;
 
 async function arriver(page: Page) {
@@ -21,7 +23,9 @@ async function arriver(page: Page) {
 
 const jauge = (page: Page) => page.getByRole("navigation", { name: "Aller à un chapitre" });
 
-for (const [nom, appareil] of [["bureau", { ...BUREAU, viewport: { width: 1280, height: 800 } }], ["telephone", PIXEL_7]] as const) {
+// Le telephone etroit (14/12, N2) : 320 px, ou la truelle, la jauge et la
+// boussole ne tiennent plus sur une rangee.
+for (const [nom, appareil] of [["bureau", { ...BUREAU, viewport: { width: 1280, height: 800 } }], ["telephone", PIXEL_7], ["telephone etroit", ETROIT]] as const) {
   test.describe(nom, () => {
     test.use({ ...appareil, colorScheme: "dark" });
 
@@ -36,15 +40,35 @@ for (const [nom, appareil] of [["bureau", { ...BUREAU, viewport: { width: 1280, 
         const r = (await b.boundingBox())!;
         expect(r.height, "cible").toBeGreaterThanOrEqual(44);
       }
+      // La jauge ET l'invitation : l'une comme l'autre se posait sur la
+      // truelle au telephone (14/12, N2).
       const chevauchements = await page.evaluate(() => {
-        const nav = document.querySelector("[data-jauge-recit] nav")!.getBoundingClientRect();
+        const zones = [...document.querySelectorAll("[data-jauge-recit] nav, [data-jauge-recit] p")].map((e) => e.getBoundingClientRect());
         return [...document.querySelectorAll("[data-scene-controls], [data-scene-controls] *")]
           .filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
           .map((e) => ({ e, r: e.getBoundingClientRect() }))
-          .filter(({ r }) => r.width > 0 && r.height > 0 && r.left < nav.right && r.right > nav.left && r.top < nav.bottom && r.bottom > nav.top)
+          .filter(({ r }) => r.width > 0 && r.height > 0 && zones.some((z) => r.left < z.right && r.right > z.left && r.top < z.bottom && r.bottom > z.top))
           .map(({ e }) => e.getAttribute("aria-label") || e.textContent?.trim() || e.tagName);
       });
       expect(chevauchements, "la jauge ne couvre aucune commande").toEqual([]);
+      // Ni le bandeau, ni un texte qu'on lit (la carte du hero au premier ecran).
+      const couverts = await page.evaluate(() => {
+        const racine = document.querySelector("[data-jauge-recit]")!;
+        const zones = [...racine.querySelectorAll("nav, p")].map((e) => e.getBoundingClientRect());
+        const opacite = (el: Element) => {
+          let o = 1;
+          for (let n: Element | null = el; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity || "1");
+          return o;
+        };
+        return [...document.querySelectorAll("header a, header button, h1, h2, p, a[href]")]
+          .filter((e) => !racine.contains(e) && e.checkVisibility({ visibilityProperty: true }) && opacite(e) > 0.4)
+          .filter((e) => {
+            const r = e.getBoundingClientRect();
+            return r.width >= 2 && r.height >= 2 && zones.some((z) => r.left < z.right && r.right > z.left && r.top < z.bottom && r.bottom > z.top);
+          })
+          .map((e) => e.getAttribute("aria-label") || e.textContent?.trim().slice(0, 30) || e.tagName);
+      });
+      expect(couverts, "la jauge ne couvre ni le bandeau ni un texte").toEqual([]);
     });
 
     test("le II mene au chapitre II ; l'invitation part et ne revient pas ; la rose prend le relais", async ({ page }) => {

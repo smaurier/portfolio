@@ -27,3 +27,16 @@
   transform: translateY(0);
   outline: none;
 }
+
+/* Lire le site en texte (13/12, N5) : le meme element d'evitement, en
+   bouton. En texte, il se retire ; sans JavaScript aussi, ou il ne ferait
+   rien (le script en ligne du layout pose `data-couche` avant le premier
+   rendu : sans lui, l'attribut manque). */
+.lireEnTexte {
+  cursor: pointer;
+  line-height: inherit;
+}
+:global(body.reading-mode) .lireEnTexte,
+:global(html:not([data-couche])) .lireEnTexte {
+  display: none;
+}

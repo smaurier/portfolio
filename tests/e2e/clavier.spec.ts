@@ -17,12 +17,38 @@ import { test, expect } from "@playwright/test";
  */
 type Releve = { tag: string; texte: string; outline: number; dansDoc: boolean };
 
+async function waitForFocusTransitions(page: import("@playwright/test").Page): Promise<void> {
+  await page.evaluate(async () => {
+    const el = document.activeElement;
+    if (!el) return;
+    const finite = el
+      .getAnimations()
+      .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+      .map((a) => a.finished.catch(() => undefined));
+    await Promise.race([Promise.all(finite), new Promise((r) => setTimeout(r, 1500))]);
+  });
+}
+
+/**
+ * Le monde pose, pas seulement charge : entre `data-loaded` et
+ * `data-foyer="done"`, le voile reste a l'ecran environ 2 s avec ses deux
+ * portes du son, visibles et encore utiles (E10). Un releve pris dans cette
+ * fenetre les comptait, puis le parcours ne les trouvait plus (14/12, 4
+ * rouges sur 6).
+ */
+async function waitForSettledWorld(page: import("@playwright/test").Page): Promise<void> {
+  await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 120_000 });
+  await page.waitForTimeout(1500);
+}
+
 async function parcours(page: import("@playwright/test").Page, max: number): Promise<Releve[]> {
   const out: Releve[] = [];
   for (let i = 0; i < max; i++) {
     await page.keyboard.press("Tab");
-    // Le temps d'une transition de focus (le lien d'evitement glisse en 0,2 s).
-    await page.waitForTimeout(300);
+    // La fin des transitions de focus (le lien d'evitement glisse en 0,2 s),
+    // pas un delai fixe : en bas de page, la scene charge le fil principal
+    // et 300 ms ne suffisaient pas toujours (14/12).
+    await waitForFocusTransitions(page);
     const r = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body || el.tagName === "NEXTJS-PORTAL") return { tag: "BODY", texte: "", outline: 0, dansDoc: false };
@@ -30,11 +56,12 @@ async function parcours(page: import("@playwright/test").Page, max: number): Pro
       const outline = cs.outlineStyle === "none" ? 0 : parseFloat(cs.outlineWidth || "0");
       const ombre = cs.boxShadow && cs.boxShadow !== "none" ? 1 : 0;
       // RGAA 10.7 : le focus doit etre visible, la forme est libre.
-      // Le lien d'evitement (href="#main") est hors ecran (translateY -140 %)
-      // jusqu'au focus, ou il descend dans le cadre : arriver a l'ecran est
-      // son indication.
+      // Les elements d'evitement (« Aller au contenu principal », « Lire le
+      // site en texte » depuis le 13/12) sont hors ecran (translateY -140 %)
+      // jusqu'au focus, ou ils descendent dans le cadre : arriver a l'ecran
+      // est leur indication.
       const rect = el.getBoundingClientRect();
-      const apparu = el.getAttribute("href") === "#main" && rect.top >= 0 && rect.bottom > 0 && rect.width > 1 ? 1 : 0;
+      const apparu = el.hasAttribute("data-evitement") && rect.top >= 0 && rect.bottom > 0 && rect.width > 1 ? 1 : 0;
       return { tag: el.tagName, texte: (el.getAttribute("aria-label") ?? el.textContent ?? "").trim().slice(0, 40), outline: Math.max(outline, ombre, apparu), dansDoc: true };
     });
     out.push(r);
@@ -64,8 +91,7 @@ for (const bas of [false, true]) {
   test(`parcours au clavier ${bas ? "apres l'acte de sortie" : "en haut de page"} : ordre du document et focus visible`, async ({ page }) => {
     test.setTimeout(150_000);
     await page.goto("/fr/services");
-    await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90_000 });
-    await page.waitForTimeout(1500);
+    await waitForSettledWorld(page);
     if (bas) {
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await page.waitForTimeout(2500);
@@ -103,11 +129,11 @@ for (const bas of [false, true]) {
 test("la truelle porte le meme anneau de focus que le bouton son", async ({ page }) => {
   test.setTimeout(150_000);
   await page.goto("/fr/services");
-  await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90_000 });
-  await page.waitForTimeout(1500);
+  await waitForSettledWorld(page);
 
   const lecture = page.getByRole("slider", { name: "Couche du site" });
-  const son = page.getByRole("button", { name: /le son/i });
+  // Le bouton du son seul : « Entrer avec le son » repondait aussi a /le son/i.
+  const son = page.getByRole("button", { name: /^(Activer|Couper) le son$/ });
 
   await lecture.focus();
   const bordureLecture = await lecture.evaluate((el) => getComputedStyle(el.parentElement!).borderColor);

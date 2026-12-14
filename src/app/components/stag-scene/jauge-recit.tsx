@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CHAPITRES_JAUGE, cibleChapitre, invitationApres, jaugeRecit } from "@/lib/jauge-recit";
-import { arcScrollHeight } from "@/lib/reveal-arc";
-import { moteurDefilement } from "../smooth-scroll";
+import { allerAuProgres } from "./aller-au-progres";
 import { useSceneRefs } from "./scene-refs-context";
 import styles from "./jauge-recit.module.css";
 
@@ -52,13 +51,6 @@ export default function JaugeRecit({ label, chapitres, invitation }: { label: st
     return () => cancelAnimationFrame(raf);
   }, [refs]);
 
-  const aller = (i: number) => {
-    const vh = window.innerHeight;
-    const haut = cibleChapitre(i) * arcScrollHeight(vh, document.documentElement.scrollHeight - vh);
-    if (moteurDefilement.lenis) moteurDefilement.lenis.scrollTo(haut, { duration: 1.6 });
-    else window.scrollTo({ top: haut, behavior: "auto" });
-  };
-
   return (
     <div className={styles.racine} data-jauge-recit="" data-visible={visible ? "true" : "false"}>
       {invite ? (
@@ -70,7 +62,7 @@ export default function JaugeRecit({ label, chapitres, invitation }: { label: st
         <ol>
           {CHAPITRES_JAUGE.map((nom, i) => (
             <li key={nom}>
-              <button type="button" className={styles.chiffre} aria-label={chapitres[i]} aria-current={i === ici ? "step" : undefined} onClick={() => aller(i)}>
+              <button type="button" className={styles.chiffre} aria-label={chapitres[i]} aria-current={i === ici ? "step" : undefined} onClick={() => allerAuProgres(cibleChapitre(i))}>
                 <span aria-hidden="true">{ROMAINS[i]}</span>
                 <span
                   className={styles.barre}

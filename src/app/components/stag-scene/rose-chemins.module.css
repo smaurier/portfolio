@@ -124,15 +124,25 @@
 }
 
 /* Mouvement reduit : cachee tant que le bas de la page n'est pas atteint
-   (rose-chemins.tsx). Le pilote de fenetre pose opacite et visibilite en
-   style, d'ou le !important. */
+   (rose-chemins.tsx). Le pilote de fenetre pose l'opacite en style, d'ou le
+   !important. */
 .rose[data-reduit="true"] {
   opacity: 0 !important;
-  visibility: hidden !important;
 }
 :global(html[data-fin-atteinte="true"]) .rose[data-reduit="true"] {
   opacity: 1 !important;
-  visibility: visible !important;
+}
+
+/* Invisible, elle reste atteignable au clavier et au lecteur d'ecran (13/12,
+   N4 : cachee par `visibility`, la tabulation la sautait), mais n'attrape
+   pas le doigt : avant sa fenetre, et en mouvement reduit tant que le bas
+   de la page n'est pas atteint. */
+.rose[data-phase="avant"] .chemin,
+.rose[data-reduit="true"] .chemin {
+  pointer-events: none;
+}
+:global(html[data-fin-atteinte="true"]) .rose[data-reduit="true"] .chemin {
+  pointer-events: auto;
 }
 
 /* LE DEPLIAGE DE LA BOUSSOLE (09/12, E1 tranche 3). Les quatre points qui

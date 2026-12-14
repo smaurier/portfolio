@@ -19,6 +19,7 @@ import { remapWestArc } from "@/lib/ouest-arc";
 import { dawnAtArc, eastDay } from "@/lib/est-arc";
 import type { DirectionKey } from "./direction-colors";
 import { xiuhcoatlStore } from "./xiuhcoatl-store";
+import { shouldStrikeNow } from "./page-text-silence";
 
 /**
  * SudSky (04/09, tissu du Sud). Le ciel de midi. Jusqu'ici le fond de la
@@ -342,14 +343,13 @@ export default function SudSky() {
     const gateU = hit >= 0 ? Math.min(1, (state.clock.elapsedTime - hit) / 0.8) : 0;
     xiuhcoatlStore.heatGate = gateU * gateU * (3 - 2 * gateU);
     xiuhcoatlStore.groundHeat = reduced ? 0 : blend * ignite * ignite * xiuhcoatlStore.heatGate;
-    // Declencheur de la charge : au premier passage du climax (ignite > 0.7)
-    // apres l'arrivee au Sud, une fois. Rearme en quittant le Sud.
+    // La charge : une fois par visite au Sud, au midi, et depuis le 14/12 le texte passe (N10, lib/strike-silence).
     if (!south) {
       xiuhcoatlStore.strikeArmed = true;
       xiuhcoatlStore.strikeAt = -1;
       xiuhcoatlStore.strikeHit = -1;
       xiuhcoatlStore.heatGate = 0;
-    } else if (xiuhcoatlStore.strikeArmed && ignite > 0.7 && !reduced) {
+    } else if (shouldStrikeNow(xiuhcoatlStore.strikeArmed, reduced, ignite)) {
       xiuhcoatlStore.strikeArmed = false;
       xiuhcoatlStore.strikeAt = state.clock.elapsedTime;
     }
