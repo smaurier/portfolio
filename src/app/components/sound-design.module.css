@@ -142,3 +142,12 @@
     bottom: 8px;
   }
 }
+
+/* Telephone et ecran couche (14/12, N2) : la truelle se tient a droite du
+   bouton son, la ou le volume se deplierait par-dessus elle. Le son s'y
+   regle avec les boutons de l'appareil. controls-overlap le garde. */
+@media (max-width: 767px), (max-height: 500px) {
+  .volume {
+    display: none;
+  }
+}
