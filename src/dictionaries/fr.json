@@ -190,6 +190,7 @@
   "projets": {
     "title": "Projets",
     "intro": "Quatre projets récents. Case studies profonds plutôt qu'une galerie de captures.",
+    "sommaire": "Les quatre projets",
     "labels": {
       "context": "Contexte",
       "role": "Rôle",
