@@ -80,19 +80,20 @@
   transform-origin: left;
 }
 
-/* Telephone : la colonne d'outils occupe le bas a gauche, la boussole le bas
-   a droite. La jauge se cale contre la boussole, dans l'espace qui reste.
-   Mesure du 10/12 a 320 px : de 112 (le bouton du recit) a 240 (le cadre
-   de la boussole), 128 px ; la jauge en fait 118 (chiffres de 26 x 44 px,
-   au-dessus des 24 px de WCAG 2.5.8), l'invitation tient dans sa largeur.
-   controls-overlap et jauge-recit.spec le gardent. */
+/* Telephone : en haut, sous le bandeau (14/12, N2). Le 10/12, la jauge se
+   calait en bas entre le bouton du recit et la boussole (128 px a 320 px
+   de large). La truelle a pris la place du bouton le 12/12 avec 136 px au
+   lieu de 44 : en bas, la rangee ne tient plus qu'a partir de 412 px. Au
+   premier ecran, le haut est du ciel ; la carte du hero commence en
+   dessous (160 px sur un ecran de 568). Les chiffres d'abord, l'invitation
+   dessous, son chevron vers la scene. La rose prend le relais au meme
+   endroit a la cloture. controls-overlap et jauge-recit.spec le gardent. */
 @media (max-width: 767px) {
   .racine {
-    left: auto;
-    right: 84px;
-    bottom: 14px;
-    transform: none;
-    align-items: flex-end;
+    top: calc(var(--header-height) + 16px);
+    bottom: auto;
+    flex-direction: column-reverse;
+    gap: 4px;
   }
   .jauge {
     padding: 2px 4px;
@@ -101,8 +102,6 @@
     min-width: 26px;
   }
   .invitation {
-    max-width: 118px;
-    text-align: right;
     font-size: 0.72rem;
     letter-spacing: 0.04em;
   }

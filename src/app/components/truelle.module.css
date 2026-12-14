@@ -90,3 +90,21 @@
   opacity: 1;
   font-weight: 600;
 }
+
+/* Telephone et ecran couche : la place du bouton du recit, perdue avec lui
+   le 12/12 (14/12, N2). Sans elle, la truelle gardait sa place d'ordinateur
+   et se posait sur « Outils » et sur la jauge. A droite du bouton son, sur
+   sa ligne de base. Au-dessus de la colonne, elle se poserait sur la carte
+   du hero. controls-overlap la garde. */
+@media (max-width: 767px) {
+  .truelle {
+    bottom: 1.2rem;
+    left: calc(1rem + 52px);
+  }
+}
+
+@media (max-height: 500px) {
+  .truelle {
+    bottom: 8px;
+  }
+}
