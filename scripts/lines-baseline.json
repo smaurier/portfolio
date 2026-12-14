@@ -1,5 +1,5 @@
 {
-  "src/app/[locale]/[slug]/page.tsx": 635,
+  "src/app/[locale]/[slug]/page.tsx": 604,
   "src/app/[locale]/layout.tsx": 473,
   "src/app/components/scene-controls.tsx": 449,
   "src/app/components/sound-design.tsx": 1145,
