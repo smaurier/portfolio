@@ -97,13 +97,24 @@ async function measure(page: Page): Promise<{ texts: Box[]; controls: Box[]; cli
     const label = (el: Element) =>
       el.getAttribute("aria-label") || el.textContent?.trim().slice(0, 28) || el.tagName;
 
+    // LES CURSEURS SONT DES COMMANDES (14/12, N2). La truelle et le volume
+    // ne sont pas des boutons : le test ne les voyait pas, et la truelle
+    // s'est posee sur « Outils » et sur la jauge au telephone sans que rien
+    // ne rougisse. La place de la truelle est sa pilule (un conteneur sans
+    // bouton), celle du volume est le curseur lui-meme.
+    const COMMANDES = "button, a[href], [data-scene-controls] input[type=range]";
+    const boite = (el: Element) => {
+      const pilule = el.matches("input[type=range]") ? el.closest("[data-scene-controls]") : null;
+      return (pilule && !pilule.querySelector("button") ? pilule : el).getBoundingClientRect();
+    };
+
     const controls: B[] = [];
-    for (const el of Array.from(document.querySelectorAll("button, a[href]"))) {
+    for (const el of Array.from(document.querySelectorAll(COMMANDES))) {
       if (!isIconControl(el)) continue;
       // On ignore volontairement l'opacite pour les controles : un bouton a
       // opacite 0,55 au repos occupe la place et reste cliquable.
       if (!el.checkVisibility({ checkVisibilityCSS: true })) continue;
-      const r = el.getBoundingClientRect();
+      const r = boite(el);
       if (!onScreen(r)) continue;
       controls.push({ x: r.x, y: r.y, w: r.width, h: r.height, label: label(el) });
     }
@@ -111,10 +122,10 @@ async function measure(page: Page): Promise<{ texts: Box[]; controls: Box[]; cli
     // Un controle qui deborde du cadre est inatteignable : c'est une perte
     // de FONCTIONNALITE, pas un defaut d'esthetique.
     const clipped: B[] = [];
-    for (const el of Array.from(document.querySelectorAll("button, a[href]"))) {
+    for (const el of Array.from(document.querySelectorAll(COMMANDES))) {
       if (!isIconControl(el)) continue;
       if (!el.checkVisibility({ checkVisibilityCSS: true })) continue;
-      const r = el.getBoundingClientRect();
+      const r = boite(el);
       if (r.width < 1 || r.height < 1) continue;
       const inside = r.top >= -TOUCH && r.left >= -TOUCH && r.bottom <= innerHeight + TOUCH && r.right <= innerWidth + TOUCH;
       if (!inside) clipped.push({ x: r.x, y: r.y, w: r.width, h: r.height, label: label(el) });
@@ -290,6 +301,22 @@ for (const c of CASES) {
       const offenders = clipped.map(
         (c) => `« ${c.label} » sort du cadre (haut ${Math.round(c.y)}, bas ${Math.round(c.y + c.h)})`,
       );
+      expect(offenders, offenders.join(" ; ")).toEqual([]);
+    });
+
+    test("le volume deplie ne recouvre aucune commande", async ({ page }) => {
+      // 14/12 (N2) : le curseur de volume se deplie a droite du bouton son,
+      // la ou se tient la truelle (et avant elle le bouton du recit).
+      await page.getByRole("button", { name: /le son$/ }).focus();
+      await page.waitForTimeout(500);
+      const { controls } = await measure(page);
+      const offenders: string[] = [];
+      for (let i = 0; i < controls.length; i++) {
+        for (let j = i + 1; j < controls.length; j++) {
+          const area = overlap(controls[i], controls[j]);
+          if (area > 0) offenders.push(`« ${controls[i].label} » et « ${controls[j].label} » se recouvrent sur ${Math.round(area)} px2`);
+        }
+      }
       expect(offenders, offenders.join(" ; ")).toEqual([]);
     });
 
