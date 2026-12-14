@@ -18,17 +18,31 @@
  * MutationObserver dans un effet React.
  */
 export function whenRevealed(callback: () => void): () => void {
+  return quandLaRacinePorte("data-loaded", "true", callback);
+}
+
+/**
+ * APRES L'ARRIVEE (13/12, N1). Le voile leve, l'arrivee joue encore
+ * (FoyerArrival : la fumee qui se retire, les points qui rejoignent la
+ * boussole, la camera qui descend) ; `data-foyer="done"` dit qu'elle est
+ * finie, quel que soit le chemin (ceremonie, mouvement reduit, pas de voile).
+ */
+export function whenArrived(callback: () => void): () => void {
+  return quandLaRacinePorte("data-foyer", "done", callback);
+}
+
+function quandLaRacinePorte(attribut: string, valeur: string, callback: () => void): () => void {
   if (typeof document === "undefined") return () => {};
   const root = document.documentElement;
-  if (root.getAttribute("data-loaded") === "true") {
+  if (root.getAttribute(attribut) === valeur) {
     callback();
     return () => {};
   }
   const observer = new MutationObserver(() => {
-    if (root.getAttribute("data-loaded") !== "true") return;
+    if (root.getAttribute(attribut) !== valeur) return;
     observer.disconnect();
     callback();
   });
-  observer.observe(root, { attributes: true, attributeFilter: ["data-loaded"] });
+  observer.observe(root, { attributes: true, attributeFilter: [attribut] });
   return () => observer.disconnect();
 }

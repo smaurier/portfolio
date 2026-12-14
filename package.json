@@ -37,18 +37,18 @@
     "@gltf-transform/cli": "^4.5.1",
     "@netlify/blobs": "^11.1.12",
     "@netlify/edge-functions": "^4.0.4",
-    "@next/bundle-analyzer": "^16.5.0",
+    "@next/bundle-analyzer": "^16.5.1",
     "@playwright/test": "^1.65.0",
-    "@types/node": "22.20.7",
+    "@types/node": "22.20.8",
     "@types/react": "19.2.18",
     "@types/react-dom": "^19.2.5",
     "@types/three": "0.185.4",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.4.6",
-    "postcss": "^8.5.3",
+    "eslint-config-next": "16.5.1",
+    "postcss": "^8.5.34",
     "typescript": "5.9.3",
     "vite": "~8.2.6",
-    "vitest": "^4.1.12"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "@types/react": "19.2.18"

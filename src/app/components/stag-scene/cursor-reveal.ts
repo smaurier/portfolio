@@ -1,5 +1,6 @@
 import { DoubleSide, MeshStandardMaterial, Vector2, type Material, type Object3D } from "three";
 import { addShaderModifier } from "./shader-patch";
+import { FRANGE } from "@/lib/frange-revelation";
 
 /**
  * Révélation par curseur : retour de Sylvain le 18/08 : "au départ, tous
@@ -122,7 +123,7 @@ export function createCursorRevealUniforms(): CursorRevealUniforms {
     uRevealRadius: { value: 400 },
     uMinOpacity: { value: MIN_OPACITY_START },
     uMinSaturation: { value: MIN_SATURATION_START },
-    uRevealWobble: { value: 0.22 },
+    uRevealWobble: { value: FRANGE.amplitude },
     uRevealObsidienne: { value: 1 },
     uCodex: { value: 0 },
     uCodexFront: { value: 0 },
@@ -198,20 +199,26 @@ export function applyCursorReveal(root: Object3D, uniforms: CursorRevealUniforms
             uniform float uCodexSign;
             uniform float uCodexMatiere;
             uniform vec2 uCodexOrigin;
-            // Bruit de valeur en espace ecran : la frange du bord. Deux
-            // octaves suffisent pour que l'oeil lise « fibre », pas « cercle ».
-            float nahualHash(vec2 p) {
-              return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+            // Bruit en espace ecran : la frange du bord. Deux octaves
+            // suffisent pour que l'oeil lise « fibre », pas « cercle ».
+            // A gradients et non de valeurs (13/12, N7) : un bruit de valeurs
+            // s'aplatit sur sa grille, et le bord de la couleur y dessinait
+            // de petits carres. Hachage sans trigonometrie (Hoskins), moins
+            // couteux sur un telephone que l'ancien sin par coin.
+            vec2 nahualGrad(vec2 p) {
+              vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+              q += dot(q, q.yzx + 33.33);
+              return normalize(fract((q.xx + q.yz) * q.zy) * 2.0 - 1.0 + 1e-4);
             }
             float nahualNoise(vec2 p) {
               vec2 i = floor(p);
               vec2 f = fract(p);
-              f = f * f * (3.0 - 2.0 * f);
-              float a = nahualHash(i);
-              float b = nahualHash(i + vec2(1.0, 0.0));
-              float c = nahualHash(i + vec2(0.0, 1.0));
-              float d = nahualHash(i + vec2(1.0, 1.0));
-              return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+              vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+              float a = dot(nahualGrad(i), f);
+              float b = dot(nahualGrad(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0));
+              float c = dot(nahualGrad(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0));
+              float d = dot(nahualGrad(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0));
+              return 0.5 + 0.7 * mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
             }`,
           )
           .replace(
@@ -221,7 +228,10 @@ export function applyCursorReveal(root: Object3D, uniforms: CursorRevealUniforms
             // s'arrete plus sur un cercle. L'amplitude est une fraction du
             // rayon : la frange grandit avec le halo, elle ne se detache
             // jamais de lui.
-            vec2 nahualFibre = gl_FragCoord.xy / 46.0;
+            // La case du bruit en part du rayon (13/12, N7, lib/frange-revelation) :
+            // fixe en pixels, elle se resserrait sur un ecran dense et le bord
+            // suivait sa grille, en equerres.
+            vec2 nahualFibre = gl_FragCoord.xy / (uRevealRadius * ${FRANGE.case.toFixed(4)});
             float nahualGrain = nahualNoise(nahualFibre) * 0.65 + nahualNoise(nahualFibre * 2.7) * 0.35;
             float nahualFrange = (nahualGrain - 0.5) * uRevealRadius * uRevealWobble;
             float distToCursor = distance(gl_FragCoord.xy, uMouse) + nahualFrange;

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect, devices } from "@playwright/test";
 
 /**
@@ -14,6 +15,10 @@ import { test, expect, devices } from "@playwright/test";
  * aucune region annoncee (visible pour l'arbre) ne repete ce titre ; plus
  * d'alerte dans l'arbre. La ligne de seuil et le recit cardinal restent.
  */
+// Le recit du Sud lu dans le dictionnaire, pas recopie : il a change le
+// 12/12 (« les guerriers morts au lieu d'une veille sans source ») et ce
+// test attendait encore « Huitzilopochtli » (rouge sur dev, vu le 14/12).
+const SOUTH_STORY: string = JSON.parse(readFileSync("src/dictionaries/fr.json", "utf8")).common.cardinalAnnouncement.turquoise;
 const { defaultBrowserType: _d, ...BUREAU } = devices["Desktop Chrome"];
 void _d;
 
@@ -54,5 +59,5 @@ test("au changement de page, le titre est dit par le focus, et par lui seul", as
   // Rien n'a disparu : la ligne de seuil et le recit cardinal parlent encore
   // (ceux du Sud : l'appel mene a Projets depuis le 10/12).
   expect(dits.some((d) => d.includes("brûle")), `la ligne de seuil parle encore (dits : ${JSON.stringify(dits)})`).toBe(true);
-  expect(dits.some((d) => d.includes("Huitzilopochtli")), `le recit cardinal parle encore (dits : ${JSON.stringify(dits)})`).toBe(true);
+  expect(dits.some((d) => d.includes(SOUTH_STORY)), `le recit cardinal parle encore (dits : ${JSON.stringify(dits)})`).toBe(true);
 });

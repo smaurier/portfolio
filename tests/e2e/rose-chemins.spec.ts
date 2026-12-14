@@ -102,3 +102,41 @@ for (const [nom, appareil] of [["telephone", PIXEL_7], ["bureau", { ...BUREAU, v
     });
   });
 }
+
+/**
+ * AU CLAVIER (13/12, N4). La rose etait cachee par `visibility: hidden` tant
+ * que le recit n'etait pas fini : la tabulation sautait du « IV » de la
+ * jauge au pied de page, et les quatre chemins n'etaient jamais atteints.
+ * Desormais, depuis le haut de la page, la tabulation entre dans la rose et
+ * la page descend a la fin du recit, ou le lien qui a le focus se voit.
+ */
+async function tabulerJusquALaRose(page: Page, max = 60): Promise<string> {
+  for (let i = 1; i <= max; i++) {
+    await page.keyboard.press("Tab");
+    const ou = await page.evaluate(() => (document.activeElement?.closest("nav[data-rose]") ? "rose" : document.activeElement?.closest("footer.siteFooter") ? "pied" : null));
+    if (ou) return ou;
+  }
+  return "nulle part";
+}
+
+const focusVisible = (page: Page) =>
+  page.evaluate(() => {
+    const a = document.activeElement as HTMLElement | null;
+    return { nom: (a?.textContent ?? "").trim(), visible: !!a?.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && Number(getComputedStyle(a.closest("[data-bloc]")!).opacity) > 0.99 };
+  });
+
+test.describe("au clavier (13/12, N4)", () => {
+  for (const reduit of [false, true]) {
+    test(`depuis le haut, la tabulation atteint la rose, et le lien qui a le focus se voit${reduit ? " (mouvement reduit)" : ""}`, async ({ browser }) => {
+      test.setTimeout(150_000);
+      const ctx = await browser.newContext({ ...BUREAU, viewport: { width: 1440, height: 900 }, reducedMotion: reduit ? "reduce" : "no-preference" });
+      const page = await ctx.newPage();
+      await page.goto("/fr?shaders-prod&veille=off");
+      await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 120_000 });
+      await page.waitForTimeout(1500);
+      expect(await tabulerJusquALaRose(page), "la tabulation entre dans la rose avant le pied de page").toBe("rose");
+      await expect.poll(() => focusVisible(page), { message: "le lien qui a le focus se voit", timeout: 5000 }).toEqual({ nom: "Projets", visible: true });
+      await ctx.close();
+    });
+  }
+});
