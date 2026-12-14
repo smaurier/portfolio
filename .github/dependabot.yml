@@ -41,3 +41,16 @@ updates:
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+    # GROUPE DE DEV (14/12/2026) : chaque lundi arrivaient cinq PR de dev qui
+    # touchaient toutes pnpm-lock.yaml. Fusionnees a la suite, git peut melanger
+    # deux lockfiles en un fichier casse que GitHub dit pourtant « CLEAN » (le
+    # 10/12 : deux blocs cross-spawn, ERR_PNPM_BROKEN_LOCKFILE, CI de dev rouge).
+    # Il fallait donc les passer une a une, avec un recreate entre chaque. Les
+    # mineures et correctives de dev arrivent desormais en UNE PR. Restent a
+    # part, une PR chacune : les majeures (une API qui change se juge seule) et
+    # toutes les dependances de prod (la panne du 04/11 venait de next : il faut
+    # pouvoir designer le coupable sans bissecter un groupe).
+    groups:
+      dev-mineures:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
