@@ -137,6 +137,84 @@ test.describe("la frappe du xiuhcoatl", () => {
     expect(peak.gate, "l'air tremble apres l'impact").toBeGreaterThan(0.9);
   });
 
+  test("la frappe attend que le texte se taise (N10)", async ({ page }) => {
+    // N10, 14/12 : Sylvain, « il va falloir travailler le moment de la
+    // frappe, c'est pas net ». La bande d'images du jour : la frappe partait
+    // au seuil du midi, en pleine lecture, et la colonne s'effacait sous les
+    // yeux du lecteur. Par le lien « Radar » du sommaire, on avait a peine le
+    // temps de lire le titre de la carte. Desormais la frappe attend le
+    // silence de la fin de page, ou il n'y a plus de texte a enlever.
+    // Sans `scene=1`, qui masque le texte : ici c'est le texte qu'on regarde.
+    // `veille=off` : le test reste longtemps sans geste. `data-foyer` : le
+    // contenu n'entre dans l'arbre d'accessibilite qu'une fois le voile leve.
+    await page.goto("/fr/projets?veille=off");
+    await page.waitForFunction(() => document.documentElement.dataset.foyer === "done", null, {
+      timeout: 120_000,
+    });
+    await page.waitForTimeout(2500);
+
+    // L'instant ou la frappe part, et ou est alors la colonne : enregistre
+    // dans la page, a l'image pres, pour ne pas dependre du sondage.
+    type StrikeStart = { columnTop: number; columnBottom: number; bannerBottom: number; viewportHeight: number };
+    await page.evaluate(() => {
+      const w = window as unknown as {
+        __strikeStart?: StrikeStart | null;
+        __nahualXiuhcoatl?: { strikeAt: number };
+      };
+      w.__strikeStart = null;
+      const tick = () => {
+        if (!w.__strikeStart && (w.__nahualXiuhcoatl?.strikeAt ?? -1) >= 0) {
+          const column = document.querySelector(".contentPage")?.getBoundingClientRect();
+          w.__strikeStart = {
+            columnTop: column?.top ?? 0,
+            columnBottom: column?.bottom ?? 0,
+            bannerBottom: document.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
+            viewportHeight: window.innerHeight,
+          };
+        }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    const strikeStart = () =>
+      page.evaluate(() => (window as unknown as { __strikeStart: StrikeStart | null }).__strikeStart);
+
+    // Le sommaire mene au Radar, au-dela du seuil du midi : sa carte est a l'ecran.
+    await page.getByRole("navigation", { name: "Les quatre projets" }).getByRole("link", { name: /Radar/ }).click();
+    await page.waitForTimeout(6000);
+    expect(await strikeStart(), "aucune frappe tant que la carte du Radar est a l'ecran").toBeNull();
+
+    // Le lecteur va au bout : la colonne quitte l'ecran, le serpent frappe dans le silence.
+    await defilerDansLArc(page, 0.97);
+    await page.waitForFunction(
+      () => (window as unknown as { __strikeStart: unknown }).__strikeStart !== null,
+      null,
+      { timeout: 20_000 },
+    );
+    const start = await strikeStart();
+    expect(start, "la frappe part").not.toBeNull();
+    const offScreen =
+      start !== null && (start.columnBottom <= start.bannerBottom || start.columnTop >= start.viewportHeight);
+    expect(offScreen, `la colonne est hors de l'ecran quand la frappe part (${JSON.stringify(start)})`).toBe(true);
+  });
+
+  test("en scene seule, le texte est deja tu : la frappe part au midi (N10)", async ({ page }) => {
+    // `scene=1` masque le texte mais garde la hauteur de la page (le scroll
+    // pilote l'arc) : la colonne est toujours la, invisible. Il n'y a rien a
+    // attendre, la frappe ne doit pas etre repoussee a la fin de page.
+    await page.goto("/fr/projets?scene=1&veille=off");
+    await page.waitForFunction(() => document.documentElement.dataset.foyer === "done", null, {
+      timeout: 120_000,
+    });
+    await page.waitForTimeout(2500);
+    await defilerDansLArc(page, 0.6);
+    await page.waitForFunction(
+      () => ((window as unknown as { __nahualXiuhcoatl?: { strikeAt: number } }).__nahualXiuhcoatl?.strikeAt ?? -1) >= 0,
+      null,
+      { timeout: 15_000 },
+    );
+  });
+
   test("le contenu s'ecarte pendant la frappe, puis revient", async ({ page }) => {
     // Mesure du 09/09 : au point de scroll ou la frappe se declenche, les
     // cartes de projets couvraient TOUT le centre de l'ecran. Le geste le
