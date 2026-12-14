@@ -1192,10 +1192,13 @@ html[data-nav-nowhere="obsidienne"] .compass [data-compass-direction="obsidienne
 
 /* Focus rings a11y (28/08 task #49). Signature palette cardinale :
    focus visible avec anneau jade sur tous les elements focusables.
-   :focus-visible seulement (souris ne montre pas) — clavier + shortcut. */
+   :focus-visible seulement (souris ne montre pas) — clavier + shortcut.
+   Le titre d'une etude aussi : le sommaire de Projets y pose le focus
+   (14/12, N3), et l'anneau du navigateur n'etait pas celui du site. */
 a:focus-visible,
 button:focus-visible,
-[role="button"]:focus-visible {
+[role="button"]:focus-visible,
+.projectCase h2:focus-visible {
   outline: 2px solid #00c078;
   outline-offset: 3px;
   border-radius: 2px;
@@ -1980,12 +1983,44 @@ html:not([data-strike]) .contentPage {
    que deux blocs sous 4,5:1, et tous deux n'avaient AUCUN panneau : le
    paragraphe d'introduction, pose nu sous le titre. Il prend la matiere des
    cartes, qui suit la scene comme elles. */
-body.nahual-lab-reveal main[data-direction] .contentPage > p {
+body.nahual-lab-reveal main[data-direction] .contentPage > p,
+body.nahual-lab-reveal main[data-direction] .contentPage > .projetsSommaire {
   padding: 14px 20px;
   border-radius: 12px;
   background: rgba(var(--panel-rgb), calc(0.3 + 0.3 * var(--scene-lum, 0)));
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+}
+
+/* LE SOMMAIRE DE PROJETS (14/12, N3, projects-table-of-contents.tsx) : la
+   matiere de l'intro qu'il prolonge, un lien par ligne, 44 px de cible.
+   La fleche dit « plus bas sur cette page », la ou les appels disent
+   « ailleurs » (→). Le saut natif s'arrete sous le bandeau. */
+.projetsSommaire ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.projetsSommaire a {
+  display: block;
+  min-height: 44px;
+  padding: 11px 0 11px 1.5em;
+  text-indent: -1.5em;
+  font-size: var(--t-corps);
+  line-height: var(--il-titre);
+  text-shadow: 0 1px 3px rgba(var(--shadow-rgb), 0.7);
+}
+/* En tete de ligne, hors du soulignement (une boite en ligne n'en herite
+   pas), muette pour le lecteur d'ecran : le lien dit son titre, rien de plus. */
+.projetsSommaire a::before {
+  content: "↓" / "";
+  display: inline-block;
+  width: 1.5em;
+  text-indent: 0;
+  opacity: 0.7;
+}
+.projectCase {
+  scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 /* LA LIGNE DE SEUIL (11/09, N1). Pendant le voyage : un message de statut,

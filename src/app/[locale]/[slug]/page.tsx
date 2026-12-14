@@ -14,6 +14,7 @@ import { pageKeys, slugs, getPageKeyFromSlug, type PageKey, getPath } from "../.
 import { renderWithNahuatl } from "../../../lib/nahuatl";
 import { SITE_URL, SITE_NAME } from "../../../lib/seo";
 import RevealOnScroll from "@/app/components/stag-scene/reveal-on-scroll";
+import ProjectsTableOfContents from "@/app/components/projects-table-of-contents";
 
 // Depuis le 25/08 (cf memory project-nahual-da) : plus de fenêtre écho
 // 320×320 par page : la scène 3D plein écran de la home est généralisée
@@ -105,75 +106,40 @@ function ServicesPage({ locale, dict }: { locale: Locale; dict: Dictionary["serv
 
 function ProjetsPage({ dict, locale, newWindowLabel }: { dict: Dictionary["projets"]; locale: Locale; newWindowLabel: string }) {
   const projetsSlug = slugs.projets[locale];
+  // Une seule liste pour le sommaire et les cartes (14/12, N3) : l'ancre et
+  // le titre ne peuvent pas se separer.
+  const studies = [
+    { id: "nuada", study: dict.nuada, href: "https://nuada-audit.netlify.app" },
+    { id: "kleyfrance", study: dict.kleyfrance, href: "https://kleyfrance.fr/" },
+    { id: "synapse", study: dict.synapse, href: "https://github.com/smaurier/claude-synapse" },
+    { id: "radar", study: dict.radar, href: "https://github.com/smaurier/radar-signaux" },
+  ];
   return (
     <div className="contentPage">
       <RevealOnScroll />
       <h1>{dict.title}</h1>
       <p>{dict.intro}</p>
+      <ProjectsTableOfContents label={dict.sommaire} studies={studies.map(({ id, study }) => ({ id, title: study.title }))} />
 
-      <ProjectCase
-        title={dict.nuada.title}
-        text={dict.nuada.text}
-        context={dict.nuada.context}
-        role={dict.nuada.role}
-        stack={dict.nuada.stack}
-        highlights={dict.nuada.highlights}
-        outcome={dict.nuada.outcome}
-        labels={dict.labels}
-        href="https://nuada-audit.netlify.app"
-        cta={dict.nuada.cta}
-        detailHref={`/${locale}/${projetsSlug}/nuada`}
-        detailCta={dict.nuada.detail.readMoreCta}
-        newWindowLabel={newWindowLabel}
-      />
-
-      <ProjectCase
-        title={dict.kleyfrance.title}
-        text={dict.kleyfrance.text}
-        context={dict.kleyfrance.context}
-        role={dict.kleyfrance.role}
-        stack={dict.kleyfrance.stack}
-        highlights={dict.kleyfrance.highlights}
-        outcome={dict.kleyfrance.outcome}
-        labels={dict.labels}
-        href="https://kleyfrance.fr/"
-        cta={dict.kleyfrance.cta}
-        detailHref={`/${locale}/${projetsSlug}/kleyfrance`}
-        detailCta={dict.kleyfrance.detail.readMoreCta}
-        newWindowLabel={newWindowLabel}
-      />
-
-      <ProjectCase
-        title={dict.synapse.title}
-        text={dict.synapse.text}
-        context={dict.synapse.context}
-        role={dict.synapse.role}
-        stack={dict.synapse.stack}
-        highlights={dict.synapse.highlights}
-        outcome={dict.synapse.outcome}
-        labels={dict.labels}
-        href="https://github.com/smaurier/claude-synapse"
-        cta={dict.synapse.cta}
-        detailHref={`/${locale}/${projetsSlug}/synapse`}
-        detailCta={dict.synapse.detail.readMoreCta}
-        newWindowLabel={newWindowLabel}
-      />
-
-      <ProjectCase
-        title={dict.radar.title}
-        text={dict.radar.text}
-        context={dict.radar.context}
-        role={dict.radar.role}
-        stack={dict.radar.stack}
-        highlights={dict.radar.highlights}
-        outcome={dict.radar.outcome}
-        labels={dict.labels}
-        href="https://github.com/smaurier/radar-signaux"
-        cta={dict.radar.cta}
-        detailHref={`/${locale}/${projetsSlug}/radar`}
-        detailCta={dict.radar.detail.readMoreCta}
-        newWindowLabel={newWindowLabel}
-      />
+      {studies.map(({ id, study, href }) => (
+        <ProjectCase
+          key={id}
+          id={id}
+          title={study.title}
+          text={study.text}
+          context={study.context}
+          role={study.role}
+          stack={study.stack}
+          highlights={study.highlights}
+          outcome={study.outcome}
+          labels={dict.labels}
+          href={href}
+          cta={study.cta}
+          detailHref={`/${locale}/${projetsSlug}/${id}`}
+          detailCta={study.detail.readMoreCta}
+          newWindowLabel={newWindowLabel}
+        />
+      ))}
 
       <p>
         {dict.moreBefore}{" "}
@@ -193,6 +159,7 @@ function ProjetsPage({ dict, locale, newWindowLabel }: { dict: Dictionary["proje
  * resultat + CTA. Signature "portfolio pro" (vs galerie captures).
  */
 function ProjectCase({
+  id,
   title,
   text,
   context,
@@ -207,6 +174,7 @@ function ProjectCase({
   detailCta,
   newWindowLabel,
 }: {
+  id: string;
   title: string;
   text: string;
   context: string;
@@ -222,8 +190,9 @@ function ProjectCase({
   newWindowLabel: string;
 }) {
   return (
-    <article className="projectCase">
-      <h2>{title}</h2>
+    <article className="projectCase" id={id}>
+      {/* tabIndex -1 : le sommaire y pose le focus apres la glissade. */}
+      <h2 tabIndex={-1}>{title}</h2>
       <p className="projectCaseText">{text}</p>
       <dl className="projectCaseDetails">
         <dt>{labels.context}</dt>
