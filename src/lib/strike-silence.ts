@@ -1,5 +1,5 @@
 /**
- * LA FRAPPE ATTEND LE SILENCE (14/12/2026, N10).
+ * LA FRAPPE ATTEND QUE LE TEXTE SOIT PASSE (14/12/2026, N10).
  *
  * Sylvain, le 14/12 : « il va falloir travailler le moment de la frappe,
  * c'est pas net ». La bande d'images du jour (planche
@@ -15,16 +15,19 @@
  *    phrase, et par le lien « Radar » du sommaire juste apres la glissade.
  *
  * La regle : le ciel arme toujours la frappe au midi, mais elle ne part que
- * lorsque le texte s'est tu, c'est-a-dire quand la colonne n'occupe plus
- * rien de l'ecran utile. Sur Projets, c'est le silence de la fin de page
- * (trois ecrans de scene sous la derniere etude) : la regle 2 de la
- * partition, « le climax est dans un silence » (lib/partition-texte), et
- * l'arc qui n'atteint 1 qu'en bas de page, la derniere image etant le
- * climax (lib/reveal-arc). Il n'y a alors plus rien a ecarter : le retrait
- * de la colonne (`html[data-strike]`, 14/09) reste pour qui remonterait
+ * lorsque le lecteur a TOUT le texte de la page derriere lui, la colonne et
+ * le chant. Sur une page echo, c'est la fin : la colonne, un ecran de
+ * silence, le chant (DA-5), puis la cloture qui ouvre la direction suivante.
+ * Un premier essai faisait partir la frappe des que la colonne quittait
+ * l'ecran : pour qui continuait de defiler, le chant entrait par le bas a
+ * l'instant de l'impact (bande du 14/12), deux choses a la fois. La frappe
+ * couronne donc la page, juste avant le seuil vers l'Ouest : la regle 2 de
+ * la partition, « le climax est dans un silence » (lib/partition-texte), et
+ * l'arc qui n'atteint 1 qu'en bas de page (lib/reveal-arc). Le retrait de la
+ * colonne (`html[data-strike]`, 14/09) ne sert plus qu'a qui remonterait
  * dans le texte pendant la frappe.
  *
- * Pur : les rectangles viennent du composant (sud-sky.tsx).
+ * Pur : les rectangles viennent du composant (page-text-silence.ts).
  */
 
 /** Une bande verticale de l'ecran, en px depuis le haut de la fenetre. */
@@ -34,12 +37,11 @@ export type Band = { readonly top: number; readonly bottom: number };
 export const NOON_THRESHOLD = 0.7;
 
 /**
- * Le texte se tait quand la colonne n'occupe plus rien de l'ecran utile
- * (sous le bandeau, au-dessus du bas). Une page sans colonne se tait.
+ * Le lecteur a-t-il tout le texte derriere lui ? Chaque bloc est passe sous
+ * le bandeau (le haut de l'ecran utile). Une page sans texte : oui.
  */
-export function isTextSilent(column: Band | null, viewport: Band): boolean {
-  if (!column) return true;
-  return column.bottom <= viewport.top || column.top >= viewport.bottom;
+export function hasReaderPassedText(texts: readonly Band[], viewport: Band): boolean {
+  return texts.every((text) => text.bottom <= viewport.top);
 }
 
 export type StrikeGate = {
@@ -48,11 +50,11 @@ export type StrikeGate = {
   reducedMotion: boolean;
   /** L'embrasement du ciel, 0..1 (getRevealFloor). */
   ignite: number;
-  /** Le texte s'est-il tu ? Une fonction pour ne mesurer la page que si le reste est pret. */
-  textSilent: boolean | (() => boolean);
+  /** Le texte est-il passe ? Une fonction pour ne mesurer la page que si le reste est pret. */
+  textPassed: boolean | (() => boolean);
 };
 
 export function shouldStrike(gate: StrikeGate): boolean {
   if (!gate.armed || gate.reducedMotion || gate.ignite <= NOON_THRESHOLD) return false;
-  return typeof gate.textSilent === "function" ? gate.textSilent() : gate.textSilent;
+  return typeof gate.textPassed === "function" ? gate.textPassed() : gate.textPassed;
 }
