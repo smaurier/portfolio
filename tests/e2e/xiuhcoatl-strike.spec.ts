@@ -137,7 +137,7 @@ test.describe("la frappe du xiuhcoatl", () => {
     expect(peak.gate, "l'air tremble apres l'impact").toBeGreaterThan(0.9);
   });
 
-  test("la frappe attend que le texte se taise (N10)", async ({ page }) => {
+  test("la frappe attend que le lecteur ait passe tout le texte (N10)", async ({ page }) => {
     // N10, 14/12 : Sylvain, « il va falloir travailler le moment de la
     // frappe, c'est pas net ». La bande d'images du jour : la frappe partait
     // au seuil du midi, en pleine lecture, et la colonne s'effacait sous les
@@ -153,9 +153,9 @@ test.describe("la frappe du xiuhcoatl", () => {
     });
     await page.waitForTimeout(2500);
 
-    // L'instant ou la frappe part, et ou est alors la colonne : enregistre
-    // dans la page, a l'image pres, pour ne pas dependre du sondage.
-    type StrikeStart = { columnTop: number; columnBottom: number; bannerBottom: number; viewportHeight: number };
+    // L'instant ou la frappe part, et ou sont alors la colonne et le chant :
+    // enregistre dans la page, a l'image pres, pour ne pas dependre du sondage.
+    type StrikeStart = { columnBottom: number; chantBottom: number; bannerBottom: number };
     await page.evaluate(() => {
       const w = window as unknown as {
         __strikeStart?: StrikeStart | null;
@@ -164,12 +164,10 @@ test.describe("la frappe du xiuhcoatl", () => {
       w.__strikeStart = null;
       const tick = () => {
         if (!w.__strikeStart && (w.__nahualXiuhcoatl?.strikeAt ?? -1) >= 0) {
-          const column = document.querySelector(".contentPage")?.getBoundingClientRect();
           w.__strikeStart = {
-            columnTop: column?.top ?? 0,
-            columnBottom: column?.bottom ?? 0,
+            columnBottom: document.querySelector(".contentPage")?.getBoundingClientRect().bottom ?? 0,
+            chantBottom: document.querySelector(".chantEcho")?.getBoundingClientRect().bottom ?? 0,
             bannerBottom: document.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
-            viewportHeight: window.innerHeight,
           };
         }
         requestAnimationFrame(tick);
@@ -184,8 +182,18 @@ test.describe("la frappe du xiuhcoatl", () => {
     await page.waitForTimeout(6000);
     expect(await strikeStart(), "aucune frappe tant que la carte du Radar est a l'ecran").toBeNull();
 
-    // Le lecteur va au bout : la colonne quitte l'ecran, le serpent frappe dans le silence.
-    await defilerDansLArc(page, 0.97);
+    // L'ecran de silence entre la colonne et le chant (DA-5) : le chant n'est
+    // pas encore lu, la frappe ne doit pas lui passer devant.
+    await page.evaluate(() => {
+      const column = document.querySelector(".contentPage")!.getBoundingClientRect();
+      const banner = document.querySelector("header")!.getBoundingClientRect().bottom;
+      window.scrollTo({ top: window.scrollY + column.bottom - banner + 24, behavior: "instant" });
+    });
+    await page.waitForTimeout(6000);
+    expect(await strikeStart(), "aucune frappe avant que le chant soit passe").toBeNull();
+
+    // Le lecteur va au bout : tout le texte est derriere lui, le serpent frappe.
+    await defilerDansLArc(page, 1);
     await page.waitForFunction(
       () => (window as unknown as { __strikeStart: unknown }).__strikeStart !== null,
       null,
@@ -193,9 +201,8 @@ test.describe("la frappe du xiuhcoatl", () => {
     );
     const start = await strikeStart();
     expect(start, "la frappe part").not.toBeNull();
-    const offScreen =
-      start !== null && (start.columnBottom <= start.bannerBottom || start.columnTop >= start.viewportHeight);
-    expect(offScreen, `la colonne est hors de l'ecran quand la frappe part (${JSON.stringify(start)})`).toBe(true);
+    const textBehind = start !== null && start.columnBottom <= start.bannerBottom && start.chantBottom <= start.bannerBottom;
+    expect(textBehind, `la colonne et le chant sont passes quand la frappe part (${JSON.stringify(start)})`).toBe(true);
   });
 
   test("en scene seule, le texte est deja tu : la frappe part au midi (N10)", async ({ page }) => {

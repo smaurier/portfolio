@@ -343,7 +343,7 @@ export default function SudSky() {
     const gateU = hit >= 0 ? Math.min(1, (state.clock.elapsedTime - hit) / 0.8) : 0;
     xiuhcoatlStore.heatGate = gateU * gateU * (3 - 2 * gateU);
     xiuhcoatlStore.groundHeat = reduced ? 0 : blend * ignite * ignite * xiuhcoatlStore.heatGate;
-    // La charge : une fois par visite au Sud, au midi, et depuis le 14/12 dans le silence du texte (N10, lib/strike-silence).
+    // La charge : une fois par visite au Sud, au midi, et depuis le 14/12 le texte passe (N10, lib/strike-silence).
     if (!south) {
       xiuhcoatlStore.strikeArmed = true;
       xiuhcoatlStore.strikeAt = -1;
