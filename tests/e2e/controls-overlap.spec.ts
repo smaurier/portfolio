@@ -304,6 +304,22 @@ for (const c of CASES) {
       expect(offenders, offenders.join(" ; ")).toEqual([]);
     });
 
+    test("le volume deplie ne recouvre aucune commande", async ({ page }) => {
+      // 14/12 (N2) : le curseur de volume se deplie a droite du bouton son,
+      // la ou se tient la truelle (et avant elle le bouton du recit).
+      await page.getByRole("button", { name: /le son$/ }).focus();
+      await page.waitForTimeout(500);
+      const { controls } = await measure(page);
+      const offenders: string[] = [];
+      for (let i = 0; i < controls.length; i++) {
+        for (let j = i + 1; j < controls.length; j++) {
+          const area = overlap(controls[i], controls[j]);
+          if (area > 0) offenders.push(`« ${controls[i].label} » et « ${controls[j].label} » se recouvrent sur ${Math.round(area)} px2`);
+        }
+      }
+      expect(offenders, offenders.join(" ; ")).toEqual([]);
+    });
+
     test("deux controles ne se recouvrent jamais entre eux", async ({ page }) => {
       const { controls } = await measure(page);
       expect(controls.length, "controles flottants detectes").toBeGreaterThan(3);

@@ -1,15 +1,20 @@
-/* La truelle (K2, 12/12) : a la place du bouton du mode recit, a droite du
-   bouton son, sur la meme ligne de base (voir l'histoire de cette place dans
-   reading-mode-toggle, retire le 12/12 : les deux se recouvraient avant le
-   08/09). Un curseur natif a trois crans, sa poignee a 24 px (WCAG 2.5.8). */
+/* La truelle (K2, 12/12) : elle a pris la place du bouton du mode recit, a
+   droite du bouton son. Au bureau, depuis le 14/12 (N2), elle se tient en
+   haut de la colonne, au-dessus de « Figer » : avec 136 px au lieu des 44
+   du bouton, elle couvrait le texte de Memoire a mi-page, et le volume se
+   depliait sur elle (controls-overlap). Le bas des commandes (3rem + 52px),
+   puis Outils et Figer (52px chacun). 120 px de large : elle tient dans le
+   couloir des commandes, avant les cartes du recit (154 px) ; ses trois
+   mots en font 89, sans espacement de lettres. Un curseur natif a trois
+   crans, sa poignee a 24 px (WCAG 2.5.8). */
 .truelle {
   position: fixed;
-  bottom: 3rem;
-  left: calc(2rem + 52px);
+  bottom: calc(3rem + 156px);
+  left: 2rem;
   z-index: 9000;
-  width: 136px;
+  width: 120px;
   height: 44px;
-  padding: 3px 12px 0;
+  padding: 3px 10px 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -78,7 +83,7 @@
   margin-top: -1px;
   font-size: 10px;
   line-height: 1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   pointer-events: none;
 }
 
@@ -94,17 +99,29 @@
 /* Telephone et ecran couche : la place du bouton du recit, perdue avec lui
    le 12/12 (14/12, N2). Sans elle, la truelle gardait sa place d'ordinateur
    et se posait sur « Outils » et sur la jauge. A droite du bouton son, sur
-   sa ligne de base. Au-dessus de la colonne, elle se poserait sur la carte
-   du hero. controls-overlap la garde. */
+   sa ligne de base ; le volume ne s'y deplie plus (sound-design). Au-dessus
+   de la colonne, elle se poserait sur la carte du hero. controls-overlap la
+   garde. */
 @media (max-width: 767px) {
   .truelle {
     bottom: 1.2rem;
     left: calc(1rem + 52px);
+    width: 136px;
+    padding: 3px 12px 0;
+  }
+  .crans {
+    letter-spacing: 0.04em;
   }
 }
 
 @media (max-height: 500px) {
   .truelle {
     bottom: 8px;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 768px) {
+  .truelle {
+    left: calc(2rem + 52px);
   }
 }
