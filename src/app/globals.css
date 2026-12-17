@@ -1692,6 +1692,65 @@ body.nahual-lab-reveal main[data-direction] .contentPage {
   }
 }
 
+/* LE TEXTE LAISSE LA PLACE A L'IMAGE, AU TELEPHONE (17/12, Sylvain : « sur
+   mobile, le texte vient par-dessus l'image et la mange » ; reco validee :
+   « oui ta reco »). Le pendant telephone de la colonne au tiers gauche.
+
+   Releve du meme jour (Pixel 7, build de production, deux faces :
+   `Downloads/nahual-texte-image-1712/avant/`) : sur Services, Projets et
+   Memoire, la colonne etait UNE feuille continue, 77 % de la largeur, du
+   haut au bas de la page. Le jour, le papier de la colonne entiere (« Une
+   feuille posee sur une feuille », 13/09, pose quand la scene de la face
+   claire etait encore nocturne) ; la nuit, des plaques separees de 28 px.
+   La scene ne vivait plus que dans deux bandes laterales.
+
+   La regle : on alterne, comme la partition du Centre (10/10, « un seul
+   bloc a la fois, l'image prevaut ») le fait dans le temps, ici dans le
+   flux. Avant chaque carte, un silence ou la scene revient seule ; chaque
+   carte garde sa feuille, donc son contraste ; la colonne n'en porte plus.
+   Le sujet, lui, monte dans le cadre (lib/frame-offset, `FRAME_RISE`),
+   puisque les cartes entrent par le bas.
+
+   Le contre, accepte : les pages s'allongent. D'ou un silence par page,
+   borne : Projets (4 etudes) et Services (2 offres) prennent 60 % d'ecran
+   par carte, soit 2,4 et 1,2 ecrans de plus ; Memoire, ses douze pierres
+   tombales, 22 % chacune, la terre entre les pierres (2,6 ecrans de plus).
+   Le sommaire de Projets (N3) reste le raccourci.
+
+   Ni en mode texte (la parole se lit d'un trait, sans image a laisser
+   passer), ni sans JavaScript (pas de scene derriere), ni au bureau.
+   Oracle : tests/e2e/texte-laisse-la-place.spec.ts. */
+@media (max-width: 767px) {
+  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal main[data-direction] {
+    --silence-avant-carte: 60vh;
+  }
+  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal main[data-direction="obsidienne"] {
+    --silence-avant-carte: 22vh;
+  }
+  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal main[data-direction] .contentPage > :is(.serviceCard, .projectCase) {
+    margin-top: var(--silence-avant-carte);
+  }
+  /* La colonne n'est plus une feuille : ses blocs portent chacun la leur. */
+  html[data-theme="light"]:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal main[data-direction] > .contentPage:has(> :is(.serviceCard, .projectCase)) {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+  /* L'introduction et le sommaire perdent la feuille de la colonne sous eux :
+     ils prennent celle des cartes (le papier a 86 %, son grain, son ombre). */
+  html[data-theme="light"]:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal main[data-direction] > .contentPage:has(> :is(.serviceCard, .projectCase)) > :is(p, .projetsSommaire) {
+    background-color: rgba(var(--panel-rgb), 0.86);
+    background-image: var(--grain-amate-doux, none);
+    background-size: 168px 168px;
+    background-position: 37px 91px;
+    background-repeat: repeat;
+    background-blend-mode: multiply;
+    box-shadow:
+      0 1px 0 rgba(var(--ink-rgb), 0.05),
+      0 8px 18px -10px rgba(var(--ink-rgb), 0.28);
+  }
+}
+
 /* Ripple click cardinal (28/08 boite outil #5) — au click compass
    dot, onde concentrique traverse ecran. Fixed overlay pointer-
    events none, s'auto-detruit apres anim via JS setTimeout dans
