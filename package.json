@@ -36,7 +36,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@gltf-transform/cli": "^4.5.1",
     "@netlify/blobs": "^11.1.13",
-    "@netlify/edge-functions": "^4.0.4",
+    "@netlify/edge-functions": "^5.0.0",
     "@next/bundle-analyzer": "^16.5.1",
     "@playwright/test": "^1.66.0",
     "@types/node": "22.20.8",
