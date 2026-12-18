@@ -6,7 +6,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import type { PerspectiveCamera } from "three";
 import { getOrbitCameraPosition, getOrbitCameraTarget } from "@/lib/camera-path";
 import { zenithTargetY } from "@/lib/zenith-arc";
-import { filmOffsetFor, FRAME_SHIFT } from "@/lib/frame-offset";
+import { filmOffsetFor, FRAME_RISE, FRAME_SHIFT, poserMontee } from "@/lib/frame-offset";
 import { swingAzimuth, swingSpeed } from "@/lib/nepantla";
 import { arrivalCamera } from "@/lib/foyer";
 import { foyerStore } from "./foyer-store";
@@ -400,33 +400,33 @@ export default function OrbitCamera({
       position.z *= dolly;
       position.y += speed * SWING_LIFT;
 
-      // `isMobile` est deja la lecture de cette image : on ne redemande pas
-      // sa largeur au navigateur une troisieme fois (15/09).
+      // `isMobile` : deja lu pour cette image, pas de troisieme lecture (15/09).
       const baseFov = (isMobile ? 58 : 45) - nb * 5 + solarBlend * (sud.fov - 45) + arrival.fovOffset;
       const cadre = filmOffsetFor(isMobile ? 0 : FRAME_SHIFT * (1 - jb), camera as PerspectiveCamera);
       const perspCam = camera as PerspectiveCamera;
       if (perspCam.isPerspectiveCamera) {
         perspCam.fov = baseFov + speed * SWING_FOV;
         perspCam.filmOffset = cadre;
+        poserMontee(perspCam, isMobile ? FRAME_RISE * (1 - jb) : 0);
         perspCam.updateProjectionMatrix();
       }
     } else {
       // Retour repos FOV : safety, réévalue le base FOV responsive (+ la
       // focale solaire du Sud, continue le long de l'arc).
-      // `isMobile` est deja la lecture de cette image : on ne redemande pas
-      // sa largeur au navigateur une troisieme fois (15/09).
+      // `isMobile` : deja lu pour cette image, pas de troisieme lecture (15/09).
       const baseFov = (isMobile ? 58 : 45) - nb * 5 + solarBlend * (sud.fov - 45) + arrival.fovOffset;
       const cadre = filmOffsetFor(isMobile ? 0 : FRAME_SHIFT * (1 - jb), camera as PerspectiveCamera);
       const perspCam = camera as PerspectiveCamera;
       // LE CADRE DECALE (10/09, lib/frame-offset) : au bureau, hors du
-      // Centre, l'origine du monde tombe aux deux tiers de l'ecran et la
-      // colonne de texte prend le tiers gauche. Ni la trajectoire ni la
-      // visee ne changent : c'est la projection qui glisse. Fondu par jb,
-      // comme les autres rigs, pour qu'un passage cardinal vers ou depuis
-      // le Centre glisse le cadre au lieu de le faire sauter.
+      // Centre, le sujet tombe aux deux tiers et la colonne prend le tiers
+      // gauche ; au telephone, il monte (17/12) : les cartes entrent par le
+      // bas. Ni la trajectoire ni la visee ne changent : c'est la projection
+      // qui glisse. Fondu par jb, comme les autres rigs, pour qu'un passage
+      // vers ou depuis le Centre glisse le cadre au lieu de le faire sauter.
+      const montee = perspCam.isPerspectiveCamera && poserMontee(perspCam, isMobile ? FRAME_RISE * (1 - jb) : 0);
       if (
         perspCam.isPerspectiveCamera &&
-        (Math.abs(perspCam.fov - baseFov) > 0.05 || Math.abs(perspCam.filmOffset - cadre) > 1e-3)
+        (montee || Math.abs(perspCam.fov - baseFov) > 0.05 || Math.abs(perspCam.filmOffset - cadre) > 1e-3)
       ) {
         perspCam.fov = baseFov;
         perspCam.filmOffset = cadre;
