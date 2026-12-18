@@ -152,6 +152,11 @@ export default function KeyboardNav() {
       const tag = el?.tagName?.toLowerCase();
       return tag === "input" || tag === "textarea" || !!el?.isContentEditable;
     }
+    // Une boite de dialogue ouverte garde ses touches (17/12, la feuille de
+    // la parole appelee) : Echap la referme, il ne renvoie pas au Centre.
+    function isInsideOpenDialog(target: EventTarget | null): boolean {
+      return !!(target as Element | null)?.closest?.("dialog[open]");
+    }
 
     function localeFromPath(): Locale {
       const match = pathname.match(/^\/([a-z]{2})/);
@@ -261,7 +266,7 @@ export default function KeyboardNav() {
     }
 
     function onKeyDown(e: KeyboardEvent) {
-      if (isTypingContext(e.target)) return;
+      if (isTypingContext(e.target) || isInsideOpenDialog(e.target)) return;
       // Bail-out sur meta/ctrl : eviter tout conflit avec les
       // raccourcis navigateur (Ctrl+W, Cmd+A, etc.).
       if (e.metaKey || e.ctrlKey) return;
