@@ -196,7 +196,9 @@
       "role": "Role",
       "stack": "Stack",
       "highlights": "Key choices",
-      "outcome": "Outcome"
+      "outcome": "Outcome",
+      "appel": "Context, role, outcome",
+      "fermer": "Close"
     },
     "nuada": {
       "slug": "nuada",

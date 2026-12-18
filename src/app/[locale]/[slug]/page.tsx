@@ -15,6 +15,7 @@ import { renderWithNahuatl } from "../../../lib/nahuatl";
 import { SITE_URL, SITE_NAME } from "../../../lib/seo";
 import RevealOnScroll from "@/app/components/stag-scene/reveal-on-scroll";
 import ProjectsTableOfContents from "@/app/components/projects-table-of-contents";
+import ProjectCase from "@/app/components/project-case";
 
 // Depuis le 25/08 (cf memory project-nahual-da) : plus de fenêtre écho
 // 320×320 par page : la scène 3D plein écran de la home est généralisée
@@ -150,74 +151,6 @@ function ProjetsPage({ dict, locale, newWindowLabel }: { dict: Dictionary["proje
         {dict.moreAfter}
       </p>
     </div>
-  );
-}
-
-/**
- * Case study card (28/08 task #51 audit SOTY). Passe des 3 lignes stub
- * a un vrai case study : contexte + role + stack + choix marquants +
- * resultat + CTA. Signature "portfolio pro" (vs galerie captures).
- */
-function ProjectCase({
-  id,
-  title,
-  text,
-  context,
-  role,
-  stack,
-  highlights,
-  outcome,
-  labels,
-  href,
-  cta,
-  detailHref,
-  detailCta,
-  newWindowLabel,
-}: {
-  id: string;
-  title: string;
-  text: string;
-  context: string;
-  role: string;
-  stack: string;
-  highlights: string;
-  outcome: string;
-  labels: { context: string; role: string; stack: string; highlights: string; outcome: string };
-  href: string;
-  cta: string;
-  detailHref?: string;
-  detailCta?: string;
-  newWindowLabel: string;
-}) {
-  return (
-    <article className="projectCase" id={id}>
-      {/* tabIndex -1 : le sommaire y pose le focus apres la glissade. */}
-      <h2 tabIndex={-1}>{title}</h2>
-      <p className="projectCaseText">{text}</p>
-      <dl className="projectCaseDetails">
-        <dt>{labels.context}</dt>
-        <dd>{context}</dd>
-        <dt>{labels.role}</dt>
-        <dd>{role}</dd>
-        <dt>{labels.stack}</dt>
-        <dd>{stack}</dd>
-        <dt>{labels.highlights}</dt>
-        <dd>{highlights}</dd>
-        <dt>{labels.outcome}</dt>
-        <dd>{outcome}</dd>
-      </dl>
-      <div className="projectCaseCtas">
-        {detailHref && detailCta && (
-          <Link href={detailHref} className="ctaButton ctaButtonPrimary">
-            {detailCta}
-          </Link>
-        )}
-        <a href={href} target="_blank" rel="noopener noreferrer" className="ctaButton">
-          {cta}
-          <span className="sr-only"> ({newWindowLabel})</span>
-        </a>
-      </div>
-    </article>
   );
 }
 
