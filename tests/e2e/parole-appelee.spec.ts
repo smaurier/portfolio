@@ -13,6 +13,9 @@ import { test, expect, devices, type Page } from "@playwright/test";
  * la page (`arcProgress`, scrollY / maxScroll). Une etude depliee en place
  * allongerait Projets d'un ecran et demi, et la scene reculerait d'un coup.
  *
+ * Memoire (18/12) : les douze noms des pierres restent visibles, chaque
+ * epitaphe attend qu'on touche sa volute.
+ *
  * Ne se replie jamais : Services et Contact (tout y est prioritaire), le
  * mode texte (la parole se lit d'un trait), le bureau, la page sans
  * JavaScript.
@@ -40,10 +43,11 @@ async function arriver(page: Page, chemin: string, face: "light" | "dark", couch
 }
 
 const ETUDES = ".contentPage > .projectCase";
+const PIERRES = ".contentPage > .memoireCard";
 const FEUILLE = "dialog.paroleFeuille[open]";
 
-/** L'etude au milieu de l'ecran, puis deux images pour que tout soit pose. */
-async function amener(page: Page, index: number) {
+/** L'etude (ou la pierre) au tiers de l'ecran, puis deux images pour que tout soit pose. */
+async function amener(page: Page, index: number, cartes = ETUDES) {
   await page.evaluate(
     ({ sel, i }) => {
       const e = document.querySelectorAll(sel)[i];
@@ -51,10 +55,12 @@ async function amener(page: Page, index: number) {
       window.scrollTo(0, r.top + scrollY - innerHeight * 0.3);
       return new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
     },
-    { sel: ETUDES, i: index },
+    { sel: cartes, i: index },
   );
   await page.waitForTimeout(400);
 }
+
+const echapper = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const mesurePage = (page: Page) =>
   page.evaluate(() => ({ hauteur: document.documentElement.scrollHeight, y: Math.round(scrollY), vh: innerHeight }));
@@ -76,7 +82,7 @@ test.describe("au telephone, en scene", () => {
         const appel = etude.locator("button.paroleAppel");
         await expect(appel, `${titre} : la volute`).toBeVisible();
         await expect(appel).toHaveAttribute("aria-expanded", "false");
-        await expect(appel, `${titre} : le nom dit quelle etude`).toHaveAccessibleName(new RegExp(titre.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+        await expect(appel, `${titre} : le nom dit quelle etude`).toHaveAccessibleName(new RegExp(echapper(titre)));
         const box = await appel.boundingBox();
         expect(box?.height ?? 0, `${titre} : 44 px au doigt`).toBeGreaterThanOrEqual(44);
       }
@@ -154,6 +160,45 @@ test.describe("au telephone, en scene", () => {
   });
 });
 
+test.describe("Memoire, au telephone, en scene", () => {
+  test.use({ ...PIXEL_7 });
+
+  test("les douze noms se lisent, chaque pierre parle quand on touche sa volute", async ({ page }) => {
+    test.setTimeout(200_000);
+    await arriver(page, "/fr/memoire", "light");
+    const pierres = page.locator(PIERRES);
+    await expect(pierres).toHaveCount(12);
+    for (const pierre of await pierres.all()) {
+      const nom = ((await pierre.locator("h2").textContent()) ?? "").trim();
+      await expect(pierre.locator("h2"), `${nom} : le nom se lit`).toBeVisible();
+      await expect(pierre.locator("p"), `${nom} : l'epitaphe attend`).toBeHidden();
+      const appel = pierre.locator("button.paroleAppel");
+      await expect(appel, `${nom} : la volute`).toBeVisible();
+      await expect(appel, `${nom} : le nom dit quelle pierre`).toHaveAccessibleName(new RegExp(echapper(nom)));
+    }
+
+    await amener(page, 4, PIERRES);
+    const pierre = pierres.nth(4);
+    const epitaphe = ((await pierre.locator("p").first().textContent()) ?? "").trim();
+    const appel = pierre.locator("button.paroleAppel");
+    const cible = (await appel.boundingBox())!;
+    const avant = await mesurePage(page);
+    await page.touchscreen.tap(Math.round(cible.x + cible.width / 2), Math.round(cible.y + cible.height / 2));
+    const feuille = page.locator(FEUILLE);
+    await expect(feuille).toHaveCount(1);
+    await expect(feuille, "la pierre parle dans la feuille").toContainText(epitaphe.slice(0, 40));
+    await expect(pierre.locator("h2"), "la pierre s'efface pendant la feuille").toBeHidden();
+    const fond = await feuille.evaluate((d) => getComputedStyle(d).backgroundColor);
+    expect(fond, "la feuille est opaque : la pierre suivante ne se lit pas au travers").toMatch(/^rgb\(/);
+    const pendant = await mesurePage(page);
+    expect(pendant.hauteur, "la page ne s'allonge pas").toBe(avant.hauteur);
+    expect(pendant.y, "la lecture ne saute pas").toBe(avant.y);
+    await page.keyboard.press("Escape");
+    await expect(feuille).toHaveCount(0);
+    await expect(appel, "Echap rend le focus a la volute, sans quitter la page").toBeFocused();
+  });
+});
+
 test.describe("la ou rien ne se replie", () => {
   test.describe("au telephone", () => {
     test.use({ ...PIXEL_7 });
@@ -171,6 +216,15 @@ test.describe("la ou rien ne se replie", () => {
       for (const d of await page.locator(`${ETUDES} .projectCaseDetails`).all()) await expect(d).toBeVisible();
       for (const b of await page.locator("button.paroleAppel").all()) await expect(b).toBeHidden();
     });
+
+    test("en mode texte, Memoire se lit d'un trait", async ({ page }) => {
+      test.setTimeout(120_000);
+      await arriver(page, "/fr/memoire", "light", "parole");
+      const epitaphes = page.locator(`${PIERRES} p`);
+      await expect(epitaphes).toHaveCount(12);
+      for (const e of await epitaphes.all()) await expect(e).toBeVisible();
+      for (const b of await page.locator("button.paroleAppel").all()) await expect(b).toBeHidden();
+    });
   });
 
   test.describe("au telephone, sans JavaScript", () => {
@@ -182,6 +236,13 @@ test.describe("la ou rien ne se replie", () => {
       for (const d of await details.all()) await expect(d).toBeVisible();
       for (const b of await page.locator("button.paroleAppel").all()) await expect(b).toBeHidden();
     });
+    test("Memoire montre tout", async ({ page }) => {
+      await page.goto("/fr/memoire");
+      const epitaphes = page.locator(`${PIERRES} p`);
+      await expect(epitaphes).toHaveCount(12);
+      for (const e of await epitaphes.all()) await expect(e).toBeVisible();
+      for (const b of await page.locator("button.paroleAppel").all()) await expect(b).toBeHidden();
+    });
   });
 
   test.describe("au bureau", () => {
@@ -190,6 +251,12 @@ test.describe("la ou rien ne se replie", () => {
       test.setTimeout(200_000);
       await arriver(page, "/fr/projets", "light");
       for (const d of await page.locator(`${ETUDES} .projectCaseDetails`).all()) await expect(d).toBeVisible();
+      for (const b of await page.locator("button.paroleAppel").all()) await expect(b).toBeHidden();
+    });
+    test("Memoire montre tout", async ({ page }) => {
+      test.setTimeout(200_000);
+      await arriver(page, "/fr/memoire", "light");
+      for (const e of await page.locator(`${PIERRES} p`).all()) await expect(e).toBeVisible();
       for (const b of await page.locator("button.paroleAppel").all()) await expect(b).toBeHidden();
     });
   });
