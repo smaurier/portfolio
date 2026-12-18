@@ -25,7 +25,8 @@ export default function ParoleAppelee({
   fermer,
   children,
 }: {
-  titre: string;
+  /** Rendu tel quel (Memoire passe ses mots nahuatl avec leur langue). */
+  titre: ReactNode;
   appel: string;
   fermer: string;
   children: ReactNode;

@@ -417,7 +417,9 @@
         "text": "First East Tonatiuh: GodRaysEffect post-processing shader with full volumetric sampling. Gorgeous at 60fps on dedicated GPU, catastrophic on mobile (30fps). Replaced with additive triangular planes, mesh-based, free to render."
       }
     ],
-    "creditNote": "The cardinal motifs on this site (sun, flower, blade, spiral, quincunx) are stylized evocations inspired by Mesoamerican iconography, not reproductions of sacred glyphs. A family tribute to the living Nahua culture, for Elda and our daughters."
+    "creditNote": "The cardinal motifs on this site (sun, flower, blade, spiral, quincunx) are stylized evocations inspired by Mesoamerican iconography, not reproductions of sacred glyphs. A family tribute to the living Nahua culture, for Elda and our daughters.",
+    "appel": "Read the epitaph",
+    "fermer": "Close"
   },
   "codex": {
     "title": "Codex",

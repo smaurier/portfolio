@@ -1756,16 +1756,17 @@ body.nahual-lab-reveal main[data-direction] .contentPage {
    telephone, en scene et en planche, une etude de Projets garde son titre,
    son accroche et ses liens ; le detail attend qu'on touche la volute, et
    monte dans une feuille au bas de l'ecran (un <dialog> modal, dans la
-   couche superieure). Partout ailleurs, le bouton est cache et le detail
-   en ligne : bureau, mode texte, sans JavaScript (pas de data-couche). */
+   couche superieure). Memoire (18/12) : on lit les noms des pierres, chaque
+   epitaphe attend sa volute. Partout ailleurs, le bouton est cache et le
+   detail en ligne : bureau, mode texte, sans JavaScript (pas de data-couche). */
 .paroleAppel {
   display: none;
 }
 @media (max-width: 767px) {
-  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal .projectCase .paroleEnLigne {
+  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal :is(.projectCase, .memoireCard) .paroleEnLigne {
     display: none;
   }
-  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal .projectCase .paroleAppel {
+  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal :is(.projectCase, .memoireCard) .paroleAppel {
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
@@ -1791,7 +1792,7 @@ body.nahual-lab-reveal main[data-direction] .contentPage {
 }
 /* Deux ou trois battements quand l'etude entre a l'ecran, puis le silence :
    un battement sans fin ferait concurrence au cerf. */
-.projectCase.chapitre-vu .paroleAppel svg {
+:is(.projectCase, .memoireCard).chapitre-vu .paroleAppel svg {
   animation: volute-bat 1.3s ease-in-out 0.5s 3;
 }
 @keyframes volute-bat {
@@ -1799,7 +1800,7 @@ body.nahual-lab-reveal main[data-direction] .contentPage {
   40% { transform: scale(1.22) rotate(-6deg); opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .projectCase .paroleAppel svg {
+  :is(.projectCase, .memoireCard) .paroleAppel svg {
     animation: none;
   }
 }
@@ -1817,12 +1818,14 @@ body.nahual-lab-reveal main[data-direction] .contentPage {
   border: 0;
   border-top: 1px solid color-mix(in srgb, var(--direction-color, #00c078) 45%, transparent);
   border-radius: 16px 16px 0 0;
-  background: rgba(10, 8, 15, 0.94);
+  /* Opaque (18/12) : a 0,94 et 0,97, la pierre suivante se lisait au
+     travers. Une surface de lecture ne laisse rien passer. */
+  background: rgb(10, 8, 15);
   color: var(--ink);
   box-shadow: 0 -12px 28px -16px rgba(0, 0, 0, 0.6);
 }
 html[data-theme="light"] .paroleFeuille {
-  background: rgba(var(--panel-rgb), 0.97);
+  background: rgb(var(--panel-rgb));
 }
 .paroleFeuille::backdrop {
   background: transparent;
@@ -1862,7 +1865,7 @@ html[data-theme="light"] .paroleFeuille {
 html:has(.paroleFeuille[open]) {
   overflow: hidden;
 }
-.projectCase:has(.paroleFeuille[open]) {
+:is(.projectCase, .memoireCard):has(.paroleFeuille[open]) {
   visibility: hidden;
 }
 .paroleFeuille {
