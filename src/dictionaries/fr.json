@@ -196,7 +196,9 @@
       "role": "Rôle",
       "stack": "Stack",
       "highlights": "Choix marquants",
-      "outcome": "Résultat"
+      "outcome": "Résultat",
+      "appel": "Contexte, rôle, résultat",
+      "fermer": "Fermer"
     },
     "nuada": {
       "slug": "nuada",

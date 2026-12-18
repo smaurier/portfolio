@@ -196,7 +196,9 @@
       "role": "Rol",
       "stack": "Stack",
       "highlights": "Decisiones clave",
-      "outcome": "Resultado"
+      "outcome": "Resultado",
+      "appel": "Contexto, rol, resultado",
+      "fermer": "Cerrar"
     },
     "nuada": {
       "slug": "nuada",
