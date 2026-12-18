@@ -46,3 +46,47 @@ export function frameShiftFor(direction: DirectionKey, isMobile: boolean): numbe
   if (isMobile || direction === "jade") return 0;
   return FRAME_SHIFT;
 }
+
+/**
+ * LE SUJET MONTE QUAND LE TEXTE VIENT D'EN BAS (17/12, Sylvain : « sur
+ * mobile, le texte vient par-dessus l'image et la mange »).
+ *
+ * Le pendant telephone du cadre decale. Au bureau, la colonne tient le
+ * tiers gauche et le sujet glisse a droite. Au telephone, la colonne est
+ * pleine largeur et les cartes ENTRENT PAR LE BAS : le sujet monte, pour
+ * rester vu pendant qu'une carte arrive et dans chaque silence entre deux
+ * cartes. Releve du meme jour (Pixel 7) : la tete du cerf tombait entre 43
+ * et 60 % de la hauteur, la ou la carte suivante arrivait.
+ *
+ * Meme principe qu'au bureau : on ne touche ni a la trajectoire ni a la
+ * visee, on decale la PROJECTION. `filmOffset` ne glisse qu'a l'horizontale ;
+ * a la verticale, c'est la fenetre de vue de la camera (`camera.view`, lue
+ * par `updateProjectionMatrix` : `top -= offsetY * height / fullHeight`).
+ * On pose cette fenetre a la main, en fractions (largeur et hauteur pleines
+ * a 1) : `setViewOffset` imposerait son propre format a la camera, que r3f
+ * repose a chaque redimensionnement.
+ */
+
+/** Un huitieme de la hauteur : du milieu a 37,5 % du haut. */
+export const FRAME_RISE = 1 / 8;
+
+/** Qui a droit a la montee : les quatre directions, au telephone. */
+export function frameRiseFor(direction: DirectionKey, isMobile: boolean): number {
+  if (!isMobile || direction === "jade") return 0;
+  return FRAME_RISE;
+}
+
+/**
+ * Pose la montee (une fraction de la hauteur du cadre) sur la camera. Rend
+ * `true` si quelque chose a change : la projection est alors a recalculer.
+ */
+export function poserMontee(camera: PerspectiveCamera, fraction: number): boolean {
+  const actuelle = camera.view?.enabled ? camera.view.offsetY : 0;
+  if (Math.abs(actuelle - fraction) < 1e-4) return false;
+  if (fraction === 0) {
+    if (camera.view) camera.view.enabled = false;
+    return true;
+  }
+  camera.view = { enabled: true, fullWidth: 1, fullHeight: 1, offsetX: 0, offsetY: fraction, width: 1, height: 1 };
+  return true;
+}
