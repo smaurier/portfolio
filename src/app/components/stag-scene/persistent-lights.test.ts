@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { DirectionalLight, WebGLRenderer } from "three";
-import { freezeShadow, thawShadow } from "./persistent-lights";
+import { freezeShadow, thawShadow, tientLaBraise } from "./persistent-lights";
 
 /**
  * LE GEL D'UNE OMBRE (14/09). Oracle ecrit apres avoir reproduit, en
@@ -63,5 +63,20 @@ describe("geler une ombre", () => {
     light.shadow.autoUpdate = false;
     thawShadow(light);
     expect(light.shadow.autoUpdate).toBe(true);
+  });
+});
+
+describe("qui tient la braise partagee (21/12)", () => {
+  it("Xolotl a l'Ouest et au Nord, ou il porte la sienne", () => {
+    expect(tientLaBraise("cendre")).toBe("xolotl");
+    expect(tientLaBraise("obsidienne")).toBe("xolotl");
+  });
+
+  it("le foyer partout ailleurs : quitte au Centre, c'est lui qui l'eteint", () => {
+    // Le defaut : seul le Centre l'ecrivait, la braise restait figee a 18
+    // sous la glace de l'Est (la tache au pied du cerf).
+    expect(tientLaBraise("jade")).toBe("foyer");
+    expect(tientLaBraise("dore")).toBe("foyer");
+    expect(tientLaBraise("turquoise")).toBe("foyer");
   });
 });
