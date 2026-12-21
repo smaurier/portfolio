@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PerspectiveCamera, Vector3 } from "three";
-import { FRAME_SHIFT, filmOffsetFor, frameShiftFor } from "./frame-offset";
+import { FRAME_RISE, FRAME_SHIFT, filmOffsetFor, frameRiseFor, frameShiftFor, poserMontee } from "./frame-offset";
 
 /**
  * LE CADRE DECALE (10/09, arbitrage de Sylvain : colonne a gauche, sujet a
@@ -69,5 +69,72 @@ describe("frameShiftFor (qui a droit au decalage)", () => {
 
   it("le sixieme : du milieu aux deux tiers", () => {
     expect(FRAME_SHIFT).toBeCloseTo(1 / 6, 12);
+  });
+});
+
+/**
+ * LE SUJET MONTE QUAND LE TEXTE VIENT D'EN BAS (17/12, Sylvain : « sur
+ * mobile, le texte vient par-dessus l'image et la mange »). Le pendant
+ * telephone du cadre decale : au bureau la colonne tient le tiers gauche et
+ * le sujet glisse a droite ; au telephone les cartes entrent par le bas et
+ * le sujet monte. Meme oracle : une position a l'ecran, sans toucher ni a
+ * la trajectoire ni a la visee.
+ */
+describe("poserMontee (le sujet plus haut dans le cadre)", () => {
+  it("sans montee, le sujet reste au milieu, et la projection est celle d'avant", () => {
+    const c = cameraQuiViseLOrigine(58, 412 / 839);
+    const avant = new Vector3(0, 1, 0).project(c.clone());
+    poserMontee(c, 0);
+    c.updateProjectionMatrix();
+    const p = new Vector3(0, 1, 0).project(c);
+    expect(p.x).toBeCloseTo(avant.x, 6);
+    expect(p.y).toBeCloseTo(avant.y, 6);
+  });
+
+  it("avec la montee pleine, le sujet monte de FRAME_RISE de la hauteur, sans glisser de cote", () => {
+    for (const [fov, aspect] of [[58, 412 / 839], [58, 393 / 851], [53, 360 / 780]] as const) {
+      const c = cameraQuiViseLOrigine(fov, aspect);
+      poserMontee(c, FRAME_RISE);
+      c.updateProjectionMatrix();
+      const p = new Vector3(0, 1, 0).project(c);
+      // Le cadre va de -1 (bas) a 1 (haut) : monter d'une fraction f de la
+      // hauteur, c'est y = 2f.
+      expect(p.y, "fov " + fov + " aspect " + aspect).toBeCloseTo(2 * FRAME_RISE, 4);
+      expect(p.x).toBeCloseTo(0, 6);
+    }
+  });
+
+  it("ne touche pas au format : le redimensionnement de r3f garde la montee", () => {
+    const c = cameraQuiViseLOrigine(58, 412 / 839);
+    poserMontee(c, FRAME_RISE);
+    expect(c.aspect).toBeCloseTo(412 / 839, 12);
+    // r3f, au redimensionnement : il pose le format et recalcule.
+    c.aspect = 393 / 851;
+    c.updateProjectionMatrix();
+    const p = new Vector3(0, 1, 0).project(c);
+    expect(p.y).toBeCloseTo(2 * FRAME_RISE, 4);
+  });
+
+  it("dit s'il a change quelque chose, pour ne recalculer la projection qu'alors", () => {
+    const c = cameraQuiViseLOrigine(58, 412 / 839);
+    expect(poserMontee(c, 0), "rien a poser").toBe(false);
+    expect(poserMontee(c, FRAME_RISE)).toBe(true);
+    expect(poserMontee(c, FRAME_RISE), "deja posee").toBe(false);
+    expect(poserMontee(c, 0), "retiree").toBe(true);
+  });
+});
+
+describe("frameRiseFor (qui a droit a la montee)", () => {
+  it("nulle au Centre, dont le cerf reste au centre (10/10), et au bureau", () => {
+    expect(frameRiseFor("jade", true)).toBe(0);
+    for (const d of ["dore", "turquoise", "cendre", "obsidienne"] as const) {
+      expect(frameRiseFor(d, false), d + " bureau").toBe(0);
+    }
+  });
+
+  it("pleine sur les quatre directions, au telephone", () => {
+    for (const d of ["dore", "turquoise", "cendre", "obsidienne"] as const) {
+      expect(frameRiseFor(d, true), d).toBe(FRAME_RISE);
+    }
   });
 });

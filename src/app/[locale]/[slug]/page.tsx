@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { toNahuatlNumeral } from "@/lib/nahuatl-numerals";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ObfuscatedEmail from "../../components/obfuscated-email";
@@ -15,6 +14,8 @@ import { renderWithNahuatl } from "../../../lib/nahuatl";
 import { SITE_URL, SITE_NAME } from "../../../lib/seo";
 import RevealOnScroll from "@/app/components/stag-scene/reveal-on-scroll";
 import ProjectsTableOfContents from "@/app/components/projects-table-of-contents";
+import ProjectCase from "@/app/components/project-case";
+import MemoirePage from "@/app/components/memoire-pierres";
 
 // Depuis le 25/08 (cf memory project-nahual-da) : plus de fenêtre écho
 // 320×320 par page : la scène 3D plein écran de la home est généralisée
@@ -153,74 +154,6 @@ function ProjetsPage({ dict, locale, newWindowLabel }: { dict: Dictionary["proje
   );
 }
 
-/**
- * Case study card (28/08 task #51 audit SOTY). Passe des 3 lignes stub
- * a un vrai case study : contexte + role + stack + choix marquants +
- * resultat + CTA. Signature "portfolio pro" (vs galerie captures).
- */
-function ProjectCase({
-  id,
-  title,
-  text,
-  context,
-  role,
-  stack,
-  highlights,
-  outcome,
-  labels,
-  href,
-  cta,
-  detailHref,
-  detailCta,
-  newWindowLabel,
-}: {
-  id: string;
-  title: string;
-  text: string;
-  context: string;
-  role: string;
-  stack: string;
-  highlights: string;
-  outcome: string;
-  labels: { context: string; role: string; stack: string; highlights: string; outcome: string };
-  href: string;
-  cta: string;
-  detailHref?: string;
-  detailCta?: string;
-  newWindowLabel: string;
-}) {
-  return (
-    <article className="projectCase" id={id}>
-      {/* tabIndex -1 : le sommaire y pose le focus apres la glissade. */}
-      <h2 tabIndex={-1}>{title}</h2>
-      <p className="projectCaseText">{text}</p>
-      <dl className="projectCaseDetails">
-        <dt>{labels.context}</dt>
-        <dd>{context}</dd>
-        <dt>{labels.role}</dt>
-        <dd>{role}</dd>
-        <dt>{labels.stack}</dt>
-        <dd>{stack}</dd>
-        <dt>{labels.highlights}</dt>
-        <dd>{highlights}</dd>
-        <dt>{labels.outcome}</dt>
-        <dd>{outcome}</dd>
-      </dl>
-      <div className="projectCaseCtas">
-        {detailHref && detailCta && (
-          <Link href={detailHref} className="ctaButton ctaButtonPrimary">
-            {detailCta}
-          </Link>
-        )}
-        <a href={href} target="_blank" rel="noopener noreferrer" className="ctaButton">
-          {cta}
-          <span className="sr-only"> ({newWindowLabel})</span>
-        </a>
-      </div>
-    </article>
-  );
-}
-
 function ContactPage({ dict, showEmailLabel, newWindowLabel }: { dict: Dictionary["contact"]; showEmailLabel: string; newWindowLabel: string }) {
   return (
     <div className="contentPage">
@@ -240,24 +173,6 @@ function ContactPage({ dict, showEmailLabel, newWindowLabel }: { dict: Dictionar
       </p>
     </div>
   );
-}
-
-// Chiffres romains : numérotation nahua codex sur les chapitres
-// memoire (27/08 Codex S4). Signature "manuscrit numéroté" cohérente
-// avec l'ontologie codex nahua (les codex historiques numéraient leurs
-// pages en glyphes). Limité à Memoire (7 chapitres) : sur Services
-// (2 offres) ou Projets (3 cases) ça ferait pédant.
-function toRoman(n: number): string {
-  const values = [10, 9, 5, 4, 1];
-  const symbols = ["X", "IX", "V", "IV", "I"];
-  let result = "";
-  for (let i = 0; i < values.length; i++) {
-    while (n >= values[i]) {
-      result += symbols[i];
-      n -= values[i];
-    }
-  }
-  return result;
 }
 
 /**
@@ -468,39 +383,6 @@ function LegalPage({
           )}
         </section>
       ))}
-    </div>
-  );
-}
-
-function MemoirePage({ dict }: { dict: Dictionary["memoire"] }) {
-  return (
-    <div className="contentPage">
-      <RevealOnScroll />
-      <h1>{renderWithNahuatl(dict.title)}</h1>
-      <p>{renderWithNahuatl(dict.intro)}</p>
-
-      {dict.entries.map((entry, i) => (
-        <div className="serviceCard memoireCard" key={entry.title}>
-          <span className="cardIndex" aria-hidden>{toRoman(i + 1)}</span>
-          <h2>{renderWithNahuatl(entry.title)}</h2>
-          <p>{renderWithNahuatl(entry.text)}</p>
-          {/* Epitaphe refletee (02/09, element C de la fiche Mictlampa) :
-            * le reflet menteur de la carte dans le tezcatl. Inverse
-            * verticalement, masque, et le miroir compte dans la langue
-            * des morts (numeral nahuatl atteste, jamais une traduction
-            * inventee). Decoratif : aria-hidden, rien de perdu pour les
-            * lecteurs d'ecran. */}
-          <span className="cardReflection" aria-hidden>
-            {toNahuatlNumeral(i + 1)} · {entry.title}
-          </span>
-        </div>
-      ))}
-
-      {/* Crédit respectueux motifs cardinaux (28/08 option A) : l'ajout
-        * de motifs iconographiques mésoaméricains sur le site nécessite
-        * une mention explicite : évocation stylisée, pas reproduction,
-        * hommage familial. Prévention appropriation culturelle. */}
-      <p className="creditNote">{dict.creditNote}</p>
     </div>
   );
 }

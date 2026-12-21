@@ -4,8 +4,10 @@ import { useEffect, useRef } from "react";
 import { useProgress } from "@react-three/drei";
 import { decideCeremony } from "./foyer-decision";
 import { SONDE } from "@/lib/sonde";
-import { SHADERS_WARM_EVENT, getWarmDirection } from "./shader-warmup";
+import { WARMUP_FALLBACK_MS } from "./shader-warmup";
+import { abonnerChauffe, lireChauffe } from "./chauffe-store";
 import { avancerVeille, veilleInitiale } from "@/lib/blocage-chargement";
+import { avancerVeilleChauffe, veilleChauffeInitiale } from "@/lib/verite-pret";
 
 /**
  * RevealTrigger / VeilOrchestrator (31/08 refonte event-driven).
@@ -34,10 +36,13 @@ import { avancerVeille, veilleInitiale } from "@/lib/blocage-chargement";
 /** Duree de respiration entre la fin du logo et le fade out du voile. */
 const HOLD_AFTER_SEQUENCE_MS = 300;
 
-/** La chauffe des shaders (11/09) : le voile l'attend, mais jamais plus que
- *  ceci apres le chargement complet. Un pilote lent ou un evenement perdu
- *  ne doivent pas tenir le visiteur devant le voile. */
-const WARMUP_FALLBACK_MS = 4000;
+/** LA CHAUFFE DES SHADERS (11/09), LUE VIVANTE (21/12, lib/verite-pret).
+ *  Le voile attend que tout ce qui sera vu soit compile et rendu a sa
+ *  couche. Son secours ne compte plus 4 s depuis la fin du chargement (a
+ *  trois images par seconde, il gagnait sur une chauffe qui avancait) : il
+ *  s'ouvre si la chauffe ne bat plus depuis 4 s, ou au plafond, large, d'une
+ *  chauffe qui ne conclut jamais. */
+const CHAUFFE_SEUILS = { immobileMs: WARMUP_FALLBACK_MS, plafondMs: 20_000 };
 
 /** LA SEULE PORTE SANS SECOURS (04/11). Les deux autres drapeaux de
  *  `tryPoseLoaded` ont leur minuteur ; `progress >= 100` n'en avait aucun, et
@@ -92,8 +97,8 @@ export default function RevealTrigger() {
     progressRef.current = progress;
   }, [progress]);
   const sequenceDoneRef = useRef(false);
-  const warmRef = useRef(false);
-  const warmFallbackRef = useRef<number | null>(null);
+  /** Le dernier essai de pose, pour l'effet sur `progress` plus bas. */
+  const essayerRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const skeleton = document.querySelector<HTMLElement>(
@@ -119,19 +124,40 @@ export default function RevealTrigger() {
     const hearthLit = !decideCeremony();
     const holdMs = hearthLit ? HOLD_WHEN_HEARTH_LIT_MS : HOLD_AFTER_SEQUENCE_MS;
 
+    // LE MONDE EST PRET (21/12) : constate UNE fois, sur l'etat vivant de la
+    // chauffe, puis tenu. Ensuite le pre-montage de la direction suivante
+    // (PRET_EVENT) recharge et recompile, mais pour plus tard : il ne doit
+    // pas retenir le voile d'une page deja prete. PRET_EVENT, lui, ne part
+    // que sur une chauffe VRAIMENT prete, jamais sur un secours : charger la
+    // suite pendant que la page courante compile encore la suspendrait
+    // (la chauffe s'arrete pendant tout chargement).
+    let mondePret = false;
     let pretEmis = false;
+    let veilleChauffe = veilleChauffeInitiale();
+    const chauffePrete = () => {
+      const chauffe = lireChauffe();
+      veilleChauffe = avancerVeilleChauffe(
+        veilleChauffe,
+        { ressourcesPretes: ressourcesPretes(), battements: chauffe.battements },
+        Date.now(),
+        CHAUFFE_SEUILS,
+      );
+      return chauffe.pret || veilleChauffe.ouverte;
+    };
     const tryPoseLoaded = () => {
       // Le monde est pret des que les ressources et la chauffe le sont,
-      // qu'on soit entre ou non : c'est la fenetre de la porte.
-      if (!pretEmis && ressourcesPretes() && warmRef.current) {
+      // qu'on soit entre ou non : c'est la fenetre de la porte. Une requete
+      // bloquee (veille du chargement) n'aura jamais de chauffe : on entre.
+      if (!mondePret && (veilleProgres.bloque || (ressourcesPretes() && chauffePrete()))) mondePret = true;
+      if (!pretEmis && ressourcesPretes() && lireChauffe().pret) {
         pretEmis = true;
         window.dispatchEvent(new CustomEvent(PRET_EVENT));
       }
       if (SONDE) {
-        (window as unknown as { __nahualVoile?: unknown }).__nahualVoile = { progress: progressRef.current, sequenceDone: sequenceDoneRef.current, warm: warmRef.current, done };
+        (window as unknown as { __nahualVoile?: unknown }).__nahualVoile = { progress: progressRef.current, sequenceDone: sequenceDoneRef.current, warm: mondePret, done, chauffe: lireChauffe(), secours: veilleChauffe.ouverte };
       }
       if (done) return;
-      if (ressourcesPretes() && sequenceDoneRef.current && warmRef.current) {
+      if (mondePret && sequenceDoneRef.current) {
         done = true;
         timers.push(
           setTimeout(() => {
@@ -177,28 +203,15 @@ export default function RevealTrigger() {
       markSequenceDone();
     }
 
-    // La chauffe des shaders : l'evenement, ou le delai de secours compte
-    // depuis le chargement complet (voir l'effet sur progress plus bas).
-    const onWarm = () => {
-      if (warmRef.current) return;
-      warmRef.current = true;
-      tryPoseLoaded();
-    };
-    window.addEventListener(SHADERS_WARM_EVENT, onWarm);
-    // La chauffe a pu finir AVANT que cet ecouteur n'existe (mesure du
-    // 11/09, Contact sous CPU x4 : deux courses sur trois, voile leve mais
-    // page jamais « chargee ») : on lit son etat de facon synchrone.
-    if (getWarmDirection() !== null) warmRef.current = true;
-    // Et une reverification periodique, idempotente : aucun drapeau ne
-    // peut plus rester vrai sans que la pose ne suive.
+    // La chauffe previent quand son verdict change : le voile s'ouvre a
+    // l'image ou tout est pret, pas a la prochaine reverification. L'etat
+    // est lu, jamais un evenement passe : rien ne peut finir avant qu'on
+    // ecoute (la course du 11/09, Contact sous CPU x4).
+    const desabonner = abonnerChauffe(tryPoseLoaded);
+    // Et une reverification periodique, idempotente : elle fait avancer les
+    // deux veilles (chargement bloque, chauffe en panne).
     const veille = window.setInterval(() => {
-      const avant = veilleProgres.bloque;
       veilleProgres = avancerVeille(veilleProgres, progressRef.current, Date.now(), PROGRESS_STALL_MS);
-      // La chauffe ne peut pas s'armer seule : son propre secours part de
-      // progress >= 100, qui n'arrivera jamais. Meme chemin que lui.
-      if (veilleProgres.bloque && !avant && !warmRef.current) {
-        window.dispatchEvent(new Event(SHADERS_WARM_EVENT));
-      }
       tryPoseLoaded();
     }, 500);
 
@@ -225,48 +238,23 @@ export default function RevealTrigger() {
     // appel, rien ne repose jamais data-loaded (mesure du 11/09 : voile
     // leve, page jamais « chargee », sondes qui expirent).
     tryPoseLoaded();
+    essayerRef.current = tryPoseLoaded;
 
     return () => {
-      window.removeEventListener(SHADERS_WARM_EVENT, onWarm);
+      desabonner();
       window.removeEventListener(ENTRER_EVENT, onEntrer);
       skeleton.removeEventListener("animationend", onAnimEnd);
       timers.forEach(clearTimeout);
       window.clearInterval(veille);
-      if (warmFallbackRef.current) window.clearTimeout(warmFallbackRef.current);
+      essayerRef.current = () => {};
     };
   }, []);
 
-  // Le delai de secours de la chauffe part du chargement complet.
-  // Le secours de la chauffe : arme UNE fois quand la progression atteint
-  // 100, et jamais efface par un changement de progression ulterieur (un
-  // chargement tardif le remettait a zero a chaque fois ; efface au
-  // demontage seulement).
+  // Reagit au changement de progress : quand les assets 3D finissent de
+  // charger, on retente la pose (les autres portes ont leurs propres
+  // declencheurs). Declare apres l'effet qui ecrit `progressRef`.
   useEffect(() => {
-    if (progress < 100 || warmRef.current || warmFallbackRef.current !== null) return;
-    warmFallbackRef.current = window.setTimeout(() => {
-      if (warmRef.current) return;
-      warmRef.current = true;
-      // Meme chemin que l'evenement : on retente la pose de data-loaded.
-      window.dispatchEvent(new Event(SHADERS_WARM_EVENT));
-    }, WARMUP_FALLBACK_MS);
-  }, [progress]);
-
-  // Reagit au changement de progress : quand les assets 3D finissent
-  // de charger, on tente de poser data-loaded (si la sequence est
-  // aussi finie).
-  useEffect(() => {
-    if (progress < 100) return;
-    if (!sequenceDoneRef.current || !warmRef.current) return;
-    // Re-appel via un tick pour rester dans le flow des effets.
-    const hold =
-      document.documentElement.getAttribute("data-hearth") === "lit"
-        ? HOLD_WHEN_HEARTH_LIT_MS
-        : HOLD_AFTER_SEQUENCE_MS;
-    const timer = setTimeout(() => {
-      if (document.documentElement.getAttribute("data-loaded") === "true") return;
-      document.documentElement.setAttribute("data-loaded", "true");
-    }, hold);
-    return () => clearTimeout(timer);
+    essayerRef.current();
   }, [progress]);
 
   return null;

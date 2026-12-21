@@ -1692,6 +1692,186 @@ body.nahual-lab-reveal main[data-direction] .contentPage {
   }
 }
 
+/* LE TEXTE LAISSE LA PLACE A L'IMAGE, AU TELEPHONE (17/12, Sylvain : « sur
+   mobile, le texte vient par-dessus l'image et la mange » ; reco validee :
+   « oui ta reco »). Le pendant telephone de la colonne au tiers gauche.
+
+   Releve du meme jour (Pixel 7, build de production, deux faces :
+   `Downloads/nahual-texte-image-1712/avant/`) : sur Services, Projets et
+   Memoire, la colonne etait UNE feuille continue, 77 % de la largeur, du
+   haut au bas de la page. Le jour, le papier de la colonne entiere (« Une
+   feuille posee sur une feuille », 13/09, pose quand la scene de la face
+   claire etait encore nocturne) ; la nuit, des plaques separees de 28 px.
+   La scene ne vivait plus que dans deux bandes laterales.
+
+   La regle : on alterne, comme la partition du Centre (10/10, « un seul
+   bloc a la fois, l'image prevaut ») le fait dans le temps, ici dans le
+   flux. Avant chaque carte, un silence ou la scene revient seule ; chaque
+   carte garde sa feuille, donc son contraste ; la colonne n'en porte plus.
+   Le sujet, lui, monte dans le cadre (lib/frame-offset, `FRAME_RISE`),
+   puisque les cartes entrent par le bas.
+
+   Le contre, accepte : les pages s'allongent. D'ou un silence par page,
+   borne : Projets (4 etudes) et Services (2 offres) prennent 60 % d'ecran
+   par carte, soit 2,4 et 1,2 ecrans de plus ; Memoire, ses douze pierres
+   tombales, 22 % chacune, la terre entre les pierres (2,6 ecrans de plus).
+   Le sommaire de Projets (N3) reste le raccourci.
+
+   Ni en mode texte (la parole se lit d'un trait, sans image a laisser
+   passer), ni sans JavaScript (pas de scene derriere), ni au bureau.
+   Oracle : tests/e2e/texte-laisse-la-place.spec.ts. */
+@media (max-width: 767px) {
+  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal main[data-direction] {
+    --silence-avant-carte: 60vh;
+  }
+  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal main[data-direction="obsidienne"] {
+    --silence-avant-carte: 22vh;
+  }
+  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal main[data-direction] .contentPage > :is(.serviceCard, .projectCase) {
+    margin-top: var(--silence-avant-carte);
+  }
+  /* La colonne n'est plus une feuille : ses blocs portent chacun la leur. */
+  html[data-theme="light"]:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal main[data-direction] > .contentPage:has(> :is(.serviceCard, .projectCase)) {
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+  /* L'introduction et le sommaire perdent la feuille de la colonne sous eux :
+     ils prennent celle des cartes (le papier a 86 %, son grain, son ombre). */
+  html[data-theme="light"]:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal main[data-direction] > .contentPage:has(> :is(.serviceCard, .projectCase)) > :is(p, .projetsSommaire) {
+    background-color: rgba(var(--panel-rgb), 0.86);
+    background-image: var(--grain-amate-doux, none);
+    background-size: 168px 168px;
+    background-position: 37px 91px;
+    background-repeat: repeat;
+    background-blend-mode: multiply;
+    box-shadow:
+      0 1px 0 rgba(var(--ink-rgb), 0.05),
+      0 8px 18px -10px rgba(var(--ink-rgb), 0.28);
+  }
+}
+
+/* LA PAROLE QU'ON APPELLE (17/12, apres N11 ; composant parole-appelee).
+   Sylvain : « presque les textes a la demande », puis « prioriser ». Au
+   telephone, en scene et en planche, une etude de Projets garde son titre,
+   son accroche et ses liens ; le detail attend qu'on touche la volute, et
+   monte dans une feuille au bas de l'ecran (un <dialog> modal, dans la
+   couche superieure). Memoire (18/12) : on lit les noms des pierres, chaque
+   epitaphe attend sa volute. Partout ailleurs, le bouton est cache et le
+   detail en ligne : bureau, mode texte, sans JavaScript (pas de data-couche). */
+.paroleAppel {
+  display: none;
+}
+@media (max-width: 767px) {
+  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal :is(.projectCase, .memoireCard) .paroleEnLigne {
+    display: none;
+  }
+  html:is([data-couche="scene"], [data-couche="amatl"]) body.nahual-lab-reveal :is(.projectCase, .memoireCard) .paroleAppel {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.55rem;
+    min-height: 44px;
+    padding: 0.35rem 1rem 0.35rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--direction-color, #00c078) 55%, transparent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--t-petit);
+    letter-spacing: var(--interlettre-caps);
+    cursor: pointer;
+  }
+}
+.paroleAppel svg {
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--direction-color, #00c078);
+  transform-origin: 30% 70%;
+}
+/* Deux ou trois battements quand l'etude entre a l'ecran, puis le silence :
+   un battement sans fin ferait concurrence au cerf. */
+:is(.projectCase, .memoireCard).chapitre-vu .paroleAppel svg {
+  animation: volute-bat 1.3s ease-in-out 0.5s 3;
+}
+@keyframes volute-bat {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  40% { transform: scale(1.22) rotate(-6deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.projectCase, .memoireCard) .paroleAppel svg {
+    animation: none;
+  }
+}
+/* La feuille : la scene garde le haut de l'ecran, sans voile. */
+.paroleFeuille {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 56dvh;
+  margin: 0;
+  padding: 0 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--direction-color, #00c078) 45%, transparent);
+  border-radius: 16px 16px 0 0;
+  /* Opaque (18/12) : a 0,94 et 0,97, la pierre suivante se lisait au
+     travers. Une surface de lecture ne laisse rien passer. */
+  background: rgb(10, 8, 15);
+  color: var(--ink);
+  box-shadow: 0 -12px 28px -16px rgba(0, 0, 0, 0.6);
+}
+html[data-theme="light"] .paroleFeuille {
+  background: rgb(var(--panel-rgb));
+}
+.paroleFeuille::backdrop {
+  background: transparent;
+}
+.paroleFeuilleTete {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0 0.5rem;
+  background: inherit;
+}
+.paroleFeuilleTete p {
+  margin: 0;
+  font-size: var(--t-chapeau);
+  color: var(--ink);
+}
+.paroleFeuilleTete button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid rgba(var(--ink-rgb), 0.3);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-petit);
+  cursor: pointer;
+}
+/* Pendant qu'on lit, la page ne defile pas sous la feuille, et la carte qui
+   l'a appelee s'efface : la feuille redit son titre, et la scene retrouve le
+   haut de l'ecran (au releve, la carte restait sur le cerf et son texte se
+   devinait sous la feuille). visibility garde sa place, donc la longueur
+   de la page ; la feuille, qui en herite, se la rend. */
+html:has(.paroleFeuille[open]) {
+  overflow: hidden;
+}
+:is(.projectCase, .memoireCard):has(.paroleFeuille[open]) {
+  visibility: hidden;
+}
+.paroleFeuille {
+  visibility: visible;
+}
+
 /* Ripple click cardinal (28/08 boite outil #5) — au click compass
    dot, onde concentrique traverse ecran. Fixed overlay pointer-
    events none, s'auto-detruit apres anim via JS setTimeout dans

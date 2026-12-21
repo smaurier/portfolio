@@ -196,7 +196,9 @@
       "role": "Rol",
       "stack": "Stack",
       "highlights": "Decisiones clave",
-      "outcome": "Resultado"
+      "outcome": "Resultado",
+      "appel": "Contexto, rol, resultado",
+      "fermer": "Cerrar"
     },
     "nuada": {
       "slug": "nuada",
@@ -415,7 +417,9 @@
         "text": "Primer Tonatiuh del Este: shader post-processing GodRaysEffect con muestreo volumétrico completo. Espléndido a 60fps en GPU dedicada, catastrófico en móvil (30fps). Reemplazado por planos triangulares aditivos, mesh-based, gratis en render."
       }
     ],
-    "creditNote": "Los motivos cardinales del sitio (sol, flor, pedernal, espiral, quincunce) son evocaciones estilizadas inspiradas en la iconografía mesoamericana, no reproducciones de glifos sagrados. Homenaje familiar a la cultura náhuatl viva, para [prenom] y nuestras hijas."
+    "creditNote": "Los motivos cardinales del sitio (sol, flor, pedernal, espiral, quincunce) son evocaciones estilizadas inspiradas en la iconografía mesoamericana, no reproducciones de glifos sagrados. Homenaje familiar a la cultura náhuatl viva, para [prenom] y nuestras hijas.",
+    "appel": "Leer el epitafio",
+    "fermer": "Cerrar"
   },
   "codex": {
     "title": "Códice",
