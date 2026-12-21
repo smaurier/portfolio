@@ -15,6 +15,7 @@ import {
   projectToScreen,
   shouldPerformCeremony,
   type FlyingDirection,
+  recalageSignature,
 } from "./foyer";
 
 const VIEWPORT = { width: 1440, height: 900 };
@@ -337,5 +338,21 @@ describe("projectToScreen avec le cadre decale (10/09)", () => {
     const a = projectToScreen(HEARTH_WORLD, REST_CAMERA, VIEWPORT);
     const b = projectToScreen(HEARTH_WORLD, { ...REST_CAMERA, frameShift: 0 }, VIEWPORT);
     expect(a).toEqual(b);
+  });
+});
+
+describe("foyer : le logo du voile EST celui du bandeau (21/12)", () => {
+  it("se recale par les centres : l'icone, encore a l'echelle 0,6 avant son geste, garde le sien", () => {
+    // Mesure du 21/12 en prod, bureau : l'icone du bandeau (32 px) est
+    // centree en (40, 69), celle du voile (32 px a l'echelle 0,6) en
+    // (39,5 ; 50,5) : 18,5 px trop haut.
+    const bandeau = { x: 24, y: 53, width: 32, height: 32 };
+    const voile = { x: 30, y: 41, width: 19, height: 19 };
+    expect(recalageSignature(bandeau, voile)).toEqual({ dx: 0.5, dy: 18.5 });
+  });
+
+  it("deja en place : rien ne bouge", () => {
+    const b = { x: 20, y: 16, width: 32, height: 32 };
+    expect(recalageSignature(b, b)).toEqual({ dx: 0, dy: 0 });
   });
 });

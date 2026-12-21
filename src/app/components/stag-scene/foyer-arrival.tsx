@@ -9,6 +9,7 @@ import {
   apertureRadius,
   dotFlightDelay,
   projectToScreen,
+  recalageSignature,
 } from "@/lib/foyer";
 import { decideCeremony } from "./foyer-decision";
 import { foyerStore } from "./foyer-store";
@@ -50,6 +51,34 @@ function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/**
+ * Pose la signature du voile sur le logo du bandeau (21/12, lib/foyer,
+ * `recalageSignature`) : meme police, meme ecart entre l'icone et le mot,
+ * meme centre d'icone. Elle etait posee en dur depuis le 31/08 ; le bandeau
+ * a change depuis, et la levee du voile montrait deux « Nahual ». La
+ * signature ne se montre qu'apres `data-reveal-done` : la mesurer au
+ * montage ne fait rien bouger sous les yeux.
+ */
+function poserLaSignature(skeleton: HTMLElement) {
+  const signature = skeleton.querySelector<HTMLElement>('[data-foyer="signature"]');
+  const iconeVoile = signature?.querySelector("img");
+  const lien = document.querySelector<HTMLElement>(".logoLink");
+  const iconeBandeau = lien?.querySelector("img");
+  const motBandeau = lien?.querySelector<HTMLElement>(".logoText");
+  if (!signature || !iconeVoile || !iconeBandeau) return;
+  const icone = iconeBandeau.getBoundingClientRect();
+  if (icone.width === 0) return;
+  if (motBandeau) {
+    const style = getComputedStyle(motBandeau);
+    signature.style.fontSize = style.fontSize;
+    signature.style.letterSpacing = style.letterSpacing;
+    signature.style.gap = `${motBandeau.getBoundingClientRect().left - icone.right}px`;
+  }
+  const { dx, dy } = recalageSignature(icone, iconeVoile.getBoundingClientRect());
+  signature.style.left = `${signature.offsetLeft + dx}px`;
+  signature.style.top = `${signature.offsetTop + dy}px`;
+}
+
 export default function FoyerArrival() {
   useEffect(() => {
     const root = document.documentElement;
@@ -60,6 +89,7 @@ export default function FoyerArrival() {
       root.setAttribute("data-foyer", "done");
       return;
     }
+    poserLaSignature(skeleton);
 
     // 1. Le feu du foyer brule-t-il encore ? Le script inline du layout a
     //    deja pose data-hearth AVANT le premier paint pour qu'aucune
