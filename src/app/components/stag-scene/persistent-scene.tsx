@@ -27,6 +27,7 @@ import { useBasculeCouche } from "./use-bascule-couche";
 import PlancheAmatl, { aUnePlanche } from "../amatl/planche-amatl";
 import XolotlCompanion from "./xolotl-companion";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
+import { BRAISE_DE_XOLOTL } from "./persistent-lights";
 import EhecatlWind from "./ehecatl-wind";
 import { COURBE_MOTEUR } from "@/lib/courbe-tonale";
 import styles from "./scene-stage.module.css";
@@ -337,7 +338,7 @@ export default function PersistentScene() {
         {/* Xolotl : Ouest (etoile du soir) et Nord (son royaume) seulement.
             Son modele pesait 1,9 Mo (73 Ko depuis le 10/09) : le monter partout le faisait telecharger
             sur l'accueil (mesure du 08/09). */}
-        <MountForDirection is={["cendre", "obsidienne"]}>
+        <MountForDirection is={BRAISE_DE_XOLOTL}>
           <XolotlCompanion />
         </MountForDirection>
         {/* Precharge la direction survolee ou focalisee : navigation
