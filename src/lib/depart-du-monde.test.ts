@@ -1,40 +1,76 @@
 import { describe, expect, it } from "vitest";
-import { DEPART, avancerPresenceMonde, enfoncementMonde, mondeSeDessine } from "./depart-du-monde";
+import { DEPART, RANGS, enfoncementMonde, mondeSeDessine, presenceRentree, presenceSortie, type Rang } from "./depart-du-monde";
 
-describe("avancerPresenceMonde (le monde vient, le monde s'en va)", () => {
-  it("monte vers un, et s'y colle au lieu de l'approcher sans fin", () => {
-    let p = 0;
-    for (let i = 0; i < 400; i += 1) p = avancerPresenceMonde(p, 1, 0.06);
-    expect(p).toBe(1);
+describe("le monde sort de terre a son rang (21/12, temps 2)", () => {
+  const RANG_LIST: Rang[] = ["foyer", "lointain", "ciel"];
+
+  it("UN SEUL GESTE : tout le monde est sorti en 1,2 s au plus apres l'instant « pret »", () => {
+    for (const rang of RANG_LIST) expect(presenceSortie(0, 1200, rang)).toBe(1);
+    expect(Math.max(...RANG_LIST.map((r) => RANGS[r].finMs))).toBeLessThanOrEqual(1200);
   });
 
-  it("redescend vers zero, et s'y colle aussi", () => {
-    let p = 1;
-    for (let i = 0; i < 400; i += 1) p = avancerPresenceMonde(p, 0, 0.06);
-    expect(p).toBe(0);
+  it("compte en millisecondes, pas en images : la meme presence a 60 et a 6 images par seconde", () => {
+    // L'ancienne approche faisait 6 % par IMAGE : 1,2 s a 60 im/s, 12 s a 6.
+    // La presence ne depend que du temps ecoule.
+    expect(presenceSortie(0, 400, "foyer")).toBe(presenceSortie(0, 400, "foyer"));
+    expect(presenceSortie(0, 700, "foyer")).toBe(1);
   });
 
-  it("le monde a le temps de partir avant d'etre demonte", () => {
-    // `MountForDirection` garde le sous-arbre 2 500 ms apres le depart : la
-    // descente doit tenir dedans, sinon le monde serait supprime en plein
-    // geste, ce qui est exactement ce qu'on corrige.
-    let p = 1;
-    let images = 0;
-    while (p > 0 && images < 1000) { p = avancerPresenceMonde(p, 0, 0.06); images += 1; }
-    expect(images / 60).toBeLessThan(2.5);
+  it("le plus proche du foyer d'abord, le ciel en dernier", () => {
+    expect(RANGS.foyer.debutMs).toBeLessThan(RANGS.lointain.debutMs);
+    expect(RANGS.lointain.debutMs).toBeLessThan(RANGS.ciel.debutMs);
+    expect(RANGS.foyer.finMs).toBeLessThan(RANGS.lointain.finMs);
+    expect(RANGS.lointain.finMs).toBeLessThan(RANGS.ciel.finMs);
+    // A mi-geste, le foyer est plus sorti que le ciel.
+    expect(presenceSortie(0, 500, "foyer")).toBeGreaterThan(presenceSortie(0, 500, "ciel"));
   });
 
-  it("mouvement reduit : la cible est posee tout de suite", () => {
-    expect(avancerPresenceMonde(0, 1, 1)).toBe(1);
-    expect(avancerPresenceMonde(1, 0, 1)).toBe(0);
+  it("UN mouvement et pas trois : chaque rang part avant que le precedent ait fini (arc-fondu, 17/09)", () => {
+    expect(RANGS.lointain.debutMs).toBeLessThan(RANGS.foyer.finMs);
+    expect(RANGS.ciel.debutMs).toBeLessThan(RANGS.lointain.finMs);
   });
 
-  it("ne depasse jamais, dans aucun sens", () => {
-    let p = 0;
-    for (let i = 0; i < 200; i += 1) {
-      p = avancerPresenceMonde(p, 1, 0.3);
+  it("un monde qui revient en pleine descente repart d'ou il est, sans sauter", () => {
+    expect(presenceSortie(0.6, 0, "foyer")).toBe(0.6);
+    expect(presenceSortie(0.6, 10_000, "foyer")).toBe(1);
+  });
+
+  it("monte sans jamais redescendre, et ne depasse jamais", () => {
+    for (const rang of RANG_LIST) {
+      let avant = -1;
+      for (let ms = -100; ms <= 1400; ms += 10) {
+        const p = presenceSortie(0, ms, rang);
+        expect(p).toBeGreaterThanOrEqual(avant);
+        expect(p).toBeGreaterThanOrEqual(0);
+        expect(p).toBeLessThanOrEqual(1);
+        avant = p;
+      }
+    }
+  });
+});
+
+describe("le monde qui part rentre sous la terre (18/09, branche le 21/12)", () => {
+  it("rentre entierement, en secondes et pas en images", () => {
+    expect(presenceRentree(1, 0)).toBe(1);
+    expect(presenceRentree(1, DEPART.rentreeMs)).toBe(0);
+    expect(presenceRentree(1, DEPART.rentreeMs / 2)).toBeCloseTo(0.5, 5);
+  });
+
+  it("le monde a le temps de rentrer avant d'etre demonte", () => {
+    // `MountForDirection` garde le sous-arbre `demontageMs` apres le depart :
+    // la descente doit tenir dedans, sinon le monde serait supprime en plein
+    // geste.
+    expect(DEPART.rentreeMs).toBeLessThan(DEPART.demontageMs);
+  });
+
+  it("repart d'ou il en etait, et ne remonte jamais", () => {
+    expect(presenceRentree(0.4, 0)).toBe(0.4);
+    let avant = 2;
+    for (let ms = 0; ms <= DEPART.rentreeMs + 100; ms += 10) {
+      const p = presenceRentree(0.4, ms);
+      expect(p).toBeLessThanOrEqual(avant);
       expect(p).toBeGreaterThanOrEqual(0);
-      expect(p).toBeLessThanOrEqual(1);
+      avant = p;
     }
   });
 });

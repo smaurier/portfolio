@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { useFrame } from "@react-three/fiber";
 import type { Group, Object3D } from "three";
 import { endormirDecor, reveillerDecor } from "@/lib/freeze-decor";
-import { avancerPresenceMonde, enfoncementMonde, mondeSeDessine } from "@/lib/depart-du-monde";
+import { DEPART, enfoncementMonde, mondeSeDessine, presenceRentree, presenceSortie, type Rang } from "@/lib/depart-du-monde";
 import { useSceneRefs } from "./scene-refs-context";
 import { useGLTF } from "@react-three/drei";
 import { PLUS_TARD } from "@/lib/verite-pret";
@@ -16,7 +16,7 @@ import { SHADERS_WARM_EVENT, WARMUP_FALLBACK_MS, getWarmDirection } from "./shad
 import { NEXT_DIRECTION, addIntent, hasIntent, requestMountSlot, useIntentVersion } from "./direction-intent";
 import { PRET_EVENT } from "./reveal-trigger";
 import { whenRevealed } from "@/lib/apres-le-voile";
-import { alphaTraversee } from "./bascule-store";
+import { noterArrivee } from "./arrivee-store";
 
 /**
  * MountForDirection (08/09) : ne monte ses enfants que sur les directions
@@ -42,7 +42,7 @@ import { alphaTraversee } from "./bascule-store";
  * objets invisibles, donc cacher ne l'empeche pas de chauffer.
  */
 
-const DEFAULT_LINGER_MS = 2500;
+const DEFAULT_LINGER_MS = DEPART.demontageMs;
 
 /** Le sous-arbre est-il visible ? Faux tant que la chauffe n'a pas fini, ou
  *  quand la direction n'est qu'intentionnee. Les simulateurs (eau, nappes)
@@ -56,11 +56,15 @@ export function useMountVisible(): boolean {
 export default function MountForDirection({
   is,
   linger = DEFAULT_LINGER_MS,
+  rang = "foyer",
   children,
 }: {
   /** La ou les directions concernees. */
   is: DirectionKey | DirectionKey[];
   linger?: number;
+  /** Quand ce monde sort de terre dans le geste d'arrivee (lib/depart-du-monde, 21/12) :
+   *  le plus proche du foyer d'abord, le ciel en dernier. */
+  rang?: Rang;
   children: ReactNode;
 }) {
   const direction = useCurrentDirection();
@@ -139,7 +143,7 @@ export default function MountForDirection({
    * `visible` cesse d'etre ce qu'on dessine pour devenir la CIBLE d'une
    * presence : le monde de la direction sort de terre quand elle vient, y
    * rentre quand elle part, et les 2 500 ms de linger ci-dessus lui en
-   * laissent le temps (un test le garde). Le geste est celui du soleil
+   * laissent le temps (un test le garde : `DEPART.rentreeMs`). Le geste est celui du soleil
    * lui-meme, que la terre avale au crepuscule et rend a l'aube.
    *
    * CE QUI A CHANGE DEPUIS L'ESSAI DU 17/09, ou ce meme code ne deplacait
@@ -151,13 +155,31 @@ export default function MountForDirection({
    * Tout se fait dans cette boucle et rien en etat React : une presence qui
    * changerait a chaque image et traverserait le contexte ferait un rendu
    * React par image, ce qui coute infiniment plus cher que le geste.
+   *
+   * UN SEUL GESTE, EN SECONDES (21/12, temps 2). La presence ne suit plus un
+   * pas de 6 % par image (75 images pour finir : 7,5 s a 10 images par
+   * seconde) : elle compte en millisecondes, depuis l'instant ou la
+   * destination est prete, partage par tous ses mondes (`arrivee-store`), et
+   * chaque monde sort a son rang. Et le monde qui PART vise maintenant zero :
+   * jusqu'ici sa cible restait `lingering`, donc 1, et il etait demonte
+   * d'un coup apres 2,5 s sans etre jamais rentre sous la terre.
    */
   const presence = useRef(0);
+  const geste = useRef({ cible: 0, depuis: 0, presenceAuDepart: 0 });
   useFrame(() => {
     const g = groupRef.current;
     if (!g) return;
-    const alpha = sceneRefs?.reducedMotionRef.current ? 1 : alphaTraversee();
-    presence.current = avancerPresenceMonde(presence.current, visible ? 1 : 0, alpha);
+    const maintenant = performance.now();
+    const cible = wanted && visible ? 1 : 0;
+    const s = geste.current;
+    if (cible !== s.cible) {
+      s.cible = cible;
+      s.presenceAuDepart = presence.current;
+      s.depuis = cible === 1 ? noterArrivee(direction, maintenant) : maintenant;
+    }
+    if (sceneRefs?.reducedMotionRef.current) presence.current = cible;
+    else if (cible === 1) presence.current = presenceSortie(s.presenceAuDepart, maintenant - s.depuis, rang);
+    else presence.current = presenceRentree(s.presenceAuDepart, maintenant - s.depuis);
     const dessine = mondeSeDessine(presence.current);
 
     if (dessine) {
