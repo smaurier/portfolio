@@ -1,12 +1,14 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group, Object3D } from "three";
 import { endormirDecor, reveillerDecor } from "@/lib/freeze-decor";
 import { avancerPresenceMonde, enfoncementMonde, mondeSeDessine } from "@/lib/depart-du-monde";
 import { useSceneRefs } from "./scene-refs-context";
-import { useGLTF, useProgress } from "@react-three/drei";
+import { useGLTF } from "@react-three/drei";
+import { PLUS_TARD } from "@/lib/verite-pret";
+import { abonnerChauffe, lireChauffe } from "./chauffe-store";
 import { assetsForDirection } from "@/lib/direction-assets";
 import type { DirectionKey } from "./direction-colors";
 import { useCurrentDirection } from "./use-current-direction";
@@ -86,22 +88,24 @@ export default function MountForDirection({
 
   const [warmDirection, setWarmDirection] = useState<DirectionKey | null>(() => getWarmDirection());
   const [lateShowFor, setLateShowFor] = useState<DirectionKey | null>(null);
-  // Des modeles qui arrivent APRES la chauffe (Suspense tardif) rendraient
-  // des programmes froids : tant qu'un chargement est actif, on se recache,
-  // jusqu'a la chauffe suivante.
-  const { active } = useProgress();
-  const [cold, setCold] = useState(false);
-  if (active && wanted && !cold) setCold(true);
+  // Des modeles qui arrivent APRES la chauffe (Suspense tardif) ne rendent
+  // pas de programme froid : la chauffe les capture a leur premier rendu et
+  // les rend avec leur groupe (shader-warmup). Jusqu'au 21/12, le monde se
+  // recachait en plus pendant TOUT chargement, y compris celui de la
+  // direction suivante : le pre-montage faisait disparaitre le monde
+  // courant, sous le voile ou sous les yeux, jusqu'a la chauffe d'apres.
   useEffect(() => {
     const onWarm = (event: Event) => {
       const d = (event as CustomEvent<{ direction?: DirectionKey }>).detail?.direction ?? null;
-      setCold(false);
       setWarmDirection(d);
     };
     window.addEventListener(SHADERS_WARM_EVENT, onWarm);
     return () => window.removeEventListener(SHADERS_WARM_EVENT, onWarm);
   }, []);
-  const warm = warmDirection === direction && !cold;
+  const warm = warmDirection === direction;
+  // Ce qui n'est pas la destination (monte pour plus tard, ou qui s'en va)
+  // ne retient ni le voile ni le groupe de la chauffe (lib/verite-pret).
+  const userData = useMemo(() => ({ [PLUS_TARD]: !wanted }), [wanted]);
   useEffect(() => {
     if (!wanted || warm) return;
     const timer = window.setTimeout(() => setLateShowFor(direction), WARMUP_FALLBACK_MS);
@@ -193,7 +197,7 @@ export default function MountForDirection({
 
   return wanted || lingering || (intended && slot) ? (
     <MountVisibleContext.Provider value={visible}>
-      <group ref={groupRef} visible={visible}>{children}</group>
+      <group ref={groupRef} visible={visible} userData={userData}>{children}</group>
     </MountVisibleContext.Provider>
   ) : null;
 }
@@ -205,6 +209,8 @@ export default function MountForDirection({
  * telechargement de tout le site.
  */
 const NEXT_INTENT_DELAY_MS = 3000;
+/** Le filet n'attend pas une chauffe en panne au-dela. */
+const FILET_PLAFOND_MS = 15_000;
 
 /**
  * LA PRELECTURE DOUCE (16/09, demande de Sylvain : « si on peut precharger
@@ -320,12 +326,25 @@ export function PreloadOnIntent() {
       arretPrelecture = prelectureDouce(next);
     };
     window.addEventListener(PRET_EVENT, monter);
+    // Le filet (et le chemin de chaque navigation, ou PRET_EVENT ne repart
+    // pas) : jamais pendant que la page courante chauffe encore, car tout
+    // chargement suspend sa chauffe (21/12) ; un plafond long, au cas ou.
+    let desabonner = () => {};
+    let plafond = 0;
     const stop = whenRevealed(() => {
-      timer = window.setTimeout(monter, NEXT_INTENT_DELAY_MS);
+      timer = window.setTimeout(() => {
+        if (lireChauffe().pret) return monter();
+        desabonner = abonnerChauffe(() => {
+          if (lireChauffe().pret) monter();
+        });
+        plafond = window.setTimeout(monter, FILET_PLAFOND_MS);
+      }, NEXT_INTENT_DELAY_MS);
     });
     return () => {
       window.removeEventListener(PRET_EVENT, monter);
       window.clearTimeout(timer);
+      window.clearTimeout(plafond);
+      desabonner();
       arretPrelecture?.();
       stop();
     };
