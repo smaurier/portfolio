@@ -11,8 +11,12 @@ import { Texture, WebGLRenderTarget, type Material, type Object3D } from "three"
 import { useSceneRefs } from "./scene-refs-context";
 import { SONDE } from "@/lib/sonde";
 import { creerSuiviAjouts } from "@/lib/ajouts-scene";
-import { initialEnvironmentWarm, installEnvironmentBake, warmEnvironmentStep } from "./environment-warm";
+import { initialEnvironmentWarm, warmEnvironmentStep } from "./environment-warm";
+import { noterImageLongue, useSondeProgrammesTardifs } from "./sonde-programmes-tardifs";
 import { dernierDefilement } from "@/lib/profondeur-page";
+import { estAttendu } from "@/lib/verite-pret";
+import { oublierChauffe } from "./chauffe-store";
+import { groupeEtVerdict } from "./chauffe-groupe";
 
 /**
  * LA CHAUFFE DES SHADERS (11/09), au voile ET a chaque arrivee.
@@ -83,8 +87,14 @@ export function getWarmDirection(): DirectionKey | null {
 type WithMaterial = Object3D & { material?: Material | Material[] };
 type Programme = { isReady?: () => boolean };
 /** Au-dela, on rend l'objet quand meme (pilote sans extension parallele,
- *  ou liaison qui ne repond jamais) : 4 s a 60 images par seconde. */
+ *  ou liaison qui ne repond jamais) : 4 s a 60 images par seconde. Compte
+ *  en images de la chauffe, qui ne repartent pas a zero a chaque chargement
+ *  (21/12 : le pre-montage relancait l'attente, 15 objets retenus pres de 14 s). */
 const ATTENTE_MAX_FRAMES = 240;
+/** Un ATTENDU ne retient pas son groupe au-dela : il revient avec lui, et
+ *  son premier trace finit la liaison (ANGLE/D3D11 ne la conclut parfois
+ *  qu'au trace, cf environment-warm). Sous le voile, ca ne se voit pas. */
+const ATTENTE_GROUPE_IMAGES = 90;
 
 /** Combien de programmes peuvent lier EN MEME TEMPS (16/09). Quatre : assez
  *  pour que la compilation parallele du pilote serve a quelque chose, assez
@@ -120,6 +130,8 @@ export default function ShaderWarmup() {
     cibleRef.current = null;
   }, []);
   const framesRef = useRef(0);
+  /** Les images de la chauffe depuis son montage, sans remise a zero. */
+  const imagesRef = useRef(0);
   const readyRef = useRef(false);
   // Les objets deja vus (compiles ou en file), et la version de leurs
   // materiaux au moment de la compilation.
@@ -147,6 +159,9 @@ export default function ShaderWarmup() {
    *  liaison (mesure du 12/09, cache de shaders froid : 7 a 8 images de 200
    *  a 700 ms juste apres une compilation, 2 s de saccade pendant le voile). */
   const attenteRef = useRef(new Map<WithMaterial, { masque: number; programmes: Programme[]; depuis: number }>());
+  /** Les prets qui attendent les autres (21/12, lib/verite-pret) : le groupe
+   *  revient dans la meme image, plus dans l'ordre ou les programmes lient. */
+  const pretsRef = useRef(new Map<WithMaterial, number>());
   /** La carte d'environnement (PMREM), preparee AVANT le premier materiau
    *  physique qui en a besoin (environment-warm, 12/09). */
   const envRef = useRef(initialEnvironmentWarm());
@@ -179,6 +194,10 @@ export default function ShaderWarmup() {
     arriveeRef.current = true;
   }, [direction]);
 
+  // Le Canvas demonte (bascule vers l'amatl) : le voile ne doit plus croire
+  // a une chauffe qui n'existe plus.
+  useEffect(() => oublierChauffe, []);
+
   // LA CAPTURE : les objets nouveaux (un modele arrive par Suspense se rend
   // dans l'image meme de son montage, sinon), y compris pendant un
   // chargement ; toutes les MATERIAL_SWEEP_EVERY images, ceux dont un
@@ -206,9 +225,18 @@ export default function ShaderWarmup() {
     const porteurs = porteursRef.current;
     const signatures = signaturesRef.current;
     const attente = attenteRef.current;
+    const prets = pretsRef.current;
     const suivi = suiviRef.current;
     const geler = (o: WithMaterial) => {
       if (file.has(o)) return;
+      // Pret mais retenu avec son groupe : deja sur la couche froide, il
+      // repasse en file avec son vrai masque.
+      const retenu = prets.get(o);
+      if (retenu !== undefined) {
+        prets.delete(o);
+        file.set(o, retenu);
+        return;
+      }
       // Deja sur la couche froide, en attente de liaison (12/09) : son vrai
       // masque est celui de l'attente, pas la couche froide. Il repasse
       // dans la file avec ce masque, et sera recompile puis attendu.
@@ -261,46 +289,7 @@ export default function ShaderWarmup() {
   // En dev : les programmes nes AU RENDU, nommes par leurs materiaux, pour
   // la suite e2e et les sondes (window.__nahualTardifs).
   const idsConnusRef = useRef(new Set<number>());
-  useEffect(() => {
-    if (!SONDE) return;
-    installEnvironmentBake(gl);
-    const ids = idsConnusRef.current;
-    for (const pr of gl.info.programs ?? []) ids.add(pr.id);
-    const precedentApres = scene.onAfterRender;
-    scene.onAfterRender = (...args) => {
-      precedentApres.apply(scene, args);
-      const nouveaux = (gl.info.programs ?? []).filter((pr) => !ids.has(pr.id));
-      if (nouveaux.length === 0) return;
-      for (const pr of nouveaux) ids.add(pr.id);
-      const noms: string[] = [];
-      scene.traverse((o) => {
-        const m = o as WithMaterial;
-        const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
-        for (const mat of mats) {
-          const pr = (gl.properties.get(mat) as { currentProgram?: { id: number } }).currentProgram;
-          if (pr && nouveaux.some((n) => n.id === pr.id)) {
-            // Les variantes connues de ce materiau : la difference de cle
-            // entre l'ancienne et la nouvelle dit POURQUOI il a recompile.
-            const variantes = [...(((gl.properties.get(mat) as { programs?: Map<string, unknown> }).programs ?? new Map()).keys())];
-            let diff = "";
-            if (variantes.length >= 2) {
-              const ka = variantes[variantes.length - 2].split(",");
-              const kb = variantes[variantes.length - 1].split(",");
-              const d: string[] = [];
-              for (let i = 0; i < Math.max(ka.length, kb.length); i++) if (ka[i] !== kb[i]) d.push(`[${i}] ${ka[i]} -> ${kb[i]}`);
-              diff = " cle: " + d.slice(0, 4).join(" ; ");
-            }
-            noms.push(`${o.type} ${o.name || "(sans nom)"} [${mat.type}${mat.name ? " " + mat.name : ""}] v${mat.version} couche=${o.layers.mask} variantes=${variantes.length}${diff}`);
-          }
-        }
-      });
-      const w = window as unknown as { __nahualTardifs?: string[] };
-      (w.__nahualTardifs ??= []).push(...(noms.length ? noms : nouveaux.map((n) => `#${n.id} (hors scene)`)));
-    };
-    return () => {
-      scene.onAfterRender = precedentApres;
-    };
-  }, [gl, scene]);
+  useSondeProgrammesTardifs(gl, scene, idsConnusRef);
   useEffect(() => {
     const precedent = scene.onBeforeRender;
     scene.onBeforeRender = (...args) => {
@@ -316,16 +305,17 @@ export default function ShaderWarmup() {
     // Seule la COMPILATION attend la fin des chargements et les balayages.
     const file = fileRef.current;
     capturer();
-    if (SONDE) {
-      const d = derniereRef.current;
-      const now = performance.now();
-      if (d.t > 0 && now - d.t > 50) {
-        const w = window as unknown as { __nahualChauffe?: { crees: number; journal?: Array<[string, number, number, number]> } };
-        (w.__nahualChauffe ??= { crees: 0 }).journal ??= [];
-        w.__nahualChauffe.journal!.push([`image longue apres : ${d.nom}`, 0, Math.round(now - d.t), Math.round(now)]);
-      }
-      d.t = now;
-      d.nom = "(image sans action)";
+    if (SONDE) noterImageLongue(derniereRef.current);
+    imagesRef.current += 1;
+    // Le groupe et le verdict (chauffe-groupe). L'ARRIVEE est chaude des que
+    // la destination l'est : l'evenement n'attend plus la fin d'un cycle que
+    // le pre-montage de la direction suivante peut allonger (21/12).
+    const prets = pretsRef.current;
+    const charge = readyRef.current && framesRef.current >= FRAMES_AFTER_LOAD && envRef.current.phase === "fini";
+    if (groupeEtVerdict({ file, attente: attenteRef.current, prets, scene, charge }) && arriveeRef.current) {
+      arriveeRef.current = false;
+      warmDirection = direction;
+      window.dispatchEvent(new CustomEvent(SHADERS_WARM_EVENT, { detail: { direction } }));
     }
 
     if (!readyRef.current) return;
@@ -403,6 +393,12 @@ export default function ShaderWarmup() {
     // EN_VOL_MAX en vol : le pilote compile en parallele au lieu de faire la
     // queue, et personne n'est rendu en avance pour autant.
     const attente = attenteRef.current;
+    // Un programme lie : l'attendu rejoint son groupe, le reste (monte pour
+    // plus tard, invisible de toute facon) revient tout de suite.
+    const rendre = (o: WithMaterial, masque: number) => {
+      if (estAttendu(o, scene)) prets.set(o, masque);
+      else o.layers.mask = masque;
+    };
     if (SONDE) {
       const w = window as unknown as { __nahualChauffe?: { crees: number; attente?: string[] } };
       (w.__nahualChauffe ??= { crees: 0 }).attente = [...attente.keys()].map((o) => `${o.type} ${o.name || "?"}`);
@@ -410,7 +406,8 @@ export default function ShaderWarmup() {
     if (attente.size > 0) {
       for (const [o, a] of attente) {
         const pret = a.programmes.every((p) => !p.isReady || p.isReady());
-        if (!pret && framesRef.current - a.depuis <= ATTENTE_MAX_FRAMES) continue;
+        const limite = estAttendu(o, scene) ? ATTENTE_GROUPE_IMAGES : ATTENTE_MAX_FRAMES;
+        if (!pret && imagesRef.current - a.depuis <= limite) continue;
         // Ses textures montent au GPU maintenant, une image par objet,
         // et non toutes ensemble au premier rendu apres la chauffe (mesure
         // du 12/09 : une image de 600 a 750 ms a l'instant de l'evenement).
@@ -423,7 +420,7 @@ export default function ShaderWarmup() {
           for (const v of valeurs) if (v instanceof Texture && v.image) { gl.initTexture(v); textures++; }
         }
         if (textures > 0) journal(`textures ${textures} de ${o.name || o.type}`, t0);
-        o.layers.mask = a.masque;
+        rendre(o, a.masque);
         attente.delete(o);
         derniereRef.current.nom = `restaure ${o.type} ${o.name || "(sans nom)"} (${pret ? "pret" : "delai"})`;
       }
@@ -477,8 +474,8 @@ export default function ShaderWarmup() {
       const cree = compte();
       derniereRef.current.nom = `${cree ? "compile" : "cache"} ${o.type} ${o.name || "(sans nom)"}`;
       const programmes = programmesDe(o);
-      if (programmes.every((p) => !p.isReady || p.isReady())) o.layers.mask = masque;
-      else attente.set(o, { masque, programmes, depuis: framesRef.current });
+      if (programmes.every((p) => !p.isReady || p.isReady())) rendre(o, masque);
+      else attente.set(o, { masque, programmes, depuis: imagesRef.current });
       if (cree) {
         const m = (o as WithMaterial).material;
         const mat = m && !Array.isArray(m) ? (m as unknown as { type: string; name?: string; transmission?: number; clearcoat?: number; sheen?: number }) : null;
@@ -498,6 +495,9 @@ export default function ShaderWarmup() {
       journal(`annexe ${annex.length} restantes`, t0);
       return;
     }
+    // Le cycle tient tant qu'une liaison est en vol : hors cycle, personne ne la
+    // surveillait (21/12, prod : monde revenu 5,6 s apres le voile, au palier).
+    if (attente.size > 0) return;
     warmingRef.current = false;
     warmDirection = direction;
     if (arriveeRef.current || creesCycleRef.current > 0) {
