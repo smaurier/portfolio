@@ -10,7 +10,7 @@ import { brazierGlow } from "@/lib/foyer";
 import { foyerStore } from "./foyer-store";
 import { refletLight } from "@/lib/reflet";
 import { refletStore } from "./reflet-store";
-import { persistentLights } from "./persistent-lights";
+import { persistentLights, tientLaBraise } from "./persistent-lights";
 import { DIRECTION_COLOR_VIVID } from "./direction-colors";
 import { frostStore } from "./frost-store";
 import { nuitMobileStore } from "./nuit-mobile-store";
@@ -110,6 +110,19 @@ export default function CopalBraziers() {
   const tint = useMemo(() => new Color(), []);
   const cardinalScratch = useMemo(() => new Color(), []);
 
+  // En partant (demonte apres le depart du Centre), le foyer eteint la
+  // braise s'il la tient encore : sinon elle resterait figee a sa derniere
+  // valeur (21/12, persistent-lights.tientLaBraise). A l'Ouest et au Nord,
+  // elle est deja a Xolotl : on n'y touche pas.
+  const directionRef = useRef(direction);
+  useEffect(() => {
+    directionRef.current = direction;
+  }, [direction]);
+  useEffect(() => () => {
+    const braise = persistentLights.ember;
+    if (braise && tientLaBraise(directionRef.current) === "foyer") braise.intensity = 0;
+  }, []);
+
   useFrame((state) => {
     const root = rootRef.current;
     if (!root) return;
@@ -126,7 +139,10 @@ export default function CopalBraziers() {
     const intensity = presence * copalIntensity(p, frost);
     root.visible = intensity > 0.01;
     const hearth = persistentLights.ember;
-    if (hearth && direction === "jade") {
+    // Le foyer tient la braise partout ou Xolotl ne la tient pas (21/12) :
+    // quitte vers l'Est ou le Sud, elle meurt avec l'offrande au lieu de
+    // rester figee.
+    if (hearth && tientLaBraise(direction) === "foyer") {
       hearth.position.set(0, HEARTH_LIGHT_Y, 0);
       const pulse = sceneRefs?.reducedMotionRef.current ? 1 : 0.92 + 0.08 * Math.sin(state.clock.elapsedTime * 5.3);
       // La nuit mobile (04/10) : voir lib/nuit-mobile. Le reflet (07/12,

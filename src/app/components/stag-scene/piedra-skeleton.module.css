@@ -770,9 +770,10 @@
    char (fade + scale doux), le nom s'ecrit ensuite char-by-char. */
 .logoSignature {
   position: absolute;
-  /* Position pixel-perfect matched au vrai .logoLink du header
-     (mesure Playwright 31/08 : y=35, x=24). Aucun decalage visuel
-     au fade out du voile → le vrai logo prend exactement la place. */
+  /* Position de repli (mesure du 31/08 : y=35, x=24). Le bandeau a change
+     depuis : FoyerArrival recale la signature au montage sur le vrai
+     .logoLink (position, police, ecart ; 21/12, lib/foyer
+     recalageSignature). Sans JavaScript, le voile est masque. */
   top: 35px;
   left: 24px;
   margin: 0;
