@@ -20,6 +20,11 @@ export function noterBascule(direction: DirectionKey, maintenant: number = perfo
   directionNotee = direction;
 }
 
+/** L'instant de la derniere bascule (moins l'infini avant la premiere). */
+export function lireBascule(): number {
+  return basculeA;
+}
+
 /** Le pas des traversees a cette image : nul a la bascule, entier au bout de la rampe. */
 export function alphaTraversee(maintenant: number = performance.now()): number {
   return alphaTraverseeA(maintenant - basculeA);

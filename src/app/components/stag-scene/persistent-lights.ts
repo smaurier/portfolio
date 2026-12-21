@@ -1,4 +1,5 @@
 import type { DirectionalLight, Object3D, PointLight, SpotLight, WebGLRenderTarget, WebGLRenderer } from "three";
+import type { DirectionKey } from "@/lib/direction";
 
 /**
  * LES LUMIERES PERSISTANTES (11/09).
@@ -35,6 +36,25 @@ export const persistentLights: {
 /** La braise de Xolotl : sa couleur et sa portee vivent avec la lumiere. */
 export const EMBER_COLOR = "#ff8a1a";
 export const EMBER_DISTANCE = 7;
+
+/** Les directions ou Xolotl est monte et porte sa braise (persistent-scene). */
+export const BRAISE_DE_XOLOTL: DirectionKey[] = ["cendre", "obsidienne"];
+
+/**
+ * QUI TIENT LA BRAISE PARTAGEE (21/12, temps 2).
+ *
+ * La braise sert deux maitres : le foyer du Centre (copal-braziers) et
+ * Xolotl a l'Ouest et au Nord. Le foyer ne l'ecrivait qu'au Centre : quitte
+ * vers l'Est ou le Sud, personne ne la reprenait, et elle restait figee a sa
+ * derniere valeur, environ 18, un feu orange sous la glace de l'Est (la
+ * « tache au pied du cerf » de la planche `Downloads/nahual-temps2-2112`,
+ * prouvee en coupant la lumiere). Le foyer la tient donc partout ou Xolotl
+ * ne la tient pas : il la fait mourir avec l'offrande, et l'eteint en
+ * partant.
+ */
+export function tientLaBraise(direction: DirectionKey): "foyer" | "xolotl" {
+  return BRAISE_DE_XOLOTL.includes(direction) ? "xolotl" : "foyer";
+}
 
 /**
  * Gele l'ombre : plus de passe de profondeur, et la carte videe.
