@@ -111,7 +111,7 @@
         - generic: XII
         - heading "Les god-rays photoréalistes" [level=2] [ref=f2e84]
         - paragraph [ref=f2e85]: "Premier Tonatiuh de l'Est : shader post-processing GodRaysEffect avec sampling volumétrique complet. Superbe à 60fps sur GPU dédié, catastrophique sur mobile (30fps). Remplacé par des planes triangulaires additifs, mesh-based, gratuit à l'affichage."
-      - paragraph [ref=f2e86]: Les motifs cardinaux du site (soleil, fleur, silex, spirale, quinconce) sont des évocations stylisées inspirées de l'iconographie mésoaméricaine, pas des reproductions de glyphes sacrés. Hommage familial à la culture nahua vivante, pour Elda et nos filles.
+      - paragraph [ref=f2e86]: Les motifs cardinaux du site (soleil, fleur, silex, spirale, quinconce) sont des évocations stylisées inspirées de l'iconographie mésoaméricaine, pas des reproductions de glyphes sacrés. Hommage familial à la culture nahua vivante, pour ma compagne et nos filles.
   - contentinfo [ref=f2e87]:
     - generic [ref=f2e88]:
       - generic [ref=f2e89]:

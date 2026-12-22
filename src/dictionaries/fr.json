@@ -417,7 +417,7 @@
         "text": "Premier Tonatiuh de l'Est : shader post-processing GodRaysEffect avec sampling volumétrique complet. Superbe à 60fps sur GPU dédié, catastrophique sur mobile (30fps). Remplacé par des planes triangulaires additifs, mesh-based, gratuit à l'affichage."
       }
     ],
-    "creditNote": "Les motifs cardinaux du site (soleil, fleur, silex, spirale, quinconce) sont des évocations stylisées inspirées de l'iconographie mésoaméricaine, pas des reproductions de glyphes sacrés. Hommage familial à la culture nahua vivante, pour Elda et nos filles.",
+    "creditNote": "Les motifs cardinaux du site (soleil, fleur, silex, spirale, quinconce) sont des évocations stylisées inspirées de l'iconographie mésoaméricaine, pas des reproductions de glyphes sacrés. Hommage familial à la culture nahua vivante, pour ma compagne et nos filles.",
     "appel": "Lire l'épitaphe",
     "fermer": "Fermer"
   },
@@ -542,7 +542,7 @@
     },
     "family": {
       "title": "La famille qui habite ce site",
-      "text": "Nahual est un projet franco-mexicain autant qu'il est un projet perso. Elda, ma compagne, est mexicaine, hispanophone native, enseignante. La cosmogonie nahua n'est pas un décor exotique choisi au hasard · c'est un héritage familial que j'apprends encore, avec le respect que ça demande."
+      "text": "Nahual est un projet franco-mexicain autant qu'il est un projet perso. Ma compagne est mexicaine, hispanophone native, enseignante. La cosmogonie nahua n'est pas un décor exotique choisi au hasard · c'est un héritage familial que j'apprends encore, avec le respect que ça demande."
     },
     "respect": {
       "title": "Sur l'appropriation culturelle",
@@ -550,7 +550,7 @@
     },
     "refs": {
       "title": "Ce qui m'a inspiré",
-      "text": "Sacred Labs et Joseph Santamaria pour la sobriété WebGL, Lusion et Immersive Garden pour la cinématographie web, Bruno Simon pour l'audace narrative d'un portfolio 3D. Les codex Fejérváry-Mayer et Borgia pour la structure cosmologique. Les études de Miguel León-Portilla et Alfredo López Austin pour la profondeur philosophique nahua. Merci à Elda pour la patience, à Léo pour les micro-siestes qui ont sauvé quelques deadlines."
+      "text": "Sacred Labs et Joseph Santamaria pour la sobriété WebGL, Lusion et Immersive Garden pour la cinématographie web, Bruno Simon pour l'audace narrative d'un portfolio 3D. Les codex Fejérváry-Mayer et Borgia pour la structure cosmologique. Les études de Miguel León-Portilla et Alfredo López Austin pour la profondeur philosophique nahua. Merci à ma compagne pour la patience, à notre cadette pour les micro-siestes qui ont sauvé quelques deadlines."
     },
     "sources": {
       "title": "Sources",
@@ -934,7 +934,7 @@
       },
       {
         "title": "Reconnaissance culturelle",
-        "text": "Ce site est un hommage à la culture nahua vivante, pas un musée. Pour Elda, nos filles, et toutes celles et ceux qui portent cette mémoire."
+        "text": "Ce site est un hommage à la culture nahua vivante, pas un musée. Pour ma compagne, nos filles, et toutes celles et ceux qui portent cette mémoire."
       }
     ]
   },
