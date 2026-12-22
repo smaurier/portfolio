@@ -5,8 +5,13 @@ import { useFrame } from "@react-three/fiber";
 import { PlaneGeometry, SRGBColorSpace, type Group, type MeshStandardMaterial } from "three";
 import { freezeDecor } from "@/lib/freeze-decor";
 import { refletSol } from "@/lib/reflet";
+import { TRAVERSEE_ALPHA } from "@/lib/arc-fondu";
+import { approcheHorizon, horizonNordCible } from "@/lib/horizon-nord";
 import { getTerrainHeight } from "@/lib/terrain-height";
 import { refletStore } from "./reflet-store";
+import { appliquerHorizonNord, horizonUniforms } from "./horizon-nord";
+import { useCurrentDirection } from "./use-current-direction";
+import { useSceneRefs } from "./scene-refs-context";
 import { useLibereAuDemontage } from "./use-libere";
 
 /**
@@ -93,8 +98,22 @@ export default function Ground() {
   // jour (lib/reflet, refletSol). Rien n'est ecrit si k n'a pas bouge.
   const solRef = useRef<MeshStandardMaterial>(null);
   const kRef = useRef(-1);
+  // L'HORIZON DU NORD SE FOND DANS LA NUIT (12/12, F4e, lib/horizon-nord) :
+  // le sol lointain prend la teinte sombre d'obsidienne au Nord la nuit, en
+  // s'adoucissant a chaque passage comme la brume.
+  const direction = useCurrentDirection();
+  const sceneRefs = useSceneRefs();
+  const horizonPoseRef = useRef(false);
+  useEffect(() => {
+    if (solRef.current) appliquerHorizonNord(solRef.current);
+  }, []);
   useFrame(() => {
     const k = refletStore.k;
+    const cible = horizonNordCible(direction, k);
+    const mix = horizonUniforms.uHorizonMix;
+    const net = !horizonPoseRef.current || sceneRefs?.reducedMotionRef.current;
+    mix.value = net ? cible : approcheHorizon(mix.value, cible, TRAVERSEE_ALPHA);
+    horizonPoseRef.current = true;
     if (!solRef.current || k === kRef.current) return;
     kRef.current = k;
     const c = refletSol(k);
