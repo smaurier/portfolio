@@ -75,6 +75,8 @@
   /* 96 px : « Outils » et « Figer » empiles, et l'espace entre eux. */
   max-height: calc(100dvh - var(--header-height, 0px) - var(--bas-commandes) - var(--bande-poussee, 0px) - 96px - 24px);
   overflow-y: auto;
+  /* Un glisse dans le tiroir ne passe pas a la page (22/12, #252). */
+  overscroll-behavior: contain;
   margin: 0;
   padding: 6px;
   list-style: none;
