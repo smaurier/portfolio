@@ -542,7 +542,7 @@
     },
     "family": {
       "title": "La famille qui habite ce site",
-      "text": "Nahual est un projet franco-mexicain autant qu'il est un projet perso. [prenom], ma compagne, est mexicaine, hispanophone native, enseignante. [prenom] est notre fille, née à Lyon. [prenom] est sa grande sœur adoptée au Mexique. La cosmogonie nahua n'est pas un décor exotique choisi au hasard · c'est un héritage familial que j'apprends encore, avec le respect que ça demande."
+      "text": "Nahual est un projet franco-mexicain autant qu'il est un projet perso. [prenom], ma compagne, est mexicaine, hispanophone native, enseignante. La cosmogonie nahua n'est pas un décor exotique choisi au hasard · c'est un héritage familial que j'apprends encore, avec le respect que ça demande."
     },
     "respect": {
       "title": "Sur l'appropriation culturelle",
@@ -934,7 +934,7 @@
       },
       {
         "title": "Reconnaissance culturelle",
-        "text": "Ce site est un hommage à la culture nahua vivante, pas un musée. Pour [prenom], [prenom], [prenom], et toutes celles et ceux qui portent cette mémoire."
+        "text": "Ce site est un hommage à la culture nahua vivante, pas un musée. Pour [prenom], nos filles, et toutes celles et ceux qui portent cette mémoire."
       }
     ]
   },

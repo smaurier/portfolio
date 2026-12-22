@@ -180,8 +180,8 @@ function ContactPage({ dict, showEmailLabel, newWindowLabel }: { dict: Dictionar
  * incarne. Fusion en une seule page pour ne pas dedoubler About et
  * Codex : le cœur nahua etant justement l'unite entre la cosmologie
  * et la personne qui l'ecrit. Sections : cosmos (5 directions) +
- * totem (cerf Mazatl) + human (Sylvain) + family ([prenom], [prenom],
- * [prenom], cadre franco-mexicain) + respect (garde-fou appropriation)
+ * totem (cerf Mazatl) + human (Sylvain) + family (cadre
+ * franco-mexicain) + respect (garde-fou appropriation)
  * + refs (inspirations, remerciements).
  */
 function CodexPage({ dict, locale, phrases }: { dict: Dictionary["codex"]; locale: Locale; phrases: Dictionary["lab"]["loadingPhrases"] }) {
