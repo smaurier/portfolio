@@ -85,7 +85,7 @@ Le bon dessin, pour la reprise :
 Ce qui est GARDE de la premiere version : `tools/blender/arbres-cardinaux.py`
 (le script parametre, quatre especes, deux objets Wood et Foliage par GLB) et
 les enseignements ci-dessous. Les GLB, la lib et le composant sont retires du
-depot ; ils sont dans l'historique git au commit d602ad4.
+depot ; ils sont dans l'historique git au commit 883997e.
 
 ## Ce que la premiere version a appris
 

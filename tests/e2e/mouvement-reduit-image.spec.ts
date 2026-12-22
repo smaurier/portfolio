@@ -25,7 +25,7 @@ async function ouvrir(browser: Browser, chemin: string, face: (typeof FACES)[num
   const ctx = await browser.newContext({ ...PIXEL_7, colorScheme: face, reducedMotion: "reduce" });
   // K4 (12/12) : sous mouvement reduit, CHAQUE page s'ouvre sur sa planche
   // d'amatl, sans toile 3D (amatl-accueil.spec pour l'accueil, amatl-pages.spec
-  // pour les quatre autres, depuis 934f5c4). L'image fixe de la scene est celle
+  // pour les quatre autres, depuis 7df0c3c). L'image fixe de la scene est celle
   // de qui a choisi la scene : un choix memorise l'emporte sur le mouvement
   // reduit (couche-degradation.spec). N16 (22/12) : la garde ne valait que pour
   // l'accueil, ecrite quand lui seul avait sa planche ; les quatre autres pages

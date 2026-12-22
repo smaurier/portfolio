@@ -8,7 +8,7 @@ comparer avant et après chaque correction.
 ## Les conditions
 
 - La barre du dépôt (`pnpm run perf`, projet `perf-bureau`) : construction de
-  production de `dev` (`487f066`, les cinq planches, la truelle, la bascule,
+  production de `dev` (`982179b`, les cinq planches, la truelle, la bascule,
   le correctif B2), servie sur le port 3100 ; Chromium avec la carte
   graphique (`--use-angle=d3d11`) ; trois passes par moment, un balayage de
   six secondes du haut au bas de chaque page, après trois secondes
@@ -246,7 +246,7 @@ jamais mesuré.
 
 Redmi Note 9 Pro (Android 12, Chrome 158, écran 60 Hz, 392 px, densité
 2,75), piloté depuis le PC par le débogage sans fil ; il lit le build de
-production de `dev` (36a3ddf) servi par le PC. Couche scène (celle de ce
+production de `dev` (6bc2313) servi par le PC. Couche scène (celle de ce
 téléphone, rien n'est forcé), téléphone froid (27 °C). Le scénario de la
 barre : arrivée, puis balayage de six secondes, mesuré deux fois : tôt (de
 3 à 9 s, avant que les paliers de `lib/paliers` aient le droit de juger) et

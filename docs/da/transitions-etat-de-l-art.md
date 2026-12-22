@@ -469,7 +469,7 @@ traversaient deja proprement.
 | 17/09, apres « on arrive en haut de l'arc » | **0,58 / 0,61** |
 | 17/09, apres le ciel par le depot | **0,092 / 0,092 / 0,100** |
 
-Arriver toujours en haut de l'arc (8066788) a fait REMONTER la marche, et
+Arriver toujours en haut de l'arc (4d205d6) a fait REMONTER la marche, et
 le seuil valait 0,6 : l'oracle n'a pas rougi, il a frole, et le commit est
 parti au vert. La decision reste bonne ; c'est sa consequence qui ne
 l'etait pas, parce qu'elle rend l'ecart d'arc maximal au commit, donc elle

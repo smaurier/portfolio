@@ -19,7 +19,7 @@ import { defilerDansLArc } from "./arc";
 /**
  * LA NUIT, EXPLICITEMENT (17/09, meme piege que passage-continu la veille).
  *
- * Depuis `cb384c5`, la face par defaut n'est plus la nuit : elle suit la
+ * Depuis `a870a1b`, la face par defaut n'est plus la nuit : elle suit la
  * preference du visiteur (`lib/theme.faceInitiale`). Playwright n'en exprime
  * aucune, donc ce fichier recevait l'amate et attendait l'obsidienne. Quatre
  * tests de deux fichiers sont restes rouges depuis ce soir-la, sans que

@@ -116,12 +116,12 @@ rentabilite reel et non l'ordre des envies.
 | --- | --- | --- | --- | --- |
 | ~~1~~ | ~~L'echelle typographique~~ | design 40 | fait, 1,333 (ton choix) | 13 tailles -> 5, 6 interlignes -> 3, 11 interlettrages -> 1. Le corps ne descend jamais sous 16 px |
 | ~~2~~ | ~~Le rapport contenu / scene~~ | design 40 | fait, la 1 (ton choix) | colonne sur le tiers gauche a 480 px, sujet aux deux tiers par decalage de projection ; Centre et mobile intacts |
-| 3 | Le voile | utilisabilite 30 | a moi | modeles nettoyes (`1b37b45`, 4,6 Mo retires) : Contact ouvre a 23 s au lieu de 41 en local, Memoire a 23 au lieu de 36 ; les trois dictionnaires ne partent plus au navigateur (`a777e0a`, accueil 634 -> 575 Ko compresses). Reste three + React + Next, environ 300 Ko compresses, le plancher ; puis notre code de scene (decoupage par direction, a arbitrer) |
-| ~~4~~ | ~~L'acte de sortie (F2)~~ | design + utilisabilite | fait, `e308564` | l'arbitrage etait deja rendu le 08/09, je l'avais mal classe |
-| ~~5~~ | ~~Le son~~ | creativite 20 | fait, `823eb67` | l'invite au voile, et les cinq elements, generatifs |
-| ~~6~~ | ~~Les images en retard de Contact~~ | utilisabilite 30 | fait, `4978f67` puis `43d82ae` | decor fige, 40 meches sur mobile ; et la cause de `getParameters` trouvee : sept rubans d'amate rendus en deux passes a opacite zero sur les cinq pages. Puis le graphe (`b6ed417`) : squelettes partages, fleurs figees, balayages cadences. Ce qui reste est le contenu (bandelettes, feuilles, herbe, os des porteuses) : un arbitrage |
-| ~~7~~ | ~~Les six blocs de contraste~~ | utilisabilite 30 | fait, `823eb67` | un fond qui suit la scene ; l'intro et le Codex ont un panneau ; un des six etait une fausse alerte (sr-only) |
-| ~~8~~ | ~~NestJS dans les projets~~ | contenu 10 | fait, `823eb67`, **ta relecture attendue** | Radar signaux en quatrieme fiche ; pas de PostgreSQL, parce qu'il n'y en a pas |
+| 3 | Le voile | utilisabilite 30 | a moi | modeles nettoyes (`fd08f41`, 4,6 Mo retires) : Contact ouvre a 23 s au lieu de 41 en local, Memoire a 23 au lieu de 36 ; les trois dictionnaires ne partent plus au navigateur (`cd0a5f8`, accueil 634 -> 575 Ko compresses). Reste three + React + Next, environ 300 Ko compresses, le plancher ; puis notre code de scene (decoupage par direction, a arbitrer) |
+| ~~4~~ | ~~L'acte de sortie (F2)~~ | design + utilisabilite | fait, `9451697` | l'arbitrage etait deja rendu le 08/09, je l'avais mal classe |
+| ~~5~~ | ~~Le son~~ | creativite 20 | fait, `e4f1471` | l'invite au voile, et les cinq elements, generatifs |
+| ~~6~~ | ~~Les images en retard de Contact~~ | utilisabilite 30 | fait, `a1ae6f7` puis `bae7c07` | decor fige, 40 meches sur mobile ; et la cause de `getParameters` trouvee : sept rubans d'amate rendus en deux passes a opacite zero sur les cinq pages. Puis le graphe (`f241c39`) : squelettes partages, fleurs figees, balayages cadences. Ce qui reste est le contenu (bandelettes, feuilles, herbe, os des porteuses) : un arbitrage |
+| ~~7~~ | ~~Les six blocs de contraste~~ | utilisabilite 30 | fait, `e4f1471` | un fond qui suit la scene ; l'intro et le Codex ont un panneau ; un des six etait une fausse alerte (sr-only) |
+| ~~8~~ | ~~NestJS dans les projets~~ | contenu 10 | fait, `e4f1471`, **ta relecture attendue** | Radar signaux en quatrieme fiche ; pas de PostgreSQL, parce qu'il n'y en a pas |
 
 ## L'acte de sortie, fait dans la meme soiree
 
@@ -225,7 +225,7 @@ et dans le tableau d'avancement de `plan-execution.md`.
   demontee (un programme et un appel de rendu de moins). Idee nouvelle au backlog : faire lire les cantares (M5, apres le
   23/10).
 - **11/09, sixieme passe** : 8,7, inchange. Contact, le graphe de scene :
-  trois causes exactes reglees (`b6ed417`), gains reels mais sous le bruit
+  trois causes exactes reglees (`f241c39`), gains reels mais sous le bruit
   de la sonde des images en retard ; le reste est le contenu de la page,
   a arbitrer.
 - **11/09, barre du metier en fin de soiree** (Pixel 7 emule, CPU x4, Fast
@@ -240,21 +240,21 @@ et dans le tableau d'avancement de `plan-execution.md`.
 - **11/09, septieme passe** : 8,75, inchange en note, mais Contact allege
   (bandelettes, feuilles, grille de vent), la pause du mouvement (A1), deux
   tests deterministes (Q1, Q2), et le voile rendu robuste sous CPU x4
-  (`6e61d58`). Les cantares entrent au backlog (M4), pour tous.
+  (`713c76f`). Les cantares entrent au backlog (M4), pour tous.
 - **11/09, sixieme passe** : 8,7 -> 8,75. Le ralentissement des transitions
   vu par Sylvain, mesure (1,8 a 2,6 s de gel par trajet) et regle (56 a
   211 ms) : six causes, de l'eclairage qui changeait par direction a la
-  variante compilee pour le mauvais espace couleur (`29468c3`). Un test e2e
+  variante compilee pour le mauvais espace couleur (`80bae5e`). Un test e2e
   garde le voyage.
 - **11/09, cinquieme passe** : 8,68 -> 8,7. Les trois dictionnaires
   partaient au navigateur sur toutes les pages (la page d'accueil etait un
   composant client pour deballer params) : 64 Ko compresses de moins sur
-  l'accueil (`a777e0a`).
+  l'accueil (`cd0a5f8`).
 - **11/09, quatrieme passe** : 8,65 -> 8,68. La chauffe des shaders,
   retiree la veille, retrouve son sens une fois la braise reglee : le voile
   attend la fin de la chauffe, le simulateur d'ondes fait un pas a blanc,
   le miroir compile sa variante en espace lineaire. Plus une compilation
-  en cours d'arc, a Contact comme a Memoire (`86ae55c`).
+  en cours d'arc, a Contact comme a Memoire (`24dec97`).
 - **11/09, troisieme passe** : 8,6 -> 8,65. axe en dependance de test,
   cinq pages sans avis ; la densite au bureau mesuree en A/B entrelace et
   gardee a 2 (1,5 coute plus cher ici, contre l'avis du panel) ; la derniere

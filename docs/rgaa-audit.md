@@ -9,8 +9,8 @@
 
 ## État après chantier 29/08/2026
 
-Chantier a11y complet en 6 passes + 2 fixes NVDA (commits `932eb0f` →
-`c70b188` + fix keyboard-nav + reduced-motion 3D). Voir
+Chantier a11y complet en 6 passes + 2 fixes NVDA (commits `bbe2560` →
+`cde319f` + fix keyboard-nav + reduced-motion 3D). Voir
 `docs/a11y-audit/README.md` pour le détail passe par passe.
 
 ### Fixes appliqués depuis l'audit 28/08

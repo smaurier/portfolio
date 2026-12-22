@@ -16,60 +16,60 @@ prevu, travaille toute la nuit s'il le faut ». Voici ou en est le plan.
 
 | Tache | Etat | Commit |
 | --- | --- | --- |
-| A1 le serpent surgit a chaque visite | ✅ FAIT | `db48692` |
-| A2 la charge part vraiment | ✅ FAIT | `632d425` |
-| A3 la gerbe et la porte de chaleur | ✅ FAIT | `632d425` |
-| A4 le contenu s'ecarte pendant la frappe | ✅ FAIT | `cba5d97` |
-| B1 les 400 etoiles au bon moment | ✅ FAIT | `6e5d1d7` |
-| B2 la sortie de scene du Centre | ✅ FAIT | `ae018f6` |
-| B3 rubans des Cihuateteo groupes | ✅ FAIT, 415 -> 392 appels | `b2b1bf2` |
-| B4 FrostWorld et SunBeam gates | ✅ FAIT | `b7914d4` |
-| I1 credits des modeles | ✅ FAIT | `6f55b0f` |
-| F3 sortie de secours sans JavaScript | ✅ FAIT | `4632cb2` |
-| F1 l'arc du Sud (nuit de Coatepec -> zenith) | ✅ FAIT | `cb534f1` |
-| L'horloge des gestes, generalisee | ✅ FAIT | `2cbdc16` |
-| D4 l'atterrissage de l'Ouest (la danse est gardee) | ✅ FAIT | `1702e30` |
-| D1 le balai de l'Est (le degel cause la repousse) | ✅ FAIT | `fb5981a` |
-| D2 le 8e niveau du Nord (le reflet garde la chaleur) | ✅ FAIT | `1e510de` |
-| H1 le ciel d'avant-jour de l'Est (plus de trou noir) | ✅ FAIT | `6c712f2` |
-| H2 les cempasuchil du Nord portent leur lumiere | ✅ FAIT | `fb54620` |
-| J1 a11y : la Contemplation ne faisait rien en mouvement reduit | ✅ FAIT | `fe1cdd3` |
-| H3 le cerf du Centre redevient brun | ✅ FAIT | `0461329` |
-| H4 le titre passait sous le bandeau (telephone etroit) | ✅ FAIT | `56476ff` |
-| K1 le Sud passe de 1349 a 211 appels de rendu | ✅ FAIT | `010e62d` |
-| K2 la Piedra rend 98 304 triangles | ✅ FAIT | `d1f0c53` |
-| L1 la frappe du serpent rechoregraphiee | ✅ FAIT | `1b81dbe` |
-| L2 audit des locales EN/ES | ✅ FAIT (constat) | `30bfa51` |
-| L3 les dix pages etrangeres ne finissent plus en francais | ✅ FAIT | `59e51b7` |
-| L4 Xolotl : l eau s eclaircit la ou il marche | ✅ FAIT | `460f124` |
-| M1 le site rendait en Arial (design hors 3D) | ✅ FAIT | `548c3bc` |
-| M2 RGAA 3.2 : l appel a l action passait a 1,41 | ✅ FAIT | `1155be7` |
-| L5 Xolotl : l entree et la sortie cessent de basculer | ✅ FAIT | `7798dc6` |
-| N1 la braise de Xolotl recompilait la scene en cours d arc | ✅ FAIT | `b9d76b1` |
-| N2 le vent de la prairie : 266 -> 36 ms/s | ✅ FAIT | `df51ad4` |
-| N3 Math.hypot dans les boucles interieures | ✅ FAIT | `98b285a` |
-| N4 la profondeur de champ, permanente et juste | ✅ FAIT | `fb59d14` |
-| N5 la colonne sur le tiers gauche, le sujet aux deux tiers (cadre decale) | ✅ FAIT | `29a05cb` |
-| N6 l echelle typographique 1,333 : cinq tailles, trois interlignes, un interlettrage | ✅ FAIT | `29a05cb` |
-| N7 le son : l invite au voile et les cinq elements | ✅ FAIT | `823eb67` |
-| N8 le contraste : un fond qui suit la scene | ✅ FAIT | `823eb67` |
-| G1 Radar signaux, quatrieme fiche (NestJS) | ✅ FAIT, relecture de Sylvain attendue | `823eb67` |
-| D3 le chapitrage des pages a contenu | ✅ FAIT | `823eb67` |
-| N9 axe a chaque commit, deux avis corriges (h2, landmarks), scene hors de l arbre d accessibilite | ✅ FAIT | `43d82ae` |
-| N10 la densite au bureau : mesuree, reste a 2 (1,5 coute plus cher ici) | ✅ MESURE | `43d82ae` |
-| N11 getParameters sur Contact : les bandelettes d amate rendues en deux passes sur les cinq pages | ✅ FAIT | `43d82ae` |
-| N12 la chauffe des shaders : le voile l attend ; simulateur et miroir chauffent aussi. Contact 3 -> 0, Memoire 6 -> 0 compilations en cours d arc | ✅ FAIT | `86ae55c` |
-| N13 les trois dictionnaires ne partent plus au navigateur (page d accueil en composant serveur, boussole et cloture en props) : accueil 634 -> 575 Ko compresses | ✅ FAIT | `a777e0a` |
-| N14 Contact, le graphe : squelettes partages par famille (40 -> 16), fleurs des ocotillos figees (797 -> 629 matrices auto), balayages de materiaux cadences (traverse 19 ms/s -> 0) | ✅ FAIT | `b6ed417` |
-| N15 l arrivee chauffee : lumieres persistantes, chauffe en tranches (chien de garde), bonne variante sous post-traitement, Nord sous garde-fou, intention ; voyages 1,8 a 2,6 s de gel -> 56 a 211 ms ; test e2e de transition | ✅ FAIT | `29468c3` |
+| A1 le serpent surgit a chaque visite | ✅ FAIT | `f0ebcb0` |
+| A2 la charge part vraiment | ✅ FAIT | `c2332f0` |
+| A3 la gerbe et la porte de chaleur | ✅ FAIT | `c2332f0` |
+| A4 le contenu s'ecarte pendant la frappe | ✅ FAIT | `b1f673a` |
+| B1 les 400 etoiles au bon moment | ✅ FAIT | `8c03f75` |
+| B2 la sortie de scene du Centre | ✅ FAIT | `bb15f7c` |
+| B3 rubans des Cihuateteo groupes | ✅ FAIT, 415 -> 392 appels | `5347c89` |
+| B4 FrostWorld et SunBeam gates | ✅ FAIT | `88b89c6` |
+| I1 credits des modeles | ✅ FAIT | `752844b` |
+| F3 sortie de secours sans JavaScript | ✅ FAIT | `cea18a6` |
+| F1 l'arc du Sud (nuit de Coatepec -> zenith) | ✅ FAIT | `3c9c2c3` |
+| L'horloge des gestes, generalisee | ✅ FAIT | `47532b5` |
+| D4 l'atterrissage de l'Ouest (la danse est gardee) | ✅ FAIT | `c14f4c8` |
+| D1 le balai de l'Est (le degel cause la repousse) | ✅ FAIT | `86dcf45` |
+| D2 le 8e niveau du Nord (le reflet garde la chaleur) | ✅ FAIT | `da60301` |
+| H1 le ciel d'avant-jour de l'Est (plus de trou noir) | ✅ FAIT | `5f7c0bd` |
+| H2 les cempasuchil du Nord portent leur lumiere | ✅ FAIT | `91f6140` |
+| J1 a11y : la Contemplation ne faisait rien en mouvement reduit | ✅ FAIT | `7707645` |
+| H3 le cerf du Centre redevient brun | ✅ FAIT | `79cf5a6` |
+| H4 le titre passait sous le bandeau (telephone etroit) | ✅ FAIT | `0b1c5cb` |
+| K1 le Sud passe de 1349 a 211 appels de rendu | ✅ FAIT | `bd737ce` |
+| K2 la Piedra rend 98 304 triangles | ✅ FAIT | `d9249d6` |
+| L1 la frappe du serpent rechoregraphiee | ✅ FAIT | `c184964` |
+| L2 audit des locales EN/ES | ✅ FAIT (constat) | `d494636` |
+| L3 les dix pages etrangeres ne finissent plus en francais | ✅ FAIT | `dc95049` |
+| L4 Xolotl : l eau s eclaircit la ou il marche | ✅ FAIT | `9f93e12` |
+| M1 le site rendait en Arial (design hors 3D) | ✅ FAIT | `b45cc37` |
+| M2 RGAA 3.2 : l appel a l action passait a 1,41 | ✅ FAIT | `c4f4ec1` |
+| L5 Xolotl : l entree et la sortie cessent de basculer | ✅ FAIT | `e4a08e8` |
+| N1 la braise de Xolotl recompilait la scene en cours d arc | ✅ FAIT | `ad6477e` |
+| N2 le vent de la prairie : 266 -> 36 ms/s | ✅ FAIT | `43dd975` |
+| N3 Math.hypot dans les boucles interieures | ✅ FAIT | `df986d0` |
+| N4 la profondeur de champ, permanente et juste | ✅ FAIT | `a53a0ac` |
+| N5 la colonne sur le tiers gauche, le sujet aux deux tiers (cadre decale) | ✅ FAIT | `d6a70a9` |
+| N6 l echelle typographique 1,333 : cinq tailles, trois interlignes, un interlettrage | ✅ FAIT | `d6a70a9` |
+| N7 le son : l invite au voile et les cinq elements | ✅ FAIT | `e4f1471` |
+| N8 le contraste : un fond qui suit la scene | ✅ FAIT | `e4f1471` |
+| G1 Radar signaux, quatrieme fiche (NestJS) | ✅ FAIT, relecture de Sylvain attendue | `e4f1471` |
+| D3 le chapitrage des pages a contenu | ✅ FAIT | `e4f1471` |
+| N9 axe a chaque commit, deux avis corriges (h2, landmarks), scene hors de l arbre d accessibilite | ✅ FAIT | `bae7c07` |
+| N10 la densite au bureau : mesuree, reste a 2 (1,5 coute plus cher ici) | ✅ MESURE | `bae7c07` |
+| N11 getParameters sur Contact : les bandelettes d amate rendues en deux passes sur les cinq pages | ✅ FAIT | `bae7c07` |
+| N12 la chauffe des shaders : le voile l attend ; simulateur et miroir chauffent aussi. Contact 3 -> 0, Memoire 6 -> 0 compilations en cours d arc | ✅ FAIT | `24dec97` |
+| N13 les trois dictionnaires ne partent plus au navigateur (page d accueil en composant serveur, boussole et cloture en props) : accueil 634 -> 575 Ko compresses | ✅ FAIT | `cd0a5f8` |
+| N14 Contact, le graphe : squelettes partages par famille (40 -> 16), fleurs des ocotillos figees (797 -> 629 matrices auto), balayages de materiaux cadences (traverse 19 ms/s -> 0) | ✅ FAIT | `f241c39` |
+| N15 l arrivee chauffee : lumieres persistantes, chauffe en tranches (chien de garde), bonne variante sous post-traitement, Nord sous garde-fou, intention ; voyages 1,8 a 2,6 s de gel -> 56 a 211 ms ; test e2e de transition | ✅ FAIT | `80bae5e` |
 | N16 deux tests e2e deterministes : zero programme compile en cours d arc (cinq pages), plafond d appels de rendu par page | ✅ FAIT | `programmes-tardifs.spec.ts`, `appels-de-rendu.spec.ts` |
 | N17 la pause du mouvement (WCAG 2.2.2) : bouton et touche G, trois langues, test e2e | ✅ FAIT | `pause-du-mouvement.spec.ts` |
-| N18 Contact, le contenu : relachements par distance, feuilles par profil, grille de vent a 30 Hz ; et le voile rendu robuste sous CPU x4 | ✅ FAIT | `6e61d58` |
+| N18 Contact, le contenu : relachements par distance, feuilles par profil, grille de vent a 30 Hz ; et le voile rendu robuste sous CPU x4 | ✅ FAIT | `713c76f` |
 | N19 les coupes son de l arrivee (C2) : cinq motifs generatifs, un par element, a la chauffe de la direction | ✅ FAIT | `lib/journey-cues.ts` |
 | N20 zero programme ne au rendu sur les cinq pages (T5) ; le flou de profondeur s eteint au zenith du Centre ; montage a l intention etale (T4) | ✅ FAIT | `programmes-tardifs.spec.ts` |
 | C1 mesure sur telephone | ⬜ **c'est a toi**, en USB | |
-| I2 les modeles nettoyes et compresses (go de Sylvain sur l outil, 11/09) | ✅ FAIT | `1b37b45` |
-| E1, E2 (l'arc vertical du Centre) | ✅ FAIT | `8394028` |
+| I2 les modeles nettoyes et compresses (go de Sylvain sur l outil, 11/09) | ✅ FAIT | `fd08f41` |
+| E1, E2 (l'arc vertical du Centre) | ✅ FAIT | `c72ee1a` |
 
 **Le lot H est termine, avec A, B, I1, F3, D1, D2, D4 et J1.** Tout ce qui
 etait faisable sans toi est fait. Ce qui reste demande :

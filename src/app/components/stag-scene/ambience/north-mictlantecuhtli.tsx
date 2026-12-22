@@ -21,7 +21,7 @@ const SMOKE_SPRITE = "/img/particles/smoke_07.png";
  * Trois familles dans un seul Points system (aKind) :
  *  - 0 fumee : monte lentement depuis les BORDS du disque-miroir (la
  *    fumee du tezcatl, plus "dense contemplative" du commit d'origine
- *    83b35a4 : intention accomplie, pas renversee).
+ *    844ae4b : intention accomplie, pas renversee).
  *  - 1 lames d'obsidienne : streaks fins ORIENTES portes par un vent
  *    commun a peine perceptible (arbitrage 01/09 : la derive lente
  *    reconcilie l'apesanteur contemplative d'origine et l'Itzehecayan).

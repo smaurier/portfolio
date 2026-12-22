@@ -31,7 +31,7 @@ import { alphaTraversee } from "./bascule-store";
  * produit un pic → une pulsation nette toutes les 4 s.
  *
  * Sylvain a explicitement rejeté un pattern hologramme (scanlines
- * animées) le 25/08 (commit `9325b3d` reverted par `b1c06cc`) : ce
+ * animées) le 25/08 (commit `a9a7cfe` reverted par `d15b9da`) : ce
  * halo évite ce piège : pas de motif régulier, juste un fresnel avec
  * une opacité qui respire.
  */

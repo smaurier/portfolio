@@ -532,10 +532,10 @@ Pour `close-the-books`, quand le plan sera execute :
 
 1. `docs/harnais.md` existe ; chaque regle y a un mecanisme et une preuve ;
    l'inventaire de dette a quatre lignes datees. — **Fait, tranche A
-   (`862af79`)** pour les regles et lois des piliers 2, 3 et 4 ; les
+   (`185587c`)** pour les regles et lois des piliers 2, 3 et 4 ; les
    sections barre et oracles arrivent avec B et C.
 2. `CLAUDE.md` porte la section « Le harnais », six lignes, et renvoie a
-   `docs/harnais.md`. — **Fait, tranche A (`862af79`).**
+   `docs/harnais.md`. — **Fait, tranche A (`185587c`).**
 3. `pnpm run perf` lance `perf-bureau` et `perf-telephone` contre un serveur
    de production sur `:3100` ; dix-sept moments par projet ; chaque rapport
    porte compte, pire, repartition, budget reparti, temps GPU, `renderer.info`.
@@ -561,14 +561,14 @@ Pour `close-the-books`, quand le plan sera execute :
 7. Les cinq lints du pilier 2 sont en place ; **aucun** fichier de `lib/`
    n'importe plus un composant (vingt et un le premier jour) ; `max-lines`
    est en cliquet, derogations generees depuis `scripts/lines-baseline.json`.
-   — **Fait, tranche A** (`64dd51e` → `2dda2a7`) : chaque regle vue rouge
+   — **Fait, tranche A** (`a801d5e` → `b5fcbaf`) : chaque regle vue rouge
    sur un extrait avant d'exister (`tests/harnais/lints.test.ts`, 18
    extraits), les deux cliquets gardes par `tests/harnais/cliquets.test.ts`
    ; point zero de la boucle : 12 violations dans 7 fichiers.
 12. Les hooks `pre-commit` et `pre-push` sont installes par `pnpm install`
     (script `prepare`) et refusent, respectivement, un commit qui casse
     `tsc`/`eslint` et une poussee qui casse `pnpm test` ou, sur `main`,
-    qui recule sur la barre. — **Fait, tranche A (`69fb9c3`, `a2f6552`)**,
+    qui recule sur la barre. — **Fait, tranche A (`7e2fdee`, `9ac1bee`)**,
     avec la precision : les tests bloquent la poussee et non le commit.
     Vus refuser a vide (commit fautif → code 1, aucun commit cree).
 13. L'oracle de peinture du voile a tourne sur la production et son

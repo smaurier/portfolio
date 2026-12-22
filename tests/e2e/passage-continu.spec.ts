@@ -53,7 +53,7 @@ const FACTEUR_CREUX = 0.6;
  *   17/09, apres le ciel par le depot            0,092 0,092 0,100
  *
  * LA REGRESSION, PARCE QU'ELLE SE LIT MAL AUTREMENT. Arriver en haut de
- * l'arc (16/09, 8066788) a fait REMONTER la marche de 0,49 a 0,59, et le
+ * l'arc (16/09, 4d205d6) a fait REMONTER la marche de 0,49 a 0,59, et le
  * seuil valait 0,6 : l'oracle n'a pas rougi, il a frole. La cause n'etait
  * pas la descente, elle etait bonne ; c'est que l'ecart d'arc au commit
  * est devenu maximal, et que deux lecteurs de l'arc n'etaient pas passes

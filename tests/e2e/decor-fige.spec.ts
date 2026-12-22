@@ -51,7 +51,7 @@ test.use({ ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } 
 //
 // ET LE CLIQUET A SERVI (17/09). Il est passe au rouge sans qu'une ligne de
 // decor ait change : 32 a l'accueil, 54 a Contact. La cause n'etait pas un
-// composant non fige mais le PRE-MONTAGE avance du 16/09 (`04ca94a`), qui
+// composant non fige mais le PRE-MONTAGE avance du 16/09 (`a12750f`), qui
 // monte la direction suivante pendant que le voile est encore leve. Sonde
 // `.scratch/transitions/figeables-nommes.mjs`, memes regles que cet oracle,
 // avec en plus la visibilite des ancetres : Contact 41 dormants pour 13

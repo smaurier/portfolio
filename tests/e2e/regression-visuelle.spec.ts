@@ -50,7 +50,7 @@ test.skip(!process.env.VISUEL, "regression visuelle sur demande seulement (VISUE
  *
  *   15:24-15:28  les references sont capturees
  *   15:32        ce fichier est commite, avec `test.use({ reducedMotion })`
- *   15:34        a69be96 le passe en `contextOptions` -- "le build
+ *   15:34        570c0ff le passe en `contextOptions` -- "le build
  *                type-checke les tests"
  *
  * La premiere forme ne s'appliquait pas. Les references ont donc ete prises

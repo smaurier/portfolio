@@ -26,7 +26,7 @@ chose, bornee, avec une capture regardee).
 
 - **`docs/da/backlog-soty.md`** (652 lignes) : les transitions ENTRE pages
   ont deja ete mesurees et en grande partie corrigees (T1-T9 faits,
-  `29468c3` et suites : chauffe des shaders a l'intention, voile mesure et
+  `80bae5e` et suites : chauffe des shaders a l'intention, voile mesure et
   resorbe de 3,9 s a ~1,5 s d'images longues). **T10 reste ouvert** : le
   chargement des modeles pendant le voile (600-700 ms vers 0,8 s de l'arc).
   L'audit ne remesure pas ca au chiffre ; la video de chaque page sert a
