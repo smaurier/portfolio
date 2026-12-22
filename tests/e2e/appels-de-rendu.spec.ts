@@ -25,7 +25,9 @@ const ETAPES = [0, 0.5, 0.9];
 for (const [chemin, plafond] of PLAFONDS) {
   test(`/${chemin} : au plus ${plafond} appels de rendu par image`, async ({ page }) => {
     test.setTimeout(150_000);
-    await page.goto("/" + chemin);
+    // N16 (22/12) : `?shaders-prod` pose `__nahualR3f` sur une construction de
+    // production (lib/sonde.ts) ; sans lui, le test ne tournait que sur le serveur de dev.
+    await page.goto("/" + chemin + "?shaders-prod");
     await page.waitForFunction(
       () => document.documentElement.dataset.loaded === "true" && !!(window as unknown as { __nahualR3f?: unknown }).__nahualR3f,
       null,

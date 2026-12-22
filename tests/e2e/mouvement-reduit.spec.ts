@@ -64,7 +64,12 @@ function partChangee(a: number[], b: number[]): number {
 
 async function arrive(page: Page) {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/fr/projets?scene=1");
+  // N16 (22/12) : sous mouvement reduit, Projets s'ouvre sur la planche du Sud,
+  // sans toile (K4, amatl-pages.spec) : ce test mesure la scene de qui l'a
+  // choisie. Et `?shaders-prod` pose `__nahualR3f` sur une construction de
+  // production ; sans les deux, il rougissait en precondition, dev compris.
+  await page.addInitScript(() => localStorage.setItem("nahual-couche", "scene"));
+  await page.goto("/fr/projets?scene=1&shaders-prod");
   await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90000 });
   await page.waitForTimeout(2500);
 }
