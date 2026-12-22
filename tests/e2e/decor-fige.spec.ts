@@ -70,8 +70,10 @@ for (const chemin of ["fr", "fr/contact", "fr/projets"]) {
   test(`/${chemin} : au plus ${BUDGET} objets immobiles recomposent leur matrice`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.goto(`/${chemin}?shaders-prod&veille=off`);
+    // N16 (22/12) : la scene par `__nahualR3f.scene`, posee en production sous
+    // `?shaders-prod` ; `__nahualScene` n'existe qu'avec la sonde (lib/sonde.ts).
     await page.waitForFunction(
-      () => document.documentElement.dataset.loaded === "true" && !!(window as unknown as { __nahualScene?: unknown }).__nahualScene,
+      () => document.documentElement.dataset.loaded === "true" && !!(window as unknown as { __nahualR3f?: { scene?: unknown } }).__nahualR3f?.scene,
       null,
       { timeout: 120_000 },
     );
@@ -79,7 +81,7 @@ for (const chemin of ["fr", "fr/contact", "fr/projets"]) {
 
     const releve = await page.evaluate(async () => {
       type Obj = { matrixAutoUpdate: boolean; isBone?: boolean; type: string; name?: string; parent?: Obj | null; matrixWorld: { elements: number[] } };
-      const scene = (window as unknown as { __nahualScene: { traverse: (f: (o: Obj) => void) => void } }).__nahualScene;
+      const scene = (window as unknown as { __nahualR3f: { scene: { traverse: (f: (o: Obj) => void) => void } } }).__nahualR3f.scene;
       const snap = () => {
         const m = new Map<Obj, string>();
         scene.traverse((o) => m.set(o, o.matrixWorld.elements.join(",")));

@@ -35,7 +35,9 @@ async function arriver(page: Page, lent: boolean, eco: string | null = null) {
     },
     { lent, eco },
   );
-  await page.goto("/fr?veille=off");
+  // N16 (22/12) : `?shaders-prod` pose `__nahualR3f` sur une construction de
+  // production (lib/sonde.ts) ; sans lui, le test ne tournait que sur le serveur de dev.
+  await page.goto("/fr?shaders-prod&veille=off");
   await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 120_000 });
 }
 
