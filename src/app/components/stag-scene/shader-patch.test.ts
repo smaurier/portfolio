@@ -73,3 +73,44 @@ describe("signatureMateriau (ce qui oblige vraiment a recompiler)", () => {
     expect(signatureMateriau(m)).toBe(deuxPasses);
   });
 });
+
+describe("une retouche nommee ne se pose qu'une fois par materiau (22/12)", () => {
+  // Le defaut : useGLTF garde le cerf en cache, materiaux compris, et la
+  // liste des retouches de chaque materiau vit au niveau du module. Quand le
+  // canvas se remonte (retour de la planche a la scene, changement de
+  // langue), FrostPatch, garde par un `useRef` reparti a faux, reposait le
+  // verre : `uniform float uGlass` deux fois, « 'uGlass' : redefinition »,
+  // le shader ne compilait plus et le cerf disparaissait.
+  type Shader = { uniforms: Record<string, unknown>; fragmentShader: string; vertexShader: string };
+  const compiler = (m: MeshStandardMaterial): Shader => {
+    const shader: Shader = { uniforms: {}, fragmentShader: "#include <common>", vertexShader: "" };
+    (m.onBeforeCompile as unknown as (s: Shader) => void)(shader);
+    return shader;
+  };
+  const verre = (shader: Shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace("#include <common>", "#include <common>\n uniform float uGlass;");
+  };
+
+  it("le meme nom pose deux fois (deux montages) n'injecte qu'une declaration", () => {
+    const m = new MeshStandardMaterial();
+    addShaderModifier(m, verre, "verre-du-cerf");
+    addShaderModifier(m, verre, "verre-du-cerf");
+    expect(compiler(m).fragmentShader.match(/uniform float uGlass;/g)).toHaveLength(1);
+  });
+
+  it("deux noms differents se composent toujours", () => {
+    const m = new MeshStandardMaterial();
+    addShaderModifier(m, verre, "verre-du-cerf");
+    addShaderModifier(m, (s) => { s.fragmentShader += "\n uniform float uAutre;"; }, "autre");
+    const f = compiler(m).fragmentShader;
+    expect(f).toContain("uniform float uGlass;");
+    expect(f).toContain("uniform float uAutre;");
+  });
+
+  it("sans nom, rien ne change : les appelants gardes par leur propre registre composent comme avant", () => {
+    const m = new MeshStandardMaterial();
+    addShaderModifier(m, (s) => { s.fragmentShader += "\n a"; });
+    addShaderModifier(m, (s) => { s.fragmentShader += "\n b"; });
+    expect(compiler(m).fragmentShader).toContain("a\n b");
+  });
+});
