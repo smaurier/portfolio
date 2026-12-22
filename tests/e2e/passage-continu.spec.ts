@@ -189,7 +189,22 @@ const TRAJETS: { de: string; vers: string; quoi: string; marche: boolean; seuil?
   { de: "fr/memoire", vers: "fr/contact", quoi: "Nord vers Ouest", marche: true, seuil: 0.17 },
 ];
 
-type Releve = { lum: number; chemin: string };
+type Releve = { lum: number; chemin: string; t: number };
+
+/**
+ * LA DUREE DE L'IMAGE, DANS LE MESSAGE (N16, 22/12). Depuis N15 (da05fe99),
+ * le monde sort de terre sur une horloge en millisecondes : une image deux
+ * fois plus longue franchit deux fois plus d'ecart, et la part par image
+ * monte avec la charge de la machine sans que le passage ait change. Nord
+ * vers Est, face sombre, prod : 0,082 0,082 0,069 0,080 sur le poste calme,
+ * le plus grand pas sur une image de 117 a 167 ms (mediane 50) ; 0,43 et
+ * 0,31 processeur ralenti par quatre, sur une image de 300 et 250 ms. Le
+ * 0,101 du 21/12 etait la charge. Le seuil ne bouge pas : un saut de shader
+ * est aussi une image longue, et c'est un defaut. Le message dit la duree,
+ * pour qu'un rouge sous charge se lise comme tel.
+ */
+const dureeDe = (suite: Releve[], i: number) => (i > 0 ? suite[i].t - suite[i - 1].t : 0);
+const mediane = (v: number[]) => [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)] ?? 0;
 
 for (const { de, vers, quoi, marche, seuil } of TRAJETS) {
   test(`${quoi} : ${marche ? "ni creux ni marche" : "aucun creux"}`, async ({ page }) => {
@@ -219,14 +234,14 @@ for (const { de, vers, quoi, marche, seuil } of TRAJETS) {
       w.__c2 = w.__mini.getContext("2d", { willReadFrequently: true })!;
       w.__suite = [];
       w.__stop = false;
-      const tick = () => {
+      const tick = (t: number) => {
         if (w.__stop) return;
         if (w.__toile) {
           w.__c2.drawImage(w.__toile, 0, 0, 48, 30);
           const d = w.__c2.getImageData(0, 0, 48, 30).data;
           let s = 0;
           for (let i = 0; i < d.length; i += 4) s += (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
-          w.__suite.push({ lum: s / (d.length / 4), chemin: location.pathname });
+          w.__suite.push({ lum: s / (d.length / 4), chemin: location.pathname, t });
         }
         requestAnimationFrame(tick);
       };
@@ -284,9 +299,11 @@ for (const { de, vers, quoi, marche, seuil } of TRAJETS) {
           ou = i;
         }
       }
+      const durees = suite.slice(1).map((_, k) => dureeDe(suite, k + 1));
       expect(
         plusGrandPas / ecart,
-        `plus grand pas ${plusGrandPas.toFixed(1)} sur un ecart de ${ecart.toFixed(1)}, image ${ou} [${dessine(ou)}]`,
+        `plus grand pas ${plusGrandPas.toFixed(1)} sur un ecart de ${ecart.toFixed(1)}, image ${ou} [${dessine(ou)}], ` +
+          `image de ${dureeDe(suite, ou).toFixed(0)} ms (mediane ${mediane(durees).toFixed(0)} ms)`,
       ).toBeLessThan(seuil ?? PART_MAX_PAR_IMAGE);
     }
   });

@@ -138,9 +138,13 @@ for (const chemin of ["fr", "fr/contact", "fr/projets"]) {
         const cle = chaine.join(" < ");
         familles[cle] = (familles[cle] ?? 0) + 1;
       }
-      return { figeables, familles: Object.entries(familles).sort((a, b) => b[1] - a[1]).slice(0, 8) };
+      return { noeuds: jalons[0].size, figeables, familles: Object.entries(familles).sort((a, b) => b[1] - a[1]).slice(0, 8) };
     });
 
+    // N16 (22/12) : un plafond passe au vert sur une scene vide (0 objet
+    // figeable). Lu en production sous ?shaders-prod : 327 noeuds sur /fr, 519
+    // sur Contact, 619 sur Projets.
+    expect(releve.noeuds, "la scene lue n'est pas vide (sinon le compte ne garde rien)").toBeGreaterThan(100);
     expect(
       releve.figeables,
       `objets immobiles non figes : ${releve.figeables}\n${releve.familles.map(([n, k]) => `  ${k}  ${n}`).join("\n")}`,
