@@ -116,11 +116,12 @@ for (const face of ["light", "dark"] as const) {
   });
 }
 
-test("/en : the screen reader list counts four chapters, in English", async ({ page }) => {
+test("/en : the screen reader region has four chapter headings, in English", async ({ page }) => {
   test.setTimeout(150_000);
   await page.goto("/en?shaders-prod");
   await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90_000 });
   const liste = page.getByRole("region", { name: "The stag's tale, four chapters" });
-  await expect(liste.getByRole("listitem")).toHaveCount(4);
-  await expect(liste.getByRole("listitem").nth(2)).toHaveText("III · Face to face");
+  // Un h2 par chapitre depuis le 23/12 (#267 : c'etaient des <strong> en liste).
+  await expect(liste.getByRole("heading", { level: 2 })).toHaveCount(4);
+  await expect(liste.getByRole("heading", { level: 2 }).nth(2)).toHaveText("III · Face to face");
 });

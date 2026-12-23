@@ -1,4 +1,5 @@
 import { test, expect, devices } from "@playwright/test";
+import { passerLeVoile } from "./voile";
 
 /**
  * LE CHANT DE LA DIRECTION (11/09, M4 du backlog).
@@ -27,6 +28,7 @@ for (const chemin of PAGES) {
     test.setTimeout(150_000);
     await page.goto("/" + chemin + "?shaders-prod");
     await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90_000 });
+    await passerLeVoile(page);
 
     const figure = page.locator("figure.cantar");
     await expect(figure).toHaveCount(1);

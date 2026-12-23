@@ -94,15 +94,15 @@ export default function StagScene({
             <p>{renderWithNahuatl(sceneDescription, locale)}</p>
             <h1>{renderWithNahuatl(home.heroTitle, locale)}</h1>
             <p>{home.heroLigne}</p>
+            {/* Un h2 par chapitre (23/12, #267 : c'etaient des <strong> en
+                liste, et l'accueil n'avait aucun h2). */}
             <section aria-label={home.chaptersLabel}>
-              <ol>
-                {home.chapters.map((chapter, i) => (
-                  <li key={i}>
-                    <strong>{chapter.kicker}</strong>
-                    {chapter.line ? <> · {renderWithNahuatl(chapter.line, locale)}</> : null}
-                  </li>
-                ))}
-              </ol>
+              {home.chapters.map((chapter, i) => (
+                <div key={i}>
+                  <h2>{chapter.kicker}</h2>
+                  {chapter.line ? <p>{renderWithNahuatl(chapter.line, locale)}</p> : null}
+                </div>
+              ))}
             </section>
           </div>
 
@@ -169,12 +169,13 @@ export default function StagScene({
           des 300vh) et reste visible en mode lecture. Depuis le 11/10 il a
           sa fenetre dans la partition (0,32 -> 0,50) : un seul noeud, qui
           defile pendant sa tenue. Le nom accessible du chant est porte par
-          la figure (cantar.tsx), sur les cinq pages. */}
-      <section className="cantarFlow">
+          la figure (cantar.tsx), sur les cinq pages. Un <aside> depuis le
+          23/12 (#267) : hors de <main>, le chant vivait hors de tout repere. */}
+      <aside className="cantarFlow">
         <BlocEnFlux fenetre={PARTITION_CENTRE.chant} nom="chant">
           <Cantar direction="jade" locale={locale} texts={cantar.texts} newWindow={cantar.newWindow} />
         </BlocEnFlux>
-      </section>
+      </aside>
     </SceneStage>
   );
 }
