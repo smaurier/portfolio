@@ -125,6 +125,13 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
       enAttenteRef.current = { direction, onComplete };
       return;
     }
+    // La derniere action gagne (23/12, #250) : si l'adresse a change pendant
+    // la sortie (une langue choisie, un retour en arriere), le voyage ne
+    // pousse plus la sienne par-dessus le choix du visiteur.
+    const depart = window.location.pathname;
+    const arriver = () => {
+      if (window.location.pathname === depart) onComplete();
+    };
     directionRef.current = direction;
     setTransitionDirection(direction);
     transitionProgressRef.current = 0;
@@ -165,7 +172,7 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
         opacity: direction === "jade" ? 0 : SLIDE_OPACITY,
         duration: NEPANTLA_TIMING.exitDuration,
         ease: NEPANTLA_TIMING.exitEase,
-        onComplete,
+        onComplete: arriver,
       }, NEPANTLA_TIMING.exitDelay);
     } else if (frame) {
       // Reduced motion (RGAA 13.6 / prefers-reduced-motion) : fondu
@@ -173,11 +180,11 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
       tl.to(frame, {
         opacity: 0,
         duration: NEPANTLA_TIMING.reducedFadeDuration,
-        onComplete,
+        onComplete: arriver,
       }, 0);
     } else {
       // Pas de frame enregistree (garde-fou) : nav au meme moment.
-      tl.call(onComplete, [], NEPANTLA_TIMING.exitDelay + NEPANTLA_TIMING.exitDuration);
+      tl.call(arriver, [], NEPANTLA_TIMING.exitDelay + NEPANTLA_TIMING.exitDuration);
     }
   }, []);
 
