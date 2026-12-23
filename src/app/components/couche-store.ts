@@ -29,15 +29,26 @@ const listeners = new Set<Listener>();
  * WebGL » etait ecrite depuis le 14/10 sans que personne ne la verifie
  * jamais. Le `try/catch` n'est pas decoratif : certains navigateurs levent
  * au lieu de rendre `null`.
+ *
+ * Une sonde par page, et rendue aussitot (22/12, audit a sept regards) :
+ * avant, chaque lecture de la couche manquante creait un contexte de test
+ * jamais libere, 5 a 10 par changement de langue, une dizaine sur la 404,
+ * jusqu'a ce que Chrome tue le plus ancien, qui peut etre celui de la scene.
  */
+let webglSonde: boolean | null = null;
+
 function webglDisponible(): boolean {
   if (typeof document === "undefined") return false;
+  if (webglSonde !== null) return webglSonde;
   try {
     const canvas = document.createElement("canvas");
-    return !!(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
+    const contexte = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+    contexte?.getExtension("WEBGL_lose_context")?.loseContext();
+    webglSonde = !!contexte;
   } catch {
-    return false;
+    webglSonde = false;
   }
+  return webglSonde;
 }
 
 /**

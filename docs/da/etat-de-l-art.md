@@ -87,7 +87,7 @@ meme moment ne veulent rien dire sur ce poste (6, 51 puis 19 sur la meme
 page apres une longue session) : la seule mesure qui comptera est celle sur
 telephone reel, en USB (cf ordre de travail decide le 07/09).
 
-## Le probleme trouve, et CORRIGE le 08/09 (commit 90ab019)
+## Le probleme trouve, et CORRIGE le 08/09 (commit 9dfae22)
 
 A l'ouverture de `/fr`, le reseau montre **les douze modeles GLB**
 demandes, dont `xolotl.glb` (1,9 Mo), `cihuateotl.glb` (1,5 Mo),
@@ -109,7 +109,7 @@ Correctifs possibles, du moins au plus lourd :
 3. Charger les composants de direction en `dynamic()`/`lazy` pour sortir
    aussi leur code du paquet de l'accueil.
 
-**CORRIGE le 08/09, commit 90ab019.** Il fallait traiter DEUX causes et non
+**CORRIGE le 08/09, commit 9dfae22.** Il fallait traiter DEUX causes et non
 une : les composants de direction etaient montes sur toutes les pages, ET
 leurs preloads etaient au niveau module. Gater le montage seul ne suffisait
 pas, le telechargement continuait. Correctifs 1 et 2 de la liste ci-dessus

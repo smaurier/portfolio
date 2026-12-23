@@ -111,7 +111,9 @@ for (const chemin of PAGES) {
       };
     });
 
-    await page.goto("/" + chemin);
+    // N16 (22/12) : `?shaders-prod` pose `__nahualR3f` sur une construction de
+    // production (lib/sonde.ts) ; sans lui, le test ne tournait que sur le serveur de dev.
+    await page.goto("/" + chemin + "?shaders-prod");
     await page.waitForFunction(
       () =>
         document.documentElement.dataset.loaded === "true" &&

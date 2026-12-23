@@ -14,7 +14,7 @@ import { RACINE } from "../../eslint/cliquets.mjs";
  * ne changent rien de ce qui est servi au visiteur. Ses trois gardes
  * avaient ete verifiees A LA MAIN sur de vrais commits, et jamais depuis.
  *
- * CE QUI EST ARRIVE LE 28/10. `main` est passe de b7d3944 a f344ec7 (51
+ * CE QUI EST ARRIVE LE 28/10. `main` est passe de 4f99121 a e9d5271 (51
  * fichiers, dont douze de `src/`), et Netlify a ANNULE le deploiement :
  * « Canceled build due to no content change ». Le site a servi la version
  * du 10/10 pendant une demi-heure sans que rien ne le signale -- et
@@ -67,13 +67,16 @@ function code(cached: string, commit: string): number {
 }
 
 /**
- * Deux couples de commits REELS du depot, donc stables : l'histoire ne se
- * reecrit pas. `2b70e94` ne touche qu'un fichier de `docs/` (son parent est
- * `5754906`) ; `b7d3944` -> `f344ec7` est la poussee du 28/10, 51 fichiers
+ * Deux couples de commits REELS du depot, stables tant que l'histoire ne se
+ * reecrit pas. Elle l'a ete le 22/12/2026 (purge des prenoms) : les anciens
+ * hashes n'existaient plus sur un clone neuf, ou ce test aurait rougi ; ce
+ * sont maintenant leurs pendants, memes fichiers touches (correspondance :
+ * date d'auteur et sujet). `e342ed1` ne touche qu'un fichier de `docs/` (son parent est
+ * `d2eb453`) ; `4f99121` -> `e9d5271` est la poussee du 28/10, 51 fichiers
  * dont douze de `src/`.
  */
-const DOCS_SEULEMENT = { avant: "5754906", apres: "2b70e94" };
-const AVEC_DU_CODE = { avant: "b7d3944", apres: "f344ec7" };
+const DOCS_SEULEMENT = { avant: "d2eb453", apres: "e342ed1" };
+const AVEC_DU_CODE = { avant: "4f99121", apres: "e9d5271" };
 
 describe("la regle qui decide si Netlify construit", () => {
   it("saute quand la difference ne touche que docs, tests, .scratch ou du markdown", () => {

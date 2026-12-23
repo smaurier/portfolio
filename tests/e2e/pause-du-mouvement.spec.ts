@@ -30,7 +30,9 @@ async function imagesEn(page: import("@playwright/test").Page, ms: number): Prom
 
 test("le bouton fige la scene, puis la reprend", async ({ page }) => {
   test.setTimeout(120_000);
-  await page.goto("/fr/services");
+  // N16 (22/12) : `?shaders-prod` pose `__nahualR3f` sur une construction de
+  // production (lib/sonde.ts) ; sans lui, le test ne tournait que sur le serveur de dev.
+  await page.goto("/fr/services?shaders-prod");
   await page.waitForFunction(() => document.documentElement.dataset.loaded === "true" && !!(window as unknown as Handle).__nahualR3f, null, { timeout: 90_000 });
   // Le temps que la direction suivante se monte a l'intention (trois
   // secondes apres le voile, un composant toutes les deux images) : chaque
@@ -54,7 +56,9 @@ test("le bouton fige la scene, puis la reprend", async ({ page }) => {
 
 test("la touche G fige la scene", async ({ page }) => {
   test.setTimeout(120_000);
-  await page.goto("/fr/services");
+  // N16 (22/12) : `?shaders-prod` pose `__nahualR3f` sur une construction de
+  // production (lib/sonde.ts) ; sans lui, le test ne tournait que sur le serveur de dev.
+  await page.goto("/fr/services?shaders-prod");
   await page.waitForFunction(() => document.documentElement.dataset.loaded === "true" && !!(window as unknown as Handle).__nahualR3f, null, { timeout: 90_000 });
   await page.waitForTimeout(7000);
   await page.keyboard.press("g");

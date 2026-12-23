@@ -51,7 +51,7 @@ test.use({ ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } 
 //
 // ET LE CLIQUET A SERVI (17/09). Il est passe au rouge sans qu'une ligne de
 // decor ait change : 32 a l'accueil, 54 a Contact. La cause n'etait pas un
-// composant non fige mais le PRE-MONTAGE avance du 16/09 (`04ca94a`), qui
+// composant non fige mais le PRE-MONTAGE avance du 16/09 (`a12750f`), qui
 // monte la direction suivante pendant que le voile est encore leve. Sonde
 // `.scratch/transitions/figeables-nommes.mjs`, memes regles que cet oracle,
 // avec en plus la visibilite des ancetres : Contact 41 dormants pour 13
@@ -70,8 +70,10 @@ for (const chemin of ["fr", "fr/contact", "fr/projets"]) {
   test(`/${chemin} : au plus ${BUDGET} objets immobiles recomposent leur matrice`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.goto(`/${chemin}?shaders-prod&veille=off`);
+    // N16 (22/12) : la scene par `__nahualR3f.scene`, posee en production sous
+    // `?shaders-prod` ; `__nahualScene` n'existe qu'avec la sonde (lib/sonde.ts).
     await page.waitForFunction(
-      () => document.documentElement.dataset.loaded === "true" && !!(window as unknown as { __nahualScene?: unknown }).__nahualScene,
+      () => document.documentElement.dataset.loaded === "true" && !!(window as unknown as { __nahualR3f?: { scene?: unknown } }).__nahualR3f?.scene,
       null,
       { timeout: 120_000 },
     );
@@ -79,7 +81,7 @@ for (const chemin of ["fr", "fr/contact", "fr/projets"]) {
 
     const releve = await page.evaluate(async () => {
       type Obj = { matrixAutoUpdate: boolean; isBone?: boolean; type: string; name?: string; parent?: Obj | null; matrixWorld: { elements: number[] } };
-      const scene = (window as unknown as { __nahualScene: { traverse: (f: (o: Obj) => void) => void } }).__nahualScene;
+      const scene = (window as unknown as { __nahualR3f: { scene: { traverse: (f: (o: Obj) => void) => void } } }).__nahualR3f.scene;
       const snap = () => {
         const m = new Map<Obj, string>();
         scene.traverse((o) => m.set(o, o.matrixWorld.elements.join(",")));
@@ -136,9 +138,13 @@ for (const chemin of ["fr", "fr/contact", "fr/projets"]) {
         const cle = chaine.join(" < ");
         familles[cle] = (familles[cle] ?? 0) + 1;
       }
-      return { figeables, familles: Object.entries(familles).sort((a, b) => b[1] - a[1]).slice(0, 8) };
+      return { noeuds: jalons[0].size, figeables, familles: Object.entries(familles).sort((a, b) => b[1] - a[1]).slice(0, 8) };
     });
 
+    // N16 (22/12) : un plafond passe au vert sur une scene vide (0 objet
+    // figeable). Lu en production sous ?shaders-prod : 327 noeuds sur /fr, 519
+    // sur Contact, 619 sur Projets.
+    expect(releve.noeuds, "la scene lue n'est pas vide (sinon le compte ne garde rien)").toBeGreaterThan(100);
     expect(
       releve.figeables,
       `objets immobiles non figes : ${releve.figeables}\n${releve.familles.map(([n, k]) => `  ${k}  ${n}`).join("\n")}`,

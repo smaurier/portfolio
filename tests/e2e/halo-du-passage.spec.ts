@@ -37,8 +37,10 @@ test("le halo du passage reste sur l'oiseau, image par image", async ({ page }) 
     } catch {}
   });
   await page.goto("/fr/projets?shaders-prod&veille=off");
+  // N16 (22/12) : la scene par `__nahualR3f.scene`, posee en production sous
+  // `?shaders-prod` ; `__nahualScene` n'existe qu'avec la sonde (lib/sonde.ts).
   await page.waitForFunction(
-    () => document.documentElement.dataset.loaded === "true" && !!(window as unknown as { __nahualScene?: unknown }).__nahualScene,
+    () => document.documentElement.dataset.loaded === "true" && !!(window as unknown as { __nahualR3f?: { scene?: unknown } }).__nahualR3f?.scene,
     null,
     { timeout: 120_000 },
   );
@@ -55,7 +57,7 @@ test("le halo du passage reste sur l'oiseau, image par image", async ({ page }) 
       userData?: { halo?: Obj };
       traverse: (f: (o: Obj) => void) => void;
     };
-    const scene = (window as unknown as { __nahualScene: Obj }).__nahualScene;
+    const scene = (window as unknown as { __nahualR3f: { scene: Obj } }).__nahualR3f.scene;
     const porteurs: Obj[] = [];
     scene.traverse((o) => {
       if (o.userData?.halo) porteurs.push(o);

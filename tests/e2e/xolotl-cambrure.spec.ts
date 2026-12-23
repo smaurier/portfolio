@@ -22,14 +22,16 @@ const OS = "Wolf_Spine_01SHJnt_26";
 type Releve = { cambrure: number; angle: number };
 
 async function lire(page: import("@playwright/test").Page, os: string): Promise<Releve | null> {
+  // N16 (22/12) : la scene par `__nahualR3f.scene`, posee en production sous
+  // `?shaders-prod` ; `__nahualScene` n'existe qu'avec la sonde (lib/sonde.ts).
   return page.evaluate((nom) => {
     const w = window as unknown as {
-      __nahualScene?: { traverse: (f: (o: { name: string; quaternion: { w: number } }) => void) => void };
+      __nahualR3f?: { scene: { traverse: (f: (o: { name: string; quaternion: { w: number } }) => void) => void } };
       __nahualXolotl?: { cambrure: number };
     };
-    if (!w.__nahualXolotl || !w.__nahualScene) return null;
+    if (!w.__nahualXolotl || !w.__nahualR3f) return null;
     let angle: number | null = null;
-    w.__nahualScene.traverse((o) => {
+    w.__nahualR3f.scene.traverse((o) => {
       if (angle === null && o.name === nom) angle = (2 * Math.acos(Math.min(1, Math.abs(o.quaternion.w))) * 180) / Math.PI;
     });
     return angle === null ? null : { cambrure: w.__nahualXolotl.cambrure, angle };

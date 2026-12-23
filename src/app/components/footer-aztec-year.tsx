@@ -20,5 +20,5 @@ export default function FooterAztecYear({ locale, initial }: { locale: string; i
     // eslint-disable-next-line react-hooks/set-state-in-effect -- recalcul volontaire au montage avec l'horloge du visiteur (le rendu serveur est fige au build)
     setLabel(formatFooterAztecYear(locale));
   }, [locale]);
-  return <>{renderWithNahuatl(label)}</>;
+  return <>{renderWithNahuatl(label, locale)}</>;
 }

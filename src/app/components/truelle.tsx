@@ -45,7 +45,9 @@ export default function Truelle({ labels }: { labels: { nom: string; crans: stri
 
   const valeur = glisse ?? affiche;
   return (
-    <div className={styles.truelle} data-scene-controls="">
+    // Une region nommee, comme ses voisines (le son, les commandes de scene) :
+    // seule, la truelle vivait hors de tout repere (23/12, #267).
+    <div className={styles.truelle} data-scene-controls="" role="region" aria-label={labels.nom}>
       <input
         ref={curseur}
         className={styles.curseur}

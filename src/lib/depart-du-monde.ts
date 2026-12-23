@@ -21,11 +21,6 @@
  * la famille F, la seule dont le tableau des couts dise « rien ».
  */
 
-/** Meme seuil que `approachFog` et `arc-fondu` : sans lui, l'approche
- *  exponentielle n'atteint jamais sa cible, et le monde ne serait jamais
- *  tout a fait pose ni tout a fait parti. */
-const SNAP_EPSILON = 0.01;
-
 export const DEPART = {
   /**
    * De combien un monde absent est enfonce, en unites monde. Assez pour que
@@ -35,17 +30,66 @@ export const DEPART = {
    * mesure ne donne.
    */
   profondeur: 14,
+  /** Le temps d'un monde qui part pour rentrer sous la terre. */
+  rentreeMs: 900,
+  /** Combien de temps `MountForDirection` le garde monte apres le depart. */
+  demontageMs: 2500,
 };
 
 /**
- * Un pas de presence. `cible` vaut 1 quand la direction est celle de la
- * route et que ses nuanceurs sont chauds, 0 sinon ; `alpha` a 1 pose la
- * cible tout de suite (mouvement reduit, convention du site).
+ * LE MONDE SORT DE TERRE D'UN SEUL GESTE (21/12, temps 2).
+ *
+ * Sylvain : « tous les elements sur chaque scene n'arrivent pas au meme
+ * moment ». Le temps 1 a rendu juste l'instant « pret ». Restaient l'ordre
+ * et la cadence, mesures sur la planche `Downloads/nahual-temps2-2112` :
+ *
+ *  - LE MONDE SORTAIT PAR SA HAUTEUR. Tout monde etait enfonce de 14 unites
+ *    et remontait d'un bloc : le haut (les bois du cerf) depassait du sol
+ *    tout de suite, le plat (le disque de glace, le lisere d'aube pose a 2°
+ *    au-dessus de l'horizon) ne passait au-dessus du sol qu'a 97 % de la
+ *    remontee. La lueur du ciel n'avait pas d'horloge a elle : c'etait la
+ *    fin de course du meme geste, l'inverse du « plus proche du foyer
+ *    d'abord ».
+ *  - TOUT COMPTAIT EN IMAGES. 6 % de l'ecart par image : 75 images pour
+ *    finir, 1,2 s a 60 images par seconde, 7,5 s a 10. Au telephone bride,
+ *    c'est cette queue qui faisait les « +7 s, +9 s ».
+ *  - LE MONDE QUI PART NE RENTRAIT PAS. Sa cible restait a 1 pendant les
+ *    2,5 s ou il reste monte, puis il etait demonte d'un coup : la moitie
+ *    « depart » du geste du 18/09 n'etait pas branchee.
+ *
+ * D'ou une seule horloge, en millisecondes depuis l'instant ou la
+ * destination est prete, et des RANGS : le plus proche du foyer d'abord,
+ * puis le lointain, puis le ciel. Chaque rang part avant que le precedent
+ * ait fini : c'est UN mouvement (la regle de `arc-fondu`, 17/09 : un etage
+ * qui se poserait apres les autres ferait un second mouvement), compose.
  */
-export function avancerPresenceMonde(courante: number, cible: number, alpha: number): number {
-  const suivante = courante + (cible - courante) * Math.min(1, Math.max(0, alpha));
-  if (Math.abs(cible - suivante) < SNAP_EPSILON) return cible;
-  return Math.min(1, Math.max(0, suivante));
+export type Rang = "foyer" | "lointain" | "ciel";
+
+export const RANGS: Record<Rang, { debutMs: number; finMs: number }> = {
+  foyer: { debutMs: 0, finMs: 700 },
+  lointain: { debutMs: 250, finMs: 950 },
+  ciel: { debutMs: 500, finMs: 1200 },
+};
+
+function borner01(u: number): number {
+  return Math.min(1, Math.max(0, u));
+}
+
+/**
+ * La presence d'un monde qui sort de terre, `ms` apres l'instant ou sa
+ * destination est prete. Il repart d'ou il en etait (`depuis`) : un monde
+ * qui revient en pleine descente ne saute pas. Lineaire dans sa fenetre :
+ * c'est `enfoncementMonde` qui adoucit les deux bouts.
+ */
+export function presenceSortie(depuis: number, ms: number, rang: Rang): number {
+  const { debutMs, finMs } = RANGS[rang];
+  const u = borner01((ms - debutMs) / (finMs - debutMs));
+  return depuis + (1 - depuis) * u;
+}
+
+/** La presence d'un monde qui rentre sous la terre, `ms` apres son depart. */
+export function presenceRentree(depuis: number, ms: number, d = DEPART): number {
+  return depuis * (1 - borner01(ms / d.rentreeMs));
 }
 
 /** Adoucit les deux bouts : un monde ne demarre pas a pleine vitesse, et il

@@ -35,9 +35,8 @@ import ChantSentinel from "../components/chant-sentinel";
 import MiroirFumant from "../components/miroir-fumant";
 import Veille from "../components/veille";
 import GrainAmate from "../components/grain-amate";
-import { SCRIPT_THEME_AVANT_PAINT } from "@/lib/theme";
-import { SCRIPT_COUCHE_AVANT_PAINT } from "@/lib/couche";
-import { SCRIPT_PHRASE_DU_JOUR_AVANT_PAINT } from "@/lib/phrase-du-jour";
+import { SCRIPT_AVANT_AFFICHAGE } from "@/lib/avant-affichage";
+import RejouerAvantAffichage from "../components/rejouer-avant-affichage";
 import { CSS_SANS_JAVASCRIPT } from "@/lib/sans-javascript";
 import PersistentScene from "../components/stag-scene/persistent-scene";
 import { SceneRefsProvider } from "../components/stag-scene/scene-refs-context";
@@ -226,7 +225,7 @@ export default async function LocaleLayout({
             (13/12). Regles et scripts dans lib/theme.ts, lib/couche.ts et
             lib/phrase-du-jour.ts ; un seul script, ce fichier est au plafond
             du cliquet de lignes. */}
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME_AVANT_PAINT + SCRIPT_COUCHE_AVANT_PAINT + SCRIPT_PHRASE_DU_JOUR_AVANT_PAINT }} />
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_AVANT_AFFICHAGE }} />
         {/* JSON-LD structuré (28/08) : Person + WebSite + ProfessionalService.
             Injecté dans <head> plutôt que <body> pour être détecté par les
             crawlers dès le premier byte. Un script par entité (schema.org
@@ -377,6 +376,7 @@ export default async function LocaleLayout({
           <MiroirFumant />
           {/* La veille (13/09) : vingt secondes sans geste, le monde continue sans nous. */}
           <Veille />
+          <RejouerAvantAffichage />
           {/* Le grain du papier, sur la face claire seulement (13/09). */}
           <GrainAmate />
           {/* LA BANDE (08/12, E2, choix de Sylvain sur planche : « la fin sur

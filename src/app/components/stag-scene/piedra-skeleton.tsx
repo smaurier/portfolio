@@ -158,7 +158,7 @@ export default function PiedraSkeleton({
           se pose juste avant le premier char du texte (fade + scale
           doux), le texte s'ecrit ensuite char-by-char. aria-hidden :
           le voile porte deja son role et aria-label global. */}
-      <p className={styles.logoSignature} aria-hidden="true">
+      <p className={styles.logoSignature} data-foyer="signature" aria-hidden="true">
         <img
           src="/img/mini-logo.svg"
           alt=""

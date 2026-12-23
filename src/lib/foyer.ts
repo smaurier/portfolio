@@ -357,3 +357,25 @@ export function shouldPerformCeremony(lastVisit: number | null, now: number): bo
   if (elapsed < 0) return true; // horloge incoherente : on rejoue.
   return elapsed >= HEARTH_TTL_MS;
 }
+
+export type Boite = { x: number; y: number; width: number; height: number };
+
+/**
+ * LE LOGO DU VOILE EST CELUI DU BANDEAU (21/12).
+ *
+ * Le 31/08, la signature du voile etait posee au pixel sur le logo du
+ * bandeau, en dur (35 px, 24 px), pour que le vrai logo prenne exactement sa
+ * place a la levee du voile. Le bandeau a change depuis (sa bande du haut,
+ * 24 px au bureau ; l'en-tete du telephone) : en prod le 21/12, la
+ * signature etait 18 px trop haut au bureau, et a la sortie du voile on
+ * voyait deux « Nahual » l'un sous l'autre. On ne la pose plus en dur : on
+ * mesure l'icone du bandeau et on recale celle du voile sur elle, par les
+ * CENTRES, parce que l'icone du voile est encore a l'echelle 0,6 avant son
+ * geste d'apparition, et qu'une mise a l'echelle garde le centre.
+ */
+export function recalageSignature(bandeau: Boite, voile: Boite): { dx: number; dy: number } {
+  return {
+    dx: bandeau.x + bandeau.width / 2 - (voile.x + voile.width / 2),
+    dy: bandeau.y + bandeau.height / 2 - (voile.y + voile.height / 2),
+  };
+}

@@ -149,6 +149,9 @@ const CardinalLink = forwardRef<HTMLAnchorElement, CardinalLinkProps>(function C
        */
       prefetch={false}
       onClick={handleClick}
+      // Le lien de la page ou l'on est le dit (23/12, #268 : aucune entree
+      // du menu ne portait aria-current). Un appelant peut le surcharger.
+      aria-current={(pathname?.replace(/\/$/, "") || "") === href.replace(/\/$/, "") ? "page" : undefined}
       data-cardinal-direction={direction ?? undefined}
       data-magnetic={direction ? "" : undefined}
       {...rest}

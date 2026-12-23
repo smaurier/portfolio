@@ -10,6 +10,7 @@ import CardinalLink from "./stag-scene/cardinal-link";
 import type { Dictionary, Locale } from "../../dictionaries";
 import { getPageKeyFromSlug, getPath } from "../../lib/routes";
 import { useFocusTrap } from "../../lib/use-focus-trap";
+import { verrouillerDefilement } from "./smooth-scroll";
 
 const locales: Locale[] = ["fr", "en", "es"];
 /* Lu apres le code visible (« FR Français ») : le nom accessible contient le
@@ -58,13 +59,12 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
       if (event.key === "Escape") setOpen(false);
     }
     document.addEventListener("keydown", handleKey);
-    // Verrouille le scroll du body pendant que le panel est ouvert
-    // (sinon la scène 3D en fond continue de scroller au touch).
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    // La page ne defile pas derriere le panneau (22/12, #252 : <body> seul
+    // ne suffisait pas, voir lib/verrou-defilement).
+    const liberer = verrouillerDefilement();
     return () => {
       document.removeEventListener("keydown", handleKey);
-      document.body.style.overflow = previousOverflow;
+      liberer();
     };
   }, [open]);
 
@@ -161,7 +161,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
           permanent pour éviter que les liens soient dans l'ordre de
           tabulation quand le panel est fermé sur mobile. */}
       {open && (
-        <div ref={mobilePanelRef} id="mobile-menu-panel" className="mobilePanel" role="dialog" aria-modal="true" aria-label={dict.navMobileLabel}>
+        <div ref={mobilePanelRef} id="mobile-menu-panel" className="mobilePanel" data-lenis-prevent role="dialog" aria-modal="true" aria-label={dict.navMobileLabel}>
           <nav className="mobileNav" aria-label={dict.navMainLabel}>
             <ul>
               <li>

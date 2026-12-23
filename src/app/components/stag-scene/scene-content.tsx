@@ -153,7 +153,10 @@ export default function SceneContent({
       {/* Le puits de lumiere sur le cerf (07/09, Est) : le rayon de soleil
        * qui tombe sur lui une fois la glace eclatee. */}
       <Suspense fallback={null}>
-        <MountForDirection is="dore">
+        {/* Rang « ciel » (21/12, lib/depart-du-monde) : le lisere d'aube et
+            l'etoile sortent en dernier du geste d'arrivee, a leur rang, et non
+            plus au bout de la remontee de 14 unites. */}
+        <MountForDirection is="dore" rang="ciel">
           <SunBeam />
           {/* Le ciel d'avant le jour, en face sombre (10/12, PH1). */}
           <EtoileDuMatin />
@@ -182,24 +185,24 @@ export default function SceneContent({
       </MountForDirection>
       {/* Le vent d'Itzehecayan (02/09) : lames d'obsidienne en modeles,
        * un InstancedMesh, Nord uniquement (fondu interne). */}
-      <MountForDirection is="obsidienne">
+      <MountForDirection is="obsidienne" rang="lointain">
         <ObsidianBlades />
       </MountForDirection>
       {/* Temiminaloyan (02/09) : volees de fleches en profondeur de
        * scroll, impacts dans l'eau. Nord uniquement. */}
-      <MountForDirection is="obsidienne">
+      <MountForDirection is="obsidienne" rang="lointain">
         <ObsidianArrows />
       </MountForDirection>
       {/* Vaporisation des fleches plantees (04/09) : sprite charge par
        * useTexture, d'ou le Suspense. */}
-          <MountForDirection is="obsidienne">
+          <MountForDirection is="obsidienne" rang="lointain">
         <Suspense fallback={null}>
           <ArrowVapor />
         </Suspense>
           </MountForDirection>
       {/* Le serpent de feu du Sud (04/09) : passage rare au-dessus du cerf,
        * modele Blender charge par useGLTF, d'ou le Suspense. */}
-      <MountForDirection is="turquoise">
+      <MountForDirection is="turquoise" rang="ciel">
         <Suspense fallback={null}>
           <XiuhcoatlCompanion />
         </Suspense>
@@ -235,7 +238,7 @@ export default function SceneContent({
        * soleil monte, les nuages derivent et blanchissent au midi. */}
       <SudSkyBodies />
       {/* Les Cihuateteo (06/09, Ouest) : les porteuses du soleil, fantomes du carrefour. */}
-      <MountForDirection is="cendre">
+      <MountForDirection is="cendre" rang="lointain">
         <Suspense fallback={null}>
           <Cihuateteo />
         </Suspense>
@@ -247,7 +250,7 @@ export default function SceneContent({
       <CentzonStars />
       {/* Les colibris du Sud (04/09, contre-chant) : vrai modele Poly,
        * couleurs d'especes, ailes battues par shader, chasseurs d'etoiles. */}
-      <MountForDirection is="turquoise">
+      <MountForDirection is="turquoise" rang="ciel">
         <Suspense fallback={null}>
           <HuitzilinBirds />
         </Suspense>
@@ -258,7 +261,7 @@ export default function SceneContent({
         <PiedraXiuhcoatlRing />
       </Suspense>
       {/* Les epines du Sud (04/09) : agaves et nopals plus nombreux. */}
-      <MountForDirection is="turquoise">
+      <MountForDirection is="turquoise" rang="lointain">
         <Suspense fallback={null}>
           <SudSpines />
         </Suspense>
@@ -285,7 +288,7 @@ export default function SceneContent({
       {/* Nappes de brouillard (03/09) : simulateur de fluide aux bords du
        * bassin, trois nappes empilees qui voilent la margelle. Nord
        * uniquement. */}
-      <MountForDirection is="obsidienne">
+      <MountForDirection is="obsidienne" rang="lointain">
         <MictlanMist />
       </MountForDirection>
     </>

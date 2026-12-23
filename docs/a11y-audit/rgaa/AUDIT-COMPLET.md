@@ -492,4 +492,4 @@ Ambient drone + chimes contrôlables par 1 toggle unique. Manque slider volume i
 - Batch tests Playwright : ce document contient les résultats
   d'evaluate() sur `/fr`, `/fr/services`, `/fr/memoire`,
   `/fr/mentions-legales`, `/fr/projets/nuada`
-- Code review : commits `932eb0f` → `dad7dce` (chantier a11y 7 passes)
+- Code review : commits `bbe2560` → `fb5d0b0` (chantier a11y 7 passes)

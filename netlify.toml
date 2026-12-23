@@ -31,7 +31,7 @@
   # ligne portait avant un commentaire FAUX : « si la variable de commit
   # cachee manque, la commande echoue, donc on construit : le defaut est du
   # bon cote ». Le defaut etait du MAUVAIS cote. Le 28/10, `main` est passe
-  # de b7d3944 a f344ec7 (51 fichiers, dont douze de src/) et Netlify a
+  # de 4f99121 a e9d5271 (51 fichiers, dont douze de src/) et Netlify a
   # ANNULE le deploiement : « Canceled build due to no content change ».
   # Le site a servi la version du 10/10 pendant une demi-heure, en silence.
   # Cause : `git diff --quiet $CACHED $COMMIT` avec $CACHED VIDE n'a plus

@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import type { MoteurDefilement } from "@/lib/descente-nepantla";
+import { creerVerrou } from "@/lib/verrou-defilement";
 
 /**
  * Le moteur lisse, publie pour la descente du passage (16/09,
@@ -12,6 +13,26 @@ import type { MoteurDefilement } from "@/lib/descente-nepantla";
  * parce que le lecteur est une timeline GSAP et non un composant.
  */
 export const moteurDefilement: { lenis: MoteurDefilement | null } = { lenis: null };
+
+/** Le moteur monte, pour l'arreter sous une boite modale. */
+let lenisActif: Lenis | null = null;
+
+/**
+ * Fige la page derriere une boite modale (lib/verrou-defilement) : <html>
+ * et <body> sans defilement, le moteur lisse arrete. Rend la liberation.
+ */
+export const verrouillerDefilement = creerVerrou(() => {
+  const html = document.documentElement;
+  const avant = { html: html.style.overflow, body: document.body.style.overflow };
+  html.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+  lenisActif?.stop();
+  return () => {
+    html.style.overflow = avant.html;
+    document.body.style.overflow = avant.body;
+    lenisActif?.start();
+  };
+});
 
 /**
  * Lenis smooth scroll (28/08 task #48). Signature léché SOTY :
@@ -47,6 +68,7 @@ export default function SmoothScroll() {
     // glitche" : coordination gsap ticker + ScrollTrigger creait
     // feedback loop avec FaceAFacePin desactive). Retour raf standalone.
     moteurDefilement.lenis = lenis;
+    lenisActif = lenis;
     let rafId = 0;
     function raf(time: number) {
       lenis.raf(time);
@@ -57,6 +79,7 @@ export default function SmoothScroll() {
     return () => {
       cancelAnimationFrame(rafId);
       moteurDefilement.lenis = null;
+      lenisActif = null;
       lenis.destroy();
     };
   }, []);

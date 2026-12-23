@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { passerLeVoile } from "./voile";
 
 /**
  * LA TRUELLE (K2 et K3, 12/12/2026). Design :
@@ -13,6 +14,7 @@ const truelle = (page: Page) => page.getByRole("slider", { name: "Couche du site
 
 async function ouvrir(page: Page) {
   await page.goto("/fr");
+  await passerLeVoile(page);
   await expect(truelle(page)).toBeVisible({ timeout: 30_000 });
 }
 

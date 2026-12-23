@@ -15,9 +15,10 @@ import { test, expect, type Page } from "@playwright/test";
  * Ce test verrouille toute la chaine, sans forcer la presence :
  * declenchement par le ciel, surgissement, charge, impact, gerbe de feu.
  *
- * Il tourne sur le serveur de dev avec `?scene=1`, parce que le graphe de la
- * scene et le store ne sont exposes qu'en dev (`window.__nahualScene`,
- * `window.__nahualXiuhcoatl`, meme motif que `__nahualFrost`).
+ * `?scene=1` masque le texte. N16 (22/12) : la scene se lit par
+ * `window.__nahualR3f`, posee en production sous `?shaders-prod` (le store
+ * `window.__nahualXiuhcoatl` l'est toujours, meme motif que `__nahualFrost`) ;
+ * le test tourne donc aussi sur une construction de production.
  */
 
 type Snap = {
@@ -47,9 +48,9 @@ test.describe("la frappe du xiuhcoatl", () => {
   test.describe.configure({ timeout: 180_000 });
 
   test("sans forcer sa presence, le serpent vient, frappe, et le feu part", async ({ page }) => {
-    await page.goto("/fr/projets?scene=1");
+    await page.goto("/fr/projets?scene=1&shaders-prod");
     await page.waitForFunction(
-      () => !!(window as unknown as { __nahualScene?: unknown }).__nahualScene,
+      () => !!(window as unknown as { __nahualR3f?: unknown }).__nahualR3f,
       null,
       { timeout: 60_000 },
     );

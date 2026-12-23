@@ -161,11 +161,11 @@ vrai telephone).
 
 1. `src/lib/nuit-mobile.ts` existe, pure, testee a l'unite : facteurs a 1
    si `postFx`, valeurs de nuit a l'arc zero sinon, 1 au-dela de
-   `chemins-reveles`, monotones entre les deux. — **Fait, `8b7f244`**, 6
+   `chemins-reveles`, monotones entre les deux. — **Fait, `f247074`**, 6
    tests ; `PHASE_START` et `easeWithinRange` exportes de `reveal-arc.ts`.
 2. L'oracle `nuit-mobile.spec.ts` a ete vu rouge avant le dosage (chiffres
-   dans le commit), vert apres. — **Fait, `2e50b32` (rouge : mobile 76,3 %
-   / 6,1 contre bureau 21,4 % / 21,4) puis `7d0cad5` (vert : 56,1 % / 9,2)**.
+   dans le commit), vert apres. — **Fait, `79f9c4f` (rouge : mobile 76,3 %
+   / 6,1 contre bureau 21,4 % / 21,4) puis `585c9f1` (vert : 56,1 % / 9,2)**.
    Deux faits de mesure en passant : `gl.readPixels` rend du noir pur sur
    le tampon (l'oracle lit une capture), et sous mouvement reduit la nuit
    est noire sur les deux largeurs (76 / 73 %), c'est la pose au repos.

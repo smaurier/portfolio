@@ -13,7 +13,8 @@
 export type Cadre = { x: number; y: number; w: number; h: number };
 export type VueBox = readonly [number, number, number, number];
 
-export const borne = (v: number): number => Math.min(1, Math.max(0, v));
+/** Entre 0 et 1 ; un progres qui arrive NaN vaut 0 (23/12, #254). */
+export const borne = (v: number): number => (Number.isNaN(v) ? 0 : Math.min(1, Math.max(0, v)));
 
 /** 0 avant a, 1 apres b, lineaire entre les deux. */
 export const rampe = (t: number, a: number, b: number): number => borne((t - a) / (b - a));
@@ -35,6 +36,10 @@ export const melange = (a: Cadre, b: Cadre, k: number): Cadre => ({
  * montre au moins le cadre demande, jamais moins (le dessin ne se coupe pas).
  */
 export function ajuste(r: Cadre, aspect: number): Cadre {
+  // Avant la mise en page, le cadre mesure 0 pixel de large : sans
+  // proportion utilisable, le dessin se montre tel quel (23/12, #254 : on
+  // divisait par zero, viewBox « 120.0 -Infinity ... »).
+  if (!Number.isFinite(aspect) || aspect <= 0) return r;
   return r.w / r.h > aspect
     ? { x: r.x, y: r.y - (r.w / aspect - r.h) / 2, w: r.w, h: r.w / aspect }
     : { x: r.x - (r.h * aspect - r.w) / 2, y: r.y, w: r.h * aspect, h: r.h };

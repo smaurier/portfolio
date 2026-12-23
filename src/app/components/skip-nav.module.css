@@ -6,7 +6,10 @@
 .skipNav {
   position: fixed;
   top: 0.5rem;
-  left: 0.5rem;
+  /* Centre, et non en haut a gauche ou il couvrait le logo a son apparition
+     (23/12, #269). `translate` se compose avec le `transform` qui le cache. */
+  left: 50%;
+  translate: -50% 0;
   z-index: 10500;
   padding: 0.75rem 1.25rem;
   background: var(--ink);

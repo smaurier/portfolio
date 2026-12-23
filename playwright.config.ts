@@ -54,10 +54,15 @@ export default defineConfig({
        `npx playwright test --project=webkit`. */
     { name: "webkit", use: { ...devices["iPhone 14"] }, testMatch: /webkit-fumee\.spec\.ts/ },
   ],
-  webServer: {
-    command: "pnpm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  // N16 (22/12) : contre une construction de production (E2E_BASE_URL), aucun
+  // serveur de dev. Il demarrait quand meme sur le port 3000 et compilait a cote
+  // de la suite, sur la meme machine, pour une adresse que personne ne lisait.
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : {
+        command: "pnpm run dev",
+        url: "http://localhost:3000",
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
 });

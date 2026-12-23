@@ -333,6 +333,11 @@ html[data-theme="light"] {
 .langSwitcher a {
   opacity: 0.6;
 }
+/* Face jour : 0,6 laissait l'encre de 12 px a 3,8:1 sur le papier (23/12,
+   #264, 4,5:1 requis). La nuit tient deja. */
+html[data-theme="light"] .langSwitcher a {
+  opacity: 0.72;
+}
 
 .langSwitcher a[aria-current="true"] {
   opacity: 1;
@@ -434,7 +439,10 @@ html:not([data-theme="light"]) .logoLink img {
   z-index: 150;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* En paysage, les liens ne tiennent pas en 412 px : le panneau defile, et
+     `safe` garde le premier lien atteignable (23/12, #259). */
+  justify-content: safe center;
+  overflow-y: auto;
   align-items: center;
   gap: 40px;
   padding: calc(var(--header-height) + 40px) 24px calc(var(--footer-height) + 40px);
@@ -519,7 +527,9 @@ body.nahual-lab-reveal .header {
   text-underline-offset: 3px;
 }
 
-@media (max-width: 767px) {
+/* Le telephone en paysage aussi (23/12, #259) : 915 x 412 recevait l'en-tete
+   de bureau sur deux rangees, 98 px, et la carte d'accueil passait dessous. */
+@media (max-width: 767px), (max-height: 500px) and (orientation: landscape) {
   /* LA VARIABLE MENTAIT (09/09). --header-height vaut 81px, la hauteur de
      l'en-tete a DEUX etages ; sous ce seuil le bandeau superieur et la nav
      sont caches et l'en-tete ne mesure plus que 56px. Or cette variable
@@ -552,6 +562,13 @@ body.nahual-lab-reveal .header {
   /* Le header réduit à logo + burger : plus besoin de deux étages. */
   .header {
     padding: 10px 20px;
+  }
+}
+/* En paysage, chaque pixel de hauteur compte : 5 px de marge, le bouton
+   garde ses 44 px (23/12, #259 ; l'en-tete tient en 54 px sur 360). */
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    padding-block: 5px;
   }
 }
 
@@ -914,6 +931,11 @@ body.nahual-lab-reveal .cardIndex {
   letter-spacing: var(--interlettre-caps);
   pointer-events: none;
 }
+/* Le titre laisse la place du numeral, pose en absolu en haut a droite
+   (23/12, #282 : « VIII » ecrasait la fin de son titre au telephone). */
+body.nahual-lab-reveal .cardIndex + h2 {
+  padding-inline-end: 3.5rem;
+}
 
 @media (prefers-reduced-motion: reduce) {
   body.nahual-lab-reveal .serviceCard {
@@ -1194,12 +1216,15 @@ html[data-nav-nowhere="obsidienne"] .compass [data-compass-direction="obsidienne
    focus visible avec anneau jade sur tous les elements focusables.
    :focus-visible seulement (souris ne montre pas) — clavier + shortcut.
    Le titre d'une etude aussi : le sommaire de Projets y pose le focus
-   (14/12, N3), et l'anneau du navigateur n'etait pas celui du site. */
+   (14/12, N3), et l'anneau du navigateur n'etait pas celui du site.
+   La couleur suit la face (23/12, #263) : le jade #00c078 de la nuit
+   tombait a 1,9:1 sur le papier du jour (3:1 requis) ; --accent-text vaut
+   ce jade la nuit et un jade sombre (#12634a) le jour. */
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
 .projectCase h2:focus-visible {
-  outline: 2px solid #00c078;
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -1307,11 +1332,8 @@ html:not([data-foyer="done"]) [data-scene-controls] {
   pointer-events: none;
 }
 
-body.reading-mode [class*="reveal-text-module"] [class*="inner"] {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-}
+/* Les mots de RevealText en mode recit : dans reveal-text.module.css
+   (23/12, #257), seul endroit ou le nom de classe hache est connu. */
 
 /* Cache les surfaces purement decoratives : curseur custom, trail,
    ripples, boussole cardinale (nav header + skip nav suffisent),
@@ -1458,6 +1480,10 @@ html[data-theme="light"] .projectCase {
   opacity: 0.55;
   padding-top: 0.2rem;
 }
+/* Meme raison (23/12, #264) : 0,55 faisait 3,75:1 en face jour. */
+html[data-theme="light"] .projectCaseDetails dt {
+  opacity: 0.72;
+}
 .projectCaseDetails dd {
   margin: 0;
   font-size: var(--t-corps);
@@ -1503,6 +1529,12 @@ html[data-theme="light"] .projectCase {
   line-height: var(--il-corps);
   opacity: 0.88;
   margin: 0 0 0.8rem;
+}
+/* Un mot plus long que la colonne (une adresse, une URL) se coupe au lieu
+   de faire deborder la page (23/12, #266 : l'adresse du Defenseur des
+   droits elargissait la declaration a 355 px pour 320). */
+.contentPage :is(p, li, dd) {
+  overflow-wrap: anywhere;
 }
 .codexDirections {
   list-style: none;
@@ -1967,6 +1999,28 @@ body.nahual-lab-reveal .serviceCard {
   line-height: var(--il-corps);
   opacity: 0.9;
 }
+/* Sur la scene, chaque section a la carte de verre du reste du site
+   (23/12, #280 : les paragraphes flottaient sans carte, gris translucide,
+   sur le ciel turquoise ou le sol clair). Meme fond que .serviceCard. */
+body.nahual-lab-reveal .projetDetailSection {
+  padding: 22px 28px;
+  border-top: none;
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--direction-color, transparent) 4%, rgba(13, 12, 17, calc(0.32 + 0.3 * var(--scene-lum, 0)))),
+      color-mix(in srgb, var(--direction-color, transparent) 1.5%, rgba(13, 12, 17, calc(0.38 + 0.3 * var(--scene-lum, 0))))
+    );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+body.nahual-lab-reveal .projetDetailSection:first-of-type {
+  padding-top: 22px;
+}
+html[data-theme="light"] body.nahual-lab-reveal .projetDetailSection {
+  background: rgba(var(--panel-rgb), 0.86);
+}
 .projetDetailCta {
   margin: 3rem 0 0;
 }
@@ -2393,6 +2447,17 @@ body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
 }
 body.reading-mode .chantEcho {
   margin-top: 2rem;
+}
+/* Le chant du Centre, meme raison (23/12, #257) : sa section garde 300vh et
+   un grand vide pour la choregraphie de l'arc ; sans scene, deux ecrans de
+   noir avant le poeme. En recit, il suit les chapitres. */
+body.reading-mode .cantarFlow {
+  min-height: 0;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+body.reading-mode .cantarFlow .blocEnFlux {
+  --decalage: 0px;
 }
 
 body.reading-mode .blocEnFlux {

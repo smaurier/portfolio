@@ -7,6 +7,7 @@ import { descendreVersLaNuit, garantirLeHaut, type ContexteDescente } from "@/li
 import type { CardinalDirection } from "@/lib/direction";
 import { moteurDefilement } from "../smooth-scroll";
 import { SHADERS_WARM_EVENT, WARMUP_FALLBACK_MS, getWarmDirection } from "./shader-warmup";
+import { demandeDeVoyage } from "@/lib/voyage-demande";
 
 /**
  * Contexte de la transition cardinale, refondu 03/09 (chantier
@@ -87,6 +88,10 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   // Direction en ref pour completeArrival (appele hors cycle React).
   const directionRef = useRef<CardinalDirection | null>(null);
+  // Le clic arrive pendant un voyage (23/12, #253, lib/voyage-demande) : le
+  // dernier l'emporte, il part a la fin du voyage en cours.
+  const enAttenteRef = useRef<{ direction: CardinalDirection; onComplete: () => void } | null>(null);
+  const startTransitionRef = useRef<(direction: CardinalDirection, onComplete: () => void) => void>(() => {});
 
   // Classe body pendant la transition : le CSS lit
   // `body.nahual-transitioning` pour couper les pointer-events le
@@ -112,8 +117,21 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
       onComplete();
       return;
     }
-    // Passage deja en cours : on ignore (double-click, spam clavier).
-    if (directionRef.current !== null) return;
+    // Passage deja en cours : le meme, on ignore (double clic) ; un autre,
+    // on le garde pour la fin de celui-ci.
+    const decision = demandeDeVoyage(directionRef.current, direction);
+    if (decision === "ignorer") return;
+    if (decision === "attendre") {
+      enAttenteRef.current = { direction, onComplete };
+      return;
+    }
+    // La derniere action gagne (23/12, #250) : si l'adresse a change pendant
+    // la sortie (une langue choisie, un retour en arriere), le voyage ne
+    // pousse plus la sienne par-dessus le choix du visiteur.
+    const depart = window.location.pathname;
+    const arriver = () => {
+      if (window.location.pathname === depart) onComplete();
+    };
     directionRef.current = direction;
     setTransitionDirection(direction);
     transitionProgressRef.current = 0;
@@ -154,7 +172,7 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
         opacity: direction === "jade" ? 0 : SLIDE_OPACITY,
         duration: NEPANTLA_TIMING.exitDuration,
         ease: NEPANTLA_TIMING.exitEase,
-        onComplete,
+        onComplete: arriver,
       }, NEPANTLA_TIMING.exitDelay);
     } else if (frame) {
       // Reduced motion (RGAA 13.6 / prefers-reduced-motion) : fondu
@@ -162,11 +180,11 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
       tl.to(frame, {
         opacity: 0,
         duration: NEPANTLA_TIMING.reducedFadeDuration,
-        onComplete,
+        onComplete: arriver,
       }, 0);
     } else {
       // Pas de frame enregistree (garde-fou) : nav au meme moment.
-      tl.call(onComplete, [], NEPANTLA_TIMING.exitDelay + NEPANTLA_TIMING.exitDuration);
+      tl.call(arriver, [], NEPANTLA_TIMING.exitDelay + NEPANTLA_TIMING.exitDuration);
     }
   }, []);
 
@@ -182,6 +200,9 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
       transitionProgressRef.current = 0;
       directionRef.current = null;
       setTransitionDirection(null);
+      const suite = enAttenteRef.current;
+      enAttenteRef.current = null;
+      if (suite) startTransitionRef.current(suite.direction, suite.onComplete);
     };
     // L'entree du contenu peut finir AVANT la fin du tour de camera
     // (progressDuration) : couper la timeline ici ferait sauter
@@ -260,6 +281,10 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
     window.addEventListener(SHADERS_WARM_EVENT, onWarm);
     const secours = window.setTimeout(lancer, WARMUP_FALLBACK_MS);
   }, [playArrival]);
+
+  useEffect(() => {
+    startTransitionRef.current = startTransition;
+  }, [startTransition]);
 
   const value = useMemo(
     () => ({ transitionDirection, transitionProgressRef, startTransition, registerFrame, completeArrival }),

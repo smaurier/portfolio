@@ -11,8 +11,10 @@ import { useTheme } from "./theme-store";
  * face du monde ; rien d'autre (aucun glyphe, aucune figure : un miroir n'a
  * pas d'iconographie). L'ancien reflet en arc a ete retire le 13/09 : une
  * fois le disque retourne, il se lisait comme un sourire.
- * `aria-pressed` dit la face courante ; le libelle dit ce que le geste va
- * faire. La ceremonie part du centre du disque.
+ * Le libelle dit ce que le geste va faire. Plus d'`aria-pressed` (23/12,
+ * #268) : un bouton qui change de nom ET d'etat s'annoncait « Retourner le
+ * miroir : la nuit, enfonce », contradictoire. La ceremonie part du centre
+ * du disque.
  *
  * L'ECLAT (13/09, apres la mesure de la visite type, docs/da/
  * profondeur-des-mecaniques) : la sonde a montre que le miroir, mecanique
@@ -87,7 +89,6 @@ export default function ThemeToggle({ labels, className }: { labels: ThemeLabels
       type="button"
       className={`themeToggle${className ? " " + className : ""}`}
       onClick={onClick}
-      aria-pressed={clair}
       aria-label={clair ? labels.toDark : labels.toLight}
       title={clair ? labels.toDark : labels.toLight}
       data-theme-toggle=""

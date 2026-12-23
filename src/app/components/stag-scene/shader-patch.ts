@@ -30,8 +30,27 @@ export type ShaderModifier = (shader: OnBeforeCompileShader) => void;
 export const MATERIAL_SWEEP_EVERY = 8;
 
 const modifiersByMaterial = new WeakMap<Material, ShaderModifier[]>();
+const nomsParMateriau = new WeakMap<Material, Set<string>>();
 
-export function addShaderModifier(material: Material, modifier: ShaderModifier): void {
+/**
+ * `nom` (22/12) : une retouche NOMMEE ne se pose qu'une fois par materiau,
+ * quel que soit le nombre d'appels. Les materiaux d'un modele charge par
+ * `useGLTF` vivent dans son cache et survivent au demontage du canvas, et ce
+ * registre aussi : un composant qui se souvient d'avoir pose sa retouche
+ * dans un `useRef` la repose a chaque montage. Le 22/12, le verre du cerf
+ * (FrostPatch) etait ainsi pose deux fois apres un retour de la planche a la
+ * scene ou un changement de langue : « 'uGlass' : redefinition », le shader
+ * ne compilait plus et le cerf disparaissait, sans erreur JavaScript. Meme
+ * famille que la Piedra noire du 07/09 (« uPiedraGold : redefinition »),
+ * reglee alors par un registre local ; le nom la ferme ici pour tous.
+ */
+export function addShaderModifier(material: Material, modifier: ShaderModifier, nom?: string): void {
+  if (nom) {
+    const noms = nomsParMateriau.get(material) ?? new Set<string>();
+    if (noms.has(nom)) return;
+    noms.add(nom);
+    nomsParMateriau.set(material, noms);
+  }
   const existing = modifiersByMaterial.get(material);
   if (existing) {
     existing.push(modifier);

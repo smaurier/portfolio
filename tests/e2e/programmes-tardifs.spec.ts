@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { exigerLaSonde } from "./sonde";
 
 /**
  * AUCUN PROGRAMME NE COMPILE EN COURS D'ARC (11/09, Q1 du backlog).
@@ -39,6 +40,9 @@ for (const [chemin, tolerance] of PAGES) {
       null,
       { timeout: 90_000 },
     );
+    // Ce que la chauffe a cree n'est compte qu'avec la sonde : sans elle, tout
+    // programme passerait pour tardif.
+    await exigerLaSonde(page);
     // Programmes existants MOINS ceux crees par la chauffe (handle de dev
     // __nahualChauffe) : ce qui reste est ne au rendu, un gel.
     const lire = () =>

@@ -47,8 +47,10 @@ test("la palette du cerf traverse au lieu de se remplacer, et sa geometrie ne bo
   test.setTimeout(180_000);
 
   await page.goto("/fr/projets?shaders-prod&veille=off");
+  // N16 (22/12) : la scene par `__nahualR3f.scene`, posee en production sous
+  // `?shaders-prod` ; `__nahualScene` n'existe qu'avec la sonde (lib/sonde.ts).
   await page.waitForFunction(
-    () => document.documentElement.dataset.loaded === "true" && !!(window as unknown as { __nahualScene?: unknown }).__nahualScene,
+    () => document.documentElement.dataset.loaded === "true" && !!(window as unknown as { __nahualR3f?: { scene?: unknown } }).__nahualR3f?.scene,
     null,
     { timeout: 120_000 },
   );
@@ -59,7 +61,7 @@ test("la palette du cerf traverse au lieu de se remplacer, et sa geometrie ne bo
   // leurs uniformes et non par un nom, parce que la scene n'en donne pas.
   await page.evaluate(() => {
     const w = window as unknown as {
-      __nahualScene: { traverse: (f: (n: unknown) => void) => void };
+      __nahualR3f: { scene: { traverse: (f: (n: unknown) => void) => void } };
       __suivi: Suivi;
       __stop: boolean;
     };
@@ -69,7 +71,7 @@ test("la palette du cerf traverse au lieu de se remplacer, et sa geometrie ne bo
       if (w.__stop) return;
       let mat: Record<string, { value: { r: number; g: number; b: number } }> | null = null;
       let geo = "";
-      w.__nahualScene.traverse((n) => {
+      w.__nahualR3f.scene.traverse((n) => {
         const noeud = n as { material?: { uniforms?: Record<string, { value: unknown }> }; geometry?: { uuid?: string } };
         const u = noeud.material?.uniforms;
         if (u && u.uAccentColor && u.uColor) {

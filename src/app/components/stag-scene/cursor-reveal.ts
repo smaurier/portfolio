@@ -97,7 +97,7 @@ export type CursorRevealUniforms = {
  * Depuis le 26/08 : singleton module-level, plus un nouvel objet par
  * appel. Retour Sylvain "en navigant d'un onglet à l'autre, le cerf
  * est transparent en fin de scroll" : même bug que rim-light fixé le
- * 25/08 (69d70f2). useGLTF cache la scene entre navigations SPA →
+ * 25/08 (bd98d8b). useGLTF cache la scene entre navigations SPA →
  * `patchedMaterials` (WeakSet) skip les matériaux déjà patchés lors
  * du premier mount → tout mount ultérieur créait de NOUVEAUX uniforms
  * jamais branchés au shader, pendant que setCursorRevealFloor mutait

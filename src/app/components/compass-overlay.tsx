@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import type { Dictionary } from "@/dictionaries";
 import { useFocusTrap } from "@/lib/use-focus-trap";
+import { verrouillerDefilement } from "./smooth-scroll";
 import styles from "./compass-overlay.module.css";
 
 /**
@@ -46,10 +47,10 @@ export default function CompassOverlay({
       if (e.key === "Escape") onClose();
     }
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    const liberer = verrouillerDefilement();
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      liberer();
     };
   }, [onClose]);
 
@@ -57,6 +58,7 @@ export default function CompassOverlay({
     <div
       ref={rootRef}
       className={styles.backdrop}
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

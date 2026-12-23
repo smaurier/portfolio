@@ -1013,7 +1013,7 @@ git commit -m "docs(sud): le passage du colibri dans le plan du Sud ; plan d'exe
 git push origin dev
 ```
 
-- [ ] **Step 3 : `main`**, seulement apres le « go » de Sylvain sur les captures, machine libre (serveur 3100 coupe, `Get-Process node` propre), une seule poussee par jour : la poussee du 10/10 est deja consommee par l'accueil mobile (`b7d3944`). Si Sylvain veut quand meme voir le passage en ligne le jour meme, le dire (urgence declaree) ; sinon `main` le 11/10.
+- [ ] **Step 3 : `main`**, seulement apres le « go » de Sylvain sur les captures, machine libre (serveur 3100 coupe, `Get-Process node` propre), une seule poussee par jour : la poussee du 10/10 est deja consommee par l'accueil mobile (`4f99121`). Si Sylvain veut quand meme voir le passage en ligne le jour meme, le dire (urgence declaree) ; sinon `main` le 11/10.
 
 ```bash
 git switch main && git merge --ff-only dev && git push origin main && git switch dev

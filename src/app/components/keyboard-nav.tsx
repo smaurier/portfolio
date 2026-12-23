@@ -154,8 +154,10 @@ export default function KeyboardNav() {
     }
     // Une boite de dialogue ouverte garde ses touches (17/12, la feuille de
     // la parole appelee) : Echap la referme, il ne renvoie pas au Centre.
+    // Les boites ARIA aussi (22/12, #251) : la boussole detaillee et le menu
+    // mobile sont des role="dialog" aria-modal, pas des <dialog>.
     function isInsideOpenDialog(target: EventTarget | null): boolean {
-      return !!(target as Element | null)?.closest?.("dialog[open]");
+      return !!(target as Element | null)?.closest?.('dialog[open], [role="dialog"][aria-modal="true"]');
     }
 
     function localeFromPath(): Locale {
