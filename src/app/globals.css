@@ -439,7 +439,10 @@ html:not([data-theme="light"]) .logoLink img {
   z-index: 150;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* En paysage, les liens ne tiennent pas en 412 px : le panneau defile, et
+     `safe` garde le premier lien atteignable (23/12, #259). */
+  justify-content: safe center;
+  overflow-y: auto;
   align-items: center;
   gap: 40px;
   padding: calc(var(--header-height) + 40px) 24px calc(var(--footer-height) + 40px);
@@ -524,7 +527,9 @@ body.nahual-lab-reveal .header {
   text-underline-offset: 3px;
 }
 
-@media (max-width: 767px) {
+/* Le telephone en paysage aussi (23/12, #259) : 915 x 412 recevait l'en-tete
+   de bureau sur deux rangees, 98 px, et la carte d'accueil passait dessous. */
+@media (max-width: 767px), (max-height: 500px) and (orientation: landscape) {
   /* LA VARIABLE MENTAIT (09/09). --header-height vaut 81px, la hauteur de
      l'en-tete a DEUX etages ; sous ce seuil le bandeau superieur et la nav
      sont caches et l'en-tete ne mesure plus que 56px. Or cette variable
@@ -557,6 +562,13 @@ body.nahual-lab-reveal .header {
   /* Le header réduit à logo + burger : plus besoin de deux étages. */
   .header {
     padding: 10px 20px;
+  }
+}
+/* En paysage, chaque pixel de hauteur compte : 5 px de marge, le bouton
+   garde ses 44 px (23/12, #259 ; l'en-tete tient en 54 px sur 360). */
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    padding-block: 5px;
   }
 }
 
