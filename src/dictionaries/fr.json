@@ -21,7 +21,7 @@
     "closeMenu": "Fermer le menu",
     "menuWord": "Menu",
     "newWindow": "nouvelle fenêtre",
-    "xolotlSeen": "Ce chien ? Tu l'as vu passer ? Visite le Codex.",
+    "xolotlSeen": "Ce chien ? Tu l'as vu passer ? Visite le Codex.",
     "skipNav": "Aller au contenu principal",
     "lireEnTexte": "Lire le site en texte",
     "seuils": {
@@ -41,8 +41,8 @@
       "excerpt": "début de la strophe"
     },
     "theme": {
-      "toLight": "Retourner le miroir : le monde clair",
-      "toDark": "Retourner le miroir : la nuit"
+      "toLight": "Retourner le miroir : le monde clair",
+      "toDark": "Retourner le miroir : la nuit"
     },
     "sound": {
       "on": "Activer le son",
@@ -58,10 +58,10 @@
       "textShow": "Afficher le texte",
       "fullscreenOn": "Plein écran",
       "fullscreenOff": "Quitter le plein écran",
-      "cinematicOn": "Contemplation : la scène déroule seule",
+      "cinematicOn": "Contemplation : la scène déroule seule",
       "cinematicOff": "Arrêter la contemplation",
       "photo": "Photo de la scène",
-      "ecoOn": "Mode éco : rendu allégé",
+      "ecoOn": "Mode éco : rendu allégé",
       "ecoOff": "Quitter le mode éco",
       "pauseOn": "Figer la scène",
       "pauseOff": "Reprendre la scène",
@@ -80,8 +80,8 @@
       "intro": "Certaines choses n'arrivent qu'à qui regarde. Voici celles qui te sont arrivées.",
       "close": "Fermer",
       "count": "{n} traces sur {total}",
-      "jour": "Ton jour est {jour}, {glose} : le nom que le tonalpohualli donne à ta première venue ici.",
-      "jourCerf": "Ton jour est {jour}, {glose} : tu es entré ici le jour même du signe qui a fait naître ce site.",
+      "jour": "Ton jour est {jour}, {glose} : le nom que le tonalpohualli donne à ta première venue ici.",
+      "jourCerf": "Ton jour est {jour}, {glose} : tu es entré ici le jour même du signe qui a fait naître ce site.",
       "hidden": "Une trace encore à trouver",
       "lines": {
         "centzon-thrown": "Les quatre cents étoiles ont été jetées dans le ciel devant toi.",
@@ -94,7 +94,7 @@
         "veille": "Tu es resté cinquante-deux secondes sans rien faire, et le monde a répondu."
       }
     },
-    "repliScene": "La scène 3D s'est interrompue : le récit prend le relais.",
+    "repliScene": "La scène 3D s'est interrompue : le récit prend le relais.",
     "truelle": {
       "nom": "Couche du site",
       "crans": ["Scène", "Planche", "Texte"],
@@ -102,7 +102,7 @@
     },
     "compass": {
       "trueNorth": "Boussole cardinale, alignée sur le vrai nord",
-      "uncertain": "Boussole cardinale, nord incertain : bouge le téléphone en huit",
+      "uncertain": "Boussole cardinale, nord incertain : bouge le téléphone en huit",
       "expand": "Explorer les 5 directions",
       "close": "Fermer"
     },
@@ -128,7 +128,7 @@
       "obsidienne": "Mémoire · direction Nord"
     },
     "sceneDescriptions": {
-      "jade": "Tu entres dans le sanctuaire du cerf. Au centre d'un grand disque de pierre gravé, un cerf se tient immobile dans l'herbe sèche, le maïs autour de lui. C'est le foyer, le centre d'où partent les quatre directions : le doré de l'aube à l'est, le turquoise du midi au sud, la cendre et le corail du crépuscule à l'ouest, le violet de la nuit au nord. Le cerf est ton nahual, l'essence animale que bien des villages nahuas appellent aussi le tonal.",
+      "jade": "Tu entres dans le sanctuaire du cerf. Au centre d'un grand disque de pierre gravé, un cerf se tient immobile dans l'herbe sèche, le maïs autour de lui. C'est le foyer, le centre d'où partent les quatre directions : le doré de l'aube à l'est, le turquoise du midi au sud, la cendre et le corail du crépuscule à l'ouest, le violet de la nuit au nord. Le cerf est ton nahual, l'essence animale que bien des villages nahuas appellent aussi le tonal.",
       "dore": "Tu es tourné vers l'Est, Tlahuizcalpan, là où point l'aube. Le monde est pris dans le gel d'Itztlacoliuhqui, le cerf sous la glace, le temps arrêté. Quand le soleil paraît, les dards de l'aube volent et toute la glace éclate. La lumière est neuve, la journée s'ouvre.",
       "turquoise": "Tu es tourné vers le Sud, Huitztlampa, terre des épines et des fleurs. Les guerriers morts reviennent sur terre en colibris, butiner les fleurs. La scène prend des teintes de mosaïque de turquoise.",
       "cendre": "Tu es tourné vers l'Ouest, Cihuatlampa, région du crépuscule couleur de cendre. Les Cihuateteo, femmes-mortes divinisées, portent le soleil couchant dans une litière de plumes, puis descendent au carrefour et dansent dans le vent. La scène rougeoie doucement, puis s'éteint.",
@@ -149,7 +149,7 @@
     "heroCta": "Voir mes réalisations",
     "roseLabel": "Les quatre chemins",
     "aboutTitle": "À propos",
-    "aboutText": "Nahual, le studio, applique la même logique au web : transformer une idée en un site bien réel. La preuve que ça a marché ? Il fonctionne pour tout le monde.\n\nSylvain Maurier, développeur frontend senior, 10 ans d'expérience (React, Next.js, Vue/Nuxt, React Native). Spécialisé en accessibilité numérique (RGAA), avec une conviction simple : l'accessibilité se code, pas seulement s'audite.",
+    "aboutText": "Nahual, le studio, applique la même logique au web : transformer une idée en un site bien réel. La preuve que ça a marché ? Il fonctionne pour tout le monde.\n\nSylvain Maurier, développeur frontend senior, 10 ans d'expérience (React, Next.js, Vue/Nuxt, React Native). Spécialisé en accessibilité numérique (RGAA), avec une conviction simple : l'accessibilité se code, pas seulement s'audite.",
     "githubCta": "Voir mon code sur GitHub →",
     "contactCta": "Me contacter",
     "chaptersLabel": "Récit du cerf, quatre chapitres",
@@ -175,10 +175,10 @@
   },
   "services": {
     "title": "Services",
-    "intro": "Nahual, c'est le studio de création de Sylvain Maurier, développeur frontend senior spécialisé en accessibilité numérique. Deux savoir-faire, un seul objectif : des sites qui marchent, pour tout le monde.",
+    "intro": "Nahual, c'est le studio de création de Sylvain Maurier, développeur frontend senior spécialisé en accessibilité numérique. Deux savoir-faire, un seul objectif : des sites qui marchent, pour tout le monde.",
     "webCard": {
       "title": "Création de site web",
-      "text": "Sites vitrines, applications sur-mesure : développement frontend et fullstack (React, Next.js, Vue/Nuxt), design system, performance. Du cahier des charges à la mise en ligne."
+      "text": "Sites vitrines, applications sur-mesure : développement frontend et fullstack (React, Next.js, Vue/Nuxt), design system, performance. Du cahier des charges à la mise en ligne."
     },
     "auditCard": {
       "title": "Audit accessibilité RGAA",
@@ -203,11 +203,11 @@
     "nuada": {
       "slug": "nuada",
       "title": "Nuada · audit accessibilité RGAA",
-      "text": "Site vitrine et moteur d'audit RGAA. Conformité WCAG 2.2, SEO multilingue, positionnement « l'auditeur qui code la solution ».",
-      "context": "Le marché de l'audit RGAA en France est saturé de rapports PDF que personne ne sait implémenter. Nuada s'est monté autour d'une idée simple : livrer le code de correction, pas seulement le diagnostic.",
+      "text": "Site vitrine et moteur d'audit RGAA. Conformité WCAG 2.2, SEO multilingue, positionnement « l'auditeur qui code la solution ».",
+      "context": "Le marché de l'audit RGAA en France est saturé de rapports PDF que personne ne sait implémenter. Nuada s'est monté autour d'une idée simple : livrer le code de correction, pas seulement le diagnostic.",
       "role": "Product owner, direction artistique, développement complet. Solo builder.",
       "stack": "Astro, TypeScript, MDX, i18n natif fr/en/es, hébergement Netlify.",
-      "highlights": "Positionnement rare face aux cabinets classiques (« l'auditeur qui code »). Grille tarifaire publique transparente. Démo audit rapide en ligne sur URL soumise.",
+      "highlights": "Positionnement rare face aux cabinets classiques (« l'auditeur qui code »). Grille tarifaire publique transparente. Démo audit rapide en ligne sur URL soumise.",
       "outcome": "En ligne depuis août 2026. Premiers échanges avec 3 prospects entre septembre et octobre.",
       "cta": "Voir le site →",
       "detail": {
@@ -217,11 +217,11 @@
         "narrative": [
           {
             "title": "Le constat du marché",
-            "text": "L'audit d'accessibilité RGAA en France est un marché mûr mais paradoxal. Les grands cabinets livrent des rapports PDF de 80 pages, structurés selon les 106 critères du référentiel, listant chaque non-conformité avec une capture d'écran et une recommandation générique. Les équipes techniques qui reçoivent ces rapports se retrouvent souvent démunies : comment traduire « améliorer le contraste des liens focus » en une pull request concrète ? Nuada part de ce constat pour proposer autre chose."
+            "text": "L'audit d'accessibilité RGAA en France est un marché mûr mais paradoxal. Les grands cabinets livrent des rapports PDF de 80 pages, structurés selon les 106 critères du référentiel, listant chaque non-conformité avec une capture d'écran et une recommandation générique. Les équipes techniques qui reçoivent ces rapports se retrouvent souvent démunies : comment traduire « améliorer le contraste des liens focus » en une pull request concrète ? Nuada part de ce constat pour proposer autre chose."
           },
           {
             "title": "Le parti pris technique",
-            "text": "Chaque non-conformité identifiée par Nuada est livrée avec le code de correction directement implémentable, testé sur un fork du projet client si possible. Pas de « recommandation » vague, pas de « à investiguer côté équipe » : un diff Git, une explication du pourquoi, un test de non-régression. L'auditeur devient un contributeur temporaire, pas un consultant qui laisse le sac de nœuds."
+            "text": "Chaque non-conformité identifiée par Nuada est livrée avec le code de correction directement implémentable, testé sur un fork du projet client si possible. Pas de « recommandation » vague, pas de « à investiguer côté équipe » : un diff Git, une explication du pourquoi, un test de non-régression. L'auditeur devient un contributeur temporaire, pas un consultant qui laisse le sac de nœuds."
           },
           {
             "title": "L'architecture du site",
@@ -229,11 +229,11 @@
           },
           {
             "title": "Ce que Nuada m'apprend",
-            "text": "Bâtir Nuada m'a forcé à formaliser l'implicite : ce que je faisais intuitivement sur les missions clients (livrer du code plutôt que du texte) devient une méthode reproductible. Le vrai livrable d'un audit d'accessibilité n'est pas un document, c'est une base de code plus accessible qu'avant."
+            "text": "Bâtir Nuada m'a forcé à formaliser l'implicite : ce que je faisais intuitivement sur les missions clients (livrer du code plutôt que du texte) devient une méthode reproductible. Le vrai livrable d'un audit d'accessibilité n'est pas un document, c'est une base de code plus accessible qu'avant."
           },
           {
             "title": "Les prochaines étapes",
-            "text": "Une fois la certification RGAA obtenue, Nuada peut passer d'un site vitrine à un vrai outil : automatisation partielle des audits via axe-core dans le CI, comparateur avant/après sur pull request, base publique de patterns accessibles réutilisables."
+            "text": "Une fois la certification RGAA obtenue, Nuada peut passer d'un site vitrine à un vrai outil : automatisation partielle des audits via axe-core dans le CI, comparateur avant/après sur pull request, base publique de patterns accessibles réutilisables."
           }
         ]
       }
@@ -245,7 +245,7 @@
       "context": "Site vieillissant, pas responsive, charte graphique inexistante. Cible B2B internationale exigeante, vocabulaire technique très pointu (élinguage, treuils marins, LOLER).",
       "role": "Direction artistique, création logo, refonte WordPress theme sur-mesure.",
       "stack": "WordPress, ACF Pro, thème custom responsive, animations GSAP subtiles.",
-      "highlights": "Charte visuelle industrielle sans céder au cliché « heavy metal ». Photothèque produits organisée par secteur (naval / offshore / défense). SEO multilingue B2B.",
+      "highlights": "Charte visuelle industrielle sans céder au cliché « heavy metal ». Photothèque produits organisée par secteur (naval / offshore / défense). SEO multilingue B2B.",
       "outcome": "Site en ligne, temps de chargement divisé par 3, mobile-friendly, formulaires devis unifiés.",
       "cta": "Voir le site →",
       "detail": {
@@ -255,23 +255,23 @@
         "narrative": [
           {
             "title": "Le contexte client",
-            "text": "KleyFrance est un fabricant français de solutions de levage sur-mesure · élingues, treuils, palonniers spécialisés · pour des secteurs très pointus : pétrole, offshore océanographique, industrie militaire. Un site WordPress hérité, non responsive, dont la charte graphique se résumait à un logo vieilli et à une palette gris-bleu sans identité. Le brief : refondre en gardant la crédibilité industrielle, sans céder au cliché « heavy metal » qui parasite ce marché."
+            "text": "KleyFrance est un fabricant français de solutions de levage sur-mesure · élingues, treuils, palonniers spécialisés · pour des secteurs très pointus : pétrole, offshore océanographique, industrie militaire. Un site WordPress hérité, non responsive, dont la charte graphique se résumait à un logo vieilli et à une palette gris-bleu sans identité. Le brief : refondre en gardant la crédibilité industrielle, sans céder au cliché « heavy metal » qui parasite ce marché."
           },
           {
             "title": "L'approche direction artistique",
-            "text": "Plutôt qu'un site tape-à-l'œil, un design qui respire le sérieux technique. Photos produits en fond épuré, typographie industrielle sobre mais moderne (pas de futura épais, plutôt une neo-grotesque équilibrée), palette resserrée bleu profond + orange fonctionnel comme un ruban de signalisation. Le logo redessiné garde l'esprit « K » du fondateur mais avec des proportions golden ratio, lisible en 16px comme en 2m sur un salon."
+            "text": "Plutôt qu'un site tape-à-l'œil, un design qui respire le sérieux technique. Photos produits en fond épuré, typographie industrielle sobre mais moderne (pas de futura épais, plutôt une neo-grotesque équilibrée), palette resserrée bleu profond + orange fonctionnel comme un ruban de signalisation. Le logo redessiné garde l'esprit « K » du fondateur mais avec des proportions golden ratio, lisible en 16px comme en 2m sur un salon."
           },
           {
             "title": "Le défi éditorial",
-            "text": "Le vocabulaire est ultra-spécialisé. « Palonnier à équilibrage », « treuil hydraulique subaquatique 30t », « conformité DNV/LOLER ». Le site devait rester accessible aux acheteurs techniques (qui connaissent) sans effrayer les acheteurs plus généralistes (armée, industriels). Solution : une double lecture systématique · un titre explicite en français courant, un sous-titre technique précis avec le vocabulaire métier."
+            "text": "Le vocabulaire est ultra-spécialisé. « Palonnier à équilibrage », « treuil hydraulique subaquatique 30t », « conformité DNV/LOLER ». Le site devait rester accessible aux acheteurs techniques (qui connaissent) sans effrayer les acheteurs plus généralistes (armée, industriels). Solution : une double lecture systématique · un titre explicite en français courant, un sous-titre technique précis avec le vocabulaire métier."
           },
           {
             "title": "L'impact concret",
-            "text": "Temps de chargement divisé par 3 (WordPress optimisé, images WebP, cache Cloudflare). Mobile-first responsive. Formulaires devis unifiés avec conditions préremplies selon secteur cible. Retours du client : les premiers contacts entrants deviennent plus qualifiés · les prospects arrivent en ayant compris la spécialisation avant de contacter."
+            "text": "Temps de chargement divisé par 3 (WordPress optimisé, images WebP, cache Cloudflare). Mobile-first responsive. Formulaires devis unifiés avec conditions préremplies selon secteur cible. Retours du client : les premiers contacts entrants deviennent plus qualifiés · les prospects arrivent en ayant compris la spécialisation avant de contacter."
           },
           {
             "title": "Ce que j'en retiens",
-            "text": "Sur un marché B2B niche, la direction artistique compte plus qu'on ne le pense. La crédibilité technique passe par des choix graphiques cohérents avec le métier · pas d'effets creative dev inutiles, mais chaque élément doit signaler « on sait de quoi on parle »."
+            "text": "Sur un marché B2B niche, la direction artistique compte plus qu'on ne le pense. La crédibilité technique passe par des choix graphiques cohérents avec le métier · pas d'effets creative dev inutiles, mais chaque élément doit signaler « on sait de quoi on parle »."
           }
         ]
       }
@@ -279,8 +279,8 @@
     "synapse": {
       "slug": "synapse",
       "title": "Synapse",
-      "text": "Plugin open-source pour Claude Code : synchronise la mémoire d'un assistant IA entre plusieurs machines et projets au lieu de la dupliquer.",
-      "context": "En utilisant Claude Code sur 3 postes (perso, mission LR, laptop), je perdais la continuité : chaque machine avait sa propre mémoire, aucune ne connaissait le contexte des autres. Duplication manuelle chronophage et fragile.",
+      "text": "Plugin open-source pour Claude Code : synchronise la mémoire d'un assistant IA entre plusieurs machines et projets au lieu de la dupliquer.",
+      "context": "En utilisant Claude Code sur 3 postes (perso, mission LR, laptop), je perdais la continuité : chaque machine avait sa propre mémoire, aucune ne connaissait le contexte des autres. Duplication manuelle chronophage et fragile.",
       "role": "Concept, architecture, dev complet, tests, doc, publication. Solo.",
       "stack": "Node.js, TypeScript, hooks Claude Code, sync git en arrière-plan, cache local intelligent.",
       "highlights": "Détection de collisions de sync (deux machines qui écrivent en même temps). Structure de mémoire nommée (feedback/project/user/reference). 283 tests, CI verte dès la première PR. Publié en open-source dès le jour 1.",
@@ -293,23 +293,23 @@
         "narrative": [
           {
             "title": "Le problème vécu",
-            "text": "En 2026, j'utilise Claude Code quotidiennement sur trois postes : mon poste perso à la maison, celui du travail, un laptop de secours. Chaque machine gère sa propre mémoire (préférences utilisateur, contexte projet, feedback validé). Résultat : je répète les mêmes explications à Claude sur chaque machine, ou pire, je copie-colle manuellement des fichiers memory entre machines avec des risques de conflits. Le pattern « plusieurs assistants qui ne se connaissent pas » devient rapidement contre-productif."
+            "text": "En 2026, j'utilise Claude Code quotidiennement sur trois postes : mon poste perso à la maison, celui du travail, un laptop de secours. Chaque machine gère sa propre mémoire (préférences utilisateur, contexte projet, feedback validé). Résultat : je répète les mêmes explications à Claude sur chaque machine, ou pire, je copie-colle manuellement des fichiers memory entre machines avec des risques de conflits. Le pattern « plusieurs assistants qui ne se connaissent pas » devient rapidement contre-productif."
           },
           {
             "title": "L'architecture retenue",
-            "text": "Synapse est un plugin qui bootstrap une structure de mémoire versionnée via Git, avec sync automatique en arrière-plan à chaque changement significatif. La mémoire est typée : feedback (règles de travail apprises), project (contexte projet actif), user (profil utilisateur), reference (pointeurs vers sources externes). Chaque entrée a un frontmatter YAML explicite, une description courte, un type. Un système de linking `[[nom]]` permet de tisser les entrées entre elles comme un mini-graphe de connaissance."
+            "text": "Synapse est un plugin qui bootstrap une structure de mémoire versionnée via Git, avec sync automatique en arrière-plan à chaque changement significatif. La mémoire est typée : feedback (règles de travail apprises), project (contexte projet actif), user (profil utilisateur), reference (pointeurs vers sources externes). Chaque entrée a un frontmatter YAML explicite, une description courte, un type. Un système de linking `[[nom]]` permet de tisser les entrées entre elles comme un mini-graphe de connaissance."
           },
           {
             "title": "Les choix techniques",
-            "text": "Node.js + TypeScript pour cross-plateforme. Hooks Claude Code natifs (SessionStart, SessionEnd, UserPromptSubmit) pour intercepter les moments clés sans monkey-patcher. Sync Git en background via `child_process` non-bloquant. Cache local intelligent pour éviter les allers-retours réseau inutiles. Détection de collision de sync : deux machines écrivent en même temps, Synapse tente un merge automatique par entrée, alerte l'utilisateur si conflit."
+            "text": "Node.js + TypeScript pour cross-plateforme. Hooks Claude Code natifs (SessionStart, SessionEnd, UserPromptSubmit) pour intercepter les moments clés sans monkey-patcher. Sync Git en background via `child_process` non-bloquant. Cache local intelligent pour éviter les allers-retours réseau inutiles. Détection de collision de sync : deux machines écrivent en même temps, Synapse tente un merge automatique par entrée, alerte l'utilisateur si conflit."
           },
           {
             "title": "La qualité comme obligation",
-            "text": "283 tests dès la première release publique, CI verte, coverage > 80%. Pourquoi cette rigueur pour un plugin perso ? Parce que la mémoire est un bien précieux · un bug qui écrase silencieusement une entrée, c'est du contexte perdu que je ne retrouverai pas. Le TDD n'est pas ici un dogme mais une garantie que la mémoire ne se corrompt pas."
+            "text": "283 tests dès la première release publique, CI verte, coverage > 80%. Pourquoi cette rigueur pour un plugin perso ? Parce que la mémoire est un bien précieux · un bug qui écrase silencieusement une entrée, c'est du contexte perdu que je ne retrouverai pas. Le TDD n'est pas ici un dogme mais une garantie que la mémoire ne se corrompt pas."
           },
           {
             "title": "L'ouverture communauté",
-            "text": "Publié en open-source dès le premier commit sur github.com/smaurier/claude-synapse. Documentation soignée, exemples concrets, ADR (Architecture Decision Records) pour tracer les choix. Ambition : que d'autres utilisateurs Claude Code multi-machines puissent bootstrap leur propre système. Pas de business model, pas de premium · un outil qui règle un vrai problème pour ceux qui l'ont."
+            "text": "Publié en open-source dès le premier commit sur github.com/smaurier/claude-synapse. Documentation soignée, exemples concrets, ADR (Architecture Decision Records) pour tracer les choix. Ambition : que d'autres utilisateurs Claude Code multi-machines puissent bootstrap leur propre système. Pas de business model, pas de premium · un outil qui règle un vrai problème pour ceux qui l'ont."
           }
         ]
       }
@@ -318,11 +318,11 @@
       "slug": "radar",
       "title": "Radar signaux · veille économique en NestJS",
       "text": "Moteur de veille sur données ouvertes françaises (BODACC, INPI, presse spécialisée) qui repère les entreprises en train de lever des fonds. NestJS mené en TDD, SQLite, et un serveur MCP pour l'interroger depuis un assistant.",
-      "context": "Une veille emploi ciblée sur les entreprises qui recrutent après une levée demande de croiser trois sources qui ne se parlent pas : les avis de modification de capital publiés au BODACC, les montants déposés à l'INPI, et le contexte donné par la presse spécialisée. Aucun outil gratuit ne le faisait.",
+      "context": "Une veille emploi ciblée sur les entreprises qui recrutent après une levée demande de croiser trois sources qui ne se parlent pas : les avis de modification de capital publiés au BODACC, les montants déposés à l'INPI, et le contexte donné par la presse spécialisée. Aucun outil gratuit ne le faisait.",
       "role": "Conception, architecture, développement, tests, déploiement. Solo.",
       "stack": "NestJS, TypeScript, SQLite (better-sqlite3), jest, Playwright + axe, serveur MCP, cron sur GitHub Actions.",
-      "highlights": "Premier projet NestJS mené en TDD de bout en bout, tests joués contre les vraies API. Un seul moteur cron pour des collecteurs indépendants. Serveur MCP en lecture : les signaux s'interrogent depuis un assistant plutôt que dans un tableau.",
-      "outcome": "Public sur GitHub, CI verte, cron en production sur GitHub Actions. Deux modes livrés : Dev (levées de fonds) et Freelance accessibilité.",
+      "highlights": "Premier projet NestJS mené en TDD de bout en bout, tests joués contre les vraies API. Un seul moteur cron pour des collecteurs indépendants. Serveur MCP en lecture : les signaux s'interrogent depuis un assistant plutôt que dans un tableau.",
+      "outcome": "Public sur GitHub, CI verte, cron en production sur GitHub Actions. Deux modes livrés : Dev (levées de fonds) et Freelance accessibilité.",
       "cta": "Voir le code →",
       "detail": {
         "readMoreCta": "Lire l'étude complète →",
@@ -335,19 +335,19 @@
           },
           {
             "title": "Trois sources qui ne se parlent pas",
-            "text": "Le BODACC publie les avis de modification de capital, sans montant. L'INPI porte le montant, sans contexte. La presse spécialisée donne le contexte, sans structure. Le moteur croise les trois : un avis au BODACC déclenche la recherche du montant à l'INPI et d'un article en presse, et le signal n'est émis que si les pièces concordent."
+            "text": "Le BODACC publie les avis de modification de capital, sans montant. L'INPI porte le montant, sans contexte. La presse spécialisée donne le contexte, sans structure. Le moteur croise les trois : un avis au BODACC déclenche la recherche du montant à l'INPI et d'un article en presse, et le signal n'est émis que si les pièces concordent."
           },
           {
             "title": "NestJS, en TDD",
-            "text": "C'est le premier projet NestJS mené en test d'abord de bout en bout : modules, injection de dépendances, planificateur. Les collecteurs ont été testés contre les vraies API tout au long du développement, pas contre des réponses inventées, parce qu'une API publique change sans prévenir."
+            "text": "C'est le premier projet NestJS mené en test d'abord de bout en bout : modules, injection de dépendances, planificateur. Les collecteurs ont été testés contre les vraies API tout au long du développement, pas contre des réponses inventées, parce qu'une API publique change sans prévenir."
           },
           {
             "title": "Un serveur MCP pour l'interroger",
-            "text": "Les signaux vivent dans SQLite. Plutôt qu'un tableau de bord, un serveur MCP en lecture les expose : on pose la question à un assistant, « quelles entreprises de Lyon ont levé ce mois-ci ? », et il lit la base. La donnée reste à sa place, l'interface est la conversation."
+            "text": "Les signaux vivent dans SQLite. Plutôt qu'un tableau de bord, un serveur MCP en lecture les expose : on pose la question à un assistant, « quelles entreprises de Lyon ont levé ce mois-ci ? », et il lit la base. La donnée reste à sa place, l'interface est la conversation."
           },
           {
             "title": "Ce que ça a donné",
-            "text": "Le dépôt est public, l'intégration continue est verte, et le cron tourne en production sur GitHub Actions. Deux modes sont livrés : Dev, pour les levées de fonds, et Freelance accessibilité, qui repère les sites d'entreprises à auditer. Le client INPI est assez propre pour devenir un paquet à part : c'est la suite."
+            "text": "Le dépôt est public, l'intégration continue est verte, et le cron tourne en production sur GitHub Actions. Deux modes sont livrés : Dev, pour les levées de fonds, et Freelance accessibilité, qui repère les sites d'entreprises à auditer. Le client INPI est assez propre pour devenir un paquet à part : c'est la suite."
           }
         ]
       }
@@ -358,7 +358,7 @@
   },
   "contact": {
     "title": "Contact",
-    "intro": "Un projet de site, un besoin d'audit accessibilité, ou juste une question sur ce que tu viens de voir : écris-moi.",
+    "intro": "Un projet de site, un besoin d'audit accessibilité, ou juste une question sur ce que tu viens de voir : écris-moi.",
     "note": "Une idée à creuser autour d'un café, ou juste envie de parler techno, les deux me vont.",
     "linkedinBefore": "Ou sur",
     "linkedinLinkText": "LinkedIn",
@@ -366,11 +366,11 @@
   },
   "memoire": {
     "title": "Teyolía · Mémoire",
-    "intro": "Teyolía, l'une des trois entités qui, dans la pensée nahua, composent une personne : elle réside dans le cœur, porte la mémoire, et c'est elle qui voyage vers Mictlán après la mort. Cette page n'est pas un blog : c'est une épitaphe. Ce qui n'a pas survécu à la construction de ce site, gardé plutôt qu'effacé.",
+    "intro": "Teyolía, l'une des trois entités qui, dans la pensée nahua, composent une personne : elle réside dans le cœur, porte la mémoire, et c'est elle qui voyage vers Mictlán après la mort. Cette page n'est pas un blog : c'est une épitaphe. Ce qui n'a pas survécu à la construction de ce site, gardé plutôt qu'effacé.",
     "entries": [
       {
         "title": "La marche",
-        "text": "Le cerf avançait au fil du scroll, un cycle de foulée techniquement juste, mais illisible sur les quelques crans de molette d'un vrai scroll. Retirée plutôt que peaufinée une troisième fois : elle n'apportait presque rien pour ce qu'elle coûtait."
+        "text": "Le cerf avançait au fil du scroll, un cycle de foulée techniquement juste, mais illisible sur les quelques crans de molette d'un vrai scroll. Retirée plutôt que peaufinée une troisième fois : elle n'apportait presque rien pour ce qu'elle coûtait."
       },
       {
         "title": "L'arbre qui ne venait pas d'ici",
@@ -378,7 +378,7 @@
       },
       {
         "title": "Les serpents",
-        "text": "Deux tentatives de Xiuhcoatl pour le voile de chargement, deux échecs assumés : une polyligne trop fine sans tête reconnaissable, puis un tracé encore raté. Retirés en attendant une vraie silhouette dessinée à la main plutôt qu'une génération procédurale de plus."
+        "text": "Deux tentatives de Xiuhcoatl pour le voile de chargement, deux échecs assumés : une polyligne trop fine sans tête reconnaissable, puis un tracé encore raté. Retirés en attendant une vraie silhouette dessinée à la main plutôt qu'une génération procédurale de plus."
       },
       {
         "title": "L'intro qui se dissolvait",
@@ -390,7 +390,7 @@
       },
       {
         "title": "Le rideau de pétales 2D",
-        "text": "Première tentative de transition inter-page : 1800 ellipses solides en mix-blend screen qui traversaient l'écran comme des confettis. Rapide à coder, cheap à regarder. Remplacé par la View Transitions API native, plus élégante."
+        "text": "Première tentative de transition inter-page : 1800 ellipses solides en mix-blend screen qui traversaient l'écran comme des confettis. Rapide à coder, cheap à regarder. Remplacé par la View Transitions API native, plus élégante."
       },
       {
         "title": "La lame de découpe",
@@ -398,23 +398,23 @@
       },
       {
         "title": "La tempête de pétales 3D",
-        "text": "Une pluie de particules Three.js éjectées du cerf pendant la transition. Signal fort mais lecture confuse : on ne savait plus où regarder. Doublonnait la dispersion des pétales existants. Retirée quand la View Transitions API a pris le relais."
+        "text": "Une pluie de particules Three.js éjectées du cerf pendant la transition. Signal fort mais lecture confuse : on ne savait plus où regarder. Doublonnait la dispersion des pétales existants. Retirée quand la View Transitions API a pris le relais."
       },
       {
         "title": "Le fondu brutal",
-        "text": "Toute première itération des transitions : router.push sans burst, coupure sec du canvas WebGL, page suivante qui apparaît instantanée. Correct techniquement, désastreux narrativement. Le cerf téléportait entre les mondes au lieu de les traverser."
+        "text": "Toute première itération des transitions : router.push sans burst, coupure sec du canvas WebGL, page suivante qui apparaît instantanée. Correct techniquement, désastreux narrativement. Le cerf téléportait entre les mondes au lieu de les traverser."
       },
       {
         "title": "Le curseur ventouse",
-        "text": "Premier essai du curseur custom : lerp 0.02, un ring qui mettait deux secondes à rattraper la souris. Sensation « chewing-gum ». Corrigé à 0.15 pour laisser respirer la trainée sans la coller."
+        "text": "Premier essai du curseur custom : lerp 0.02, un ring qui mettait deux secondes à rattraper la souris. Sensation « chewing-gum ». Corrigé à 0.15 pour laisser respirer la trainée sans la coller."
       },
       {
         "title": "La flamme jade axiale",
-        "text": "Première Xiuhtecuhtli du Centre : une colonne de feu de trois mètres qui traversait le cerf. Signature forte, mais elle aveuglait la lecture du sujet. Réduite à des embers modestes qui montent en cercle plutôt qu'à un axe unique dominant."
+        "text": "Première Xiuhtecuhtli du Centre : une colonne de feu de trois mètres qui traversait le cerf. Signature forte, mais elle aveuglait la lecture du sujet. Réduite à des embers modestes qui montent en cercle plutôt qu'à un axe unique dominant."
       },
       {
         "title": "Les god-rays photoréalistes",
-        "text": "Premier Tonatiuh de l'Est : shader post-processing GodRaysEffect avec sampling volumétrique complet. Superbe à 60fps sur GPU dédié, catastrophique sur mobile (30fps). Remplacé par des planes triangulaires additifs, mesh-based, gratuit à l'affichage."
+        "text": "Premier Tonatiuh de l'Est : shader post-processing GodRaysEffect avec sampling volumétrique complet. Superbe à 60fps sur GPU dédié, catastrophique sur mobile (30fps). Remplacé par des planes triangulaires additifs, mesh-based, gratuit à l'affichage."
       }
     ],
     "creditNote": "Les motifs cardinaux du site (soleil, fleur, silex, spirale, quinconce) sont des évocations stylisées inspirées de l'iconographie mésoaméricaine, pas des reproductions de glyphes sacrés. Hommage familial à la culture nahua vivante, pour ma compagne et nos filles.",
@@ -426,7 +426,7 @@
     "intro": "Petit manuel de ce site. La cosmogonie qui le structure, l'humain qui l'écrit, la famille qui l'habite.",
     "cosmos": {
       "title": "Les cinq directions",
-      "text": "Dans la pensée mésoaméricaine, l'univers ne se lit pas en quatre points cardinaux mais en cinq · les quatre horizons plus le centre. Chaque direction porte sa couleur, son dieu, son animal, son moment du jour. Ce site suit ce plan, avec ses propres couleurs : d'un codex à l'autre, celles des directions changent.",
+      "text": "Dans la pensée mésoaméricaine, l'univers ne se lit pas en quatre points cardinaux mais en cinq · les quatre horizons plus le centre. Chaque direction porte sa couleur, son dieu, son animal, son moment du jour. Ce site suit ce plan, avec ses propres couleurs : d'un codex à l'autre, celles des directions changent.",
       "directions": [
         {
           "name": "Centre · Xiuhtecuhtli · jade",
@@ -452,23 +452,23 @@
     },
     "huitztlampa": {
       "title": "Huitztlampa, la naissance du soleil à Coatepec",
-      "text": "Le Sud est Huitztlampa, le lieu des épines, la région du dieu colibri. Le Codex de Florence (Sahagún, livre III, f. 1r-3v) raconte qu'à Coatepec, la montagne du serpent, Coatlicue balayait le temple quand une boule de plumes la rendit enceinte. Ses enfants, Coyolxauhqui et les quatre cents Huitznahua, ceux du Sud, prirent l'affront pour une honte et montèrent la tuer. Huitzilopochtli naquit armé au sommet, frappa Coyolxauhqui avec le xiuhcoatl, le serpent de feu, et dispersa les quatre cents : les rares qui lui échappèrent s'enfuirent vers le sud, à Huitztlampa (livre III, f. 3r-3v). Eduard Seler, puis Alfonso Caso, y voyaient le lever du soleil : chaque aube, la lune est vaincue et les étoiles s'effacent. Sur ce site, la page Projets rejoue ce geste. Tu arrives de nuit : les quatre cents étoiles sont jetées dans le ciel à ton arrivée, la lune veille encore, haute dans le ciel. En descendant, les colibris, dans lesquels reviennent les guerriers tombés au combat, chassent les étoiles une à une · le soleil se lève à l'est, rouge puis blanc, et la lune se couche. Le xiuhcoatl rôde dans le ciel, mosaïque de turquoise et braise aux jointures, et au sommet de l'arc il frappe la pierre, dont l'anneau s'embrase. Sa queue porte le signe de l'année en cours : en nahuatl, xihuitl dit à la fois la turquoise, l'herbe, la comète et l'année (Molina, 1571). Le serpent de feu est aussi le serpent du temps. Devant le cerf, dans l'herbe, des pierres écrivent l'année comme sur les monuments : autant de pierres levées que le chiffre, et une stèle au glyphe du porteur. Ce qui est attesté : le coup du xiuhcoatl, Coyolxauhqui vaincue, les quatre cents dispersés, le compte en points. Ce qui est notre lecture : le serpent qui se raidit en trait (Seler y voyait le feu qui descend du ciel, Caso un rayon de lumière), la montagne qui tremble, l'anneau qui se soulève, l'éclair turquoise, les pierres qui s'embrasent."
+      "text": "Le Sud est Huitztlampa, le lieu des épines, la région du dieu colibri. Le Codex de Florence (Sahagún, livre III, f. 1r-3v) raconte qu'à Coatepec, la montagne du serpent, Coatlicue balayait le temple quand une boule de plumes la rendit enceinte. Ses enfants, Coyolxauhqui et les quatre cents Huitznahua, ceux du Sud, prirent l'affront pour une honte et montèrent la tuer. Huitzilopochtli naquit armé au sommet, frappa Coyolxauhqui avec le xiuhcoatl, le serpent de feu, et dispersa les quatre cents : les rares qui lui échappèrent s'enfuirent vers le sud, à Huitztlampa (livre III, f. 3r-3v). Eduard Seler, puis Alfonso Caso, y voyaient le lever du soleil : chaque aube, la lune est vaincue et les étoiles s'effacent. Sur ce site, la page Projets rejoue ce geste. Tu arrives de nuit : les quatre cents étoiles sont jetées dans le ciel à ton arrivée, la lune veille encore, haute dans le ciel. En descendant, les colibris, dans lesquels reviennent les guerriers tombés au combat, chassent les étoiles une à une · le soleil se lève à l'est, rouge puis blanc, et la lune se couche. Le xiuhcoatl rôde dans le ciel, mosaïque de turquoise et braise aux jointures, et au sommet de l'arc il frappe la pierre, dont l'anneau s'embrase. Sa queue porte le signe de l'année en cours : en nahuatl, xihuitl dit à la fois la turquoise, l'herbe, la comète et l'année (Molina, 1571). Le serpent de feu est aussi le serpent du temps. Devant le cerf, dans l'herbe, des pierres écrivent l'année comme sur les monuments : autant de pierres levées que le chiffre, et une stèle au glyphe du porteur. Ce qui est attesté : le coup du xiuhcoatl, Coyolxauhqui vaincue, les quatre cents dispersés, le compte en points. Ce qui est notre lecture : le serpent qui se raidit en trait (Seler y voyait le feu qui descend du ciel, Caso un rayon de lumière), la montagne qui tremble, l'anneau qui se soulève, l'éclair turquoise, les pierres qui s'embrasent."
     },
     "mictlampa": {
       "title": "Mictlampa, la descente vers Mictlán",
-      "text": "Le Nord est Mictlampa, le lieu des morts, la région de l'obsidienne et de la nuit. Les morts ordinaires n'y arrivent pas d'un coup : la route dure quatre années (Sahagún, livre III, f. 25v-26v). Le Codex Vaticanus A la découpe en neuf strates avant Mictlantecuhtli et Mictecacihuatl (f. 2r-2v) : la teyolía franchit l'eau d'Apanohuayan, où le peintre a mis une tête de chien, passe entre deux montagnes qui s'entrechoquent, affronte le vent d'obsidienne d'Itzehecayan qui coupe comme des lames, puis Temiminaloyan, où l'on est criblé de flèches. Sahagún ne nomme que quelques-uns de ces lieux, place la traversée du fleuve Chiconahuapan à la fin de la route, sur le dos d'un petit chien jaune, et termine sur une « disparition complète ». Sur ce site, la page Mémoire est cette descente. Le cerf a les pattes dans l'eau noire du tezcatl, le miroir : à la manière de Tezcatlipoca, le miroir fumant, il ne reflète pas, il révèle ou il ment. Le brouillard rampe depuis la margelle, les lames d'obsidienne passent d'est en ouest en contournant le cerf, et plus tu descends, plus les flèches tombent autour de lui avant de se dissoudre en fumée. Un chemin de cempasúchil, la fleur des ofrendas d'aujourd'hui, celle qu'on dispose pour le retour des morts, s'allonge sur l'eau vers le Nord. Et Xolotl passe, toujours, ici : suis-le des yeux. Sahagún ne nomme pas le chien du fleuve ; lui donner le nom de Xolotl, c'est notre lecture."
+      "text": "Le Nord est Mictlampa, le lieu des morts, la région de l'obsidienne et de la nuit. Les morts ordinaires n'y arrivent pas d'un coup : la route dure quatre années (Sahagún, livre III, f. 25v-26v). Le Codex Vaticanus A la découpe en neuf strates avant Mictlantecuhtli et Mictecacihuatl (f. 2r-2v) : la teyolía franchit l'eau d'Apanohuayan, où le peintre a mis une tête de chien, passe entre deux montagnes qui s'entrechoquent, affronte le vent d'obsidienne d'Itzehecayan qui coupe comme des lames, puis Temiminaloyan, où l'on est criblé de flèches. Sahagún ne nomme que quelques-uns de ces lieux, place la traversée du fleuve Chiconahuapan à la fin de la route, sur le dos d'un petit chien jaune, et termine sur une « disparition complète ». Sur ce site, la page Mémoire est cette descente. Le cerf a les pattes dans l'eau noire du tezcatl, le miroir : à la manière de Tezcatlipoca, le miroir fumant, il ne reflète pas, il révèle ou il ment. Le brouillard rampe depuis la margelle, les lames d'obsidienne passent d'est en ouest en contournant le cerf, et plus tu descends, plus les flèches tombent autour de lui avant de se dissoudre en fumée. Un chemin de cempasúchil, la fleur des ofrendas d'aujourd'hui, celle qu'on dispose pour le retour des morts, s'allonge sur l'eau vers le Nord. Et Xolotl passe, toujours, ici : suis-le des yeux. Sahagún ne nomme pas le chien du fleuve ; lui donner le nom de Xolotl, c'est notre lecture."
     },
     "cihuatlampa": {
       "title": "Cihuatlampa, le soleil porté au couchant",
-      "text": "L'Ouest est Cihuatlampa, le lieu des femmes, la région du crépuscule. Sahagún (livre VI, f. 141r-141v) raconte que le soleil, arrivé au zénith, est reçu par les Cihuateteo, les femmes mortes en couches, divinisées comme les guerriers tombés au combat, et qu'elles l'accompagnent jusqu'au couchant, où les gens de Mictlán le prennent pour la nuit. Le livre I dit de Quetzalcoatl qu'il était le vent, Ehecatl, le balayeur qui ouvre la route aux dieux de la pluie (f. 2r). Les Cihuateteo n'étaient pas des figures douces : à certains jours du calendrier, elles descendaient aux carrefours, où l'on redoutait leur passage. Chaque quartier leur avait bâti un oratoire, où l'on parait leurs images de papiers ces jours-là (livre II, chapitre 19), et on leur offrait, au temple ou au carrefour, des pains en forme de papillon et d'éclair, de petits tamales et du maïs grillé (livre I, f. 5r). Sahagún décrit leur image le visage blanchi à la craie (livre I, f. 5r) ; leurs sculptures les montrent les cheveux défaits, les mains en griffes, une jupe simple à ceinture nouée. Sur ce site, la page Contact est ce chemin du soir. Tu arrives en plein jour, et plus tu descends, plus le soleil tombe vers les collines, à droite du cadre, pendant que quatre silhouettes noires portent sa litière de plumes. Quand il entre dans la terre, elles se posent au carrefour, face au cerf, et dansent dans le vent qui balaie tout vers l'Ouest. Des papiers restent au sol, et des papillons s'échappent d'elles : Sahagún (livre III, f. 29r) dit que les guerriers morts reviennent après quatre ans en oiseaux et en papillons ; les Cihuateteo, divinisées comme eux (livre VI), reçoivent ici le même retour. C'est notre lecture, pas une lettre du texte. Ce qui est attesté : la litière de plumes de quetzal et les cris de guerre dont elles fêtent le soleil (livre VI, f. 141r-141v), la descente aux carrefours, leurs images parées de papiers et les offrandes, le visage à la craie, et les papillons pour les guerriers. Ce qui est notre lecture : la couleur cendre et corail (les sources ne s'accordent pas : le Codex Borgia peint l'Ouest tantôt en bleu, tantôt en blanc), les papiers laissés au sol, la danse, là où le texte dit des cris de joie et des combats de fête, le vent visible, et les silhouettes elles-mêmes, quatre là où le livre I en compte cinq (f. 4v) : les corps sont noirs et les visages restent des taches de craie éteinte, sans traits, sans rien emprunter aux visages des sculptures."
+      "text": "L'Ouest est Cihuatlampa, le lieu des femmes, la région du crépuscule. Sahagún (livre VI, f. 141r-141v) raconte que le soleil, arrivé au zénith, est reçu par les Cihuateteo, les femmes mortes en couches, divinisées comme les guerriers tombés au combat, et qu'elles l'accompagnent jusqu'au couchant, où les gens de Mictlán le prennent pour la nuit. Le livre I dit de Quetzalcoatl qu'il était le vent, Ehecatl, le balayeur qui ouvre la route aux dieux de la pluie (f. 2r). Les Cihuateteo n'étaient pas des figures douces : à certains jours du calendrier, elles descendaient aux carrefours, où l'on redoutait leur passage. Chaque quartier leur avait bâti un oratoire, où l'on parait leurs images de papiers ces jours-là (livre II, chapitre 19), et on leur offrait, au temple ou au carrefour, des pains en forme de papillon et d'éclair, de petits tamales et du maïs grillé (livre I, f. 5r). Sahagún décrit leur image le visage blanchi à la craie (livre I, f. 5r) ; leurs sculptures les montrent les cheveux défaits, les mains en griffes, une jupe simple à ceinture nouée. Sur ce site, la page Contact est ce chemin du soir. Tu arrives en plein jour, et plus tu descends, plus le soleil tombe vers les collines, à droite du cadre, pendant que quatre silhouettes noires portent sa litière de plumes. Quand il entre dans la terre, elles se posent au carrefour, face au cerf, et dansent dans le vent qui balaie tout vers l'Ouest. Des papiers restent au sol, et des papillons s'échappent d'elles : Sahagún (livre III, f. 29r) dit que les guerriers morts reviennent après quatre ans en oiseaux et en papillons ; les Cihuateteo, divinisées comme eux (livre VI), reçoivent ici le même retour. C'est notre lecture, pas une lettre du texte. Ce qui est attesté : la litière de plumes de quetzal et les cris de guerre dont elles fêtent le soleil (livre VI, f. 141r-141v), la descente aux carrefours, leurs images parées de papiers et les offrandes, le visage à la craie, et les papillons pour les guerriers. Ce qui est notre lecture : la couleur cendre et corail (les sources ne s'accordent pas : le Codex Borgia peint l'Ouest tantôt en bleu, tantôt en blanc), les papiers laissés au sol, la danse, là où le texte dit des cris de joie et des combats de fête, le vent visible, et les silhouettes elles-mêmes, quatre là où le livre I en compte cinq (f. 4v) : les corps sont noirs et les visages restent des taches de craie éteinte, sans traits, sans rien emprunter aux visages des sculptures."
     },
     "tlahuizcalpan": {
       "title": "Tlahuizcalpan, les dards de l'aube",
-      "text": "L'Est est Tlahuizcalpan, là où point l'aube, la région de Tonatiuh. Chez Sahagún, le ciel rougit et le soleil se lève très rouge à l'est (livre VII, f. 4v-5v), et le Codex Fejérváry-Mayer peint l'Est en rouge : notre doré est une licence, l'or étant le métal du soleil. Sahagún (livre VII, f. 2v-6v) raconte qu'à Teotihuacan, après que Nanahuatzin s'est jeté dans le brasier pour devenir le soleil, celui-ci se lève mais reste immobile dans le ciel. La Leyenda de los Soles ajoute un épisode : Tlahuizcalpantecuhtli, le seigneur de l'aube, qui est Vénus étoile du matin, entre en colère et lui tire des dards. Il le manque. Le soleil lui renvoie ses dards aux plumes rouges et lui couvre la face des neuf cieux, car, dit le texte, « Tlahuizcalpantecuhtli est le gel ». Ce gel, Sahagún le nomme Itztlacoliuhqui, la lame d'obsidienne courbe (livre VII, f. 12v). Puis, chez Sahagún, les dieux se sacrifient, et Ehecatl, le vent, pousse enfin le soleil sur sa route (f. 6r-6v). Les Anales de Cuauhtitlan ajoutent que Vénus, au jour où elle reparaît à l'aube, blesse de ses dards les vieillards, les enfants, les seigneurs ou la pluie selon le signe du jour. Sur ce site, la page Services est cette aube. Tu arrives dans un monde pris dans le gel : le cerf de verre, la Piedra sous la glace, le temps arrêté, et lui qui respire encore. En bordure, la milpa est couchée, petite, tuée par le froid : Itztlacoliuhqui est justement le gel, cent vingt jours de froid avant qu'on puisse semer (livre VII, f. 12v). Au moment où le soleil paraît face à toi, la volée de dards part de l'étoile du matin, le soleil répond d'un seul dard qui descend de son rayon, et toute la glace vole en éclats : le cerf se cabre, le vent se lève, un puits de lumière tombe sur lui, l'or emplit les gravures de la Piedra, le maïs se relève et pousse, et il ne reste du gel qu'une lame d'obsidienne courbe plantée devant lui. Si tu remontes, le gel reprend l'écran quelques instants, et le monde se fige à nouveau. Ce qui est attesté : le soleil rouge et immobile poussé par le vent, les dards de Vénus et ceux du soleil en retour, Vénus qui est le gel, le gel nommé Itztlacoliuhqui, l'étoile du matin qui blesse. Ce qui est notre lecture : le monde entier pris dans la glace, le seul dard du soleil, l'explosion, la lame plantée, la couleur dorée. Et comme à l'Ouest, le site regarde le vrai ciel : quand Vénus est réellement étoile du matin, la volée est certaine, sinon une fois sur trois."
+      "text": "L'Est est Tlahuizcalpan, là où point l'aube, la région de Tonatiuh. Chez Sahagún, le ciel rougit et le soleil se lève très rouge à l'est (livre VII, f. 4v-5v), et le Codex Fejérváry-Mayer peint l'Est en rouge : notre doré est une licence, l'or étant le métal du soleil. Sahagún (livre VII, f. 2v-6v) raconte qu'à Teotihuacan, après que Nanahuatzin s'est jeté dans le brasier pour devenir le soleil, celui-ci se lève mais reste immobile dans le ciel. La Leyenda de los Soles ajoute un épisode : Tlahuizcalpantecuhtli, le seigneur de l'aube, qui est Vénus étoile du matin, entre en colère et lui tire des dards. Il le manque. Le soleil lui renvoie ses dards aux plumes rouges et lui couvre la face des neuf cieux, car, dit le texte, « Tlahuizcalpantecuhtli est le gel ». Ce gel, Sahagún le nomme Itztlacoliuhqui, la lame d'obsidienne courbe (livre VII, f. 12v). Puis, chez Sahagún, les dieux se sacrifient, et Ehecatl, le vent, pousse enfin le soleil sur sa route (f. 6r-6v). Les Anales de Cuauhtitlan ajoutent que Vénus, au jour où elle reparaît à l'aube, blesse de ses dards les vieillards, les enfants, les seigneurs ou la pluie selon le signe du jour. Sur ce site, la page Services est cette aube. Tu arrives dans un monde pris dans le gel : le cerf de verre, la Piedra sous la glace, le temps arrêté, et lui qui respire encore. En bordure, la milpa est couchée, petite, tuée par le froid : Itztlacoliuhqui est justement le gel, cent vingt jours de froid avant qu'on puisse semer (livre VII, f. 12v). Au moment où le soleil paraît face à toi, la volée de dards part de l'étoile du matin, le soleil répond d'un seul dard qui descend de son rayon, et toute la glace vole en éclats : le cerf se cabre, le vent se lève, un puits de lumière tombe sur lui, l'or emplit les gravures de la Piedra, le maïs se relève et pousse, et il ne reste du gel qu'une lame d'obsidienne courbe plantée devant lui. Si tu remontes, le gel reprend l'écran quelques instants, et le monde se fige à nouveau. Ce qui est attesté : le soleil rouge et immobile poussé par le vent, les dards de Vénus et ceux du soleil en retour, Vénus qui est le gel, le gel nommé Itztlacoliuhqui, l'étoile du matin qui blesse. Ce qui est notre lecture : le monde entier pris dans la glace, le seul dard du soleil, l'explosion, la lame plantée, la couleur dorée. Et comme à l'Ouest, le site regarde le vrai ciel : quand Vénus est réellement étoile du matin, la volée est certaine, sinon une fois sur trois."
     },
     "suns": {
       "title": "Les quatre soleils précédents",
-      "text": "Avant Nahui Ollin, quatre mondes ont vécu et péri. Les sources ne les rangent pas dans le même ordre : nous suivons la Leyenda de los Soles, et l'Historia de los mexicanos por sus pinturas pour les dieux qui furent ces soleils ; les Anales de Cuauhtitlan commencent par l'eau. La leçon que nous lisons sous chacun, sur la façon de mourir et donc de vivre, est la nôtre, pas celle des textes. La cosmologie nahua ne pense pas en une création linéaire mais en cycles qui s'engendrent en s'effondrant. Notre soleil actuel est le cinquième. Il est mortel comme les précédents.",
+      "text": "Avant Nahui Ollin, quatre mondes ont vécu et péri. Les sources ne les rangent pas dans le même ordre : nous suivons la Leyenda de los Soles, et l'Historia de los mexicanos por sus pinturas pour les dieux qui furent ces soleils ; les Anales de Cuauhtitlan commencent par l'eau. La leçon que nous lisons sous chacun, sur la façon de mourir et donc de vivre, est la nôtre, pas celle des textes. La cosmologie nahua ne pense pas en une création linéaire mais en cycles qui s'engendrent en s'effondrant. Notre soleil actuel est le cinquième. Il est mortel comme les précédents.",
       "list": [
         {
           "name": "Nahui Ocelotl · 4 Jaguar",
@@ -490,24 +490,24 @@
     },
     "ollin": {
       "title": "Ollin, le tremblement du 5ᵉ soleil",
-      "text": "Nous vivons sous Nahui Ollin, le soleil 4 Mouvement. Les Anales de Cuauhtitlan disent qu'il porte ce nom parce qu'il s'est mis en mouvement, et que, selon les vieux, c'est sous lui que viendront les tremblements de terre et la famine où nous périrons. Nous en faisons notre lecture : chaque respiration, chaque battement, chaque toucher est un mouvement, donc un signe d'Ollin. Sur ce site, quand tu presses la souris ou touches l'écran, une onde radiale traverse la scène : c'est Ollin qui se manifeste. Le cerf Mazātl, messager entre mondes, sent la vibration avant tes yeux. Les quatre gardiens s'éveillent, le feu central redistribue. Tu accomplis un rituel dont tu ignorais le nom. Le glyphe d'Ollin croise deux bandes autour d'un centre : quatre branches et un point central, la même croix à cinq points que la boussole en bas à droite. Le geste et la structure se répondent."
+      "text": "Nous vivons sous Nahui Ollin, le soleil 4 Mouvement. Les Anales de Cuauhtitlan disent qu'il porte ce nom parce qu'il s'est mis en mouvement, et que, selon les vieux, c'est sous lui que viendront les tremblements de terre et la famine où nous périrons. Nous en faisons notre lecture : chaque respiration, chaque battement, chaque toucher est un mouvement, donc un signe d'Ollin. Sur ce site, quand tu presses la souris ou touches l'écran, une onde radiale traverse la scène : c'est Ollin qui se manifeste. Le cerf Mazātl, messager entre mondes, sent la vibration avant tes yeux. Les quatre gardiens s'éveillent, le feu central redistribue. Tu accomplis un rituel dont tu ignorais le nom. Le glyphe d'Ollin croise deux bandes autour d'un centre : quatre branches et un point central, la même croix à cinq points que la boussole en bas à droite. Le geste et la structure se répondent."
     },
     "tonalpohualli": {
       "title": "Tonalpohualli, le compte des destins",
-      "text": "Le calendrier sacré compte 260 jours : vingt signes de jours qui tournent contre treize nombres, si bien qu'un couple comme 7 Mazātl, 7 Cerf, ne revient qu'au bout de 260 jours. Le jour de naissance donnait son nom et son augure à l'enfant ; c'est de là que vient le mot tonalli, la part de chaleur et de destin qu'une personne porte. Le cerf est le septième signe, et c'est lui qui a fait naître ce site. Ce que le site en fait : il retient le jour de ta première venue et te le nomme, dans le carnet des traces. Passer d'une date d'aujourd'hui à un jour du tonalpohualli demande une corrélation, et les savants n'ont pas tranché ; nous retenons celle d'Alfonso Caso, ancrée sur la chute de Tenochtitlan, le 13 août 1521 julien, soit le 23 août 1521 grégorien, qui était 1 Cōātl. Les corrélations concurrentes décalent le compte de quelques jours. Nous ne cachons pas ce débat : nous ne le tranchons pas non plus."
+      "text": "Le calendrier sacré compte 260 jours : vingt signes de jours qui tournent contre treize nombres, si bien qu'un couple comme 7 Mazātl, 7 Cerf, ne revient qu'au bout de 260 jours. Le jour de naissance donnait son nom et son augure à l'enfant ; c'est de là que vient le mot tonalli, la part de chaleur et de destin qu'une personne porte. Le cerf est le septième signe, et c'est lui qui a fait naître ce site. Ce que le site en fait : il retient le jour de ta première venue et te le nomme, dans le carnet des traces. Passer d'une date d'aujourd'hui à un jour du tonalpohualli demande une corrélation, et les savants n'ont pas tranché ; nous retenons celle d'Alfonso Caso, ancrée sur la chute de Tenochtitlan, le 13 août 1521 julien, soit le 23 août 1521 grégorien, qui était 1 Cōātl. Les corrélations concurrentes décalent le compte de quelques jours. Nous ne cachons pas ce débat : nous ne le tranchons pas non plus."
     },
     "monde": {
       "title": "Ce que le monde sait, maintenant",
-      "intro": "Ce site ne se contente pas de raconter le ciel : il le calcule chez toi, à l'instant où tu lis. Voici ce qu'il sait de cette minute-ci.",
+      "intro": "Ce site ne se contente pas de raconter le ciel : il le calcule chez toi, à l'instant où tu lis. Voici ce qu'il sait de cette minute-ci.",
       "lines": {
-        "venusSoir": "Vénus est l'étoile du soir : beaucoup y lisent Xólotl, qui accompagne le soleil sous la terre.",
-        "venusMatin": "Vénus est l'étoile du matin : c'est Quetzalcóatl qui annonce le jour.",
+        "venusSoir": "Vénus est l'étoile du soir : beaucoup y lisent Xólotl, qui accompagne le soleil sous la terre.",
+        "venusMatin": "Vénus est l'étoile du matin : c'est Quetzalcóatl qui annonce le jour.",
         "annee": "L'année mexica en cours est {annee}.",
-        "apresMidi": "Chez toi, le soleil a passé le méridien : le jour redescend.",
-        "matin": "Chez toi, le soleil n'a pas encore passé le méridien : le jour monte.",
+        "apresMidi": "Chez toi, le soleil a passé le méridien : le jour redescend.",
+        "matin": "Chez toi, le soleil n'a pas encore passé le méridien : le jour monte.",
         "jour": "Ta première venue ici portait le nom de {jour}, {glose}.",
-        "foyer": "Ton foyer était déjà allumé en arrivant : tu es venu ici dans les quatre derniers jours, alors le feu ne s'est pas éteint et la cérémonie d'entrée ne s'est pas rejouée. C'est pour cela que ton voile était court.",
-        "phraseDuJour": "La phrase du jour, celle de ton voile aujourd'hui : {phrase}, {traduction}. Sa source : {source}"
+        "foyer": "Ton foyer était déjà allumé en arrivant : tu es venu ici dans les quatre derniers jours, alors le feu ne s'est pas éteint et la cérémonie d'entrée ne s'est pas rejouée. C'est pour cela que ton voile était court.",
+        "phraseDuJour": "La phrase du jour, celle de ton voile aujourd'hui : {phrase}, {traduction}. Sa source : {source}"
       }
     },
     "entities": {
@@ -530,15 +530,15 @@
     },
     "xolotl": {
       "title": "Xolotl, le chien du crépuscule",
-      "text": "Beaucoup de savants voient en Xolotl le frère jumeau de Quetzalcoatl, le chien qui accompagne le soleil sous la terre, et Vénus du soir : c'est une lecture, très partagée, pas un texte. Le texte, lui, le montre refusant de mourir : à Teotihuacan, quand les dieux se sacrifient pour mettre le soleil en marche, Xolotl pleure, fuit, se change en maïs double, en maguey double, puis en axolotl, et c'est dans l'eau qu'on le prend (Sahagún, livre VII, f. 6r-6v). Celui qui fait traverser le fleuve au mort est un chien sacrifié avec lui (livre III, f. 26r-26v) : le site prête ce passage à Xolotl, et c'est notre lecture. Squelettique, silencieux, il traverse les mondes sans jamais s'arrêter · sauf pour ceux qui savent regarder. Sur ce site, il passe toujours au Nord (la page Mémoire, chemin naturel vers Mictlán). À l'Ouest, il obéit au vrai ciel : quand Vénus brille réellement après le coucher du soleil, il vient à coup sûr une fois le soleil entré dans la terre, et l'étoile du soir s'allume au-dessus du couchant ; le reste de l'année, une fois sur trois. Jamais sur l'accueil, ni à l'Est, ni au Sud. Si tu l'as vu passer, c'est que la scène t'a jugé digne de son attention."
+      "text": "Beaucoup de savants voient en Xolotl le frère jumeau de Quetzalcoatl, le chien qui accompagne le soleil sous la terre, et Vénus du soir : c'est une lecture, très partagée, pas un texte. Le texte, lui, le montre refusant de mourir : à Teotihuacan, quand les dieux se sacrifient pour mettre le soleil en marche, Xolotl pleure, fuit, se change en maïs double, en maguey double, puis en axolotl, et c'est dans l'eau qu'on le prend (Sahagún, livre VII, f. 6r-6v). Celui qui fait traverser le fleuve au mort est un chien sacrifié avec lui (livre III, f. 26r-26v) : le site prête ce passage à Xolotl, et c'est notre lecture. Squelettique, silencieux, il traverse les mondes sans jamais s'arrêter · sauf pour ceux qui savent regarder. Sur ce site, il passe toujours au Nord (la page Mémoire, chemin naturel vers Mictlán). À l'Ouest, il obéit au vrai ciel : quand Vénus brille réellement après le coucher du soleil, il vient à coup sûr une fois le soleil entré dans la terre, et l'étoile du soir s'allume au-dessus du couchant ; le reste de l'année, une fois sur trois. Jamais sur l'accueil, ni à l'Est, ni au Sud. Si tu l'as vu passer, c'est que la scène t'a jugé digne de son attention."
     },
     "totem": {
       "title": "Le cerf, Mazātl",
-      "text": "Au Mexique d'aujourd'hui, on appelle nahual cette essence animale, et c'est le mot qu'on dit à la maison ; dans bien des villages nahuas, on dit aussi tonal. Dans les textes du XVIᵉ siècle, nahualli est celui qui passe, le sorcier qui se transforme, et aussi la forme qu'il prend : le Codex de Florence donne à Huitzilopochtli le serpent de feu pour nahual (livre I, f. 1r). Le tonalli, lui, est la part de chaleur et de destin que donne le jour de naissance. Ce site garde le mot vivant. J'ai choisi le cerf plutôt que l'aigle ou le jaguar, en évitant volontairement le cliché « imagerie aztèque » pour rester dans le registre plus discret de la présence. Dans le compte des jours, Mazātl relève de Tláloc, la pluie. Messager entre les mondes, grâce, vigilance, art de cacher sa vraie nature · ce registre est ma lecture, pas une attribution reçue."
+      "text": "Au Mexique d'aujourd'hui, on appelle nahual cette essence animale, et c'est le mot qu'on dit à la maison ; dans bien des villages nahuas, on dit aussi tonal. Dans les textes du XVIᵉ siècle, nahualli est celui qui passe, le sorcier qui se transforme, et aussi la forme qu'il prend : le Codex de Florence donne à Huitzilopochtli le serpent de feu pour nahual (livre I, f. 1r). Le tonalli, lui, est la part de chaleur et de destin que donne le jour de naissance. Ce site garde le mot vivant. J'ai choisi le cerf plutôt que l'aigle ou le jaguar, en évitant volontairement le cliché « imagerie aztèque » pour rester dans le registre plus discret de la présence. Dans le compte des jours, Mazātl relève de Tláloc, la pluie. Messager entre les mondes, grâce, vigilance, art de cacher sa vraie nature · ce registre est ma lecture, pas une attribution reçue."
     },
     "human": {
       "title": "Qui écrit",
-      "text": "Sylvain Maurier, développeur frontend senior installé à Lyon. Dix ans à builder des interfaces (React, Next.js, Vue, React Native), une spécialisation en cours sur l'accessibilité numérique (RGAA, certification en préparation). Un fil rouge simple : l'accessibilité se code, elle ne s'audite pas seulement. Les rapports PDF ne changent pas le monde, le code de correction si."
+      "text": "Sylvain Maurier, développeur frontend senior installé à Lyon. Dix ans à builder des interfaces (React, Next.js, Vue, React Native), une spécialisation en cours sur l'accessibilité numérique (RGAA, certification en préparation). Un fil rouge simple : l'accessibilité se code, elle ne s'audite pas seulement. Les rapports PDF ne changent pas le monde, le code de correction si."
     },
     "family": {
       "title": "La famille qui habite ce site",
@@ -546,7 +546,7 @@
     },
     "respect": {
       "title": "Sur l'appropriation culturelle",
-      "text": "Ce site rend hommage à une culture vivante, pas à un musée. Les motifs cardinaux (soleil, fleur, silex, spirale, quinconce) sont des évocations stylisées inspirées de l'iconographie mésoaméricaine, pas des reproductions de glyphes sacrés. Les glyphes du calendrier, du codex Fejérváry-Mayer, de la Piedra del Sol, sont volontairement absents des éléments décoratifs sans contexte. La ligne rouge est simple : célébrer ce qui est public, laisser ce qui est sacré à ceux qui en sont dépositaires."
+      "text": "Ce site rend hommage à une culture vivante, pas à un musée. Les motifs cardinaux (soleil, fleur, silex, spirale, quinconce) sont des évocations stylisées inspirées de l'iconographie mésoaméricaine, pas des reproductions de glyphes sacrés. Les glyphes du calendrier, du codex Fejérváry-Mayer, de la Piedra del Sol, sont volontairement absents des éléments décoratifs sans contexte. La ligne rouge est simple : célébrer ce qui est public, laisser ce qui est sacré à ceux qui en sont dépositaires."
     },
     "refs": {
       "title": "Ce qui m'a inspiré",
@@ -560,7 +560,7 @@
       "list": [
         {
           "name": "Codex de Florence · Sahagún, vers 1577",
-          "text": "Bernardino de Sahagún, Historia general de las cosas de Nueva España. Livre I : Quetzalcoatl, le vent (Ehecatl), le balayeur de la route des dieux de la pluie. Livre III : la naissance de Huitzilopochtli à Coatepec (chapitre 1), les neuf étapes vers Mictlán et les guerriers morts qui reviennent en oiseaux et en papillons (appendice). Livre VI : les Cihuateteo qui portent le soleil dans une litière de plumes de quetzal. Livre VII : le soleil créé à Teotihuacan et Xolotl. Livre VII, chapitre 2 : le soleil créé à Teotihuacan, immobile jusqu'au sacrifice des dieux et au souffle d'Ehecatl. Livre VII, chapitre 6 : le gel, nommé Itztlacoliuhqui. Livre IV : le livre des augures, qui déroule les vingt trecenas du tonalpohualli et dit ce que chaque jour promet. Livre VII : la ligature des années et le Feu Nouveau, les 52 ans au bout desquels on éteignait tous les feux.",
+          "text": "Bernardino de Sahagún, Historia general de las cosas de Nueva España. Livre I : Quetzalcoatl, le vent (Ehecatl), le balayeur de la route des dieux de la pluie. Livre III : la naissance de Huitzilopochtli à Coatepec (chapitre 1), les neuf étapes vers Mictlán et les guerriers morts qui reviennent en oiseaux et en papillons (appendice). Livre VI : les Cihuateteo qui portent le soleil dans une litière de plumes de quetzal. Livre VII : le soleil créé à Teotihuacan et Xolotl. Livre VII, chapitre 2 : le soleil créé à Teotihuacan, immobile jusqu'au sacrifice des dieux et au souffle d'Ehecatl. Livre VII, chapitre 6 : le gel, nommé Itztlacoliuhqui. Livre IV : le livre des augures, qui déroule les vingt trecenas du tonalpohualli et dit ce que chaque jour promet. Livre VII : la ligature des années et le Feu Nouveau, les 52 ans au bout desquels on éteignait tous les feux.",
           "online": [
             {
               "label": "Digital Florentine Codex, Getty Research Institute, livre III (nahuatl, espagnol, anglais)",
@@ -571,7 +571,7 @@
               "url": "https://archive.org/details/histoiregnralede00saha"
             }
           ],
-          "physical": "Original à la Biblioteca Medicea Laurenziana, Florence. Éditions : Anderson et Dibble, Florentine Codex, University of Utah Press, 12 volumes ; Porrúa, Mexico, collection Sepan cuantos, 1999, ISBN 9684322658."
+          "physical": "Original à la Biblioteca Medicea Laurenziana, Florence. Éditions : Anderson et Dibble, Florentine Codex, University of Utah Press, 12 volumes ; Porrúa, Mexico, collection Sepan cuantos, 1999, ISBN 9684322658."
         },
         {
           "name": "Codex Vaticanus A · Codex Ríos, vers 1570 à 1589",
@@ -586,11 +586,11 @@
               "url": "http://www.famsi.org/research/graz/vaticanus3738/index.html"
             }
           ],
-          "physical": "Bibliothèque apostolique vaticane, Rome. Fac-similé : Akademische Druck- und Verlagsanstalt, Graz, 1979."
+          "physical": "Bibliothèque apostolique vaticane, Rome. Fac-similé : Akademische Druck- und Verlagsanstalt, Graz, 1979."
         },
         {
           "name": "Codex Chimalpopoca · Leyenda de los Soles",
-          "text": "Les quatre soleils, leur fin, et Nahui Ollin. Le récit des soleils de ce Codex en suit l'ordre ; les dieux qui furent soleil viennent de l'Historia de los mexicanos por sus pinturas. Les dards de Tlahuizcalpantecuhtli contre le soleil immobile, et ceux du soleil en retour : « Tlahuizcalpantecuhtli est le gel », dit le texte (trad. Velázquez, p. 122). C'est le récit de la page Services. Les Anales de Cuauhtitlan, du même manuscrit, font de Quetzalcoatl l'étoile de l'aube, qui frappe de ses dards selon le signe du jour (p. 11).",
+          "text": "Les quatre soleils, leur fin, et Nahui Ollin. Le récit des soleils de ce Codex en suit l'ordre ; les dieux qui furent soleil viennent de l'Historia de los mexicanos por sus pinturas. Les dards de Tlahuizcalpantecuhtli contre le soleil immobile, et ceux du soleil en retour : « Tlahuizcalpantecuhtli est le gel », dit le texte (trad. Velázquez, p. 122). C'est le récit de la page Services. Les Anales de Cuauhtitlan, du même manuscrit, font de Quetzalcoatl l'étoile de l'aube, qui frappe de ses dards selon le signe du jour (p. 11).",
           "online": [
             {
               "label": "Primo Feliciano Velázquez, Códice Chimalpopoca, UNAM, 1992, en accès libre",
@@ -601,11 +601,11 @@
               "url": "https://archive.org/details/historymythology0000unse"
             }
           ],
-          "physical": "Primo Feliciano Velázquez (trad.), Códice Chimalpopoca, UNAM, Instituto de Investigaciones Históricas, Mexico, 3e éd., 1992. En anglais : John Bierhorst, University of Arizona Press, 1992, ISBN 9780816502455."
+          "physical": "Primo Feliciano Velázquez (trad.), Códice Chimalpopoca, UNAM, Instituto de Investigaciones Históricas, Mexico, 3e éd., 1992. En anglais : John Bierhorst, University of Arizona Press, 1992, ISBN 9780816502455."
         },
         {
           "name": "Historia de los mexicanos por sus pinturas, XVIᵉ siècle",
-          "text": "Les quatre fils du couple créateur, dont deux seulement sont colorés, le Tezcatlipoca rouge et le noir ; les dieux qui furent les quatre premiers soleils : Tezcatlipoca, Quetzalcoatl, Tlaloc et Chalchiuhtlicue. Le texte ne donne aucune direction.",
+          "text": "Les quatre fils du couple créateur, dont deux seulement sont colorés, le Tezcatlipoca rouge et le noir ; les dieux qui furent les quatre premiers soleils : Tezcatlipoca, Quetzalcoatl, Tlaloc et Chalchiuhtlicue. Le texte ne donne aucune direction.",
           "online": [
             {
               "label": "édition García Icazbalceta, 1891, texte intégral sur archive.org",
@@ -616,29 +616,29 @@
         },
         {
           "name": "Codex Borgia",
-          "text": "Manuscrit divinatoire, une des structures cosmologiques qui portent ce site. Planche 53 : Tlahuizcalpantecuhtli et ses dards. La figure n'est pas recopiée sur le site : le dieu y est l'étoile elle-même.",
+          "text": "Manuscrit divinatoire, une des structures cosmologiques qui portent ce site. Planche 53 : Tlahuizcalpantecuhtli et ses dards. La figure n'est pas recopiée sur le site : le dieu y est l'étoile elle-même.",
           "online": [
             {
               "label": "DigiVatLib, Borg. mess. 1",
               "url": "https://digi.vatlib.it/view/MSS_Borg.mess.1"
             }
           ],
-          "physical": "Bibliothèque apostolique vaticane, Rome. Édition commentée : Anders, Jansen et Reyes García, Fondo de Cultura Económica, Mexico, 1993, ISBN 9789681641542."
+          "physical": "Bibliothèque apostolique vaticane, Rome. Édition commentée : Anders, Jansen et Reyes García, Fondo de Cultura Económica, Mexico, 1993, ISBN 9789681641542."
         },
         {
           "name": "Cihuateotl · sculpture mexica, 1400 à 1521",
-          "text": "Une des femmes divinisées de l'Ouest, en pierre : agenouillée, les bras levés aux côtés de la poitrine, les mains en griffes, les cheveux défaits, une jupe simple à ceinture nouée. C'est la source de la pose et du vêtement des porteuses de la page Contact, jamais de leur visage.",
+          "text": "Une des femmes divinisées de l'Ouest, en pierre : agenouillée, les bras levés aux côtés de la poitrine, les mains en griffes, les cheveux défaits, une jupe simple à ceinture nouée. C'est la source de la pose et du vêtement des porteuses de la page Contact, jamais de leur visage.",
           "online": [
             {
               "label": "Metropolitan Museum of Art, New York, 00.5.30, notice en ligne",
               "url": "https://www.metmuseum.org/art/collection/search/307634"
             }
           ],
-          "physical": "Metropolitan Museum of Art, New York, galerie 360. Quatre statues presque identiques sont au Museo Nacional de Antropología, salle Mexica ; chacune ne se distingue que par le jour gravé sur sa tête. Celle du Met porte Ce Calli, 1 Maison, un des cinq jours où elles descendaient. Les cinq formaient peut-être un ensemble."
+          "physical": "Metropolitan Museum of Art, New York, galerie 360. Quatre statues presque identiques sont au Museo Nacional de Antropología, salle Mexica ; chacune ne se distingue que par le jour gravé sur sa tête. Celle du Met porte Ce Calli, 1 Maison, un des cinq jours où elles descendaient. Les cinq formaient peut-être un ensemble."
         },
         {
           "name": "Codex Fejérváry-Mayer",
-          "text": "Sa première page, les quatre directions autour du centre, est le plan de ce site. L'Est y est rouge, et le dieu du soleil y figure ; Seler note que les couleurs des directions changent d'un codex à l'autre.",
+          "text": "Sa première page, les quatre directions autour du centre, est le plan de ce site. L'Est y est rouge, et le dieu du soleil y figure ; Seler note que les couleurs des directions changent d'un codex à l'autre.",
           "online": [
             {
               "label": "notice du World Museum, National Museums Liverpool",
@@ -664,7 +664,7 @@
         },
         {
           "name": "La Piedra del Sol",
-          "text": "Le glyphe Ollin au centre, les quatre soleils autour : la boussole en bas à droite en descend.",
+          "text": "Le glyphe Ollin au centre, les quatre soleils autour : la boussole en bas à droite en descend.",
           "online": [
             {
               "label": "Museo Nacional de Antropología, INAH",
@@ -677,11 +677,11 @@
           "name": "Alfredo López Austin · Cuerpo humano e ideología",
           "text": "L'étude de référence sur teyolía, tonalli et ihíyotl, les trois entités de l'être nahua.",
           "online": [],
-          "physical": "UNAM, Instituto de Investigaciones Antropológicas, Mexico, 1980. En anglais : The Human Body and Ideology, University of Utah Press, 1988, ISBN 9780874802603."
+          "physical": "UNAM, Instituto de Investigaciones Antropológicas, Mexico, 1980. En anglais : The Human Body and Ideology, University of Utah Press, 1988, ISBN 9780874802603."
         },
         {
           "name": "Roberto Martínez González · El nahualismo",
-          "text": "Le nahualli dans les textes anciens, sorcier qui se transforme et double animal, et le tonal des villages nahuas d'aujourd'hui ; l'auteur discute le partage entre tonal et nahual que les ethnologues tirent de George Foster (1944).",
+          "text": "Le nahualli dans les textes anciens, sorcier qui se transforme et double animal, et le tonal des villages nahuas d'aujourd'hui ; l'auteur discute le partage entre tonal et nahual que les ethnologues tirent de George Foster (1944).",
           "online": [
             {
               "label": "texte intégral, UNAM, Instituto de Investigaciones Históricas",
@@ -692,9 +692,9 @@
         },
         {
           "name": "Miguel León-Portilla · La filosofía náhuatl",
-          "text": "La pensée nahua lue par un des siens : les tlamatinimeh, le temps, les soleils.",
+          "text": "La pensée nahua lue par un des siens : les tlamatinimeh, le temps, les soleils.",
           "online": [],
-          "physical": "UNAM, Mexico, 1956, réédité depuis. En français : La pensée aztèque, Seuil, Paris, 1985, ISBN 9782020067126."
+          "physical": "UNAM, Mexico, 1956, réédité depuis. En français : La pensée aztèque, Seuil, Paris, 1985, ISBN 9782020067126."
         },
         {
           "name": "Dictionnaires du nahuatl",
@@ -709,7 +709,7 @@
         },
         {
           "name": "Alfonso Caso, Los calendarios prehispánicos, 1967",
-          "text": "La corrélation que le site retient pour nommer le jour d'une visite : la chute de Tenochtitlan, le 13 août 1521 julien (23 août grégorien), était 1 Cōātl. C'est la date la mieux documentée du calendrier mexica, rapportée par des témoins indiens et espagnols. D'autres corrélations existent (Rafael Tena, entre autres) et décalent le compte de quelques jours.",
+          "text": "La corrélation que le site retient pour nommer le jour d'une visite : la chute de Tenochtitlan, le 13 août 1521 julien (23 août grégorien), était 1 Cōātl. C'est la date la mieux documentée du calendrier mexica, rapportée par des témoins indiens et espagnols. D'autres corrélations existent (Rafael Tena, entre autres) et décalent le compte de quelques jours.",
           "online": [
             {
               "label": "Recension et polémique, Estudios de Cultura Náhuatl (UNAM, 1969)",
@@ -720,7 +720,7 @@
         },
         {
           "name": "Eduard Seler, Codex Borgia, 1904-1909",
-          "text": "Le commentaire du Codex Borgia, en allemand. Seler y lit Coatepec dans le ciel : les quatre cents du Sud, chassés vers le sud, « ne peuvent être que les étoiles que chasse le soleil levant », et leur sœur aînée, Coyolxauhqui, la lune (tome II, p. 10-11). Dans le xiuhcoatl, il voit « l'image du feu qui descend d'en haut » (tome I, p. 26).",
+          "text": "Le commentaire du Codex Borgia, en allemand. Seler y lit Coatepec dans le ciel : les quatre cents du Sud, chassés vers le sud, « ne peuvent être que les étoiles que chasse le soleil levant », et leur sœur aînée, Coyolxauhqui, la lune (tome II, p. 10-11). Dans le xiuhcoatl, il voit « l'image du feu qui descend d'en haut » (tome I, p. 26).",
           "online": [
             {
               "label": "tome I (1904), texte intégral sur archive.org",
@@ -731,11 +731,11 @@
               "url": "https://archive.org/details/codex-borgia_20220902"
             }
           ],
-          "physical": "Eduard Seler, Codex Borgia. Eine altmexikanische Bilderschrift der Bibliothek der Congregatio de Propaganda Fide, Berlin, 1904-1909, 3 tomes. En espagnol : Comentarios al Códice Borgia, Fondo de Cultura Económica, Mexico, 1963."
+          "physical": "Eduard Seler, Codex Borgia. Eine altmexikanische Bilderschrift der Bibliothek der Congregatio de Propaganda Fide, Berlin, 1904-1909, 3 tomes. En espagnol : Comentarios al Códice Borgia, Fondo de Cultura Económica, Mexico, 1963."
         },
         {
           "name": "Alfonso Caso, El pueblo del Sol, 1953",
-          "text": "La lecture astrale de Coatepec, après Eduard Seler : Coyolxauhqui serait la lune, les quatre cents les étoiles, et Huitzilopochtli le soleil qui les tue chaque matin. Les traducteurs du Codex de Florence la citent en note. Le texte de Sahagún ne le dit pas : c'est une lecture, et la page Projets la suit.",
+          "text": "La lecture astrale de Coatepec, après Eduard Seler : Coyolxauhqui serait la lune, les quatre cents les étoiles, et Huitzilopochtli le soleil qui les tue chaque matin. Les traducteurs du Codex de Florence la citent en note. Le texte de Sahagún ne le dit pas : c'est une lecture, et la page Projets la suit.",
           "online": [
             {
               "label": "Alfonso Caso, The Aztecs: People of the Sun, prêt numérique sur archive.org",
@@ -746,7 +746,7 @@
               "url": "https://florentinecodex.getty.edu/book/3/folio/1r"
             }
           ],
-          "physical": "Alfonso Caso, El pueblo del Sol, Fondo de Cultura Económica, Mexico, 1953. En anglais : The Aztecs: People of the Sun, University of Oklahoma Press, 1958, ISBN 9780806104140."
+          "physical": "Alfonso Caso, El pueblo del Sol, Fondo de Cultura Económica, Mexico, 1953. En anglais : The Aztecs: People of the Sun, University of Oklahoma Press, 1958, ISBN 9780806104140."
         }
       ]
     }
@@ -757,7 +757,7 @@
     "sections": [
       {
         "title": "Éditeur",
-        "text": "Sylvain Maurier. Contact : bonjour@nahual.fr.\n\nCe site est un portfolio personnel : il présente un travail, il ne commercialise ni produit ni prestation, et n'accepte aucune commande en ligne. Il est donc édité à titre non professionnel au sens de l'article 6 III 2 de la loi du 21 juin 2004. Les éléments d'identification de l'éditeur sont détenus par l'hébergeur."
+        "text": "Sylvain Maurier. Contact : bonjour@nahual.fr.\n\nCe site est un portfolio personnel : il présente un travail, il ne commercialise ni produit ni prestation, et n'accepte aucune commande en ligne. Il est donc édité à titre non professionnel au sens de l'article 6 III 2 de la loi du 21 juin 2004. Les éléments d'identification de l'éditeur sont détenus par l'hébergeur."
       },
       {
         "title": "Directeur de la publication",
@@ -843,42 +843,42 @@
     "intro": "Nahual s'engage à rendre son site accessible conformément au Référentiel général d'amélioration de l'accessibilité (RGAA) version 4.1.",
     "demo": {
       "title": "Essaie toi-même",
-      "intro": "Une déclaration dit ce qu'on a fait. Elle ne le prouve pas. Voici trois choses à essayer, ici, sur cette page : la machine répond en direct.",
+      "intro": "Une déclaration dit ce qu'on a fait. Elle ne le prouve pas. Voici trois choses à essayer, ici, sur cette page : la machine répond en direct.",
       "clavierTitle": "Le clavier",
-      "clavierAide": "Appuie sur Tabulation. La ligne ci-dessous lit, à chaque déplacement, le nom accessible de l'élément atteint : exactement ce qu'un lecteur d'écran annoncerait. Un nom qui manquerait se verrait ici tout de suite.",
+      "clavierAide": "Appuie sur Tabulation. La ligne ci-dessous lit, à chaque déplacement, le nom accessible de l'élément atteint : exactement ce qu'un lecteur d'écran annoncerait. Un nom qui manquerait se verrait ici tout de suite.",
       "clavierVide": "En attente d'un premier déplacement au clavier.",
       "mouvementTitle": "Le mouvement réduit",
-      "mouvementReduit": "Ton système demande moins de mouvement, et le site l'a entendu : la cérémonie d'entrée, la fumée du miroir, la dérive de la caméra et les transitions cardinales ne jouent pas. Les textes, eux, ne changent pas.",
-      "mouvementNormal": "Ton système n'a rien demandé de particulier, donc le site joue ses mouvements. Active la préférence dans ton système et recharge : la cérémonie d'entrée, la fumée du miroir et la dérive de la caméra s'arrêtent, sans qu'aucun contenu disparaisse.",
+      "mouvementReduit": "Ton système demande moins de mouvement, et le site l'a entendu : la cérémonie d'entrée, la fumée du miroir, la dérive de la caméra et les transitions cardinales ne jouent pas. Les textes, eux, ne changent pas.",
+      "mouvementNormal": "Ton système n'a rien demandé de particulier, donc le site joue ses mouvements. Active la préférence dans ton système et recharge : la cérémonie d'entrée, la fumée du miroir et la dérive de la caméra s'arrêtent, sans qu'aucun contenu disparaisse.",
       "recitTitle": "Le mode récit",
-      "recitAide": "La scène en trois dimensions se coupe et le site devient un texte, avec ses chants et ses chapitres. Le contenu ne change pas : c'est la même page, sans le décor.",
+      "recitAide": "La scène en trois dimensions se coupe et le site devient un texte, avec ses chants et ses chapitres. Le contenu ne change pas : c'est la même page, sans le décor.",
       "recitActiver": "Activer le mode récit",
       "recitDesactiver": "Revenir à la scène"
     },
     "sections": [
       {
         "title": "État de conformité",
-        "text": "Aucun audit RGAA complet n'a encore été mené sur ce site. Il ne peut donc pas déclarer de taux de conformité, et n'en déclare pas. Ce qui suit est une auto-évaluation, avec ses mesures.\n\nCe qui est mesuré et automatisé : zéro violation relevée par axe-core sur les cinq pages, dans les deux faces et les trois langues ; le parcours au clavier est vérifié par un test automatique, en haut de page et après l'acte de sortie ; les contrastes du texte de document sont vérifiés dans les deux faces.\n\nL'audit complet, critère par critère, est prévu après l'examen RGAA d'octobre 2026. Son taux et sa liste de non-conformités seront publiés ici."
+        "text": "Aucun audit RGAA complet n'a encore été mené sur ce site. Il ne peut donc pas déclarer de taux de conformité, et n'en déclare pas. Ce qui suit est une auto-évaluation, avec ses mesures.\n\nCe qui est mesuré et automatisé : zéro violation relevée par axe-core sur les cinq pages, dans les deux faces et les trois langues ; le parcours au clavier est vérifié par un test automatique, en haut de page et après l'acte de sortie ; les contrastes du texte de document sont vérifiés dans les deux faces.\n\nL'audit complet, critère par critère, est prévu après l'examen RGAA d'octobre 2026. Son taux et sa liste de non-conformités seront publiés ici."
       },
       {
         "title": "Contenus non accessibles",
-        "text": "La scène en trois dimensions est INTERACTIVE, pas décorative : elle se parcourt au clavier et à la manette, elle s'oriente, elle se met en pause. Tout ce qu'elle raconte existe aussi hors d'elle.\n\nLes alternatives : le mode récit coupe la scène et rend la même page en texte, avec ses chants et ses chapitres ; une commande de pause fige le mouvement (touche G ou le bouton de la colonne, WCAG 2.2.2) ; la préférence système de mouvement réduit est respectée ; une description textuelle de la scène est disponible.\n\nCe qui reste à vérifier : le rendu sur un lecteur d'écran réel n'a pas encore été testé sur toutes les pages, et la démonstration de cette page recalcule le nom accessible plutôt que de lire celui du navigateur, ce qui peut diverger."
+        "text": "La scène en trois dimensions est INTERACTIVE, pas décorative : elle se parcourt au clavier et à la manette, elle s'oriente, elle se met en pause. Tout ce qu'elle raconte existe aussi hors d'elle.\n\nLes alternatives : le mode récit coupe la scène et rend la même page en texte, avec ses chants et ses chapitres ; une commande de pause fige le mouvement (touche G ou le bouton de la colonne, WCAG 2.2.2) ; la préférence système de mouvement réduit est respectée ; une description textuelle de la scène est disponible.\n\nCe qui reste à vérifier : le rendu sur un lecteur d'écran réel n'a pas encore été testé sur toutes les pages, et la démonstration de cette page recalcule le nom accessible plutôt que de lire celui du navigateur, ce qui peut diverger."
       },
       {
         "title": "Établissement de cette déclaration",
-        "text": "Déclaration établie le 28 août 2026, mise à jour le 15 septembre 2026, sur la base d'une auto-évaluation.\n\nTechnologies : HTML, CSS, JavaScript, WebGL. Outils : axe-core, Playwright. Environnement de test : Chromium et WebKit, sur ordinateur et sur téléphone émulé. Pages testées : l'accueil, les quatre directions, le Codex, le plan du site, cette page. Trois langues.\n\nUn audit externe est prévu après l'obtention de la certification RGAA."
+        "text": "Déclaration établie le 28 août 2026, mise à jour le 15 septembre 2026, sur la base d'une auto-évaluation.\n\nTechnologies : HTML, CSS, JavaScript, WebGL. Outils : axe-core, Playwright. Environnement de test : Chromium et WebKit, sur ordinateur et sur téléphone émulé. Pages testées : l'accueil, les quatre directions, le Codex, le plan du site, cette page. Trois langues.\n\nUn audit externe est prévu après l'obtention de la certification RGAA."
       },
       {
         "title": "Retour et contact",
-        "text": "Pour signaler une difficulté d'accès ou obtenir une version alternative d'un contenu, écris à bonjour@nahual.fr. En cas de non-réponse dans les 60 jours, saisir le Défenseur des droits : https://www.defenseurdesdroits.fr."
+        "text": "Pour signaler une difficulté d'accès ou obtenir une version alternative d'un contenu, écris à bonjour@nahual.fr. En cas de non-réponse dans les 60 jours, saisir le Défenseur des droits : https://www.defenseurdesdroits.fr."
       },
       {
         "title": "Raccourcis clavier",
-        "text": "Alt+Flèche haute/droite/basse/gauche : navigation cardinale directe (haut=Mémoire au Nord, droite=Services à l'Est, bas=Projets au Sud, gauche=Contact à l'Ouest). WASD (QWERTY) ou ZQSD (AZERTY) · indépendamment du layout physique · même grille cardinale : W/Z=Mémoire, D=Services, S=Projets, A/Q=Contact, C=Accueil (Centre). Échap : retour à l'accueil. Contrôles de scène (lettres seules) : H masque ou affiche le texte, F plein écran, T contemplation (le texte s'efface, la scène se pose à l'heure vraie de Tenochtitlan, la hauteur réelle du soleil sur Mexico, puis déroule le jour entier en boucle pendant que la caméra tourne lentement ; tout geste l'arrête et remet le texte comme avant), P photo de la scène, L copie du lien de cet instant, E mode éco. Ces raccourcis obéissent au même interrupteur que les autres."
+        "text": "Alt+Flèche haute/droite/basse/gauche : navigation cardinale directe (haut=Mémoire au Nord, droite=Services à l'Est, bas=Projets au Sud, gauche=Contact à l'Ouest). WASD (QWERTY) ou ZQSD (AZERTY) · indépendamment du layout physique · même grille cardinale : W/Z=Mémoire, D=Services, S=Projets, A/Q=Contact, C=Accueil (Centre). Échap : retour à l'accueil. Contrôles de scène (lettres seules) : H masque ou affiche le texte, F plein écran, T contemplation (le texte s'efface, la scène se pose à l'heure vraie de Tenochtitlan, la hauteur réelle du soleil sur Mexico, puis déroule le jour entier en boucle pendant que la caméra tourne lentement ; tout geste l'arrête et remet le texte comme avant), P photo de la scène, L copie du lien de cet instant, E mode éco. Ces raccourcis obéissent au même interrupteur que les autres."
       },
       {
         "title": "Raccourcis manette",
-        "text": "Une manette USB ou Bluetooth compatible standard (Xbox, PlayStation, générique) est détectée automatiquement. Croix directionnelle : navigation cardinale (haut=Mémoire, droite=Services, bas=Projets, gauche=Contact). Boutons A/B (Xbox) ou X/Cercle (PlayStation) : retour à l'accueil."
+        "text": "Une manette USB ou Bluetooth compatible standard (Xbox, PlayStation, générique) est détectée automatiquement. Croix directionnelle : navigation cardinale (haut=Mémoire, droite=Services, bas=Projets, gauche=Contact). Boutons A/B (Xbox) ou X/Cercle (PlayStation) : retour à l'accueil."
       }
     ]
   },
@@ -888,15 +888,15 @@
     "sections": [
       {
         "title": "Données collectées",
-        "text": "Aucune donnée n'est collectée sans action explicite de ta part. L'envoi d'un message via l'email affiché sur la page Contact constitue le seul point d'entrée : les informations transmises (email, contenu du message) sont utilisées uniquement pour te répondre."
+        "text": "Aucune donnée n'est collectée sans action explicite de ta part. L'envoi d'un message via l'email affiché sur la page Contact constitue le seul point d'entrée : les informations transmises (email, contenu du message) sont utilisées uniquement pour te répondre."
       },
       {
         "title": "Ce que le serveur compte",
-        "text": "On compte combien de gens arrivent, pas qui ils sont. Le serveur tient un total quotidien de trois choses : le domaine d'où tu arrives si tu as suivi un lien, ton pays, et la page sur laquelle tu atterris. Les robots qui se présentent comme tels (moteurs de recherche, robots d'IA, aperçus de liens) sont comptés à part, sous le seul nom qu'ils se donnent. Rien n'est posé dans la page pour ça : aucun script, aucun cookie. Ce qui n'est jamais enregistré : ton adresse IP, un identifiant quel qu'il soit, ton parcours d'une page à l'autre, et aucune distinction entre deux personnes. Ce sont des pages vues, pas des visiteurs. On veut seulement savoir si un site qui parle de nous nous envoie des lecteurs."
+        "text": "On compte combien de gens arrivent, pas qui ils sont. Le serveur tient un total quotidien de trois choses : le domaine d'où tu arrives si tu as suivi un lien, ton pays, et la page sur laquelle tu atterris. Les robots qui se présentent comme tels (moteurs de recherche, robots d'IA, aperçus de liens) sont comptés à part, sous le seul nom qu'ils se donnent. Rien n'est posé dans la page pour ça : aucun script, aucun cookie. Ce qui n'est jamais enregistré : ton adresse IP, un identifiant quel qu'il soit, ton parcours d'une page à l'autre, et aucune distinction entre deux personnes. Ce sont des pages vues, pas des visiteurs. On veut seulement savoir si un site qui parle de nous nous envoie des lecteurs."
       },
       {
         "title": "Cookies et traceurs",
-        "text": "Ce site n'utilise aucun cookie de traçage, et aucun outil d'analyse tiers (pas de Google Analytics, pas de Meta Pixel) : les totaux décrits plus haut sont comptés ici même, et ne sont transmis à personne. Seul un stockage local (localStorage) est utilisé, pour mémoriser ta préférence de son (activé/coupé) et le fait que tu aies déjà vu certaines animations. Ce stockage-là reste dans ton navigateur et n'est jamais envoyé."
+        "text": "Ce site n'utilise aucun cookie de traçage, et aucun outil d'analyse tiers (pas de Google Analytics, pas de Meta Pixel) : les totaux décrits plus haut sont comptés ici même, et ne sont transmis à personne. Seul un stockage local (localStorage) est utilisé, pour mémoriser ta préférence de son (activé/coupé) et le fait que tu aies déjà vu certaines animations. Ce stockage-là reste dans ton navigateur et n'est jamais envoyé."
       },
       {
         "title": "Durée de conservation",
@@ -904,7 +904,7 @@
       },
       {
         "title": "Tes droits",
-        "text": "Conformément au RGPD, tu disposes d'un droit d'accès, de rectification, d'effacement et de portabilité de tes données. Ces droits portent sur les messages que tu envoies : les totaux décrits plus haut ne contiennent aucune donnée personnelle, il n'y a donc rien à y retrouver ni à y effacer. Contact : bonjour@nahual.fr."
+        "text": "Conformément au RGPD, tu disposes d'un droit d'accès, de rectification, d'effacement et de portabilité de tes données. Ces droits portent sur les messages que tu envoies : les totaux décrits plus haut ne contiennent aucune donnée personnelle, il n'y a donc rien à y retrouver ni à y effacer. Contact : bonjour@nahual.fr."
       }
     ]
   },
@@ -914,11 +914,11 @@
     "sections": [
       {
         "title": "Modèles 3D",
-        "text": "Le cerf et une partie de la flore proviennent des packs open-source Quaternius (licence CC0). Xolotl (le chien-frère de Quetzalcoatl qui traverse parfois la scène) utilise le modèle Xoloitzcuintle de Nyilonelycompany, acheté sur Fab.com, teinté en obsidienne. Les modèles complémentaires (ocotillo, lianes) sont générés procéduralement. Les fleurs de cempasúchil du Nord sont modélisées procéduralement. Les colibris du Sud utilisent le modèle Hummingbird de Poly by Google (licence CC BY 3.0), recoloré par espèce ; le serpent de feu Xiuhcoatl est modélisé par script Blender pour ce site. Le ciel de jour du Sud est la photographie « Kloofendal 48d Partly Cloudy (Pure Sky) » de Greg Zaal et Jarod Guest, Poly Haven, licence CC0, teintée pour la scène. Les porteuses de l'Ouest utilisent un modèle Quaternius (licence CC0), habillé pour le site. Le nopal `nopal-google.glb` vient de l'archive Poly by Google, comme le colibri, et est attribué à ce titre en CC BY 3.0. La correspondance fichier par fichier est tenue dans le dépôt (docs/credits-modeles.md)."
+        "text": "Le cerf et une partie de la flore proviennent des packs open-source Quaternius (licence CC0). Xolotl (le chien-frère de Quetzalcoatl qui traverse parfois la scène) utilise le modèle Xoloitzcuintle de Nyilonelycompany, acheté sur Fab.com, teinté en obsidienne. Les modèles complémentaires (ocotillo, lianes) sont générés procéduralement. Les fleurs de cempasúchil du Nord sont modélisées procéduralement. Les colibris du Sud utilisent le modèle Hummingbird de Poly by Google (licence CC BY 3.0), recoloré par espèce ; le serpent de feu Xiuhcoatl est modélisé par script Blender pour ce site. Le ciel de jour du Sud est la photographie « Kloofendal 48d Partly Cloudy (Pure Sky) » de Greg Zaal et Jarod Guest, Poly Haven, licence CC0, teintée pour la scène. Les porteuses de l'Ouest utilisent un modèle Quaternius (licence CC0), habillé pour le site. Le nopal `nopal-google.glb` vient de l'archive Poly by Google, comme le colibri, et est attribué à ce titre en CC BY 3.0. La correspondance fichier par fichier est tenue dans le dépôt (docs/credits-modeles.md)."
       },
       {
         "title": "Dessins",
-        "text": "Les planches dessinées (la couche amatl, qui remplace la scène 3D quand le mouvement est réduit ou que la machine ne la porte pas) partent d'images générées avec Gemini (Google), vectorisées puis animées pour ce site. Les arbres des directions suivent le Codex Fejérváry-Mayer, sans ses dieux ; le ciel de nuit du Centre suit deux constellations du livre VII du Codex de Florence, selon notre lecture."
+        "text": "Les planches dessinées (la couche amatl, qui remplace la scène 3D quand le mouvement est réduit ou que la machine ne la porte pas) partent d'images générées avec Gemini (Google), vectorisées puis animées pour ce site. Les arbres des directions suivent le Codex Fejérváry-Mayer, sans ses dieux ; le ciel de nuit du Centre suit deux constellations du livre VII du Codex de Florence, selon notre lecture."
       },
       {
         "title": "Polices",
@@ -942,28 +942,28 @@
     "loadingPhrases": [
       {
         "phrase": "In xochitl, in cuicatl",
-        "translation": "« Fleur et chant » · la poésie, seule vérité sur terre pour les sages, selon León-Portilla",
-        "source": "Miguel León-Portilla, La filosofía náhuatl (1956), au chapitre de la fleur et du chant ; l'expression revient de chant en chant dans les Cantares mexicanos."
+        "translation": "« Fleur et chant » · la poésie, seule vérité sur terre pour les sages, selon León-Portilla",
+        "source": "Miguel León-Portilla, La filosofía náhuatl (1956), au chapitre de la fleur et du chant ; l'expression revient de chant en chant dans les Cantares mexicanos."
       },
       {
         "phrase": "Nahui Ollin",
-        "translation": "« 4 Mouvement » · le nom du cinquième soleil, notre monde",
-        "source": "Le nom de jour du cinquième soleil dans le Codex Chimalpopoca (Anales de Cuauhtitlan, Leyenda de los Soles), après les soleils 4 Jaguar, 4 Vent, 4 Pluie et 4 Eau ; la Piedra del Sol porte le signe Ollin en son centre."
+        "translation": "« 4 Mouvement » · le nom du cinquième soleil, notre monde",
+        "source": "Le nom de jour du cinquième soleil dans le Codex Chimalpopoca (Anales de Cuauhtitlan, Leyenda de los Soles), après les soleils 4 Jaguar, 4 Vent, 4 Pluie et 4 Eau ; la Piedra del Sol porte le signe Ollin en son centre."
       },
       {
         "phrase": "In tlilli, in tlapalli",
-        "translation": "« L'encre noire, l'encre rouge » · le savoir écrit dans les codex",
-        "source": "Le portrait du sage, le tlamatini, par les informateurs de Sahagún (Códice Matritense de la Real Academia) : à lui l'encre noire et rouge, à lui les codex. Cité par Miguel León-Portilla, La filosofía náhuatl."
+        "translation": "« L'encre noire, l'encre rouge » · le savoir écrit dans les codex",
+        "source": "Le portrait du sage, le tlamatini, par les informateurs de Sahagún (Códice Matritense de la Real Academia) : à lui l'encre noire et rouge, à lui les codex. Cité par Miguel León-Portilla, La filosofía náhuatl."
       },
       {
         "phrase": "Ipalnemohuani",
-        "translation": "« Celui par qui nous vivons » · un nom du dieu suprême ; León-Portilla y lit la dualité au-delà des dieux",
+        "translation": "« Celui par qui nous vivons » · un nom du dieu suprême ; León-Portilla y lit la dualité au-delà des dieux",
         "source": "Le nom revient souvent dans les Cantares mexicanos. La dualité au-delà des dieux est la lecture de Miguel León-Portilla, La filosofía náhuatl, discutée depuis."
       },
       {
         "phrase": "Cempoalxochitl",
-        "translation": "« Vingt fleurs » · le souci des morts, la fleur des ofrendas d'aujourd'hui",
-        "source": "Frances Karttunen, An Analytical Dictionary of Nahuatl (1992, p. 30) : cempōhualli « vingt », xōchitl « fleur » ; le composé est transparent."
+        "translation": "« Vingt fleurs » · le souci des morts, la fleur des ofrendas d'aujourd'hui",
+        "source": "Frances Karttunen, An Analytical Dictionary of Nahuatl (1992, p. 30) : cempōhualli « vingt », xōchitl « fleur » ; le composé est transparent."
       }
     ],
     "loadingLabel": "Chargement de la scène",
