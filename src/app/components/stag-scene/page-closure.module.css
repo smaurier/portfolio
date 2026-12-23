@@ -21,8 +21,11 @@
 .closure {
   position: relative;
   padding: 24px 28px 22px 28px;
-  min-width: 280px;
-  max-width: 420px;
+  /* Jamais plus large que l'ecran (23/12, #266) : 280 px plus 56 px de
+     marges faisaient defiler la page de cote a 320 px (WCAG 1.4.10). */
+  box-sizing: border-box;
+  min-width: min(280px, 100%);
+  max-width: min(420px, 100%);
   border-radius: 18px;
   overflow: hidden;
   isolation: isolate;
@@ -100,6 +103,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.35em;
+  overflow-wrap: anywhere;
   color: var(--ink);
   text-shadow: var(--halo-cloture);
 }

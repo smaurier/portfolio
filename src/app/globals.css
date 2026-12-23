@@ -1513,6 +1513,12 @@ html[data-theme="light"] .projectCaseDetails dt {
   opacity: 0.88;
   margin: 0 0 0.8rem;
 }
+/* Un mot plus long que la colonne (une adresse, une URL) se coupe au lieu
+   de faire deborder la page (23/12, #266 : l'adresse du Defenseur des
+   droits elargissait la declaration a 355 px pour 320). */
+.contentPage :is(p, li, dd) {
+  overflow-wrap: anywhere;
+}
 .codexDirections {
   list-style: none;
   padding: 0;
