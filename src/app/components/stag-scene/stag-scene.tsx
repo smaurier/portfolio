@@ -91,15 +91,15 @@ export default function StagScene({
               CTA reste dans le bloc visuel pour ne pas doubler le
               focus clavier. */}
           <div className="sr-only">
-            <p>{renderWithNahuatl(sceneDescription)}</p>
-            <h1>{renderWithNahuatl(home.heroTitle)}</h1>
+            <p>{renderWithNahuatl(sceneDescription, locale)}</p>
+            <h1>{renderWithNahuatl(home.heroTitle, locale)}</h1>
             <p>{home.heroLigne}</p>
             <section aria-label={home.chaptersLabel}>
               <ol>
                 {home.chapters.map((chapter, i) => (
                   <li key={i}>
                     <strong>{chapter.kicker}</strong>
-                    {chapter.line ? <> · {renderWithNahuatl(chapter.line)}</> : null}
+                    {chapter.line ? <> · {renderWithNahuatl(chapter.line, locale)}</> : null}
                   </li>
                 ))}
               </ol>

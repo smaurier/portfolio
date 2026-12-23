@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Locale } from "../dictionaries";
 
 /**
  * Termes nahuatl / mesoamericains apparaissant dans les textes du
@@ -118,8 +119,14 @@ const REGEX = new RegExp(
  * Rend un texte en decoupant les termes nahuatl et les wrappant en
  * <span lang="nah">. Retourne un tableau de ReactNode (strings +
  * spans) directement inlinable dans du JSX.
+ *
+ * L'infobulle de prononciation ne se pose qu'en francais (23/12, #285) :
+ * les approximations de PRONUNCIATION sont une phonetique francaise
+ * (« chiou-te-kout-li »), et l'infobulle disait « Prononciation : » aux
+ * pages anglaises et espagnoles, lecteurs d'ecran compris. Sans langue
+ * connue, pas d'infobulle.
  */
-export function renderWithNahuatl(text: string): ReactNode {
+export function renderWithNahuatl(text: string, locale?: Locale | string): ReactNode {
   const parts: ReactNode[] = [];
   let lastIdx = 0;
   const re = new RegExp(REGEX);
@@ -133,7 +140,7 @@ export function renderWithNahuatl(text: string): ReactNode {
       <span
         key={`${match.index}-${match[0]}`}
         lang="nah"
-        title={pronunciation ? `Prononciation : ${pronunciation}` : undefined}
+        title={pronunciation && locale === "fr" ? `Prononciation : ${pronunciation}` : undefined}
       >
         {match[0]}
       </span>

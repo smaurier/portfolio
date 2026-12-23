@@ -188,8 +188,8 @@ function CodexPage({ dict, locale, phrases }: { dict: Dictionary["codex"]; local
   return (
     <div className="contentPage codexPage">
       <XolotlCodexReader />
-      <h1>{renderWithNahuatl(dict.title)}</h1>
-      <p>{renderWithNahuatl(dict.intro)}</p>
+      <h1>{renderWithNahuatl(dict.title, locale)}</h1>
+      <p>{renderWithNahuatl(dict.intro, locale)}</p>
 
       {/* Section Xolotl gardee en position naturelle (apres totem)
           dans le DOM, mais REMONTEE EN TETE via CSS order:-1 quand
@@ -199,13 +199,13 @@ function CodexPage({ dict, locale, phrases }: { dict: Dictionary["codex"]; local
           le codex sans avoir vu Xolotl). */}
 
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.cosmos.title)}</h2>
-        <p>{renderWithNahuatl(dict.cosmos.text)}</p>
+        <h2>{renderWithNahuatl(dict.cosmos.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.cosmos.text, locale)}</p>
         <ul className="codexDirections">
           {dict.cosmos.directions.map((d) => (
             <li key={d.name}>
-              <strong>{renderWithNahuatl(d.name)}</strong>
-              <span>{renderWithNahuatl(d.text)}</span>
+              <strong>{renderWithNahuatl(d.name, locale)}</strong>
+              <span>{renderWithNahuatl(d.text, locale)}</span>
             </li>
           ))}
         </ul>
@@ -216,45 +216,45 @@ function CodexPage({ dict, locale, phrases }: { dict: Dictionary["codex"]; local
           Coatepec pour la page Projets, la descente au Mictlan pour la
           page Memoire, chacun relie au geste visible a l'ecran. */}
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.huitztlampa.title)}</h2>
-        <p>{renderWithNahuatl(dict.huitztlampa.text)}</p>
+        <h2>{renderWithNahuatl(dict.huitztlampa.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.huitztlampa.text, locale)}</p>
       </section>
 
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.mictlampa.title)}</h2>
-        <p>{renderWithNahuatl(dict.mictlampa.text)}</p>
+        <h2>{renderWithNahuatl(dict.mictlampa.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.mictlampa.text, locale)}</p>
       </section>
 
       {/* Le recit de l'Ouest (06/09) : les Cihuateteo qui portent le soleil
           couchant, pour la page Contact. */}
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.cihuatlampa.title)}</h2>
-        <p>{renderWithNahuatl(dict.cihuatlampa.text)}</p>
+        <h2>{renderWithNahuatl(dict.cihuatlampa.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.cihuatlampa.text, locale)}</p>
       </section>
 
       {/* Le recit de l'Est (06/09) : le monde gele qui eclate au lever, pour
           la page Services. */}
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.tlahuizcalpan.title)}</h2>
-        <p>{renderWithNahuatl(dict.tlahuizcalpan.text)}</p>
+        <h2>{renderWithNahuatl(dict.tlahuizcalpan.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.tlahuizcalpan.text, locale)}</p>
       </section>
 
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.suns.title)}</h2>
-        <p>{renderWithNahuatl(dict.suns.text)}</p>
+        <h2>{renderWithNahuatl(dict.suns.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.suns.text, locale)}</p>
         <ul className="codexDirections">
           {dict.suns.list.map((s) => (
             <li key={s.name}>
-              <strong>{renderWithNahuatl(s.name)}</strong>
-              <span>{renderWithNahuatl(s.text)}</span>
+              <strong>{renderWithNahuatl(s.name, locale)}</strong>
+              <span>{renderWithNahuatl(s.text, locale)}</span>
             </li>
           ))}
         </ul>
       </section>
 
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.ollin.title)}</h2>
-        <p>{renderWithNahuatl(dict.ollin.text)}</p>
+        <h2>{renderWithNahuatl(dict.ollin.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.ollin.text, locale)}</p>
       </section>
 
       {/* Ce que le monde sait (14/09) : les valeurs vraies, calculees chez le
@@ -264,51 +264,51 @@ function CodexPage({ dict, locale, phrases }: { dict: Dictionary["codex"]; local
       {/* Le compte des destins (13/09) : la mecanique du jour du visiteur a
           sa page de Codex, avec sa correlation et son debat. */}
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.tonalpohualli.title)}</h2>
-        <p>{renderWithNahuatl(dict.tonalpohualli.text)}</p>
+        <h2>{renderWithNahuatl(dict.tonalpohualli.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.tonalpohualli.text, locale)}</p>
       </section>
 
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.entities.title)}</h2>
-        <p>{renderWithNahuatl(dict.entities.text)}</p>
+        <h2>{renderWithNahuatl(dict.entities.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.entities.text, locale)}</p>
         <ul className="codexDirections">
           {dict.entities.list.map((e) => (
             <li key={e.name}>
-              <strong>{renderWithNahuatl(e.name)}</strong>
-              <span>{renderWithNahuatl(e.text)}</span>
+              <strong>{renderWithNahuatl(e.name, locale)}</strong>
+              <span>{renderWithNahuatl(e.text, locale)}</span>
             </li>
           ))}
         </ul>
       </section>
 
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.totem.title)}</h2>
-        <p>{renderWithNahuatl(dict.totem.text)}</p>
+        <h2>{renderWithNahuatl(dict.totem.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.totem.text, locale)}</p>
       </section>
 
       <section className="codexSection codexSectionXolotl">
-        <h2>{renderWithNahuatl(dict.xolotl.title)}</h2>
-        <p>{renderWithNahuatl(dict.xolotl.text)}</p>
+        <h2>{renderWithNahuatl(dict.xolotl.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.xolotl.text, locale)}</p>
       </section>
 
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.human.title)}</h2>
-        <p>{renderWithNahuatl(dict.human.text)}</p>
+        <h2>{renderWithNahuatl(dict.human.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.human.text, locale)}</p>
       </section>
 
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.family.title)}</h2>
-        <p>{renderWithNahuatl(dict.family.text)}</p>
+        <h2>{renderWithNahuatl(dict.family.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.family.text, locale)}</p>
       </section>
 
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.respect.title)}</h2>
-        <p>{renderWithNahuatl(dict.respect.text)}</p>
+        <h2>{renderWithNahuatl(dict.respect.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.respect.text, locale)}</p>
       </section>
 
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.refs.title)}</h2>
-        <p>{renderWithNahuatl(dict.refs.text)}</p>
+        <h2>{renderWithNahuatl(dict.refs.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.refs.text, locale)}</p>
       </section>
 
       {/* Sources (05/09, retour Sylvain « renvoyer aux vraies sources,
@@ -316,13 +316,13 @@ function CodexPage({ dict, locale, phrases }: { dict: Dictionary["codex"]; local
           numerisation quand elle existe (liens verifies le 05/09) et
           son lieu ou son edition papier. */}
       <section className="codexSection">
-        <h2>{renderWithNahuatl(dict.sources.title)}</h2>
-        <p>{renderWithNahuatl(dict.sources.text)}</p>
+        <h2>{renderWithNahuatl(dict.sources.title, locale)}</h2>
+        <p>{renderWithNahuatl(dict.sources.text, locale)}</p>
         <ul className="codexDirections codexSources">
           {dict.sources.list.map((src) => (
             <li key={src.name}>
-              <strong>{renderWithNahuatl(src.name)}</strong>
-              <span>{renderWithNahuatl(src.text)}</span>
+              <strong>{renderWithNahuatl(src.name, locale)}</strong>
+              <span>{renderWithNahuatl(src.text, locale)}</span>
               {src.online.length > 0 && (
                 <span className="codexSourceWhere">
                   {dict.sources.onlineLabel} :{" "}
@@ -337,7 +337,7 @@ function CodexPage({ dict, locale, phrases }: { dict: Dictionary["codex"]; local
                 </span>
               )}
               <span className="codexSourceWhere">
-                {dict.sources.physicalLabel} : {renderWithNahuatl(src.physical)}
+                {dict.sources.physicalLabel} : {renderWithNahuatl(src.physical, locale)}
               </span>
             </li>
           ))}

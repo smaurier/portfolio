@@ -53,11 +53,11 @@ export default function CeQueLeMondeSait({ labels, locale, phrases }: { labels: 
 
   return (
     <section className="codexSection">
-      <h2>{renderWithNahuatl(labels.title)}</h2>
-      <p>{renderWithNahuatl(labels.intro)}</p>
+      <h2>{renderWithNahuatl(labels.title, locale)}</h2>
+      <p>{renderWithNahuatl(labels.intro, locale)}</p>
       <ul className="codexDirections mondeSait">
         {lignes.map((l) => (
-          <li key={l}>{renderWithNahuatl(l)}</li>
+          <li key={l}>{renderWithNahuatl(l, locale)}</li>
         ))}
         {phraseDuJour && <LignePhraseDuJour gabarit={labels.lines.phraseDuJour} p={phraseDuJour} />}
       </ul>
