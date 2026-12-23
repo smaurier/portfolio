@@ -23,3 +23,11 @@ describe("renderWithNahuatl", () => {
     for (const l of ["en", "es", undefined] as const) expect(rendre(l)).not.toContain("title=");
   });
 });
+
+describe("balisage des graphies du texte (23/12, issue #295, A11Y-17)", () => {
+  it("Tláloc et Cōātl portent lang=nah", () => {
+    const html = renderToStaticMarkup(<>{renderWithNahuatl("relève de Tláloc, la pluie ; Cōātl, le serpent.", "fr")}</>);
+    expect(html).toContain('<span lang="nah" title="Prononciation : tla-lok">Tláloc</span>');
+    expect(html).toContain('<span lang="nah">Cōātl</span>');
+  });
+});

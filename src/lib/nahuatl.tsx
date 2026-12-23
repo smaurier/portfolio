@@ -75,6 +75,10 @@ const PRONUNCIATION: Record<string, string> = {
   "Ehecatl": "e-he-katl",
   "Quetzalcoatl": "ket-sal-ko-atl",
   "Tlaloc": "tla-lok",
+  // Graphies du texte qui echappaient au balisage lang="nah" (23/12, #295).
+  // Une prononciation vide : balise, sans infobulle (rien d'invente).
+  "Tláloc": "tla-lok",
+  "Cōātl": "",
   "Chalchiuhtlicue": "tchal-tchiou-tli-kwe",
   "Ocelotl": "o-se-lotl",
   "Atl": "atl",
