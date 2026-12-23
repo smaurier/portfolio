@@ -51,7 +51,8 @@ test("le disque retourne le monde, la face survit au rechargement", async ({ pag
   await attendre(page);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   const disque = page.locator("[data-theme-toggle]").first();
-  await expect(disque).toHaveAttribute("aria-pressed", "false");
+  // Pas d'etat enfonce : le libelle dit le geste a venir (23/12, #268).
+  expect(await disque.getAttribute("aria-pressed")).toBeNull();
   const libelle = await disque.getAttribute("aria-label");
   expect(libelle).toMatch(/miroir/i);
   await disque.click();
@@ -60,7 +61,8 @@ test("le disque retourne le monde, la face survit au rechargement", async ({ pag
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light", { timeout: 5_000 });
   await page.waitForTimeout(2200);
   await expect(page.locator("canvas.miroirFumant")).not.toHaveAttribute("data-miroir", "en-cours");
-  await expect(disque).toHaveAttribute("aria-pressed", "true");
+  const libelleJour = await disque.getAttribute("aria-label");
+  expect(libelleJour, "le libelle dit maintenant l'autre geste").not.toBe(libelle);
   const fond = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   expect(luminance(fond), "le fond est du papier").toBeGreaterThan(0.7);
   const meta = await page.evaluate(() => document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content);
@@ -70,7 +72,7 @@ test("le disque retourne le monde, la face survit au rechargement", async ({ pag
   const auPremierRendu = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
   expect(auPremierRendu, "posee avant le premier paint").toBe("light");
   await attendre(page);
-  await expect(page.locator("[data-theme-toggle]").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-theme-toggle]").first()).toHaveAttribute("aria-label", libelleJour ?? "");
 
   // Retour a la nuit au clavier.
   await page.locator("[data-theme-toggle]").first().focus();
