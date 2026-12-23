@@ -931,6 +931,11 @@ body.nahual-lab-reveal .cardIndex {
   letter-spacing: var(--interlettre-caps);
   pointer-events: none;
 }
+/* Le titre laisse la place du numeral, pose en absolu en haut a droite
+   (23/12, #282 : « VIII » ecrasait la fin de son titre au telephone). */
+body.nahual-lab-reveal .cardIndex + h2 {
+  padding-inline-end: 3.5rem;
+}
 
 @media (prefers-reduced-motion: reduce) {
   body.nahual-lab-reveal .serviceCard {
