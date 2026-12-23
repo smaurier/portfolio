@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { THEME_STORAGE_KEY, faceInitiale } from "@/lib/theme";
 import { applyTheme } from "./theme-store";
+import { SITE_NAME } from "@/lib/seo";
 
 /**
  * LA 404 SORT DU VOILE (13/09, T4 du miroir). Next rend la page introuvable
@@ -31,6 +32,10 @@ export default function NotFoundReveal() {
     root.setAttribute("data-loaded", "true");
     root.setAttribute("data-foyer", "done");
     document.querySelector("[data-veil]")?.setAttribute("data-reveal-done", "true");
+    // Son titre (23/12, #249) : la 404 gardait celui de l'accueil, et un
+    // `not-found` imbrique ne peut pas exporter de metadonnees (seul le
+    // `not-found` racine le peut). Lisible dans les trois langues.
+    document.title = `404 · ${SITE_NAME}`;
   }, []);
   return null;
 }
