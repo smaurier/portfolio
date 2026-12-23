@@ -1307,11 +1307,8 @@ html:not([data-foyer="done"]) [data-scene-controls] {
   pointer-events: none;
 }
 
-body.reading-mode [class*="reveal-text-module"] [class*="inner"] {
-  opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-}
+/* Les mots de RevealText en mode recit : dans reveal-text.module.css
+   (23/12, #257), seul endroit ou le nom de classe hache est connu. */
 
 /* Cache les surfaces purement decoratives : curseur custom, trail,
    ripples, boussole cardinale (nav header + skip nav suffisent),
@@ -2393,6 +2390,17 @@ body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
 }
 body.reading-mode .chantEcho {
   margin-top: 2rem;
+}
+/* Le chant du Centre, meme raison (23/12, #257) : sa section garde 300vh et
+   un grand vide pour la choregraphie de l'arc ; sans scene, deux ecrans de
+   noir avant le poeme. En recit, il suit les chapitres. */
+body.reading-mode .cantarFlow {
+  min-height: 0;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+body.reading-mode .cantarFlow .blocEnFlux {
+  --decalage: 0px;
 }
 
 body.reading-mode .blocEnFlux {
