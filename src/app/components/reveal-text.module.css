@@ -27,6 +27,17 @@
   transform: translateY(0);
 }
 
+/* En mode recit et en couche Texte, tous les mots se lisent, sans attendre
+   une revelation que la scene ne pilote plus (23/12, #257 : la regle vivait
+   dans globals.css sous `[class*="reveal-text-module"]`, un nom que la
+   construction de production hache ; elle ne visait plus rien, et les
+   chapitres de l'accueil etaient des cartes vides). */
+:global(body.reading-mode) .inner {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .inner {
     opacity: 1;

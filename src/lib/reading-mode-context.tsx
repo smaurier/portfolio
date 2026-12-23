@@ -59,8 +59,11 @@ export function ReadingModeProvider({ children, annonceRepli }: { children: Reac
     if (typeof window === "undefined") return;
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
+      // La couche Texte vaut choix du recit (23/12, #257) : les deux
+      // memoires pouvaient diverger, et la page restait en Texte sans recit.
+      const parole = document.documentElement.getAttribute("data-couche") === "parole";
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (saved === "1") setEtat({ choisi: true, repli: false });
+      if (saved === "1" || parole) setEtat({ choisi: true, repli: false });
     } catch {}
   }, []);
 

@@ -23,6 +23,11 @@
   z-index: 1;
   min-height: 300vh;
 }
+/* En mode recit et en couche Texte, pas d'arc a derouler : la hauteur
+   suit le texte (23/12, #257 : deux ecrans de noir sous les chapitres). */
+:global(body.reading-mode) .flow {
+  min-height: 0;
+}
 
 /* L'EMPLACEMENT DE LA SORTIE DE SCENE (09/09). `PageClosure` est en flux
    normal (`position: relative`) : les quatre pages echo le passaient comme
