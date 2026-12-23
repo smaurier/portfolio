@@ -11,7 +11,7 @@ import type { DirectionKey } from "../../components/stag-scene/direction-colors"
 import { getDictionary, isLocale, locales, type Locale, type Dictionary } from "../../../dictionaries";
 import { pageKeys, slugs, getPageKeyFromSlug, type PageKey, getPath } from "../../../lib/routes";
 import { renderWithNahuatl } from "../../../lib/nahuatl";
-import { SITE_URL, SITE_NAME } from "../../../lib/seo";
+import { SITE_URL, SITE_NAME, metaDePage } from "../../../lib/seo";
 import RevealOnScroll from "@/app/components/stag-scene/reveal-on-scroll";
 import ProjectsTableOfContents from "@/app/components/projects-table-of-contents";
 import ProjectCase from "@/app/components/project-case";
@@ -45,41 +45,19 @@ export function generateStaticParams() {
 }
 
 /**
- * generateMetadata (29/08 fix RGAA 8.6) : chaque page sous-slug avait
- * le title global "Nahual . studio de création" (dict.metadata.title
- * du layout parent), identique a la home. Non-conformite bloquante :
- * un utilisateur SR ou un lecteur d'onglets ne pouvait pas distinguer
- * les pages entre elles. Fix : injecter titre specifique par page,
- * format "${dict[key].title} · Nahual" (SITE_NAME = "Nahual").
- * Description reutilise dict.metadata.description pour cohesion SEO.
+ * generateMetadata (29/08 fix RGAA 8.6, 23/12 #287) : titre, description
+ * et canonique propres a la page, l'image de partage de sa direction
+ * (lib/seo : metaDePage). Avant, la page heritait de l'accueil, canonique
+ * comprise : /fr/services demandait aux moteurs d'etre ignoree.
  */
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string; slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale: rawLocale, slug } = await params;
   if (!isLocale(rawLocale)) return {};
-  const locale: Locale = rawLocale;
-  const key = getPageKeyFromSlug(locale, slug);
+  const key = getPageKeyFromSlug(rawLocale, slug);
   if (!key) return {};
-  const dict = getDictionary(locale);
-  const pageTitle = dict[key].title;
-  // L'IMAGE DE PARTAGE DE LA PAGE (13/09) : le layout pose explicitement
-  // celle de l'accueil ; sans cette ligne, un lien vers Services montrerait
-  // encore la carte du Centre. Chaque page pointe donc la sienne, generee
-  // par `opengraph-image.tsx` de ce meme segment, dans sa direction.
-  const ogUrl = `/${locale}/${slug}/opengraph-image`;
-  return {
-    title: `${pageTitle} · ${SITE_NAME}`,
-    openGraph: {
-      title: `${pageTitle} · ${SITE_NAME}`,
-      images: [{ url: ogUrl, width: 1200, height: 630, alt: `${pageTitle} · ${SITE_NAME}` }],
-    },
-    twitter: {
-      images: [ogUrl],
-    },
-  };
+  const dict = getDictionary(rawLocale);
+  const chemins = Object.fromEntries(locales.map((l) => [l, getPath(l, key)]));
+  return metaDePage({ titre: dict[key].title, chapeau: dict[key].intro, chemin: getPath(rawLocale, key), chemins, image: `/${rawLocale}/${slug}/opengraph-image` });
 }
 
 function ServicesPage({ locale, dict }: { locale: Locale; dict: Dictionary["services"] }) {

@@ -38,8 +38,8 @@ const lis = (chemin: string) => readFileSync(chemin, "utf8");
 
 describe("og-partage : l'alt suit la langue de la page", () => {
   it("l'accueil prend le titre de sa langue", () => {
-    expect(altPartage(en.metadata.title)).toBe("Nahual . creative studio");
-    expect(altPartage(es.metadata.title)).toBe("Nahual . estudio creativo");
+    expect(altPartage(en.metadata.title)).toBe("Nahual · creative studio");
+    expect(altPartage(es.metadata.title)).toBe("Nahual · estudio creativo");
   });
 
   it("une page interieure joint ses lignes par le point median", () => {
@@ -91,8 +91,13 @@ describe("og-partage : l'alt suit la langue de la page", () => {
     // l'import qui cede : l'alt y reste un assemblage de deux valeurs qui
     // viennent deja du dictionnaire. Ce qui est garde ici, c'est le seul
     // point qui comptait : aucune constante de langue dans cet alt.
-    const ligne = lis(PAGE_INTERIEURE).split("\n").find((l) => l.includes("alt:")) ?? "";
-    expect(ligne, "l'alt de la page").toMatch(/pageTitle/);
+    // Depuis le 23/12 (#287), l'assemblage vit dans lib/seo (metaDePage), et
+    // la page lui passe le titre de son dictionnaire.
+    const seo = lis(join(process.cwd(), "src", "lib", "seo.ts"));
+    const ligne = seo.split("\n").find((l) => l.includes("alt:")) ?? "";
+    expect(ligne, "l'alt de la page").toMatch(/alt: titre/);
     expect(ligne, "l'alt de la page").not.toMatch(/studio de/);
+    expect(seo, "le titre vient de la page").toContain("const titre = `${p.titre} · ${SITE_NAME}`");
+    expect(lis(PAGE_INTERIEURE), "la page passe le titre de son dictionnaire").toContain("titre: dict[key].title");
   });
 });
