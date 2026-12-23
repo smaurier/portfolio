@@ -78,6 +78,11 @@
 .dock .toggle {
   position: static;
 }
+/* L'anneau du site, pas l'anneau natif de 1 px (23/12, #269). */
+.volume:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
 .volume {
   order: 2;
   width: 0;
