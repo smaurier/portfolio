@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { passerLeVoile } from "./voile";
 
 /**
  * LA BASCULE ENTRE LA SCENE ET LA PLANCHE (K5, 12/12/2026). Design :
@@ -17,6 +18,7 @@ const truelle = (page: Page) => page.getByRole("slider", { name: "Couche du site
 async function ouvrirSurLaScene(page: Page) {
   await page.addInitScript(() => localStorage.setItem("nahual-couche", "scene"));
   await page.goto("/fr");
+  await passerLeVoile(page);
   await expect(page.locator("[data-direction] canvas")).toBeAttached({ timeout: 60_000 });
   await page.waitForTimeout(3000);
 }
@@ -34,6 +36,7 @@ test("de la scene a la planche : l'image de la scene se degage, puis s'en va", a
 test("de la planche a la scene : la planche reste au-dessus, puis se degage", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("nahual-couche", "amatl"));
   await page.goto("/fr");
+  await passerLeVoile(page);
   await expect(page.locator('[data-amatl="jade"] svg.amatl-planche')).toBeVisible({ timeout: 60_000 });
   await truelle(page).focus();
   await page.keyboard.press("Home");
@@ -72,6 +75,7 @@ test("au chargement sur la scene, ni la planche ni une bascule ne passent", asyn
     }).observe(document, { childList: true, subtree: true });
   });
   await page.goto("/fr");
+  await passerLeVoile(page);
   await expect(page.locator("[data-direction] canvas")).toBeAttached({ timeout: 60_000 });
   await page.waitForTimeout(3000);
   expect(await page.evaluate(() => (window as unknown as { __vu: unknown }).__vu)).toEqual({ amatl: false, bascule: false });

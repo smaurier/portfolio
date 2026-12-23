@@ -13,6 +13,7 @@ import {
 } from "@/lib/foyer";
 import { decideCeremony } from "./foyer-decision";
 import { foyerStore } from "./foyer-store";
+import { useIsolerVoile } from "./use-isoler-voile";
 
 /**
  * FoyerArrival (08/09, chantier du foyer). Orchestre l'ARRIVEE sur le
@@ -80,6 +81,7 @@ function poserLaSignature(skeleton: HTMLElement) {
 }
 
 export default function FoyerArrival() {
+  useIsolerVoile();
   useEffect(() => {
     const root = document.documentElement;
     const skeleton = document.querySelector<HTMLElement>('[data-testid="piedra-skeleton"]');
