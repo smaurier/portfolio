@@ -1999,6 +1999,28 @@ body.nahual-lab-reveal .serviceCard {
   line-height: var(--il-corps);
   opacity: 0.9;
 }
+/* Sur la scene, chaque section a la carte de verre du reste du site
+   (23/12, #280 : les paragraphes flottaient sans carte, gris translucide,
+   sur le ciel turquoise ou le sol clair). Meme fond que .serviceCard. */
+body.nahual-lab-reveal .projetDetailSection {
+  padding: 22px 28px;
+  border-top: none;
+  border-radius: 14px;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--direction-color, transparent) 4%, rgba(13, 12, 17, calc(0.32 + 0.3 * var(--scene-lum, 0)))),
+      color-mix(in srgb, var(--direction-color, transparent) 1.5%, rgba(13, 12, 17, calc(0.38 + 0.3 * var(--scene-lum, 0))))
+    );
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+body.nahual-lab-reveal .projetDetailSection:first-of-type {
+  padding-top: 22px;
+}
+html[data-theme="light"] body.nahual-lab-reveal .projetDetailSection {
+  background: rgba(var(--panel-rgb), 0.86);
+}
 .projetDetailCta {
   margin: 3rem 0 0;
 }
