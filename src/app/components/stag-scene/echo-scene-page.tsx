@@ -74,7 +74,7 @@ export default function EchoScenePage({
       )}
     >
       <main id="main" data-direction={directionKey} tabIndex={-1}>
-        <p className="sr-only">{renderWithNahuatl(sceneDescription)}</p>
+        <p className="sr-only">{renderWithNahuatl(sceneDescription, locale)}</p>
         {/* La ligne de seuil, dans le calque fixe, en haut a gauche (13/09, X2). */}
         {seuil ? <SeuilTete texte={seuil} texteNuit={seuilNuit} /> : null}
         {children}

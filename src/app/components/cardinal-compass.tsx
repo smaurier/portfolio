@@ -125,9 +125,9 @@ function CompassDot({
       <span className={styles.tooltip} aria-hidden="true">
         {slot.label[locale]}
         <span className={styles.tooltipDivider}> · </span>
-        {renderWithNahuatl(slot.region)}
+        {renderWithNahuatl(slot.region, locale)}
         <span className={styles.tooltipDivider}> · </span>
-        <span className={styles.tooltipGuardian}>{renderWithNahuatl(slot.guardian)}</span>
+        <span className={styles.tooltipGuardian}>{renderWithNahuatl(slot.guardian, locale)}</span>
       </span>
     </button>
   );

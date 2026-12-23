@@ -91,8 +91,8 @@ export default function TracesPanel({ labels, locale, onClose }: { labels: Trace
         <button type="button" className={styles.close} onClick={onClose} aria-label={labels.close}>
           ✕
         </button>
-        <h2 className={styles.title}>{renderWithNahuatl(labels.title)}</h2>
-        <p className={styles.intro}>{renderWithNahuatl(labels.intro)}</p>
+        <h2 className={styles.title}>{renderWithNahuatl(labels.title, locale)}</h2>
+        <p className={styles.intro}>{renderWithNahuatl(labels.intro, locale)}</p>
         {jour && (
           <p className={styles.jour}>
             {renderWithNahuatl((jour.cerf ? labels.jourCerf : labels.jour).replace("{jour}", jour.nom).replace("{glose}", jour.glose))}
@@ -108,7 +108,7 @@ export default function TracesPanel({ labels, locale, onClose }: { labels: Trace
                   <span className={styles.hiddenText}>{labels.hidden}</span>
                 ) : (
                   <>
-                    <span className={styles.line}>{renderWithNahuatl(labels.lines[id])}</span>
+                    <span className={styles.line}>{renderWithNahuatl(labels.lines[id], locale)}</span>
                     <span className={styles.date}>{formatDate(at, locale)}</span>
                   </>
                 )}

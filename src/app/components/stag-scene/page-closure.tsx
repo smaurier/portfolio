@@ -138,7 +138,7 @@ export default function PageClosure({
       <h2 className={styles.title}>
         {cardinalWords.map((word, i) => (
           <span key={i} className={styles.word}>
-            {renderWithNahuatl(i < cardinalWords.length - 1 ? `${word} ` : word)}
+            {renderWithNahuatl(i < cardinalWords.length - 1 ? `${word} ` : word, locale)}
           </span>
         ))}
       </h2>
