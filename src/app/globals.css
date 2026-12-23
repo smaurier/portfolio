@@ -1194,12 +1194,15 @@ html[data-nav-nowhere="obsidienne"] .compass [data-compass-direction="obsidienne
    focus visible avec anneau jade sur tous les elements focusables.
    :focus-visible seulement (souris ne montre pas) — clavier + shortcut.
    Le titre d'une etude aussi : le sommaire de Projets y pose le focus
-   (14/12, N3), et l'anneau du navigateur n'etait pas celui du site. */
+   (14/12, N3), et l'anneau du navigateur n'etait pas celui du site.
+   La couleur suit la face (23/12, #263) : le jade #00c078 de la nuit
+   tombait a 1,9:1 sur le papier du jour (3:1 requis) ; --accent-text vaut
+   ce jade la nuit et un jade sombre (#12634a) le jour. */
 a:focus-visible,
 button:focus-visible,
 [role="button"]:focus-visible,
 .projectCase h2:focus-visible {
-  outline: 2px solid #00c078;
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 2px;
 }
