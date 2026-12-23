@@ -333,6 +333,11 @@ html[data-theme="light"] {
 .langSwitcher a {
   opacity: 0.6;
 }
+/* Face jour : 0,6 laissait l'encre de 12 px a 3,8:1 sur le papier (23/12,
+   #264, 4,5:1 requis). La nuit tient deja. */
+html[data-theme="light"] .langSwitcher a {
+  opacity: 0.72;
+}
 
 .langSwitcher a[aria-current="true"] {
   opacity: 1;
@@ -1457,6 +1462,10 @@ html[data-theme="light"] .projectCase {
   text-transform: uppercase;
   opacity: 0.55;
   padding-top: 0.2rem;
+}
+/* Meme raison (23/12, #264) : 0,55 faisait 3,75:1 en face jour. */
+html[data-theme="light"] .projectCaseDetails dt {
+  opacity: 0.72;
 }
 .projectCaseDetails dd {
   margin: 0;
