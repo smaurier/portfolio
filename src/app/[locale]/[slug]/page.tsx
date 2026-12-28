@@ -12,7 +12,7 @@ import type { DirectionKey } from "../../components/stag-scene/direction-colors"
 import { getDictionary, isLocale, locales, type Locale, type Dictionary } from "../../../dictionaries";
 import { pageKeys, slugs, getPageKeyFromSlug, type PageKey, getPath } from "../../../lib/routes";
 import { renderWithNahuatl } from "../../../lib/nahuatl";
-import { SITE_URL, SITE_NAME, metaDePage } from "../../../lib/seo";
+import { SITE_URL, SITE_NAME, AUTHOR_LINKEDIN, metaDePage } from "../../../lib/seo";
 import RevealOnScroll from "@/app/components/stag-scene/reveal-on-scroll";
 import ProjectsTableOfContents from "@/app/components/projects-table-of-contents";
 import ProjectCase from "@/app/components/project-case";
@@ -144,7 +144,7 @@ function ContactPage({ dict, showEmailLabel, newWindowLabel }: { dict: Dictionar
       <p className="note">{dict.note}</p>
       <p>
         {dict.linkedinBefore}{" "}
-        <a href="https://www.linkedin.com/in/smaurier/" target="_blank" rel="noopener noreferrer">
+        <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer">
           {dict.linkedinLinkText}
           <span className="sr-only"> ({newWindowLabel})</span>
         </a>

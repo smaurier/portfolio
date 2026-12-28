@@ -41,8 +41,8 @@
       "excerpt": "opening of the stanza"
     },
     "theme": {
-      "toLight": "Turn the mirror: the bright world",
-      "toDark": "Turn the mirror: the night"
+      "toLight": "Flip the mirror to the bright world",
+      "toDark": "Flip the mirror to night"
     },
     "sound": {
       "on": "Turn sound on",
@@ -94,11 +94,11 @@
         "veille": "You stayed fifty-two seconds without doing anything, and the world answered."
       }
     },
-    "repliScene": "The 3D scene stopped: the reading mode takes over.",
+    "repliScene": "The 3D scene stopped: Text mode takes over.",
     "truelle": {
       "nom": "Site layer",
       "crans": ["Scene", "Plate", "Text"],
-      "valeurs": ["The 3D scene", "The drawn plate", "Text only, the reading mode"]
+      "valeurs": ["The 3D scene", "The drawn plate", "Text only"]
     },
     "compass": {
       "trueNorth": "Cardinal compass, aligned with true north",
@@ -128,14 +128,14 @@
       "obsidienne": "Memory · North direction"
     },
     "sceneDescriptions": {
-      "jade": "You are entering the deer's sanctuary. At the center of a great carved stone disc, a stag stands still in the dry grass, maize around him. This is the hearth, the center the four directions run from: the gold of dawn to the east, the turquoise of noon to the south, the ash and coral of dusk to the west, the violet of night to the north. The deer is your nahual, the animal essence many Nahua villages also call the tonal.",
-      "dore": "You face the East, Tlahuizcalpan, where the dawn breaks. The world is caught in the frost of Itztlacoliuhqui, the stag under ice, time stopped. When the sun appears, the darts of dawn fly and all the ice shatters. The light is new, the day opens.",
+      "jade": "You are entering the stag's sanctuary. At the center of a great carved stone disc, a stag stands still in the dry grass, maize around him. This is the hearth, the center the four directions run from: the gold of dawn to the east, the turquoise of noon to the south, the ash and coral of dusk to the west, the violet of night to the north. The stag is your nahual, the animal essence many Nahua villages also call the tonal.",
+      "dore": "You face the East, Tlahuizcalpan, where the dawn breaks. The world is caught in the frost of Itztlacoliuhqui, which holds the stag under ice, time stopped. When the sun appears, the darts of dawn fly and all the ice shatters. The light is new, the day opens.",
       "turquoise": "You face the South, Huitztlampa, land of thorns and flowers. The dead warriors come back to earth as hummingbirds, to sip the flowers. The scene takes on the tones of turquoise mosaic.",
       "cendre": "You face the West, Cihuatlampa, region of the ash-colored twilight. The Cihuateteo, deified dead women, carry the setting sun in a litter of feathers, then come down to the crossroads and dance in the wind. The scene glows softly red, then goes dark.",
       "obsidienne": "You face the North, Mictlampa, toward the dead. Mictlantecuhtli, their lord, keeps what has been lived. The scene turns nocturnal, deep."
     },
     "cardinalAnnouncement": {
-      "jade": "You return to the Center. The deer's sanctuary welcomes you.",
+      "jade": "You return to the Center. The stag's sanctuary welcomes you.",
       "dore": "You head East. Tonatiuh, the rising sun, lights the way.",
       "turquoise": "You head South. The dead warriors escort the sun up to noon.",
       "cendre": "You head West. The Cihuateteo escort the sun back.",
@@ -145,7 +145,7 @@
   },
   "home": {
     "heroTitle": "Nahual · creative studio",
-    "heroLigne": "You are entering Sylvain Maurier's studio. Here, I build websites for everyone, and I audit other people's.",
+    "heroLigne": "You are entering the studio of Sylvain Maurier, frontend developer. Here, I build websites for everyone, and I audit other people's.",
     "heroCta": "See my projects",
     "roseLabel": "The four paths",
     "aboutTitle": "About",
@@ -154,7 +154,7 @@
     "contactCta": "Get in touch",
     "chaptersLabel": "The stag's tale, four chapters",
     "jaugeLabel": "Go to a chapter",
-    "jaugeInvitation": "Scroll down the tale",
+    "jaugeInvitation": "Scroll through the tale",
     "chapters": [
       {
         "kicker": "I · The approach",
@@ -189,7 +189,7 @@
   },
   "projets": {
     "title": "Projects",
-    "intro": "Four recent projects. Deep case studies rather than a gallery of screenshots.",
+    "intro": "Four recent projects, three of them personal, after ten years of work in companies (React, Next.js, Vue/Nuxt, React Native). Case studies rather than a gallery of screenshots; the full career is on LinkedIn.",
     "sommaire": "The four projects",
     "labels": {
       "context": "Context",
@@ -245,7 +245,7 @@
       "context": "Aging site, not responsive, no visual charter. International B2B target with demanding, very technical vocabulary (slinging, marine winches, LOLER).",
       "role": "Art direction, logo creation, WordPress custom theme rebuild.",
       "stack": "WordPress, ACF Pro, responsive custom theme, subtle GSAP animations.",
-      "highlights": "Industrial visual charter without falling into \"heavy metal\" cliché. Product photothèque organized by sector (naval / offshore / defense). B2B multilingual SEO.",
+      "highlights": "Industrial visual charter without falling into \"heavy metal\" cliché. Product photo library organized by sector (naval / offshore / defense). B2B multilingual SEO.",
       "outcome": "Site live, lighter (WebP images, Cloudflare cache), mobile-friendly, unified quote forms.",
       "cta": "Visit the site →",
       "detail": {
@@ -255,23 +255,23 @@
         "narrative": [
           {
             "title": "Client context",
-            "text": "KleyFrance is a French manufacturer of custom lifting solutions · slings, winches, specialized spreader beams · for very specialized sectors: oil, offshore oceanography, military industry. A legacy WordPress site, not responsive, whose graphic charter came down to an aging logo and a gray-blue palette without identity. The brief: rebuild while keeping industrial credibility, without falling into the \"heavy metal\" cliché that plagues this market."
+            "text": "KleyFrance is a French manufacturer of custom lifting solutions (slings, winches, specialized spreader beams) for very specialized sectors: oil, offshore oceanography, military industry. A legacy WordPress site, not responsive, whose graphic charter came down to an aging logo and a gray-blue palette without identity. The brief: rebuild while keeping industrial credibility, without falling into the \"heavy metal\" cliché that plagues this market."
           },
           {
             "title": "Art direction approach",
-            "text": "Rather than a flashy site, a design that breathes technical seriousness. Product photos on a clean background, sober but modern industrial typography (not thick futura, rather a balanced neo-grotesque), tight palette deep blue + functional orange like a safety marking ribbon. The redesigned logo keeps the founder's \"K\" spirit but with golden ratio proportions, legible at 16px as at 2m on a trade show."
+            "text": "Rather than a flashy site, a design that breathes technical seriousness. Product photos on a clean background, sober but modern industrial typography (not thick futura, rather a balanced neo-grotesque), tight palette deep blue + functional orange like a safety marking ribbon. The redesigned logo keeps the founder's \"K\" spirit but with golden ratio proportions, legible at 16 px as on a 2 m trade-show banner."
           },
           {
             "title": "The editorial challenge",
-            "text": "The vocabulary is ultra-specialized. \"Balancing spreader beam,\" \"30t hydraulic underwater winch,\" \"DNV/LOLER compliance.\" The site had to remain accessible to technical buyers (who know) without scaring off more generalist buyers (military, industrialists). Solution: a systematic dual reading · an explicit title in plain French, a precise technical subtitle with the industry vocabulary."
+            "text": "The vocabulary is ultra-specialized. \"Balancing spreader beam,\" \"30t hydraulic underwater winch,\" \"DNV/LOLER compliance.\" The site had to remain accessible to technical buyers (who know) without scaring off more generalist buyers (military, industrialists). Solution: a systematic dual reading: an explicit title in plain French, a precise technical subtitle with the industry vocabulary."
           },
           {
             "title": "Concrete impact",
-            "text": "A lighter site: optimized WordPress, WebP images, Cloudflare cache. Mobile-first responsive. Unified quote forms with pre-filled conditions by target sector. Client feedback: incoming first contacts become more qualified · prospects arrive having understood the specialization before contacting."
+            "text": "A lighter site: optimized WordPress, WebP images, Cloudflare cache. Mobile-first responsive. Unified quote forms with pre-filled conditions by target sector. Client feedback: incoming first contacts become more qualified: prospects arrive having understood the specialization before contacting."
           },
           {
             "title": "What I take from it",
-            "text": "In a B2B niche market, art direction matters more than one might think. Technical credibility comes through graphic choices consistent with the trade · no unnecessary creative dev effects, but each element must signal \"we know what we're talking about.\""
+            "text": "In a B2B niche market, art direction matters more than one might think. Technical credibility comes through graphic choices consistent with the trade: no unnecessary creative dev effects, but each element must signal \"we know what we're talking about.\""
           }
         ]
       }
@@ -305,20 +305,20 @@
           },
           {
             "title": "Quality as obligation",
-            "text": "Nearly 300 tests from the first public release, more than 700 today, green CI on Ubuntu and Windows. Why this rigor for a personal plugin? Because memory is precious · a bug that silently overwrites an entry is context lost that I won't recover. TDD here isn't dogma but a guarantee that memory doesn't corrupt itself."
+            "text": "Nearly 300 tests from the first public release, more than 700 today, green CI on Ubuntu and Windows. Why this rigor for a personal plugin? Because memory is precious: a bug that silently overwrites an entry is context lost that I won't recover. TDD here isn't dogma but a guarantee that memory doesn't corrupt itself."
           },
           {
             "title": "Community opening",
-            "text": "Published open-source from the first commit on github.com/smaurier/claude-synapse. Careful documentation, concrete examples, ADR (Architecture Decision Records) to trace choices. Ambition: that other multi-machine Claude Code users can bootstrap their own system. No business model, no premium · a tool solving a real problem for those who have it."
+            "text": "Published open-source from the first commit on github.com/smaurier/claude-synapse. Careful documentation, concrete examples, ADR (Architecture Decision Records) to trace choices. Ambition: that other multi-machine Claude Code users can bootstrap their own system. No business model, no premium: a tool solving a real problem for those who have it."
           }
         ]
       }
     },
     "radar": {
       "slug": "radar",
-      "title": "Radar signaux · business intelligence in NestJS",
+      "title": "Radar signaux · economic watch in NestJS",
       "text": "A watch engine over French open data (BODACC, INPI, trade press) that spots companies in the middle of raising funds. NestJS built test-first, SQLite, and an MCP server so an assistant can query it.",
-      "context": "A job search aimed at companies that hire after a funding round means crossing three sources that do not talk to each other: capital change notices published in the BODACC, amounts filed with the INPI, and the context given by the trade press. No free tool did it.",
+      "context": "Spotting companies that hire after a funding round means crossing three sources that do not talk to each other: capital change notices published in the BODACC, amounts filed with the INPI, and the context given by the trade press. No free tool did it.",
       "role": "Design, architecture, development, tests, deployment. Solo.",
       "stack": "NestJS, TypeScript, SQLite (better-sqlite3), jest, Playwright + axe, MCP server, cron on GitHub Actions.",
       "highlights": "First NestJS project built test-first end to end, with tests run against the real APIs. One cron engine for independent collectors. A read-only MCP server: signals are queried from an assistant rather than read off a dashboard.",
@@ -331,7 +331,7 @@
         "narrative": [
           {
             "title": "The need",
-            "text": "Applying to a company that has just raised funds means arriving before the job posting. The information exists and it is public, but it is scattered across three sources that do not know each other."
+            "text": "Spotting a company that has just raised funds means arriving before it announces its hiring. The information exists and it is public, but it is scattered across three sources that do not know each other."
           },
           {
             "title": "Three sources that do not talk",
@@ -386,7 +386,7 @@
       },
       {
         "title": "The calendar glyphs",
-        "text": "Five hybrid glyphs · Nahui Ollin for Center, Tonatiuh for East, Xochitl for South, Iztli for West, Ollin for North · drawn to animate cardinal transitions. Technically successful, but their codex fidelity made them sacred. Removed without regret, out of respect."
+        "text": "Five hybrid glyphs (Nahui Ollin for Center, Tonatiuh for East, Xochitl for South, Iztli for West, Ollin for North) drawn to animate cardinal transitions. Technically successful, but their codex fidelity made them sacred. Removed without regret, out of respect."
       },
       {
         "title": "The 2D petal curtain",
@@ -426,7 +426,7 @@
     "intro": "A short manual for this site. The cosmogony that structures it, the human who writes it, the family that inhabits it.",
     "cosmos": {
       "title": "The five directions",
-      "text": "In Mesoamerican thought, the universe isn't read in four cardinal points but in five · the four horizons plus the center. Each direction carries its color, its god, its animal, its time of day. This site follows that plan, with its own colors: from one codex to another, the colors of the directions change.",
+      "text": "In Mesoamerican thought, the universe isn't read in four cardinal points but in five: the four horizons plus the center. Each direction carries its color, its god, its animal, its time of day. This site follows that plan, with its own colors: from one codex to another, the colors of the directions change.",
       "directions": [
         {
           "name": "Center · Xiuhtecuhtli · jade",
@@ -452,7 +452,7 @@
     },
     "huitztlampa": {
       "title": "Huitztlampa, the birth of the sun at Coatepec",
-      "text": "The South is Huitztlampa, the place of thorns, the region of the hummingbird god. The Florentine Codex (Sahagún, book III, f. 1r-3v) tells that at Coatepec, the serpent mountain, Coatlicue was sweeping the temple when a ball of feathers made her pregnant. Her children, Coyolxauhqui and the four hundred Huitznahua, those of the South, took the affront for a disgrace and climbed to kill her. Huitzilopochtli was born armed at the summit, struck Coyolxauhqui with the xiuhcoatl, the fire serpent, and scattered the four hundred: the few who escaped him fled to the south, to Huitztlampa (book III, f. 3r-3v). Eduard Seler, then Alfonso Caso, saw in it the sunrise: every dawn, the moon is defeated and the stars fade. On this site, the Projects page replays that gesture. You arrive at night: the four hundred stars are thrown into the sky as you enter, the moon still keeps watch, high in the sky. As you scroll down, the hummingbirds, into which the warriors fallen in battle return, hunt the stars one by one · the sun rises in the east, red then white, and the moon sets. The xiuhcoatl prowls the sky, a mosaic of turquoise with embers at the joints, and at the top of the arc it strikes the stone, whose ring catches fire. Its tail carries the sign of the current year: in Nahuatl, xihuitl means turquoise, grass, comet and year at once (Molina, 1571). The fire serpent is also the serpent of time. In front of the stag, in the grass, stones write the year as monuments do: as many standing stones as the number, and a stele bearing the year-bearer glyph. What is attested: the blow of the xiuhcoatl, Coyolxauhqui defeated, the four hundred scattered, the count in dots. What is our reading: the serpent stiffening into a shaft (Seler saw in it fire coming down from the sky, Caso a ray of light), the trembling mountain, the ring lifting, the turquoise flash, the stones catching fire."
+      "text": "The South is Huitztlampa, the place of thorns, the region of the hummingbird god. The Florentine Codex (Sahagún, book III, f. 1r-3v) tells that at Coatepec, the serpent mountain, Coatlicue was sweeping the temple when a ball of feathers made her pregnant. Her children, Coyolxauhqui and the four hundred Huitznahua, those of the South, took the affront for a disgrace and climbed to kill her. Huitzilopochtli was born armed at the summit, struck Coyolxauhqui with the xiuhcoatl, the fire serpent, and scattered the four hundred: the few who escaped him fled to the south, to Huitztlampa (book III, f. 3r-3v). Eduard Seler, then Alfonso Caso, saw in it the sunrise: every dawn, the moon is defeated and the stars fade. On this site, the Projects page replays that gesture. You arrive at night: the four hundred stars are thrown into the sky as you enter, the moon still keeps watch, high in the sky. As you scroll down, the hummingbirds, into which the warriors fallen in battle return, hunt the stars one by one: the sun rises in the east, red then white, and the moon sets. The xiuhcoatl prowls the sky, a mosaic of turquoise with embers at the joints, and at the top of the arc it strikes the stone, whose ring catches fire. Its tail carries the sign of the current year: in Nahuatl, xihuitl means turquoise, grass, comet and year at once (Molina, 1571). The fire serpent is also the serpent of time. In front of the stag, in the grass, stones write the year as monuments do: as many standing stones as the number, and a stele bearing the year-bearer glyph. What is attested: the blow of the xiuhcoatl, Coyolxauhqui defeated, the four hundred scattered, the count in dots. What is our reading: the serpent stiffening into a shaft (Seler saw in it fire coming down from the sky, Caso a ray of light), the trembling mountain, the ring lifting, the turquoise flash, the stones catching fire."
     },
     "mictlampa": {
       "title": "Mictlampa, the descent to Mictlán",
@@ -500,8 +500,8 @@
       "title": "What the world knows, right now",
       "intro": "This site does not merely tell you about the sky: it computes it on your machine, at the moment you read. Here is what it knows about this very minute.",
       "lines": {
-        "venusSoir": "Venus is the evening star: many read in it Xólotl, escorting the sun beneath the earth.",
-        "venusMatin": "Venus is the morning star: Quetzalcóatl is announcing the day.",
+        "venusSoir": "Venus is the evening star: many read in it Xolotl, escorting the sun beneath the earth.",
+        "venusMatin": "Venus is the morning star: Quetzalcoatl is announcing the day.",
         "annee": "The current Mexica year is {annee}.",
         "apresMidi": "Where you are, the sun has passed the meridian: the day is coming down.",
         "matin": "Where you are, the sun has not passed the meridian yet: the day is rising.",
@@ -520,21 +520,21 @@
         },
         {
           "name": "Tonalli · head",
-          "text": "The vital force tied to the day of birth in the tonalpohualli calendar. It resides in the head and radiates like a heat. It can escape during intense fright · hence the rituals to recall the tonalli after a shock."
+          "text": "The vital force tied to the day of birth in the tonalpohualli calendar. It resides in the head and radiates like a heat. It can escape during intense fright: hence the rituals to recall the tonalli after a shock."
         },
         {
           "name": "Ihíyotl · liver",
-          "text": "The breath, the passions, the desires. It resides in the liver and belly. If unmastered, it can escape and affect others · moral illnesses come from there."
+          "text": "The breath, the passions, the desires. It resides in the liver and belly. If unmastered, it can escape and affect others: moral illnesses come from there."
         }
       ]
     },
     "xolotl": {
       "title": "Xolotl, the dog of dusk",
-      "text": "Many scholars see in Xolotl the twin brother of Quetzalcoatl, the dog who accompanies the sun under the earth, and the evening Venus: a reading, widely shared, not a text. The text shows him refusing to die: at Teotihuacan, when the gods sacrifice themselves to set the sun moving, Xolotl weeps, flees, turns into a double maize stalk, a double maguey, then an axolotl, and it is in the water that he is caught (Sahagún, book VII, f. 6r-6v). The one who carries the dead across the river is a dog sacrificed with them (book III, f. 26r-26v): the site lends that crossing to Xolotl, and that is our reading. Skeletal, silent, he crosses the worlds without ever stopping · except for those who know how to look. On this site, he always passes in the North (the Memory page, the natural road to Mictlán). In the West, he obeys the real sky: when Venus truly shines after sunset, he comes without fail once the sun has entered the earth, and the evening star lights up above the sunset; the rest of the year, one time in three. Never on the home page, nor in the East, nor in the South. If you saw him pass, the scene judged you worthy of his attention."
+      "text": "Many scholars see in Xolotl the twin brother of Quetzalcoatl, the dog who accompanies the sun under the earth, and the evening Venus: a reading, widely shared, not a text. The text shows him refusing to die: at Teotihuacan, when the gods sacrifice themselves to set the sun moving, Xolotl weeps, flees, turns into a double maize stalk, a double maguey, then an axolotl, and it is in the water that he is caught (Sahagún, book VII, f. 6r-6v). The one who carries the dead across the river is a dog sacrificed with them (book III, f. 26r-26v): the site lends that crossing to Xolotl, and that is our reading. Skeletal, silent, he crosses the worlds without ever stopping, except for those who know how to look. On this site, he always passes in the North (the Memory page, the natural road to Mictlán). In the West, he obeys the real sky: when Venus truly shines after sunset, he comes without fail once the sun has entered the earth, and the evening star lights up above the sunset; the rest of the year, one time in three. Never on the home page, nor in the East, nor in the South. If you saw him pass, the scene judged you worthy of his attention."
     },
     "totem": {
       "title": "The stag, Mazātl",
-      "text": "In Mexico today that animal essence is called a nahual, and it is the word spoken at home; in many Nahua villages it is also called the tonal. In sixteenth-century texts, nahualli is the one who crosses over, the sorcerer who transforms, and also the shape he takes: the Florentine Codex gives Huitzilopochtli the fire serpent as his nahual (book I, f. 1r). The tonalli is the share of heat and destiny that the day of birth gives. This site keeps the living word. I chose the stag over the eagle or the jaguar, deliberately avoiding the \"Aztec imagery\" cliché to stay in the more discreet register of presence. In the count of days, Mazātl belongs to Tláloc, the rain. Messenger between worlds, grace, vigilance, the art of hiding one's true nature · that register is my reading, not a received attribution."
+      "text": "In Mexico today that animal essence is called a nahual, and it is the word spoken at home; in many Nahua villages it is also called the tonal. In sixteenth-century texts, nahualli is the one who crosses over, the sorcerer who transforms, and also the shape he takes: the Florentine Codex gives Huitzilopochtli the fire serpent as his nahual (book I, f. 1r). The tonalli is the share of heat and destiny that the day of birth gives. This site keeps the living word. I chose the stag over the eagle or the jaguar, deliberately avoiding the \"Aztec imagery\" cliché to stay in the more discreet register of presence. In the count of days, Mazātl belongs to Tlaloc, the rain. Messenger between worlds, grace, vigilance, the art of hiding one's true nature: that register is my reading, not a received attribution."
     },
     "human": {
       "title": "Who writes",
@@ -542,7 +542,7 @@
     },
     "family": {
       "title": "The family that inhabits this site",
-      "text": "Nahual is a French-Mexican project as much as a personal one. My partner is Mexican, a native Spanish speaker, a teacher. Nahua cosmogony isn't a randomly chosen exotic backdrop · it's a family heritage I'm still learning, with the respect that requires."
+      "text": "Nahual is a French-Mexican project as much as a personal one. My partner is Mexican, a native Spanish speaker, a teacher. Nahua cosmogony isn't a randomly chosen exotic backdrop: it's a family heritage I'm still learning, with the respect that requires."
     },
     "respect": {
       "title": "On cultural appropriation",
@@ -850,9 +850,9 @@
       "mouvementTitle": "Reduced motion",
       "mouvementReduit": "Your system asks for less motion, and the site heard it: the entry ceremony, the mirror smoke, the camera drift and the cardinal transitions do not play. The texts do not change.",
       "mouvementNormal": "Your system asked for nothing in particular, so the site plays its motion. Turn the preference on in your system and reload: the entry ceremony, the mirror smoke and the camera drift stop, without any content disappearing.",
-      "recitTitle": "Reading mode",
+      "recitTitle": "Text mode",
       "recitAide": "The three-dimensional scene is cut and the site becomes a text, with its songs and its chapters. The content does not change: it is the same page, without the set.",
-      "recitActiver": "Turn on reading mode",
+      "recitActiver": "Turn on Text mode",
       "recitDesactiver": "Back to the scene"
     },
     "sections": [
@@ -866,7 +866,7 @@
       },
       {
         "title": "Non-accessible content",
-        "text": "Known non-conformities, found by the self-assessment:\n- at 320 × 256 px (400% zoom), the scene controls (Pause, Tools, the trowel, the compass, sound) cover the text card (criterion 10.11);\n- the same mode, which turns the scene off and renders the page as text, has three names depending on where you are: \"Read the site as text\", \"Text\" and \"reading mode\" (WCAG 3.2.4).\n\nTo be checked:\n- the link that closes each page sits on the animated scene, with a halo: checked letter by letter on a phone, its contrast is not guaranteed everywhere in the light face (criterion 3.2);\n- on a phone, after about twenty seconds without a gesture, the text card, the menu and the controls fade out until the next gesture;\n- rendering on a real screen reader has not yet been tested on every page;\n- the demonstration on this page recomputes the accessible name rather than reading the browser's own, which may diverge.\n\nThe three-dimensional scene is INTERACTIVE, not decorative: it can be explored with a keyboard and a gamepad, it can be oriented, it can be paused. Everything it tells also exists outside it: reading mode turns the scene off and renders the same page as text, with its songs and its chapters; a pause control freezes movement (the G key or the button in the column, WCAG 2.2.2); the system's reduced-motion preference is honored; a text description of the scene is available.\n\nExemptions for disproportionate burden: none. Content not subject to the accessibility obligation: none."
+        "text": "Known non-conformities, found by the self-assessment:\n- at 320 × 256 px (400% zoom), the scene controls (Pause, Tools, the trowel, the compass, sound) cover the text card (criterion 10.11).\n\nTo be checked:\n- the link that closes each page sits on the animated scene, with a halo: checked letter by letter on a phone, its contrast is not guaranteed everywhere in the light face (criterion 3.2);\n- on a phone, after about twenty seconds without a gesture, the text card, the menu and the controls fade out until the next gesture;\n- rendering on a real screen reader has not yet been tested on every page;\n- the demonstration on this page recomputes the accessible name rather than reading the browser's own, which may diverge.\n\nThe three-dimensional scene is INTERACTIVE, not decorative: it can be explored with a keyboard and a gamepad, it can be oriented, it can be paused. Everything it tells also exists outside it: Text mode turns the scene off and renders the same page as text, with its songs and its chapters; a pause control freezes movement (the G key or the button in the column, WCAG 2.2.2); the system's reduced-motion preference is honored; a text description of the scene is available.\n\nExemptions for disproportionate burden: none. Content not subject to the accessibility obligation: none."
       },
       {
         "title": "How this statement was prepared",
@@ -892,7 +892,7 @@
       },
       {
         "title": "Keyboard shortcuts",
-        "text": "Alt+Up/Right/Down/Left Arrow: direct cardinal navigation (up=Memory North, right=Services East, down=Projects South, left=Contact West). WASD (QWERTY) or ZQSD (AZERTY) · independent of physical layout · same cardinal grid: W/Z=Memory, D=Services, S=Projects, A/Q=Contact, C=Home (Center). Escape: return home. Scene controls (single letters): H hides or shows the text, F full screen, T contemplation (the text fades out, the scene settles on Tenochtitlan's real time, the actual height of the sun over Mexico City, then plays the whole day in a loop while the camera slowly orbits; any gesture stops it and brings the text back as it was), P photo of the scene, L copies the link to this moment, E eco mode. These shortcuts obey the same switch as the others."
+        "text": "Alt+Up/Right/Down/Left Arrow: direct cardinal navigation (up=Memory North, right=Services East, down=Projects South, left=Contact West). WASD (QWERTY) or ZQSD (AZERTY), independent of physical layout: same cardinal grid: W/Z=Memory, D=Services, S=Projects, A/Q=Contact, C=Home (Center). Escape: return home. Scene controls (single letters): H hides or shows the text, F full screen, T contemplation (the text fades out, the scene settles on Tenochtitlan's real time, the actual height of the sun over Mexico City, then plays the whole day in a loop while the camera slowly orbits; any gesture stops it and brings the text back as it was), P photo of the scene, L copies the link to this moment, E eco mode. These shortcuts obey the same switch as the others."
       },
       {
         "title": "Gamepad shortcuts",
@@ -906,7 +906,7 @@
     "sections": [
       {
         "title": "Data collected",
-        "text": "No data is collected without your explicit action. Sending a message via the email shown on the Contact page is the only entry point: the information provided (email, message content) is used solely to reply."
+        "text": "No personal data is collected without action on your part. Sending a message via the email shown on the Contact page is the only entry point: the information provided (email, message content) is used solely to reply."
       },
       {
         "title": "What the server counts",
@@ -932,7 +932,7 @@
     "sections": [
       {
         "title": "3D models",
-        "text": "The stag and part of the flora come from Quaternius open-source packs (CC0 license). Xolotl (the dog-brother of Quetzalcoatl who sometimes crosses the scene) uses the Xoloitzcuintle model by Nyilonelycompany, purchased on Fab.com, tinted obsidian. Complementary models (ocotillo, vines) are procedurally generated. The cempasúchil flowers of the North are modeled procedurally. The hummingbirds of the South use the Hummingbird model from Poly by Google (CC BY 3.0 license), recolored per species; the fire serpent Xiuhcoatl was modeled by Blender script for this site. The South daytime sky is the photograph “Kloofendal 48d Partly Cloudy (Pure Sky)” by Greg Zaal and Jarod Guest, Poly Haven, CC0 license, tinted for the scene. The bearers of the West use a Quaternius model (CC0 license), dressed for this site. The nopal `nopal-google.glb` comes from the Poly by Google archive, like the hummingbird, and is credited as CC BY 3.0 accordingly. A file-by-file record is kept in the repository (docs/credits-modeles.md)."
+        "text": "The stag and part of the flora come from Quaternius open-source packs (CC0 license). Xolotl (the dog-brother of Quetzalcoatl who sometimes crosses the scene) uses the Xoloitzcuintle model by Nyilonelycompany, purchased on Fab.com, tinted obsidian. Complementary models (ocotillo, vines) are procedurally generated. The cempasúchil flowers of the North are modeled procedurally. The hummingbirds of the South use the Hummingbird model from Poly by Google (CC BY 3.0 license), recolored per species; the fire serpent Xiuhcoatl was modeled by Blender script for this site. The South daytime sky is the photograph “Kloofendal 48d Partly Cloudy (Pure Sky)” by Greg Zaal and Jarod Guest, Poly Haven, CC0 license, tinted for the scene. The bearers of the West use a Quaternius model (CC0 license), dressed for this site. The nopal nopal-google.glb comes from the Poly by Google archive, like the hummingbird, and is credited as CC BY 3.0 accordingly. A file-by-file record is kept in the repository (docs/credits-modeles.md)."
       },
       {
         "title": "Drawings",
@@ -940,11 +940,11 @@
       },
       {
         "title": "Fonts",
-        "text": "Geist Sans and Geist Mono, created by Vercel (SIL Open Font license)."
+        "text": "Geist Sans and Geist Mono, created by Vercel (SIL Open Font License)."
       },
       {
         "title": "Software libraries",
-        "text": "React (MIT), Next.js (MIT), Three.js (MIT), React Three Fiber (MIT), drei (MIT), postprocessing (Zlib), GSAP (standard license), Lenis (MIT), Sass (MIT), TypeScript (Apache 2.0), Vitest (MIT)."
+        "text": "React (MIT), Next.js (MIT), Three.js (MIT), React Three Fiber (MIT), drei (MIT), postprocessing (Zlib), GSAP (Standard License), Lenis (MIT), Sass (MIT), TypeScript (Apache 2.0), Vitest (MIT)."
       },
       {
         "title": "Inspirations",
@@ -960,7 +960,7 @@
     "loadingPhrases": [
       {
         "phrase": "In xochitl, in cuicatl",
-        "translation": "\"Flower and song\" · poetry, the only truth on earth for the sages, according to León-Portilla",
+        "translation": "\"Flower and song\": poetry, the only truth on earth for the sages, according to León-Portilla",
         "source": "Miguel León-Portilla, La filosofía náhuatl (1956), in the chapter on flower and song; the phrase recurs from song to song in the Cantares mexicanos."
       },
       {
@@ -975,7 +975,7 @@
       },
       {
         "phrase": "Ipalnemohuani",
-        "translation": "\"He by whom we live\" · one name of the supreme god; León-Portilla reads in it the duality beyond the gods",
+        "translation": "\"He by whom we live\": one name of the supreme god; León-Portilla reads in it the duality beyond the gods",
         "source": "The name recurs often in the Cantares mexicanos. The duality beyond the gods is Miguel León-Portilla's reading, La filosofía náhuatl, debated since."
       },
       {
