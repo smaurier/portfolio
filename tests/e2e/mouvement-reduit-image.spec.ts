@@ -133,48 +133,62 @@ for (const face of FACES) {
  * B. L'IMAGE POSEE EST CELLE QUE L'ON VOIT (N16, 22/12) : le contrat de
  * RenduFixe, « le visiteur ne voit jamais que l'image finale ».
  *
- * ⛔ ROUGE en production comme sur `dev` (sonde `pose-et-traine.cjs`, captures
- * `Downloads/nahual-tests-2212/`) : l'image composee a l'instant fige est un
- * papier vide, sans cerf ni decor. La toile se montre vide, puis la boucle
- * « a la demande » rend encore 2 a 12 images sur une horloge que
- * `setFrameloop` (r3f 9.8.2) vient de REMETTRE A ZERO, et ce sont elles qui
- * font paraitre le monde : une demi-seconde d'animation sous mouvement reduit.
- * Sur `dev`, une fois sur trois, 2 images seulement : la toile reste vide.
- * Vu rouge le 22/12 sur une construction de production : 10 sur 10, part de
- * pixels du cerf 0,000 dans l'image posee, sur les cinq pages et les deux faces.
- * Le test A ne le voit pas, il lit apres la traine. Cause du vide pas encore
- * trouvee (la chauffe tourne pendant la seance) : backlog N18.
+ * B1, l'image posee montre le monde. Vue rouge le 22/12 sur une construction
+ * de production, 10 sur 10 (part de pixels du cerf 0,000), et encore le 28/12
+ * avant le correctif : la seance prenait « shaders chauds » pour « monde
+ * dessinable » et posait un papier vide pendant que tout attendait sur la
+ * couche froide de la chauffe (N18, lib/rendu-fixe : `retenus`). Verte 10 sur
+ * 10 apres.
+ *
+ * B2, c'est celle qui reste : EN FIXME (N18, suite). L'horloge reste figee a
+ * l'instant pose depuis le 28/12 (avant, r3f la remettait a zero et les images
+ * d'apres se rendaient a 0,1-0,6 s), mais 2 a 4 images se rendent encore apres
+ * la pose et changent quelques pixels sans changer la part du cerf. Une source
+ * trouvee : au Nord, le cerf choisit son clip sur `performance.now()`, le
+ * temps reel (stag-model, pickNorthClip). Vu aussi : la seance depasse son
+ * plafond de 8 s (10 a 12 s, elle redemarre en route), cause non trouvee en
+ * trente minutes. 4 sur 10 rouges le 28/12 (/fr et /fr/projets en face
+ * claire, /fr/memoire dans les deux faces).
  */
+async function imagePosee(browser: Browser, chemin: string, face: (typeof FACES)[number]) {
+  const { ctx, page } = await ouvrir(browser, chemin, face);
+  // La seance commence au foyer pose et dure au moins RENDU_FIXE.minMs :
+  // l'observateur est en place avant la fin.
+  const dejaPose = await page.evaluate(() => {
+    const html = document.documentElement;
+    if (html.getAttribute("data-rendu-fixe") === "pose") return true;
+    const observateur = new MutationObserver(() => {
+      if (html.getAttribute("data-rendu-fixe") !== "pose") return;
+      observateur.disconnect();
+      // Dans la tache meme ou la seance pose l'attribut, juste apres sa
+      // derniere image : ce que la toile montre en se demasquant.
+      const toile = [...document.querySelectorAll("canvas")].sort((a, b) => b.width * b.height - a.width * a.height)[0];
+      const copie = document.createElement("canvas");
+      copie.width = toile.width;
+      copie.height = toile.height;
+      copie.getContext("2d")!.drawImage(toile, 0, 0);
+      (window as unknown as { __imagePosee?: HTMLCanvasElement }).__imagePosee = copie;
+    });
+    observateur.observe(html, { attributes: true, attributeFilter: ["data-rendu-fixe"] });
+    return false;
+  });
+  expect(dejaPose, "l'observateur est pose avant la fin de la seance").toBe(false);
+  await page.waitForFunction(() => !!(window as unknown as { __imagePosee?: unknown }).__imagePosee, null, { timeout: 30_000 });
+  return { ctx, page, posee: await lire(page, "pose") };
+}
+
 for (const chemin of CHEMINS)
 for (const face of FACES) {
-  test.fixme(`mouvement reduit, ${chemin}, face ${face} : l'image posee montre le cerf, et c'est celle qui reste`, async ({ browser }) => {
+  test(`mouvement reduit, ${chemin}, face ${face} : l'image posee montre le cerf`, async ({ browser }) => {
     test.setTimeout(180_000);
-    const { ctx, page } = await ouvrir(browser, chemin, face);
-    // La seance commence au foyer pose et dure au moins RENDU_FIXE.minMs :
-    // l'observateur est en place avant la fin.
-    const dejaPose = await page.evaluate(() => {
-      const html = document.documentElement;
-      if (html.getAttribute("data-rendu-fixe") === "pose") return true;
-      const observateur = new MutationObserver(() => {
-        if (html.getAttribute("data-rendu-fixe") !== "pose") return;
-        observateur.disconnect();
-        // Dans la tache meme ou la seance pose l'attribut, juste apres sa
-        // derniere image : ce que la toile montre en se demasquant.
-        const toile = [...document.querySelectorAll("canvas")].sort((a, b) => b.width * b.height - a.width * a.height)[0];
-        const copie = document.createElement("canvas");
-        copie.width = toile.width;
-        copie.height = toile.height;
-        copie.getContext("2d")!.drawImage(toile, 0, 0);
-        (window as unknown as { __imagePosee?: HTMLCanvasElement }).__imagePosee = copie;
-      });
-      observateur.observe(html, { attributes: true, attributeFilter: ["data-rendu-fixe"] });
-      return false;
-    });
-    expect(dejaPose, "l'observateur est pose avant la fin de la seance").toBe(false);
-    await page.waitForFunction(() => !!(window as unknown as { __imagePosee?: unknown }).__imagePosee, null, { timeout: 20_000 });
-
-    const posee = await lire(page, "pose");
+    const { ctx, posee } = await imagePosee(browser, chemin, face);
     expect(posee.ecart, `face ${face} : l'image posee montre le cerf (part de pixels ${posee.ecart.toFixed(3)})`).toBeGreaterThan(0.04);
+    await ctx.close();
+  });
+
+  test.fixme(`mouvement reduit, ${chemin}, face ${face} : l'image posee est celle qui reste`, async ({ browser }) => {
+    test.setTimeout(180_000);
+    const { ctx, page, posee } = await imagePosee(browser, chemin, face);
     await page.waitForTimeout(2000);
     const vue = await lire(page, "toile");
     expect(vue.empreinte, "la toile montre toujours l'image posee").toBe(posee.empreinte);

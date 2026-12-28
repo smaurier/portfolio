@@ -110,7 +110,7 @@ const PATIENCE_CHAUFFE_MS = 2500;
 /** La couche ou l'on range un objet le temps de le compiler : aucune camera
  *  du site ne la regarde (la principale voit la couche 0, le miroir de
  *  l'eau la couche 3). */
-const COLD_LAYER = 31;
+export const COLD_LAYER = 31;
 
 export default function ShaderWarmup() {
   const { gl, scene, camera } = useThree();
