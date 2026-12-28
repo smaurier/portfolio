@@ -10,6 +10,7 @@ import CardinalLink from "./stag-scene/cardinal-link";
 import type { Dictionary, Locale } from "../../dictionaries";
 import { getPageKeyFromSlug, getPath } from "../../lib/routes";
 import { useFocusTrap } from "../../lib/use-focus-trap";
+import { AUTHOR_GITHUB, AUTHOR_LINKEDIN } from "../../lib/seo";
 import { verrouillerDefilement } from "./smooth-scroll";
 
 const locales: Locale[] = ["fr", "en", "es"];
@@ -73,10 +74,10 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
       <div className="header_up">
         <ul aria-label={dict.navExternalLabel}>
           <li>
-            <Link href="https://www.linkedin.com/in/smaurier/">linkedin</Link>
+            <Link href={AUTHOR_LINKEDIN}>LinkedIn</Link>
           </li>
           <li>
-            <Link href="https://github.com/smaurier">github</Link>
+            <Link href={AUTHOR_GITHUB}>GitHub</Link>
           </li>
           <li>
             <ObfuscatedEmail placeholder={dict.showEmail} />
@@ -184,10 +185,10 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
 
           <ul className="mobileExternal">
             <li>
-              <Link href="https://www.linkedin.com/in/smaurier/" onClick={close}>linkedin</Link>
+              <Link href={AUTHOR_LINKEDIN} onClick={close}>LinkedIn</Link>
             </li>
             <li>
-              <Link href="https://github.com/smaurier" onClick={close}>github</Link>
+              <Link href={AUTHOR_GITHUB} onClick={close}>GitHub</Link>
             </li>
             <li>
               <ObfuscatedEmail placeholder={dict.showEmail} />

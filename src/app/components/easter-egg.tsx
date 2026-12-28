@@ -35,7 +35,7 @@ const MUERTOS: MessageSet = {
 const MAZATL: MessageSet = {
   fr: { label: "Mazātl", line: "Le cerf te regarde. Sois digne de son silence." },
   en: { label: "Mazātl", line: "The stag is watching you. Be worthy of its silence." },
-  es: { label: "Mazātl", line: "El ciervo te mira. Sé digno de su silencio." },
+  es: { label: "Mazātl", line: "El venado te mira. Sé digno de su silencio." },
 };
 
 const KONAMI_MSG: MessageSet = {
