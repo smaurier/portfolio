@@ -83,7 +83,7 @@ function ProjetDetailContent({ projet, newWindowLabel, backHref }: { projet: Dic
       ))}
       <p className="projetDetailCta">
         <a href={
-          projet.slug === "nuada" ? "https://nuada-audit.netlify.app" :
+          projet.slug === "nuada" ? "https://nuada-audit.com" :
           projet.slug === "kleyfrance" ? "https://kleyfrance.fr/" :
           "https://github.com/smaurier/claude-synapse"
         } target="_blank" rel="noopener noreferrer" className="ctaButton">

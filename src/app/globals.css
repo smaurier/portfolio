@@ -1524,11 +1524,15 @@ html[data-theme="light"] .projectCaseDetails dt {
   margin: 0 0 1rem;
   color: var(--ink);
 }
-.codexSection p {
+.codexSection p,
+.codexSection ul:not(.codexDirections) {
   font-size: var(--t-corps);
   line-height: var(--il-corps);
   opacity: 0.88;
   margin: 0 0 0.8rem;
+}
+.codexSection ul:not(.codexDirections) {
+  padding-left: 1.2em;
 }
 /* Un mot plus long que la colonne (une adresse, une URL) se coupe au lieu
    de faire deborder la page (23/12, #266 : l'adresse du Defenseur des

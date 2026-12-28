@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Nahual · creative studio",
-    "description": "Studio of Sylvain Maurier, frontend developer and accessibility auditor. A stag, five Nahua directions, sites that work for all."
+    "description": "Sylvain Maurier, frontend developer specialized in accessibility (RGAA/WCAG). A stag, five Nahua directions, sites for everyone."
   },
   "common": {
     "nav": {
@@ -149,7 +149,7 @@
     "heroCta": "See my projects",
     "roseLabel": "The four paths",
     "aboutTitle": "About",
-    "aboutText": "Nahual, the studio, applies the same logic to the web: turning an idea into a real, working site. The proof it worked? It works for everyone.\n\nSylvain Maurier, senior frontend developer, 10 years of experience (React, Next.js, Vue/Nuxt, React Native). Specialized in digital accessibility (RGAA/WCAG), with one simple conviction: accessibility is built, not just audited.",
+    "aboutText": "Nahual, the studio, applies the same logic to the web: turning an idea into a real, working site. The proof can be checked: the site works with a keyboard, reads without the scene, and publishes the state of its accessibility.\n\nSylvain Maurier, senior frontend developer, 10 years of experience (React, Next.js, Vue/Nuxt, React Native). Specialized in digital accessibility (RGAA/WCAG), with one simple conviction: accessibility is built, not just audited.",
     "githubCta": "See my code on GitHub →",
     "contactCta": "Get in touch",
     "chaptersLabel": "The stag's tale, four chapters",
@@ -203,12 +203,12 @@
     "nuada": {
       "slug": "nuada",
       "title": "Nuada · RGAA accessibility audit",
-      "text": "Showcase site and RGAA audit engine. WCAG 2.2 compliance, multilingual SEO, positioned as \"the auditor who codes the fix.\"",
+      "text": "Showcase site for an RGAA audit offer. Aims for WCAG 2.2 level AAA, multilingual SEO, positioned as \"the auditor who codes the fix.\"",
       "context": "The French RGAA audit market is saturated with PDF reports no one knows how to implement. Nuada was built around a simple idea: deliver the fix code, not just the diagnosis.",
       "role": "Product owner, art direction, complete development. Solo builder.",
       "stack": "Astro, TypeScript, MDX, native i18n fr/en/es, Netlify hosting.",
-      "highlights": "Rare positioning against classic firms (\"the auditor who codes\"). Public transparent pricing grid. Quick online audit demo on submitted URL.",
-      "outcome": "Live since August 2026. First conversations with 3 prospects between September and October.",
+      "highlights": "Rare positioning against classic firms (\"the auditor who codes\"). Public pricing grid. Online estimate calculator: four questions, a price range.",
+      "outcome": "Live since August 2026, in three languages.",
       "cta": "Visit the site →",
       "detail": {
         "readMoreCta": "Read the full case study →",
@@ -225,7 +225,7 @@
           },
           {
             "title": "Site architecture",
-            "text": "Astro for static generation, native i18n for fr/en/es with no overhead, MDX for long-form articles, Netlify hosting with preview branches for each new piece of content. The site itself is RGAA 4.1 compliant by construction · no post-audit patching, every component is designed accessible from the start. A test-driven a11y approach that serves as its own example."
+            "text": "Astro for static generation, native i18n for fr/en/es with no overhead, MDX for long-form articles, Netlify hosting with preview branches for each new piece of content. The site itself aims for WCAG 2.2 level AAA from the moment each component is written, rather than being patched afterwards; its full audit is still to be done. A test-driven a11y approach that serves as its own example."
           },
           {
             "title": "What Nuada teaches me",
@@ -246,7 +246,7 @@
       "role": "Art direction, logo creation, WordPress custom theme rebuild.",
       "stack": "WordPress, ACF Pro, responsive custom theme, subtle GSAP animations.",
       "highlights": "Industrial visual charter without falling into \"heavy metal\" cliché. Product photothèque organized by sector (naval / offshore / defense). B2B multilingual SEO.",
-      "outcome": "Site live, loading time cut by 3, mobile-friendly, unified quote forms.",
+      "outcome": "Site live, lighter (WebP images, Cloudflare cache), mobile-friendly, unified quote forms.",
       "cta": "Visit the site →",
       "detail": {
         "readMoreCta": "Read the full case study →",
@@ -267,7 +267,7 @@
           },
           {
             "title": "Concrete impact",
-            "text": "Loading time divided by 3 (optimized WordPress, WebP images, Cloudflare cache). Mobile-first responsive. Unified quote forms with pre-filled conditions by target sector. Client feedback: incoming first contacts become more qualified · prospects arrive having understood the specialization before contacting."
+            "text": "A lighter site: optimized WordPress, WebP images, Cloudflare cache. Mobile-first responsive. Unified quote forms with pre-filled conditions by target sector. Client feedback: incoming first contacts become more qualified · prospects arrive having understood the specialization before contacting."
           },
           {
             "title": "What I take from it",
@@ -280,11 +280,11 @@
       "slug": "synapse",
       "title": "Synapse",
       "text": "Open-source plugin for Claude Code: syncs an AI assistant's memory across machines and projects instead of duplicating it.",
-      "context": "Using Claude Code on 3 machines (personal, LR mission, laptop), I kept losing continuity: each machine had its own memory, none knew the others' context. Time-consuming and fragile manual duplication.",
+      "context": "Using Claude Code on several machines (personal, work, laptop), I kept losing continuity: each machine had its own memory, none knew the others' context. Time-consuming and fragile manual duplication.",
       "role": "Concept, architecture, complete dev, tests, docs, publication. Solo.",
       "stack": "Node.js, TypeScript, Claude Code hooks, background git sync, smart local cache.",
-      "highlights": "Sync collision detection (two machines writing at the same time). Named memory structure (feedback/project/user/reference). 283 tests, green CI from day 1. Published open-source from day 1.",
-      "outcome": "Published on github.com/smaurier/claude-synapse. Plugin adopted daily on my 3 machines. Solid base for a future community.",
+      "highlights": "Sync collision detection (two machines writing at the same time). Named memory structure (feedback/project/user/reference). 700+ tests, CI on Ubuntu and Windows. Published open-source from day 1.",
+      "outcome": "Published on github.com/smaurier/claude-synapse. Used daily on my machines. Solid base for a future community.",
       "cta": "View the code →",
       "detail": {
         "readMoreCta": "Read the full case study →",
@@ -305,7 +305,7 @@
           },
           {
             "title": "Quality as obligation",
-            "text": "283 tests from the first public release, green CI, coverage > 80%. Why this rigor for a personal plugin? Because memory is precious · a bug that silently overwrites an entry is context lost that I won't recover. TDD here isn't dogma but a guarantee that memory doesn't corrupt itself."
+            "text": "Nearly 300 tests from the first public release, more than 700 today, green CI on Ubuntu and Windows. Why this rigor for a personal plugin? Because memory is precious · a bug that silently overwrites an entry is context lost that I won't recover. TDD here isn't dogma but a guarantee that memory doesn't corrupt itself."
           },
           {
             "title": "Community opening",
@@ -840,7 +840,7 @@
   },
   "accessibilite": {
     "title": "Accessibility statement",
-    "intro": "Nahual is committed to making its site accessible under the French General Accessibility Improvement Reference (RGAA) version 4.1.",
+    "intro": "Nahual is committed to making its site accessible under the French General Accessibility Improvement Reference (RGAA) version 4.1.2.",
     "demo": {
       "title": "Try it yourself",
       "intro": "A statement says what was done. It does not prove it. Here are three things to try, right here on this page: the machine answers live.",
@@ -858,19 +858,37 @@
     "sections": [
       {
         "title": "Conformance status",
-        "text": "No full RGAA audit has been carried out on this site yet. It therefore cannot state a conformance rate, and does not. What follows is a self-assessment, with its measurements.\n\nWhat is measured and automated: zero violations reported by axe-core across the five pages, in both faces and all three languages; the keyboard path is checked by an automated test, at the top of the page and after the closing act; document text contrast is checked in both faces.\n\nThe full audit, criterion by criterion, is planned after the RGAA examination in October 2026. Its rate and its list of non-conformities will be published here."
+        "text": "Nahual (nahual.fr) is non-compliant with RGAA version 4.1.2. This is the status the standard requires as long as no full audit has been carried out: it does not say the site is inaccessible, it says the site has not yet been measured criterion by criterion.\n\nThe full audit will be published here, with its rate and its list of non-conformities."
+      },
+      {
+        "title": "Test results",
+        "text": "No audit, so no rate. Here is what is measured, and what the machine checks.\n\nOn 28 December 2026, axe-core, with the WCAG 2.0, 2.1 and 2.2 level A and AA rules and its best practices, reports no violations on eight pages (the home page, the four directions, the Codex, the site map, this page), in all three languages, in the light face and the dark face, on desktop and on emulated mobile. A tool only sees part of the criteria: this check is not an audit.\n\nThe keyboard path is checked by an automated test, at the top of the page and after the closing act; document text contrast is checked in both faces; text laid over the animated scene is measured pixel by pixel, which the tool cannot read."
       },
       {
         "title": "Non-accessible content",
-        "text": "The three-dimensional scene is INTERACTIVE, not decorative: it can be explored with a keyboard and a gamepad, it can be oriented, it can be paused. Everything it tells also exists outside it.\n\nThe alternatives: reading mode turns the scene off and renders the same page as text, with its songs and its chapters; a pause control freezes movement (the G key or the button in the column, WCAG 2.2.2); the system's reduced-motion preference is honored; a text description of the scene is available.\n\nWhat remains to be checked: rendering on a real screen reader has not yet been tested on every page, and the demonstration on this page recomputes the accessible name rather than reading the browser's own, which may diverge."
+        "text": "Known non-conformities, found by the self-assessment:\n- at 320 × 256 px (400% zoom), the scene controls (Pause, Tools, the trowel, the compass, sound) cover the text card (criterion 10.11);\n- the same mode, which turns the scene off and renders the page as text, has three names depending on where you are: \"Read the site as text\", \"Text\" and \"reading mode\" (WCAG 3.2.4).\n\nTo be checked:\n- the link that closes each page sits on the animated scene, with a halo: checked letter by letter on a phone, its contrast is not guaranteed everywhere in the light face (criterion 3.2);\n- on a phone, after about twenty seconds without a gesture, the text card, the menu and the controls fade out until the next gesture;\n- rendering on a real screen reader has not yet been tested on every page;\n- the demonstration on this page recomputes the accessible name rather than reading the browser's own, which may diverge.\n\nThe three-dimensional scene is INTERACTIVE, not decorative: it can be explored with a keyboard and a gamepad, it can be oriented, it can be paused. Everything it tells also exists outside it: reading mode turns the scene off and renders the same page as text, with its songs and its chapters; a pause control freezes movement (the G key or the button in the column, WCAG 2.2.2); the system's reduced-motion preference is honored; a text description of the scene is available.\n\nExemptions for disproportionate burden: none. Content not subject to the accessibility obligation: none."
       },
       {
         "title": "How this statement was prepared",
-        "text": "Statement prepared on 28 August 2026, updated on 15 September 2026, on the basis of a self-assessment.\n\nTechnologies: HTML, CSS, JavaScript, WebGL. Tools: axe-core, Playwright. Test environment: Chromium and WebKit, on desktop and on emulated mobile. Pages tested: the home page, the four directions, the Codex, the site map, this page. Three languages.\n\nAn external audit is planned after the RGAA certification is obtained."
+        "text": "Statement prepared on 28 August 2026, updated on 28 December 2026, on the basis of a self-assessment.\n\nTechnologies: HTML, CSS, JavaScript, WebGL. Tools: axe-core, Playwright, pixel-level contrast measurement. Test environment: Chromium, on desktop and on emulated mobile; WebKit for a few paths. Pages tested: the home page, the four directions, the Codex, the site map, this page. Three languages."
       },
       {
         "title": "Feedback and contact",
-        "text": "To report an access issue or obtain an alternative version of content, contact bonjour@nahual.fr. If no response within 60 days, contact the French Rights Defender: https://www.defenseurdesdroits.fr."
+        "text": "If you cannot access a piece of content or a service, write to bonjour@nahual.fr to get an accessible alternative, or the content in another form."
+      },
+      {
+        "title": "Remedies",
+        "text": "Use this procedure if you have reported an accessibility issue that prevents you from accessing content or a service on the site, and you have not received a satisfactory response.\n\nYou can write to the French Rights Defender (Défenseur des droits), contact their delegate near you, or send a letter by post, free of charge, no stamp needed: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07, France.",
+        "links": [
+          {
+            "label": "Write to the Défenseur des droits (in French)",
+            "href": "https://www.defenseurdesdroits.fr/nous-contacter-355"
+          },
+          {
+            "label": "Find a delegate of the Défenseur des droits near you (in French)",
+            "href": "https://www.defenseurdesdroits.fr/carte-des-delegues"
+          }
+        ]
       },
       {
         "title": "Keyboard shortcuts",
