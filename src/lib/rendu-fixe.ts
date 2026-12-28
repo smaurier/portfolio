@@ -59,12 +59,23 @@ export function partChangee(avant: readonly number[] | null, apres: readonly num
   return changees / apres.length;
 }
 
-/** La seance continue-t-elle ? */
+/**
+ * La seance continue-t-elle ?
+ *
+ * `retenus` (28/12, N18) : les objets visibles encore sur la couche froide.
+ * Depuis la verite « pret » (21/12, lib/verite-pret), des shaders chauds ne
+ * disent plus que le monde se dessine : il attend sur cette couche que son
+ * groupe soit pret, et la camera ne l'y voit pas. La seance jugeait calme un
+ * papier vide et le posait ; le monde paraissait apres, dans les images de
+ * traine. Mesure sur /fr/services : pose a 12 859 ms, 87 objets retenus,
+ * relaches a 12 864 ms.
+ */
 export function continuerLaComposition(
-  e: { ecouleMs: number; chaud: boolean; repliMs: number; calmesDeSuite: number },
+  e: { ecouleMs: number; chaud: boolean; repliMs: number; calmesDeSuite: number; retenus: number },
   r: { minMs: number; maxMs: number; calmesRequis: number } = RENDU_FIXE,
 ): boolean {
   if (e.ecouleMs >= r.maxMs) return false;
+  if (e.retenus > 0) return true;
   if (!e.chaud && e.ecouleMs < e.repliMs) return true;
   if (e.ecouleMs < r.minMs) return true;
   return e.calmesDeSuite < r.calmesRequis;

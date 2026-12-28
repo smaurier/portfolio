@@ -7,7 +7,7 @@ import { RENDU_FIXE, continuerLaComposition, doitComposer, partChangee, instantD
  * ni cerf ni decor. Une seance de composition, continue et hors de la vue,
  * pose l'image fixe (voir lib/rendu-fixe).
  */
-const base = { ecouleMs: 1000, chaud: true, repliMs: 4300, calmesDeSuite: 0 };
+const base = { ecouleMs: 1000, chaud: true, repliMs: 4300, calmesDeSuite: 0, retenus: 0 };
 
 describe("la seance de composition", () => {
   it("attend que les shaders soient chauds, ou leur repli echu : c'est ce qui revele le cerf", () => {
@@ -19,6 +19,14 @@ describe("la seance de composition", () => {
     expect(continuerLaComposition({ ...base, ecouleMs: 300, calmesDeSuite: 5 })).toBe(true);
     expect(continuerLaComposition({ ...base, calmesDeSuite: 1 })).toBe(true);
     expect(continuerLaComposition({ ...base, calmesDeSuite: RENDU_FIXE.calmesRequis })).toBe(false);
+  });
+
+  it("ne pose jamais tant qu'un objet visible attend sur la couche froide (28/12, N18)", () => {
+    // Les shaders se disent chauds, l'image est calme : un papier vide, parce
+    // que tout le monde attend encore son groupe (lib/verite-pret).
+    expect(continuerLaComposition({ ...base, ecouleMs: 3000, calmesDeSuite: 5, retenus: 87 })).toBe(true);
+    expect(continuerLaComposition({ ...base, ecouleMs: 3000, calmesDeSuite: 5, retenus: 0 })).toBe(false);
+    expect(continuerLaComposition({ ...base, ecouleMs: RENDU_FIXE.maxMs, calmesDeSuite: 5, retenus: 87 })).toBe(false);
   });
 
   it("ne tient jamais la toile cachee au-dela du plafond", () => {
