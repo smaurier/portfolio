@@ -32,7 +32,6 @@ import SeuilLine from "../components/seuil-line";
 import DockSentinel from "../components/dock-sentinel";
 import DefilementSentinel from "../components/defilement-sentinel";
 import ChantSentinel from "../components/chant-sentinel";
-import MiroirFumant from "../components/miroir-fumant";
 import Veille from "../components/veille";
 import GrainAmate from "../components/grain-amate";
 import { SCRIPT_AVANT_AFFICHAGE } from "@/lib/avant-affichage";
@@ -372,8 +371,6 @@ export default async function LocaleLayout({
           <DefilementSentinel />
           {/* Le chant a la priorite sur les chapitres, sur petit ecran (14/09). */}
           <ChantSentinel />
-          {/* La fumee du miroir (13/09) : la ceremonie qui retourne le monde. */}
-          <MiroirFumant />
           {/* La veille (13/09) : vingt secondes sans geste, le monde continue sans nous. */}
           <Veille />
           <RejouerAvantAffichage />
