@@ -2795,21 +2795,38 @@ html[data-theme="light"] .logoLink img {
   margin-top: 8px;
 }
 
-/* La fumee : plein cadre, au-dessus de tout sauf du voile de chargement,
-   floutee pour que le cinquieme de resolution devienne de la fumee. */
-.miroirFumant {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 9400;
-  pointer-events: none;
-  display: none;
-  filter: blur(4px);
-  transform: scale(1.03);
+/* LE PASSAGE DU MIROIR (28/12 au soir, miroir-fumant.tsx) : la transition
+   de vue du navigateur. L'ancienne face est une photographie ; la nouvelle,
+   vivante, s'ouvre en cercle depuis le disque, au bord fondu sur 48 px, en
+   pleine resolution, en une seconde a peine. Pendant le passage, rien ne
+   transite en CSS : la nouvelle face est deja posee sous la photographie. */
+@property --miroir-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
-.miroirFumant[data-miroir="en-cours"] {
-  display: block;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle at var(--miroir-x, 100%) var(--miroir-y, 0px), #000 calc(var(--miroir-r) - 48px), transparent var(--miroir-r));
+  mask-image: radial-gradient(circle at var(--miroir-x, 100%) var(--miroir-y, 0px), #000 calc(var(--miroir-r) - 48px), transparent var(--miroir-r));
+  animation: miroirReflet 1000ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes miroirReflet {
+  from {
+    --miroir-r: 0px;
+  }
+  to {
+    --miroir-r: calc(var(--miroir-r-max, 150vmax) + 48px);
+  }
+}
+html[data-miroir="en-cours"] *,
+html[data-miroir="en-cours"] *::before,
+html[data-miroir="en-cours"] *::after {
+  transition: none !important;
 }
 /* Les surfaces suivent la face en douceur ; sous mouvement reduit, la
    fumee ne joue pas et ce fondu court fait tout le geste. */
