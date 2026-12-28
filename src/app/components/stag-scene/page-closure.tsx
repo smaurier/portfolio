@@ -134,7 +134,7 @@ export default function PageClosure({
   // « Est·Tlahuizcalpan » (la marge entre les mots est un gap). Le nom
   // nahuatl porte sa langue (S10, RGAA 8.7), comme partout ailleurs.
   return (
-    <nav ref={rootRef} className={styles.closure} style={style} aria-label={closure.cardinal} data-bloc={fenetre ? "cloture" : undefined}>
+    <nav ref={rootRef} className={styles.closure} style={style} aria-label={closure.cardinal} data-cloture="" data-bloc={fenetre ? "cloture" : undefined}>
       <h2 className={styles.title}>
         {cardinalWords.map((word, i) => (
           <span key={i} className={styles.word}>

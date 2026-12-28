@@ -55,10 +55,10 @@ for (const chemin of ["fr/services", "fr/projets", "fr/contact", "fr/memoire"]) 
     await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 90_000 });
     await page.waitForTimeout(2500);
     await aller(page, 1);
-    await page.evaluate(() => document.querySelector("[class*='page-closure']")?.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.evaluate(() => document.querySelector("[data-cloture]")?.scrollIntoView({ block: "center", behavior: "instant" }));
     await page.waitForTimeout(1800);
     const enBas = await page.evaluate(() => {
-      const el = document.querySelector<HTMLElement>("[class*='page-closure']");
+      const el = document.querySelector<HTMLElement>("[data-cloture]");
       if (!el) return null;
       const r = el.getBoundingClientRect();
       const eff = (n: Element | null) => { let o = 1; for (; n; n = n.parentElement) o *= Number(getComputedStyle(n).opacity || "1"); return o; };
