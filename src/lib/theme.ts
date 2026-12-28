@@ -84,7 +84,10 @@ export type MiroirTiming = typeof MIROIR_TIMING;
  */
 export function teinteFumee(vers: Theme, bruit: number): readonly [number, number, number] {
   const l = 0.35 + 0.5 * Math.min(1, Math.max(0, bruit));
-  const [a, b] = vers === "light" ? [[214, 204, 188], [246, 240, 228]] : [[18, 16, 30], [74, 66, 94]];
+  // Le papier de la fumee reste sous le jour qu'il decouvre (28/12, #276) :
+  // de 205 a 240 de luminance, il montait au-dessus du jour final (192), et
+  // la bascule faisait un eclat puis un rebond. Desormais de 184 a 189.
+  const [a, b] = vers === "light" ? [[188, 180, 166], [198, 190, 177]] : [[18, 16, 30], [74, 66, 94]];
   return [a[0] + (b[0] - a[0]) * l, a[1] + (b[1] - a[1]) * l, a[2] + (b[2] - a[2]) * l];
 }
 

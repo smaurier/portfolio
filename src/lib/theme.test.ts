@@ -143,4 +143,10 @@ describe("le miroir court (10/12, E15, choix de Sylvain : A)", () => {
       expect(lum(teinteFumee("dark", n))).toBeLessThan(0.3);
     }
   });
+  it("la fumee n'est jamais plus claire que le jour qu'elle decouvre (28/12, #276)", () => {
+    // Mesure de l'audit : au sommet, la fumee montait a 224 de luminance quand
+    // le jour final de l'accueil en fait 192 ; d'ou l'eclat, puis le rebond.
+    const lum = ([r, g, b]: readonly number[]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    for (let n = 0; n <= 1; n += 0.1) expect(lum(teinteFumee("light", n))).toBeLessThanOrEqual(192);
+  });
 });

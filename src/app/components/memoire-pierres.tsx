@@ -48,9 +48,11 @@ export default function MemoirePage({ dict }: { dict: Dictionary["memoire"] }) {
             * verticalement, masque, et le miroir compte dans la langue
             * des morts (numeral nahuatl atteste, jamais une traduction
             * inventee). Decoratif : aria-hidden, rien de perdu pour les
-            * lecteurs d'ecran. */}
+            * lecteurs d'ecran. Un seul mot depuis le 28/12 (#282) : la ligne
+            * entiere, retournee et pale, se lisait comme un bug de rendu ;
+            * le numeral seul se lit comme un ornement. */}
           <span className="cardReflection" aria-hidden>
-            {toNahuatlNumeral(i + 1)} · {entry.title}
+            {toNahuatlNumeral(i + 1)}
           </span>
         </div>
       ))}
