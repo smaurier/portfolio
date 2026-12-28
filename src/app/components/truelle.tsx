@@ -62,7 +62,15 @@ export default function Truelle({ labels }: { labels: { nom: string; crans: stri
       />
       <div className={styles.crans} aria-hidden="true">
         {labels.crans.map((nom, i) => (
-          <span key={nom} data-actif={i === valeur ? "" : undefined}>
+          <span
+            key={nom}
+            data-actif={i === valeur ? "" : undefined}
+            onClick={() => {
+              applyCouche(CRANS[i]);
+              suivreCouche(CRANS[i]);
+              setGlisse(null);
+            }}
+          >
             {nom}
           </span>
         ))}

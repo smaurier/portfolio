@@ -180,6 +180,12 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
               <li>
                 <CardinalLink href={getPath(locale, "contact")} onClick={close}>{dict.nav.contact}</CardinalLink>
               </li>
+              {/* Le Codex, le petit manuel du site (28/12, #274) : au bureau
+                  il est au pied de page, toujours en vue ; au telephone, le
+                  pied de page est a 5 000 px, le menu est le seul chemin. */}
+              <li>
+                <Link href={getPath(locale, "codex")} onClick={close}>{dict.nav.codex}</Link>
+              </li>
             </ul>
           </nav>
 

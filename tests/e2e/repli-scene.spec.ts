@@ -33,6 +33,11 @@ test("la scene tombe : le recit prend le relais, sans memoire, sans voler le foc
   await expect(page.getByRole("status").filter({ hasText: "le récit prend le relais" }), "un statut l'annonce").toHaveCount(1);
   expect(await page.evaluate(() => window.localStorage.getItem("nahual-reading-mode")), "le repli ne s'ecrit pas").not.toBe("1");
   await expect(logo, "le focus n'a pas bouge").toBeFocused();
+  // 28/12, #255 : l'attribut dit la couche reelle (la truelle disait deja
+  // « Texte », `data-couche` restait sur « scene ») ; le choix memorise, lui,
+  // ne bouge pas.
+  await expect(page.locator("html"), "l'attribut suit le repli").toHaveAttribute("data-couche", "parole");
+  expect(await page.evaluate(() => window.localStorage.getItem("nahual-couche")), "le choix memorise ne bouge pas").not.toBe("parole");
 
   // La visite suivante retente la scene.
   await page.reload();

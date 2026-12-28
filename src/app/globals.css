@@ -2261,40 +2261,36 @@ body.nahual-lab-reveal main[data-direction] .contentPage > .projetsSommaire {
   scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
-/* LA LIGNE DE SEUIL (11/09, N1). Pendant le voyage : un message de statut,
-   centre, qui apparait et s'efface (deux secondes apres l'arrivee, sous les
-   cinq secondes du critere 13.8). En tete de page : la meme phrase, gardee. */
+/* LA LIGNE DE SEUIL (11/09, N1). Pendant le voyage : un message de statut
+   (RGAA 7.5). Du 11/09 au 28/12 il s'affichait aussi au centre du cadre,
+   pendant que la page d'arrivee montrait la meme phrase en tete : deux fois
+   la meme ligne, mal integree (Sylvain, 21/12, N14), et recouverte par les
+   commandes a 320 x 256 (#266). Il reste annonce, sans occuper l'ecran ; la
+   ligne de tete, seule, se voit. */
 .seuilVoyage {
   position: fixed;
-  left: 50%;
-  bottom: calc(3rem + 52px + 64px);
-  transform: translateX(-50%);
-  z-index: 40;
-  max-width: min(60ch, 86vw);
-  margin: 0;
-  padding: 0.6rem 1.1rem;
-  border-radius: 8px;
-  background: rgba(var(--panel-rgb), calc(0.35 + 0.3 * var(--scene-lum, 0)));
-  color: var(--ink);
-  font-size: var(--t-chapeau);
-  line-height: var(--il-chapeau);
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-}
-.seuilVoyage[data-visible="true"] {
-  opacity: 1;
-}
-.seuilVoyage:empty {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
   padding: 0;
-  background: transparent;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 .seuilTete {
   font-size: var(--t-chapeau);
   line-height: var(--il-chapeau);
   margin: 0 0 1rem;
   opacity: 0.85;
+}
+/* Sous 320 px de haut (un agrandissement a 400 %, 28/12, #266, RGAA 10.11),
+   les commandes la recouvraient : elle repete le statut deja annonce
+   (seuilVoyage) et ses mots sont une narration, elle ne s'affiche pas. */
+@media (max-height: 320px) {
+  .seuilTete[data-seuil-tete="fixe"] {
+    display: none;
+  }
 }
 /* Sur les pages echo, la ligne vit dans le calque fixe, en haut a gauche
    sous le bandeau, le premier quart de l'arc (13/09, X2 : au bas du
@@ -2343,11 +2339,6 @@ body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
   body.nahual-lab-reveal main[data-direction] {
     padding-left: 72px;
     padding-right: 5vw;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .seuilVoyage {
-    transition: none;
   }
 }
 

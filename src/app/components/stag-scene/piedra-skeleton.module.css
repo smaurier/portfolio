@@ -1011,7 +1011,8 @@ html[data-loaded="true"] .porte {
 }
 
 /* Les deux portes du son tiennent lieu de porte (10/12, E10) : pas de
-   troisieme bouton qui ferait la meme chose. */
+   troisieme bouton qui ferait la meme chose. Et une fois l'une choisie
+   (`data-choix-son="fait"`, 28/12, #279), la porte ne revient pas. */
 html[data-choix-son] .porte {
   display: none;
 }
