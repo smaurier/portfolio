@@ -19,9 +19,13 @@ const milieu = (r: DOMRect): ScreenPoint => ({ x: r.left + r.width / 2, y: r.top
  * volants vivent dans leur propre calque, hors de la rose : le repli se voit
  * pendant que la rose s'efface.
  *
- * Les positions se mesurent a chaque image du vol, et seulement pendant le
- * vol : la boussole bouge en bas de page (la bande la pousse, globals.css),
- * le point la suit. Au repos, rien n'est lu. Sur la racine, deux attributs pour le CSS : `data-depliage` (la boussole
+ * Les positions ne se lisent JAMAIS dans la boucle d'image (28/12, oracle
+ * `lectures-de-mise-en-page`, rouge depuis le 09/12 : 176 lectures par
+ * vol) : elles se lisent dans l'ecouteur de defilement, ou la mise en page
+ * est deja a jour, et seulement pres de la rose ; a defaut, juste apres
+ * l'image. La boussole bouge en bas de page (la bande la pousse de
+ * `--bande-poussee`, globals.css) : le depart suit cette variable, lue sur
+ * le style de la racine, sans mise en page. Sur la racine, deux attributs pour le CSS : `data-depliage` (la boussole
  * reste a l'ecran sur telephone, le geste en part) et `data-sortis` (les
  * points qui ont quitte la boussole s'y eteignent).
  */
@@ -66,9 +70,28 @@ export function useDepliage(
       return { centre, trajets };
     };
 
+    const poussee = () => parseFloat(racine.style.getPropertyValue("--bande-poussee")) || 0;
+    let geometrie: Geometrie | null = null;
+    let pousseeMesuree = 0;
+    let cible: 0 | 1 = 0;
+    let differee = 0;
+    const remesurer = () => {
+      differee = 0;
+      const rose = roseRef.current;
+      if (!rose) return;
+      geometrie = mesurer(rose);
+      pousseeMesuree = poussee();
+    };
+    // Loin de la rose, rien n'est lu, et l'ancienne mesure ne sert plus.
+    const surDefilement = () => {
+      if (d > 0 || cible > 0) remesurer();
+      else geometrie = null;
+    };
+    window.addEventListener("scroll", surDefilement, { passive: true });
+    window.addEventListener("resize", surDefilement);
+
     const rendre = (rose: HTMLElement, volants: HTMLElement, reduit: boolean) => {
       const sortis: string[] = [];
-      let geometrie: Geometrie | null | undefined;
       for (const dir of ORDRE_DU_SOLEIL) {
         const v = volDuPoint(d, dir);
         const point = rose.querySelector<HTMLElement>(`[data-point="${dir}"]`);
@@ -92,10 +115,14 @@ export function useDepliage(
           volant.style.opacity = "0";
           continue;
         }
-        if (geometrie === undefined) geometrie = mesurer(rose);
-        if (!geometrie) continue;
+        if (!geometrie) {
+          if (!differee) differee = window.setTimeout(remesurer, 0);
+          continue;
+        }
         const t = geometrie.trajets[dir];
-        const p = pointEnVol(t.depart, geometrie.centre, t.arrivee, v);
+        // Monter avec la boussole : la bande l'a poussee depuis la mesure.
+        const depart = t.tailleDepart > 0 ? { x: t.depart.x, y: t.depart.y + pousseeMesuree - poussee() } : t.depart;
+        const p = pointEnVol(depart, geometrie.centre, t.arrivee, v);
         const taille = t.tailleDepart + (t.tailleArrivee - t.tailleDepart) * v;
         volant.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) scale(${(taille / 14).toFixed(3)})`;
         volant.style.opacity = "1";
@@ -118,7 +145,7 @@ export function useDepliage(
         if (reduit) d = 1;
         else {
           const pret = racine.dataset.foyer === "done";
-          const cible = pret ? cibleDepliage(etatBloc(progressRef.current, fenetre).phase) : 0;
+          cible = pret ? cibleDepliage(etatBloc(progressRef.current, fenetre).phase) : 0;
           d = avancer(d, cible, dt);
         }
         // En vol, on rend a chaque image (la boussole peut bouger) ; au
@@ -134,6 +161,9 @@ export function useDepliage(
     image = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(image);
+      window.clearTimeout(differee);
+      window.removeEventListener("scroll", surDefilement);
+      window.removeEventListener("resize", surDefilement);
       delete racine.dataset.depliage;
       delete racine.dataset.sortis;
     };

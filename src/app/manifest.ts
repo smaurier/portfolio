@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: SITE_NAME,
     short_name: "Nahual",
     description:
-      "Portfolio de Sylvain Maurier · developpeur creatif et auditeur RGAA a Lyon.",
+      "Portfolio de Sylvain Maurier · développeur frontend spécialisé en accessibilité, à Lyon.",
     start_url: "/",
     display: "standalone",
     background_color: "#0a0710",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ObfuscatedEmail from "../../components/obfuscated-email";
+import LegalPage from "../../components/legal-page";
 import ShortcutsToggle from "../../components/shortcuts-toggle";
 import XolotlCodexReader from "../../components/xolotl-codex-reader";
 import CeQueLeMondeSait from "../../components/ce-que-le-monde-sait";
@@ -88,7 +89,7 @@ function ProjetsPage({ dict, locale, newWindowLabel }: { dict: Dictionary["proje
   // Une seule liste pour le sommaire et les cartes (14/12, N3) : l'ancre et
   // le titre ne peuvent pas se separer.
   const studies = [
-    { id: "nuada", study: dict.nuada, href: "https://nuada-audit.netlify.app" },
+    { id: "nuada", study: dict.nuada, href: "https://nuada-audit.com" },
     { id: "kleyfrance", study: dict.kleyfrance, href: "https://kleyfrance.fr/" },
     { id: "synapse", study: dict.synapse, href: "https://github.com/smaurier/claude-synapse" },
     { id: "radar", study: dict.radar, href: "https://github.com/smaurier/radar-signaux" },
@@ -321,46 +322,6 @@ function CodexPage({ dict, locale, phrases }: { dict: Dictionary["codex"]; local
           ))}
         </ul>
       </section>
-    </div>
-  );
-}
-
-/**
- * Legal page generic (28/08 retour Sylvain). Rend title + intro +
- * sections, chaque section a un titre + texte OU liens (plan du site).
- * Meme layout que Codex, sobre.
- */
-type LegalSection =
-  | { title: string; text: string }
-  | { title: string; links: { label: string; href: string }[] };
-
-function LegalPage({
-  dict,
-  topExtra,
-}: {
-  dict: { title: string; intro: string; sections: LegalSection[] };
-  topExtra?: React.ReactNode;
-}) {
-  return (
-    <div className="contentPage codexPage">
-      <h1>{dict.title}</h1>
-      <p>{dict.intro}</p>
-      {topExtra}
-      {dict.sections.map((section, i) => (
-        <section key={i} className="codexSection">
-          <h2>{section.title}</h2>
-          {"text" in section && <p>{section.text}</p>}
-          {"links" in section && (
-            <ul className="codexDirections">
-              {section.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ))}
     </div>
   );
 }
