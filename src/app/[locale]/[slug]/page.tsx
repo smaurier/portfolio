@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import ObfuscatedEmail from "../../components/obfuscated-email";
 import LegalPage from "../../components/legal-page";
+import { ADRESSE_DU_PROJET, PROJET_KEYS } from "../../../lib/projets";
 import ShortcutsToggle from "../../components/shortcuts-toggle";
 import XolotlCodexReader from "../../components/xolotl-codex-reader";
 import CeQueLeMondeSait from "../../components/ce-que-le-monde-sait";
@@ -12,7 +13,7 @@ import type { DirectionKey } from "../../components/stag-scene/direction-colors"
 import { getDictionary, isLocale, locales, type Locale, type Dictionary } from "../../../dictionaries";
 import { pageKeys, slugs, getPageKeyFromSlug, type PageKey, getPath } from "../../../lib/routes";
 import { renderWithNahuatl } from "../../../lib/nahuatl";
-import { SITE_URL, SITE_NAME, metaDePage } from "../../../lib/seo";
+import { SITE_URL, SITE_NAME, AUTHOR_LINKEDIN, metaDePage } from "../../../lib/seo";
 import RevealOnScroll from "@/app/components/stag-scene/reveal-on-scroll";
 import ProjectsTableOfContents from "@/app/components/projects-table-of-contents";
 import ProjectCase from "@/app/components/project-case";
@@ -88,12 +89,7 @@ function ProjetsPage({ dict, locale, newWindowLabel }: { dict: Dictionary["proje
   const projetsSlug = slugs.projets[locale];
   // Une seule liste pour le sommaire et les cartes (14/12, N3) : l'ancre et
   // le titre ne peuvent pas se separer.
-  const studies = [
-    { id: "nuada", study: dict.nuada, href: "https://nuada-audit.com" },
-    { id: "kleyfrance", study: dict.kleyfrance, href: "https://kleyfrance.fr/" },
-    { id: "synapse", study: dict.synapse, href: "https://github.com/smaurier/claude-synapse" },
-    { id: "radar", study: dict.radar, href: "https://github.com/smaurier/radar-signaux" },
-  ];
+  const studies = PROJET_KEYS.map((id) => ({ id, study: dict[id], href: ADRESSE_DU_PROJET[id] }));
   return (
     <div className="contentPage">
       <RevealOnScroll />
@@ -144,7 +140,7 @@ function ContactPage({ dict, showEmailLabel, newWindowLabel }: { dict: Dictionar
       <p className="note">{dict.note}</p>
       <p>
         {dict.linkedinBefore}{" "}
-        <a href="https://www.linkedin.com/in/smaurier/" target="_blank" rel="noopener noreferrer">
+        <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener noreferrer">
           {dict.linkedinLinkText}
           <span className="sr-only"> ({newWindowLabel})</span>
         </a>

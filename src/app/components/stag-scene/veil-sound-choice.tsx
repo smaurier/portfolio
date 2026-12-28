@@ -73,7 +73,10 @@ export default function VeilSoundChoice({
     } catch {}
     window.dispatchEvent(new CustomEvent(SOUND_CHOICE_EVENT, { detail: { on: avecLeSon } }));
     window.dispatchEvent(new CustomEvent(ENTRER_EVENT));
-    document.documentElement.removeAttribute("data-choix-son");
+    // « fait », pas retire (28/12, #279) : retire, l'attribut rendait la
+    // porte « Entrer » quelques secondes avant l'arrivee, un second geste
+    // pour rien. Le choix vaut entree ; la porte reste cachee.
+    document.documentElement.setAttribute("data-choix-son", "fait");
     setVisible(false);
   };
 

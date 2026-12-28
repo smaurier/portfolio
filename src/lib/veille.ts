@@ -44,6 +44,24 @@ export const VEILLE_PARAM = "veille";
 export const VEILLE_ATTR = "data-veille";
 export const VEILLE_EVENT = "nahual:veille";
 
+/**
+ * La veille peut-elle entrer ? Pas avant la fin de l'arrivee, en mode texte,
+ * pendant la fumee du miroir, avec une boite de dialogue ouverte, ni onglet
+ * cache. Et (28/12, #270) pas tant que le visiteur n'a pas defile une
+ * premiere fois : arrive d'un lien, il lit la carte sans bouger, il decouvre ;
+ * vingt secondes plus tard le monde se vidait et ressemblait a une panne. La
+ * contemplation commence quand on est entre dans la page.
+ */
+export function veillePermise(e: {
+  foyerPose: boolean;
+  lecture: boolean;
+  miroir: boolean;
+  dialogue: boolean;
+  visible: boolean;
+  aDefile: boolean;
+}): boolean {
+  return e.foyerPose && e.aDefile && !e.lecture && !e.miroir && !e.dialogue && e.visible;
+}
 export function veilleDue(now: number, dernierGeste: number, delai: number): boolean {
   return now - dernierGeste >= delai;
 }

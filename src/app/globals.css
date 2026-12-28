@@ -1368,6 +1368,27 @@ body.reading-mode main {
   justify-content: flex-start !important;
 }
 
+/* LA COUCHE TEXTE, UNE PAGE DE LECTURE (28/12, #258). Elle ressemblait a un
+   etat d'erreur : au telephone, le couloir de 72 px des commandes de scene
+   (X3) restait sans les commandes, et la colonne partait a gauche ; nulle
+   part on ne voyait la direction. La colonne se centre et se mesure pour la
+   lecture, un filet porte la couleur de la direction. */
+body.reading-mode.nahual-lab-reveal main[data-direction],
+body.reading-mode main[data-direction] {
+  padding-left: 5vw !important;
+  padding-right: 5vw !important;
+  border-top: 3px solid var(--direction-color, var(--accent));
+}
+/* Plus specifique que la colonne au tiers gauche du bureau (10/09) : sans
+   scene, il n'y a rien a laisser voir a droite. */
+body.reading-mode.nahual-lab-reveal main[data-direction] .contentPage,
+body.reading-mode main[data-direction] .contentPage {
+  width: 100%;
+  max-width: 68ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* Serve cards en fond opaque plutot que blur transparent —
    scene 3D absente, blur nu ne donnerait rien. */
 body.reading-mode .serviceCard,
@@ -2261,40 +2282,36 @@ body.nahual-lab-reveal main[data-direction] .contentPage > .projetsSommaire {
   scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
-/* LA LIGNE DE SEUIL (11/09, N1). Pendant le voyage : un message de statut,
-   centre, qui apparait et s'efface (deux secondes apres l'arrivee, sous les
-   cinq secondes du critere 13.8). En tete de page : la meme phrase, gardee. */
+/* LA LIGNE DE SEUIL (11/09, N1). Pendant le voyage : un message de statut
+   (RGAA 7.5). Du 11/09 au 28/12 il s'affichait aussi au centre du cadre,
+   pendant que la page d'arrivee montrait la meme phrase en tete : deux fois
+   la meme ligne, mal integree (Sylvain, 21/12, N14), et recouverte par les
+   commandes a 320 x 256 (#266). Il reste annonce, sans occuper l'ecran ; la
+   ligne de tete, seule, se voit. */
 .seuilVoyage {
   position: fixed;
-  left: 50%;
-  bottom: calc(3rem + 52px + 64px);
-  transform: translateX(-50%);
-  z-index: 40;
-  max-width: min(60ch, 86vw);
-  margin: 0;
-  padding: 0.6rem 1.1rem;
-  border-radius: 8px;
-  background: rgba(var(--panel-rgb), calc(0.35 + 0.3 * var(--scene-lum, 0)));
-  color: var(--ink);
-  font-size: var(--t-chapeau);
-  line-height: var(--il-chapeau);
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-}
-.seuilVoyage[data-visible="true"] {
-  opacity: 1;
-}
-.seuilVoyage:empty {
+  width: 1px;
+  height: 1px;
+  margin: -1px;
   padding: 0;
-  background: transparent;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 .seuilTete {
   font-size: var(--t-chapeau);
   line-height: var(--il-chapeau);
   margin: 0 0 1rem;
   opacity: 0.85;
+}
+/* Sous 320 px de haut (un agrandissement a 400 %, 28/12, #266, RGAA 10.11),
+   les commandes la recouvraient : elle repete le statut deja annonce
+   (seuilVoyage) et ses mots sont une narration, elle ne s'affiche pas. */
+@media (max-height: 320px) {
+  .seuilTete[data-seuil-tete="fixe"] {
+    display: none;
+  }
 }
 /* Sur les pages echo, la ligne vit dans le calque fixe, en haut a gauche
    sous le bandeau, le premier quart de l'arc (13/09, X2 : au bas du
@@ -2343,11 +2360,6 @@ body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
   body.nahual-lab-reveal main[data-direction] {
     padding-left: 72px;
     padding-right: 5vw;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .seuilVoyage {
-    transition: none;
   }
 }
 

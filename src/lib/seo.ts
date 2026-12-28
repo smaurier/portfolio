@@ -10,7 +10,9 @@ export const SITE_NAME = "Nahual";
 export const STUDIO_NAME = "Nahual · studio de création";
 export const AUTHOR_NAME = "Sylvain Maurier";
 export const AUTHOR_EMAIL = "bonjour@nahual.fr";
-export const AUTHOR_LINKEDIN = "https://www.linkedin.com/in/sylvain-maurier/";
+// La bonne adresse : corrigée dans l'en-tête le 22/07 (« URL LinkedIn a jour »).
+// L'autre, posée le 28/08 sans source, pointait le JSON-LD ailleurs (#288).
+export const AUTHOR_LINKEDIN = "https://www.linkedin.com/in/smaurier/";
 export const AUTHOR_GITHUB = "https://github.com/smaurier";
 // sylvainmaurier.com (achete 29/08) redirige 301 → nahual.fr via
 // Netlify domain settings. Reference dans JSON-LD Person.sameAs pour

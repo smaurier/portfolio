@@ -6,6 +6,7 @@ import {
   deriveVeille,
   noteVeille,
   veilleDue,
+  veillePermise,
 } from "./veille";
 
 describe("la veille : le monde qui continue sans nous", () => {
@@ -16,6 +17,20 @@ describe("la veille : le monde qui continue sans nous", () => {
     // Un geste a 15 s repousse l'echeance.
     expect(veilleDue(30_000, 15_000, VEILLE_DELAI_MS)).toBe(false);
     expect(veilleDue(35_000, 15_000, VEILLE_DELAI_MS)).toBe(true);
+  });
+
+  it("n'entre pas tant que le visiteur n'a pas defile une premiere fois (28/12, #270)", () => {
+    // Arrive de LinkedIn sur Services, il lit la carte sans bouger : ce
+    // n'est pas une contemplation, il decouvre. Vingt secondes plus tard, le
+    // monde se vidait et ressemblait a une panne.
+    const pret = { foyerPose: true, lecture: false, miroir: false, dialogue: false, visible: true, aDefile: true };
+    expect(veillePermise(pret)).toBe(true);
+    expect(veillePermise({ ...pret, aDefile: false })).toBe(false);
+    expect(veillePermise({ ...pret, foyerPose: false })).toBe(false);
+    expect(veillePermise({ ...pret, lecture: true })).toBe(false);
+    expect(veillePermise({ ...pret, miroir: true })).toBe(false);
+    expect(veillePermise({ ...pret, dialogue: true })).toBe(false);
+    expect(veillePermise({ ...pret, visible: false })).toBe(false);
   });
 
   it("la part de veille entre lentement et sort vite", () => {

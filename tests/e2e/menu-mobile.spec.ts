@@ -40,3 +40,23 @@ test("menu ouvert : ni la colonne d'outils ni la boussole ne restent par-dessus"
   );
   expect(restent, "controles encore visibles menu ouvert").toEqual([]);
 });
+
+/**
+ * LE CODEX DANS LE MENU (28/12, issue #274). Au telephone, le pied de page
+ * est a cinq mille pixels : le petit manuel du site n'avait pas d'autre
+ * chemin. Vu rouge sur la prod le 28/12.
+ */
+test("menu ouvert : le Codex y est", async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto("/fr?shaders-prod");
+  for (let i = 0; i < 200; i++) {
+    if ((await page.evaluate(() => document.documentElement.getAttribute("data-foyer"))) === "done") break;
+    const porte = page.getByRole("button", { name: /^Entrer en silence|^Entrer$/ }).first();
+    if (await porte.isVisible().catch(() => false)) await porte.click({ timeout: 2_000 }).catch(() => {});
+    await page.waitForTimeout(500);
+  }
+  await page.locator(".mobileMenuButton").click();
+  const menu = page.locator("#mobile-menu-panel");
+  await menu.waitFor({ state: "visible" });
+  await expect(menu.getByRole("link", { name: "Codex" })).toHaveAttribute("href", "/fr/codex");
+});

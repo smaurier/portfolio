@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useParams } from "next/navigation";
 import { rangerOutils, type Outil } from "@/lib/outils";
+import { isShortcutsEnabled, setShortcutsEnabled, subscribeShortcuts } from "@/lib/shortcuts";
 import styles from "./scene-controls.module.css";
 
 export type BoutonOutil = { action: Outil; pressed: boolean | null; label: string; icon: ReactNode };
@@ -22,13 +24,31 @@ const ICONE_OUTILS = (
  * Echap le referme et rend le focus au bouton, sans laisser filer la touche
  * jusqu'au raccourci « Echap ramene a l'accueil » (keyboard-nav, sur window) ;
  * un geste hors des commandes le referme.
+ *
+ * Sa derniere ligne (28/12, #269) coupe les raccourcis a une lettre
+ * (WCAG 2.1.4, RGAA 12.10) : le meme reglage que la case de la page de
+ * declaration, qui etait le seul endroit ou le trouver.
  */
+const RACCOURCIS: Record<string, string> = { fr: "Raccourcis à une lettre", en: "Single-key shortcuts", es: "Atajos de una tecla" };
+const ICONE_RACCOURCIS = (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3" y="6" width="18" height="12" rx="2" />
+    <path d="M7 10h2M11 10h2M15 10h2M8 14h8" />
+  </svg>
+);
 export function OutilsTiroir({ libelle, outils, onActiver }: { libelle: string; outils: BoutonOutil[]; onActiver: (action: Outil) => void }) {
   const [ouvert, setOuvert] = useState(false);
   const idTiroir = useId();
   const racine = useRef<HTMLDivElement>(null);
   const bouton = useRef<HTMLButtonElement>(null);
   const { dehors, tiroir } = rangerOutils(outils);
+  const { locale } = useParams<{ locale: string }>();
+  const [raccourcis, setRaccourcis] = useState(true);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture du stockage, cote client seulement
+    setRaccourcis(isShortcutsEnabled());
+    return subscribeShortcuts(setRaccourcis);
+  }, []);
 
   useEffect(() => {
     if (!ouvert) return;
@@ -69,6 +89,12 @@ export function OutilsTiroir({ libelle, outils, onActiver }: { libelle: string; 
             </button>
           </li>
         ))}
+        <li>
+          <button type="button" className={styles.ligne} aria-pressed={raccourcis} onClick={() => setShortcutsEnabled(!raccourcis)}>
+            {ICONE_RACCOURCIS}
+            <span>{RACCOURCIS[locale] ?? RACCOURCIS.fr}</span>
+          </button>
+        </li>
       </ul>
       {dehors.map((o) => (
         <button
