@@ -101,12 +101,16 @@ async function measure(page: Page): Promise<{ texts: Box[]; controls: Box[]; cli
     // ne sont pas des boutons : le test ne les voyait pas, et la truelle
     // s'est posee sur « Outils » et sur la jauge au telephone sans que rien
     // ne rougisse. La place de la truelle est sa pilule (un conteneur sans
-    // bouton), celle du volume est le curseur lui-meme.
-    const COMMANDES = "button, a[href], [data-scene-controls] input[type=range]";
-    const boite = (el: Element) => {
-      const pilule = el.matches("input[type=range]") ? el.closest("[data-scene-controls]") : null;
-      return (pilule && !pilule.querySelector("button") ? pilule : el).getBoundingClientRect();
+    // bouton), celle du volume est le curseur lui-meme. Depuis le 28/12, la
+    // truelle est trois boutons radio : sa place reste sa pilule, comptee une
+    // fois.
+    const COMMANDES = "button, a[href], [data-scene-controls] input[type=range], [data-scene-controls] input[type=radio]";
+    const source = (el: Element) => {
+      const pilule = el.matches("input[type=range], input[type=radio]") ? el.closest("[data-scene-controls]") : null;
+      return pilule && !pilule.querySelector("button") ? pilule : el;
     };
+    const boite = (el: Element) => source(el).getBoundingClientRect();
+    const vus = new Set<Element>();
 
     const controls: B[] = [];
     for (const el of Array.from(document.querySelectorAll(COMMANDES))) {
@@ -114,6 +118,8 @@ async function measure(page: Page): Promise<{ texts: Box[]; controls: Box[]; cli
       // On ignore volontairement l'opacite pour les controles : un bouton a
       // opacite 0,55 au repos occupe la place et reste cliquable.
       if (!el.checkVisibility({ checkVisibilityCSS: true })) continue;
+      if (vus.has(source(el))) continue;
+      vus.add(source(el));
       const r = boite(el);
       if (!onScreen(r)) continue;
       controls.push({ x: r.x, y: r.y, w: r.width, h: r.height, label: label(el) });

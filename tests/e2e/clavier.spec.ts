@@ -52,7 +52,10 @@ async function parcours(page: import("@playwright/test").Page, max: number): Pro
     const r = await page.evaluate(() => {
       const el = document.activeElement as HTMLElement | null;
       if (!el || el === document.body || el.tagName === "NEXTJS-PORTAL") return { tag: "BODY", texte: "", outline: 0, dansDoc: false };
-      const cs = getComputedStyle(el);
+      // Un radio natif invisible (la truelle, 28/12) : son anneau est dessine
+      // sur le rond qui le porte, son label.
+      const porteur = el.matches("input[type=radio]") && getComputedStyle(el).opacity === "0" ? (el.closest("label") ?? el) : el;
+      const cs = getComputedStyle(porteur);
       const outline = cs.outlineStyle === "none" ? 0 : parseFloat(cs.outlineWidth || "0");
       const ombre = cs.boxShadow && cs.boxShadow !== "none" ? 1 : 0;
       // RGAA 10.7 : le focus doit etre visible, la forme est libre.
@@ -77,6 +80,10 @@ async function focalisablesVisibles(page: import("@playwright/test").Page): Prom
       .filter((el) => {
         if (el.getAttribute("tabindex") === "-1" || el.closest('[aria-hidden="true"]') || el.closest("nextjs-portal")) return false;
         if ((el as HTMLButtonElement).disabled) return false;
+        // Un groupe radio n'est qu'un arret de tabulation, sur le cran coche
+        // (la truelle depuis le 28/12) : les fleches font le reste.
+        const radio = el as HTMLInputElement;
+        if (radio.type === "radio" && !radio.checked && document.querySelector(`input[type=radio][name="${radio.name}"]:checked`)) return false;
         const cs = getComputedStyle(el);
         if (cs.display === "none" || cs.visibility === "hidden") return false;
         const r = el.getBoundingClientRect();
@@ -131,12 +138,12 @@ test("la truelle porte le meme anneau de focus que le bouton son", async ({ page
   await page.goto("/fr/services");
   await waitForSettledWorld(page);
 
-  const lecture = page.getByRole("slider", { name: "Couche du site" });
+  const lecture = page.getByRole("radiogroup", { name: "Couche du site" }).getByRole("radio", { checked: true });
   // Le bouton du son seul : « Entrer avec le son » repondait aussi a /le son/i.
   const son = page.getByRole("button", { name: /^(Activer|Couper) le son$/ });
 
   await lecture.focus();
-  const bordureLecture = await lecture.evaluate((el) => getComputedStyle(el.parentElement!).borderColor);
+  const bordureLecture = await lecture.evaluate((el) => getComputedStyle(el.closest('[role="region"]')!).borderColor);
   await son.focus();
   const bordureSon = await son.evaluate((el) => getComputedStyle(el).borderColor);
 

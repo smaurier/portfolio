@@ -5,6 +5,11 @@ import { test, expect, devices } from "@playwright/test";
  * debordaient de la pilule sous l'espacement de texte (WCAG 1.4.12, RGAA
  * 10.12), et toucher « Scene » depuis « Texte » ne faisait rien : il fallait
  * glisser. Vus rouges sur la prod le 28/12.
+ *
+ * Depuis sa forme du 28/12 au soir (trois glyphes et le nom du cran choisi),
+ * les deux gardes portent sur ce qui en reste : le nom ecrit fait 12 px au
+ * moins, chaque glyphe change la couche au toucher, et sous l'espacement de
+ * texte le nom ne se pose pas sur les glyphes et n'est pas coupe.
  */
 const { defaultBrowserType: _p, ...PIXEL_7 } = devices["Pixel 7"];
 void _p;
@@ -21,15 +26,15 @@ async function entrer(page: import("@playwright/test").Page) {
   await page.waitForTimeout(1000);
 }
 
-test("chaque libelle se lit (12 px au moins) et change la couche au toucher", async ({ page }) => {
+test("le nom se lit (12 px au moins) et chaque glyphe change la couche au toucher", async ({ page }) => {
   test.setTimeout(150_000);
   await entrer(page);
   const truelle = page.getByRole("region", { name: "Couche du site" });
-  const taille = await truelle.locator("[aria-hidden] span").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  const taille = await truelle.locator("[data-truelle-nom]").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(taille).toBeGreaterThanOrEqual(12);
-  for (const [libelle, couche] of [["Planche", "amatl"], ["Texte", "parole"], ["Scène", "scene"]] as const) {
-    await truelle.getByText(libelle, { exact: true }).tap();
-    await expect(page.locator("html"), `toucher « ${libelle} »`).toHaveAttribute("data-couche", couche, { timeout: 8_000 });
+  for (const [nom, couche] of [["La planche dessinée", "amatl"], ["Le texte seul", "parole"], ["La scène en trois dimensions", "scene"]] as const) {
+    await truelle.getByRole("radio", { name: nom }).tap();
+    await expect(page.locator("html"), `toucher « ${nom} »`).toHaveAttribute("data-couche", couche, { timeout: 8_000 });
   }
 });
 
@@ -40,13 +45,13 @@ test("sous l'espacement de texte (WCAG 1.4.12), les libelles restent lisibles : 
   await entrer(page);
   await page.addStyleTag({ content: "* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }" });
   const fautes = await page.getByRole("region", { name: "Couche du site" }).evaluate((t) => {
-    const mots = [...t.querySelectorAll("[aria-hidden] span")] as HTMLElement[];
-    const boites = mots.map((s) => s.getBoundingClientRect());
+    const nom = t.querySelector("[data-truelle-nom]") as HTMLElement;
+    const glyphes = t.querySelector('[role="radiogroup"]') as HTMLElement;
     const out: string[] = [];
-    for (let i = 1; i < boites.length; i++) if (boites[i].left < boites[i - 1].right - 0.5) out.push(`${mots[i - 1].textContent} chevauche ${mots[i].textContent}`);
-    // La pilule et ses mots : rien ne les coupe (la page, elle, peut cacher
+    if (nom.getBoundingClientRect().left < glyphes.getBoundingClientRect().right - 0.5) out.push(`${nom.textContent} chevauche les glyphes`);
+    // La pilule et son nom : rien ne les coupe (la page, elle, peut cacher
     // son defilement horizontal sans toucher a un element fixe).
-    for (const e of [t as HTMLElement, t.querySelector("[aria-hidden]") as HTMLElement]) {
+    for (const e of [t as HTMLElement, nom]) {
       const o = getComputedStyle(e).overflowX;
       if (o === "hidden" || o === "clip") out.push(`coupe par ${e.className || e.tagName}`);
     }

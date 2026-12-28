@@ -13,7 +13,8 @@ import { passerLeVoile } from "./voile";
  * (data-bascule="planche").
  */
 
-const truelle = (page: Page) => page.getByRole("slider", { name: "Couche du site" });
+// Le cran coche de la truelle (sa forme du 28/12 : trois boutons radio).
+const truelle = (page: Page) => page.getByRole("radiogroup", { name: "Couche du site" }).getByRole("radio", { checked: true });
 
 async function ouvrirSurLaScene(page: Page) {
   await page.addInitScript(() => localStorage.setItem("nahual-couche", "scene"));
@@ -39,7 +40,7 @@ test("de la planche a la scene : la planche reste au-dessus, puis se degage", as
   await passerLeVoile(page);
   await expect(page.locator('[data-amatl="jade"] svg.amatl-planche')).toBeVisible({ timeout: 60_000 });
   await truelle(page).focus();
-  await page.keyboard.press("Home");
+  await page.keyboard.press("ArrowLeft");
   await expect(page.locator('[data-bascule="planche"]')).toBeAttached({ timeout: 5_000 });
   await expect(page.locator("[data-direction] canvas")).toBeAttached({ timeout: 30_000 });
   await expect(page.locator("[data-bascule]")).toHaveCount(0, { timeout: 10_000 });
