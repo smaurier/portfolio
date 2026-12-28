@@ -11,7 +11,6 @@ import { useCurrentDirection } from "./use-current-direction";
 import { applyCursorReveal, createCursorRevealUniforms, setCursorRevealFloor, REVEAL_RADIUS_CSS } from "./cursor-reveal";
 import { SONDE } from "@/lib/sonde";
 import { refletStore } from "./reflet-store";
-import { codexStore } from "./codex-store";
 import { alphaTraversee } from "./bascule-store";
 
 /**
@@ -125,7 +124,7 @@ export default function CursorRevealScene({
     // au dilue »). « Dilue » a un sens exact dans ce shader : hors du halo,
     // la scene est melangee vers son propre gris par `uMinSaturation`. Sans
     // ces valeurs sous les yeux, on ne peut qu'avoir un avis ; avec elles on
-    // a un nombre. Meme motif que __nahualCodexU.
+    // a un nombre. Meme motif que __nahualXolotl.
     if (SONDE) {
       (window as unknown as { __nahualEncre?: unknown }).__nahualEncre = {
         arc: rawP,
@@ -145,25 +144,6 @@ export default function CursorRevealScene({
     // L'obsidienne est l'autre face du meme geste : elle monte quand le
     // papier tombe.
     uniforms.uRevealObsidienne.value = 1 - refletStore.k;
-    // Le trace du codex (13/09) : meme conversion que la souris, origine
-    // en bas a gauche et pixels du framebuffer.
-    uniforms.uCodex.value = codexStore.amount;
-    if (codexStore.amount > 0.001) {
-      uniforms.uCodexFront.value = codexStore.front;
-      uniforms.uCodexSign.value = codexStore.sign;
-      uniforms.uCodexMatiere.value = codexStore.matiere;
-      // Sonde de dev (13/09) : l'etat du trace, indebogable depuis l'image
-      // seule (c'est elle qui a montre que la normalisation de la distance
-      // etait fausse). Meme motif que __nahualXolotl.
-      if (SONDE) {
-        (window as unknown as { __nahualCodexU?: unknown }).__nahualCodexU = {
-          matiere: uniforms.uCodexMatiere.value,
-          codex: uniforms.uCodex.value,
-          front: uniforms.uCodexFront.value,
-        };
-      }
-      uniforms.uCodexOrigin.value.set(codexStore.x * dpr, canvas.height - codexStore.y * dpr);
-    }
   });
 
   return <group ref={groupRef}>{children}</group>;
