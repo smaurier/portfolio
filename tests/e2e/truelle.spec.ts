@@ -1,16 +1,28 @@
-import { expect, test, type Page } from "@playwright/test";
+import { devices, expect, test, type Page } from "@playwright/test";
 import { passerLeVoile } from "./voile";
 
 /**
- * LA TRUELLE (K2 et K3, 12/12/2026). Design :
+ * LA TRUELLE (K2 et K3, 12/12/2026 ; sa forme du 28/12). Design :
  * docs/superpowers/specs/2026-11-02-trois-couches-design.md, oracles 1 et 2
  * de la section 10 : le clic et le clavier font la meme chose (WCAG 2.5.1,
  * 2.5.7), le focus suit le changement de couche et ne part jamais sur
- * <body>. Decide le 07/12 : un curseur natif a trois crans (la scene,
- * l'amatl, la parole), applique au relachement.
+ * <body>.
+ *
+ * Le 28/12 au soir, Sylvain sur la prod : « Je prefere horizontal mais la
+ * presentation ne me plait pas du tout. Tout est colle [...] plus graphique
+ * [...] de petites icones peut etre ? Mais en meme temps quelque chose de
+ * facile a manipuler (zone de clic de 24 si possible) ». Trois maquettes ; il
+ * a pris la 2 : trois glyphes ronds (la scene, la planche, la parole), le nom
+ * du cran choisi ecrit a cote, sur la ligne des commandes du bas. Le curseur natif
+ * du 07/12 devient trois boutons radio natifs : les fleches passent d'un cran
+ * a l'autre, le lecteur d'ecran dit « 1 sur 3 ».
  */
 
-const truelle = (page: Page) => page.getByRole("slider", { name: "Couche du site" });
+const truelle = (page: Page) => page.getByRole("radiogroup", { name: "Couche du site" });
+const cran = (page: Page, nom: string) => truelle(page).getByRole("radio", { name: nom });
+const SCENE = "La scène en trois dimensions";
+const PLANCHE = "La planche dessinée";
+const TEXTE = "Le texte seul";
 
 async function ouvrir(page: Page) {
   await page.goto("/fr");
@@ -20,14 +32,13 @@ async function ouvrir(page: Page) {
 
 test("au clavier : la fleche va au cran suivant, la couche change, le focus reste sur la truelle", async ({ page }) => {
   await ouvrir(page);
-  const t = truelle(page);
-  await expect(t).toHaveAttribute("aria-valuetext", "La scène en trois dimensions");
-  await t.focus();
+  await expect(cran(page, SCENE)).toBeChecked();
+  await cran(page, SCENE).focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("html")).toHaveAttribute("data-couche", "amatl");
   await expect(page.locator('[data-amatl="jade"] svg.amatl-planche')).toBeVisible({ timeout: 30_000 });
-  await expect(t).toBeFocused();
-  await expect(t).toHaveAttribute("aria-valuetext", "La planche dessinée");
+  await expect(cran(page, PLANCHE)).toBeFocused();
+  await expect(cran(page, PLANCHE)).toBeChecked();
   // Le canvas demonte rend son contexte WebGL : ce n'est pas une panne, le mode
   // recit ne doit pas prendre le relais (defaut trouve le 12/12 par cet oracle).
   await page.waitForTimeout(2000);
@@ -35,38 +46,65 @@ test("au clavier : la fleche va au cran suivant, la couche change, le focus rest
   await expect(page.locator('[data-amatl="jade"] svg.amatl-planche')).toBeVisible();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator("body")).toHaveClass(/reading-mode/);
-  await expect(t).toBeFocused();
-  await page.keyboard.press("Home");
+  await expect(cran(page, TEXTE)).toBeFocused();
+  // Apres le dernier cran, la fleche revient au premier (le groupe radio boucle).
+  await page.keyboard.press("ArrowRight");
   await expect(page.locator("body")).not.toHaveClass(/reading-mode/);
   await expect(page.locator("html")).toHaveAttribute("data-couche", "scene");
-  await page.keyboard.press("End");
-  await expect(page.locator("body")).toHaveClass(/reading-mode/);
-  await expect(t).toBeFocused();
+  await expect(cran(page, SCENE)).toBeFocused();
 });
 
-test("a la souris : un clic sur la piste va au cran, comme le clavier", async ({ page }) => {
+test("a la souris : un clic sur un glyphe va au cran, comme le clavier", async ({ page }) => {
   await ouvrir(page);
-  const t = truelle(page);
-  const boite = (await t.boundingBox())!;
-  await t.click({ position: { x: boite.width / 2, y: boite.height / 2 } });
+  await cran(page, PLANCHE).click();
   await expect(page.locator("html")).toHaveAttribute("data-couche", "amatl");
-  await expect(t).toHaveAttribute("aria-valuetext", "La planche dessinée");
-  await t.click({ position: { x: boite.width - 4, y: boite.height / 2 } });
+  await expect(cran(page, PLANCHE)).toBeChecked();
+  await cran(page, TEXTE).click();
   await expect(page.locator("body")).toHaveClass(/reading-mode/);
 });
 
 test("le choix persiste : rechargee, la page rouvre sur la couche choisie", async ({ page }) => {
   await ouvrir(page);
-  await truelle(page).focus();
-  await page.keyboard.press("ArrowRight");
+  await cran(page, PLANCHE).click();
   await expect(page.locator("html")).toHaveAttribute("data-couche", "amatl");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-couche", "amatl");
-  await expect(truelle(page)).toHaveAttribute("aria-valuetext", "La planche dessinée", { timeout: 30_000 });
+  await expect(cran(page, PLANCHE)).toBeChecked({ timeout: 30_000 });
 });
 
-test("la poignee fait au moins 24 px (WCAG 2.5.8)", async ({ page }) => {
-  await ouvrir(page);
-  const boite = (await truelle(page).boundingBox())!;
-  expect(boite.height).toBeGreaterThanOrEqual(24);
-});
+const { defaultBrowserType: _p, ...PIXEL_7 } = devices["Pixel 7"];
+void _p;
+for (const [nom, appareil] of [["bureau", { viewport: { width: 1440, height: 900 } }], ["telephone", PIXEL_7]] as const) {
+  test.describe(nom, () => {
+    test.use(appareil);
+    test("la forme du 28/12 : trois glyphes de 24 px au moins, le nom du cran ecrit, sur la ligne des commandes du bas", async ({ page }) => {
+      await ouvrir(page);
+      const radios = truelle(page).getByRole("radio");
+      await expect(radios).toHaveCount(3);
+      // La cible est le rond entier : le radio natif le couvre, le glyphe est dedans.
+      for (const r of await radios.all()) {
+        const b = (await r.boundingBox())!;
+        expect(b.width, "largeur de la cible").toBeGreaterThanOrEqual(24);
+        expect(b.height, "hauteur de la cible").toBeGreaterThanOrEqual(24);
+        await expect(r.locator("xpath=..").locator("svg"), "un glyphe dans chaque cran").toHaveCount(1);
+      }
+      const ecrit = page.locator("[data-truelle-nom]");
+      await expect(ecrit, "le nom du cran choisi se lit").toHaveText("Scène");
+      await cran(page, PLANCHE).click();
+      await expect(ecrit).toHaveText("Planche");
+      // Horizontale. Au bureau, a gauche de la boussole et sur sa ligne (la
+      // moitie gauche est au texte) ; au telephone, a droite du bouton son.
+      const t = (await truelle(page).boundingBox())!;
+      expect(t.width, "horizontale").toBeGreaterThan(t.height * 2);
+      if (nom === "bureau") {
+        const boussole = (await page.locator("[data-boussole]").first().boundingBox())!;
+        expect(t.x + t.width, "a gauche de la boussole").toBeLessThanOrEqual(boussole.x);
+        expect(Math.abs(t.y + t.height / 2 - (boussole.y + boussole.height / 2)), "sur la ligne de la boussole").toBeLessThanOrEqual(4);
+      } else {
+        const son = (await page.getByRole("button", { name: /^(Activer|Couper) le son$/ }).boundingBox())!;
+        expect(t.x, "a droite du bouton son").toBeGreaterThanOrEqual(son.x + son.width);
+        expect(Math.abs(t.y + t.height / 2 - (son.y + son.height / 2)), "sur la ligne du bouton son").toBeLessThanOrEqual(4);
+      }
+    });
+  });
+}
