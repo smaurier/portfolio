@@ -25,6 +25,13 @@ async function attendreLeMonde(page: import("@playwright/test").Page) {
   await page.waitForTimeout(1200);
 }
 
+// 28/12, #270 : la veille n'entre qu'apres un premier defilement.
+async function entrerDansLaPage(page: import("@playwright/test").Page) {
+  await page.mouse.move(640, 400);
+  await page.mouse.wheel(0, 240);
+  await page.waitForTimeout(1500);
+}
+
 const poseCamera = () =>
   ((window as any).__nahualR3f?.camera?.position ?? { x: 0, y: 0, z: 0 }) as { x: number; y: number; z: number };
 
@@ -33,6 +40,7 @@ test("sans un geste, le monde continue sans nous ; une touche le rend", async ({
   await page.goto("/fr?shaders-prod&veille=2500");
   await attendreLeMonde(page);
   const banniere = page.locator("header.header, .header").first();
+  await entrerDansLaPage(page);
   // Un vrai geste : le compte repart de zero, et on verifie qu'on est bien
   // eveille avant de ne plus rien faire (sinon la veille a pu s'ouvrir
   // pendant le chargement, qui dure plus que le delai raccourci).
@@ -69,6 +77,7 @@ test("mouvement reduit : les textes s'effacent, la camera ne derive pas", async 
   const page = await context.newPage();
   await page.goto("/fr?shaders-prod&veille=2500");
   await attendreLeMonde(page);
+  await entrerDansLaPage(page);
   const avant = await page.evaluate(poseCamera);
   await page.waitForFunction(() => document.documentElement.getAttribute("data-veille") === "en-cours", null, { timeout: 15_000 });
   await page.waitForTimeout(3000);
@@ -88,7 +97,7 @@ test("le don : apres la 52e seconde, le monde repond et le carnet le garde", asy
   await page.goto("/fr?shaders-prod&veille=2500");
   await attendreLeMonde(page);
   const banniere = page.locator("header.header, .header").first();
-  await page.mouse.move(640, 400);
+  await entrerDansLaPage(page);
   await page.waitForFunction(() => document.documentElement.getAttribute("data-veille") === "en-cours", null, { timeout: 15_000 });
   await expect.poll(async () => Number(await banniere.evaluate((el) => getComputedStyle(el).opacity)), { timeout: 8_000 }).toBeLessThan(0.2);
 
@@ -99,4 +108,18 @@ test("le don : apres la 52e seconde, le monde repond et le carnet le garde", asy
   await page.waitForTimeout(600);
   // Le fondu tient : les regles visent la presence de l'attribut, pas sa valeur.
   expect(Number(await banniere.evaluate((el) => getComputedStyle(el).opacity))).toBeLessThan(0.2);
+});
+
+test("sans un premier defilement, la veille n'entre pas (#270)", async ({ page }) => {
+  // Arrive d'un lien, le visiteur lit la carte sans bouger : il decouvre, il
+  // ne contemple pas. Vu rouge avant le 28/12 : la veille entrait au bout du
+  // delai et vidait l'ecran.
+  test.setTimeout(200_000);
+  await page.goto("/fr?shaders-prod&veille=2500");
+  await attendreLeMonde(page);
+  await page.mouse.move(640, 400);
+  await page.waitForTimeout(7000);
+  await expect(page.locator("html")).not.toHaveAttribute("data-veille", /.+/);
+  await page.mouse.wheel(0, 240);
+  await page.waitForFunction(() => document.documentElement.getAttribute("data-veille") === "en-cours", null, { timeout: 15_000 });
 });

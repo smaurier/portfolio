@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { VEILLE_ATTR, VEILLE_DELAI_MS, VEILLE_DON_S, VEILLE_EVENT, VEILLE_PARAM, veilleDue } from "@/lib/veille";
+import { VEILLE_ATTR, VEILLE_DELAI_MS, VEILLE_DON_S, VEILLE_EVENT, VEILLE_PARAM, veilleDue, veillePermise } from "@/lib/veille";
 import { markTrace } from "./traces-store";
 import { veilleStore } from "./stag-scene/veille-store";
 
@@ -14,7 +14,8 @@ import { veilleStore } from "./stag-scene/veille-store";
  *
  * Elle ne s'ouvre pas : avant la fin de l'arrivee, en mode recit, pendant
  * la fumee du miroir, avec une boite de dialogue ouverte, ni quand l'onglet
- * est cache (rien a contempler). Sous mouvement reduit, les textes
+ * est cache (rien a contempler), ni avant le premier defilement (#270, voir
+ * lib/veille). Sous mouvement reduit, les textes
  * s'effacent quand meme (un fondu), la camera ne derive pas (orbit-camera).
  */
 export default function Veille() {
@@ -36,13 +37,17 @@ export default function Veille() {
     let dernierGeste = performance.now();
     let minuterie = 0;
     let donneur = 0;
+    let aDefile = false;
 
     const peutVeiller = () =>
-      root.getAttribute("data-foyer") === "done" &&
-      !document.body.classList.contains("reading-mode") &&
-      !document.querySelector('[data-miroir="en-cours"]') &&
-      !document.querySelector('[role="dialog"]') &&
-      document.visibilityState === "visible";
+      veillePermise({
+        foyerPose: root.getAttribute("data-foyer") === "done",
+        lecture: document.body.classList.contains("reading-mode"),
+        miroir: !!document.querySelector('[data-miroir="en-cours"]'),
+        dialogue: !!document.querySelector('[role="dialog"]'),
+        visible: document.visibilityState === "visible",
+        aDefile,
+      });
 
     const armer = () => {
       window.clearTimeout(minuterie);
@@ -95,12 +100,17 @@ export default function Veille() {
     };
     const evenements = ["pointermove", "pointerdown", "wheel", "keydown", "touchstart", "scroll"] as const;
     for (const e of evenements) window.addEventListener(e, geste, { passive: true });
+    const defile = () => {
+      aDefile = true;
+    };
+    window.addEventListener("scroll", defile, { passive: true, once: true });
     document.addEventListener("visibilitychange", onVisibilite);
     armer();
     return () => {
       window.clearTimeout(minuterie);
       window.clearTimeout(donneur);
       for (const e of evenements) window.removeEventListener(e, geste);
+      window.removeEventListener("scroll", defile);
       document.removeEventListener("visibilitychange", onVisibilite);
       sortir();
     };

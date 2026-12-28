@@ -4,7 +4,7 @@
 import { SONDE } from "@/lib/sonde";
 
 
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { setConsoleFunction, VSMShadowMap } from "three";
 import { deriveFogTint, readDirectionAccentColor, readDirectionColor } from "./direction-colors";
@@ -22,7 +22,7 @@ import { shouldRenderContinuously } from "@/lib/reduced-motion";
 import { getSceneControls, subscribeSceneControls } from "../scene-controls-store";
 import { getFogTint } from "@/lib/direction-fog";
 import { useReadingMode } from "@/lib/reading-mode-context";
-import { getCouche, useCoucheDuDocument } from "../couche-store";
+import { getCouche, marquerCouche, useCoucheDuDocument } from "../couche-store";
 import { useBasculeCouche } from "./use-bascule-couche";
 import PlancheAmatl, { aUnePlanche } from "../amatl/planche-amatl";
 import XolotlCompanion from "./xolotl-companion";
@@ -136,6 +136,12 @@ export default function PersistentScene() {
   const direction = useCurrentDirection();
   const hour = useAtmosphereHour();
   const readingMode = useReadingMode();
+  // Le repli (R4) passe a la parole ; l'attribut le dit (#255, couche-store).
+  const { replier: replierLecture } = readingMode;
+  const replier = useCallback(() => {
+    replierLecture();
+    marquerCouche("parole");
+  }, [replierLecture]);
   // K5 (12/12) : la couche RENDUE suit la couche choisie apres avoir fige ce qui s'en va.
   const bascule = useBasculeCouche(useCoucheDuDocument(), refs?.reducedMotionRef);
   // Frameloop demand quand tab hidden (28/08 task #60 perf). Canvas
@@ -245,7 +251,7 @@ export default function PersistentScene() {
         commandes sont dans le rail, hors de la scene. */}
     <div className={styles.stage} data-direction={direction} aria-hidden="true">
       {/* R4 (09/12) : une scene qui tombe passe la main au mode recit. */}
-      <FiletDeScene onErreur={readingMode.replier}>
+      <FiletDeScene onErreur={replier}>
       <Canvas
         // Sonde de dev (05/09) : la scene three exposee pour Playwright
         // (diagnostics visuels), jamais en production.
@@ -279,7 +285,7 @@ export default function PersistentScene() {
           state.gl.domElement.addEventListener(
             "webglcontextlost",
             () => {
-              if (getCouche() === "scene") readingMode.replier();
+              if (getCouche() === "scene") replier();
             },
             { once: true },
           );

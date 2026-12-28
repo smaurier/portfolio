@@ -14,7 +14,7 @@
   z-index: 9000;
   width: 120px;
   height: 44px;
-  padding: 3px 10px 0;
+  padding: 3px 5px 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -77,18 +77,25 @@
   border-radius: 12px;
 }
 
+/* 12 px et a portee du doigt (28/12, #261) : a 10 px et 65 %, les mots se
+   lisaient mal, et toucher « Scene » depuis « Texte » ne faisait rien. La
+   pilule garde ses 120 px (au bureau, le couloir s'arrete a 154 px du bord,
+   la ou commencent les cartes du recit) et resserre ses marges ; sous
+   l'espacement de texte (WCAG 1.4.12), les mots peuvent deborder, jamais
+   coupes ni chevauches. Le curseur reste le controle accessible ; les mots
+   sont un raccourci au doigt. */
 .crans {
   display: flex;
   justify-content: space-between;
   margin-top: -1px;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: 0;
-  pointer-events: none;
 }
 
 .crans span {
-  opacity: 0.65;
+  opacity: 0.8;
+  cursor: pointer;
 }
 
 .crans span[data-actif] {
@@ -106,11 +113,8 @@
   .truelle {
     bottom: 1.2rem;
     left: calc(1rem + 52px);
-    width: 136px;
-    padding: 3px 12px 0;
-  }
-  .crans {
-    letter-spacing: 0.04em;
+    width: 140px;
+    padding: 3px 8px 0;
   }
 }
 

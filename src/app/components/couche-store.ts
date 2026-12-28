@@ -107,6 +107,19 @@ export function getCouche(): Couche {
   return lireLeDocument();
 }
 
+/**
+ * Dire la couche sans la retenir (28/12, #255) : le repli de la scene passe a
+ * la parole sans toucher au choix memorise, qui retentera la scene a la
+ * visite suivante ; mais l'attribut et les abonnes suivent la couche reelle
+ * (la truelle disait « Texte », `data-couche` restait sur « scene »).
+ */
+export function marquerCouche(couche: Couche): void {
+  if (typeof document === "undefined") return;
+  document.documentElement.setAttribute("data-couche", couche);
+  window.dispatchEvent(new CustomEvent(COUCHE_EVENT, { detail: { couche } }));
+  for (const l of listeners) l();
+}
+
 export function applyCouche(couche: Couche): void {
   if (typeof document === "undefined") return;
   document.documentElement.setAttribute("data-couche", couche);

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import ObfuscatedEmail from "../../components/obfuscated-email";
 import LegalPage from "../../components/legal-page";
+import { ADRESSE_DU_PROJET, PROJET_KEYS } from "../../../lib/projets";
 import ShortcutsToggle from "../../components/shortcuts-toggle";
 import XolotlCodexReader from "../../components/xolotl-codex-reader";
 import CeQueLeMondeSait from "../../components/ce-que-le-monde-sait";
@@ -88,12 +89,7 @@ function ProjetsPage({ dict, locale, newWindowLabel }: { dict: Dictionary["proje
   const projetsSlug = slugs.projets[locale];
   // Une seule liste pour le sommaire et les cartes (14/12, N3) : l'ancre et
   // le titre ne peuvent pas se separer.
-  const studies = [
-    { id: "nuada", study: dict.nuada, href: "https://nuada-audit.com" },
-    { id: "kleyfrance", study: dict.kleyfrance, href: "https://kleyfrance.fr/" },
-    { id: "synapse", study: dict.synapse, href: "https://github.com/smaurier/claude-synapse" },
-    { id: "radar", study: dict.radar, href: "https://github.com/smaurier/radar-signaux" },
-  ];
+  const studies = PROJET_KEYS.map((id) => ({ id, study: dict[id], href: ADRESSE_DU_PROJET[id] }));
   return (
     <div className="contentPage">
       <RevealOnScroll />

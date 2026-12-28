@@ -7,6 +7,7 @@ import { getDictionary, isLocale, locales, type Locale, type Dictionary } from "
 import { slugs, getPageKeyFromSlug } from "../../../../lib/routes";
 import { SITE_URL, SITE_NAME, AUTHOR_NAME } from "../../../../lib/seo";
 import RevealOnScroll from "@/app/components/stag-scene/reveal-on-scroll";
+import { ADRESSE_DU_PROJET, PROJET_KEYS, type ProjetKey } from "@/lib/projets";
 
 // Route nested case study projet (29/08 task #73). Structure :
 // /[locale]/projets/[projetSlug] (avec slugs localises services/
@@ -14,8 +15,6 @@ import RevealOnScroll from "@/app/components/stag-scene/reveal-on-scroll";
 // "projects" (en) / "proyectos" (es), sinon notFound.
 // Direction : turquoise (Sud, meme que page projets liste).
 
-const PROJET_KEYS = ["nuada", "kleyfrance", "synapse", "radar"] as const;
-type ProjetKey = (typeof PROJET_KEYS)[number];
 
 export async function generateMetadata({
   params,
@@ -82,14 +81,14 @@ function ProjetDetailContent({ projet, newWindowLabel, backHref }: { projet: Dic
         </section>
       ))}
       <p className="projetDetailCta">
-        <a href={
-          projet.slug === "nuada" ? "https://nuada-audit.com" :
-          projet.slug === "kleyfrance" ? "https://kleyfrance.fr/" :
-          "https://github.com/smaurier/claude-synapse"
-        } target="_blank" rel="noopener noreferrer" className="ctaButton">
+        <a href={ADRESSE_DU_PROJET[projet.slug as ProjetKey]} target="_blank" rel="noopener noreferrer" className="ctaButton">
           {projet.cta}
           <span className="sr-only"> ({newWindowLabel})</span>
         </a>
+      </p>
+      {/* En bas aussi (28/12, #275) : on finit l'etude ici, pas en haut. */}
+      <p className="projetDetailBack">
+        <Link href={backHref} className="footerLink">{projet.detail.backCta}</Link>
       </p>
     </div>
   );
