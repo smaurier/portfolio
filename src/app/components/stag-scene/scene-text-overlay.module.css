@@ -272,3 +272,30 @@
     gap: 12px;
   }
 }
+
+/* LA COUCHE TEXTE (28/12 au soir, Sylvain : « La couche texte devrait alors
+   prendre toute la surface je pense et ne pas rester dans des encadres ! »).
+   L'accueil se lit d'un trait, comme les autres pages : plus de cartes
+   placees pour la scene dans le coin bas gauche, une colonne centree (sa
+   mesure et son corps sont dans globals.css, avec ceux des autres pages),
+   le texte a gauche, chaque chapitre separe d'un filet (les cartes, elles,
+   sont defaites dans globals.css : les regles de theme qui les dessinent y
+   vivent, par sous-chaine de classe). */
+:global(body.reading-mode) .overlay {
+  justify-content: center;
+  padding-left: 5vw;
+  padding-right: 5vw;
+  padding-bottom: 0;
+}
+:global(body.reading-mode) .stack {
+  gap: 1.6em;
+}
+:global(body.reading-mode) .chapterKicker,
+:global(body.reading-mode) .chapterLine {
+  /* En bloc : le decoupage en mots (RevealText) les pose en ligne, et sur
+     une colonne large le titre et une phrase courte se collaient. */
+  display: block;
+  text-align: left;
+  max-width: none;
+  margin-left: 0;
+}
