@@ -1368,6 +1368,27 @@ body.reading-mode main {
   justify-content: flex-start !important;
 }
 
+/* LA COUCHE TEXTE, UNE PAGE DE LECTURE (28/12, #258). Elle ressemblait a un
+   etat d'erreur : au telephone, le couloir de 72 px des commandes de scene
+   (X3) restait sans les commandes, et la colonne partait a gauche ; nulle
+   part on ne voyait la direction. La colonne se centre et se mesure pour la
+   lecture, un filet porte la couleur de la direction. */
+body.reading-mode.nahual-lab-reveal main[data-direction],
+body.reading-mode main[data-direction] {
+  padding-left: 5vw !important;
+  padding-right: 5vw !important;
+  border-top: 3px solid var(--direction-color, var(--accent));
+}
+/* Plus specifique que la colonne au tiers gauche du bureau (10/09) : sans
+   scene, il n'y a rien a laisser voir a droite. */
+body.reading-mode.nahual-lab-reveal main[data-direction] .contentPage,
+body.reading-mode main[data-direction] .contentPage {
+  width: 100%;
+  max-width: 68ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 /* Serve cards en fond opaque plutot que blur transparent —
    scene 3D absente, blur nu ne donnerait rien. */
 body.reading-mode .serviceCard,
