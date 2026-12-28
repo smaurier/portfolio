@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Nahual · estudio creativo",
-    "description": "Estudio de Sylvain Maurier, frontend y auditor de accesibilidad. Un venado, cinco direcciones nahuas, sitios de verdad accesibles."
+    "description": "Sylvain Maurier, desarrollador frontend especializado en accesibilidad. Un venado, cinco direcciones nahuas, sitios para todos."
   },
   "common": {
     "nav": {
@@ -149,7 +149,7 @@
     "heroCta": "Ver mis proyectos",
     "roseLabel": "Los cuatro caminos",
     "aboutTitle": "Sobre mí",
-    "aboutText": "Nahual, el estudio, aplica la misma lógica a la web: transformar una idea en un sitio real. ¿La prueba de que funcionó? Que funciona para todos.\n\nSylvain Maurier, desarrollador frontend senior, 10 años de experiencia (React, Next.js, Vue/Nuxt, React Native). Especializado en accesibilidad digital (RGAA/WCAG), con una convicción simple: la accesibilidad se programa, no solo se audita.",
+    "aboutText": "Nahual, el estudio, aplica la misma lógica a la web: transformar una idea en un sitio real. La prueba se puede comprobar: el sitio se recorre con el teclado, se lee sin la escena y publica el estado de su accesibilidad.\n\nSylvain Maurier, desarrollador frontend senior, 10 años de experiencia (React, Next.js, Vue/Nuxt, React Native). Especializado en accesibilidad digital (RGAA/WCAG), con una convicción simple: la accesibilidad se programa, no solo se audita.",
     "githubCta": "Ver mi código en GitHub →",
     "contactCta": "Contactarme",
     "chaptersLabel": "El relato del ciervo, cuatro capítulos",
@@ -203,12 +203,12 @@
     "nuada": {
       "slug": "nuada",
       "title": "Nuada · auditoría de accesibilidad RGAA",
-      "text": "Sitio vitrina y motor de auditoría RGAA. Conformidad WCAG 2.2, SEO multilingüe, posicionamiento como «el auditor que programa la solución».",
+      "text": "Sitio vitrina de una oferta de auditoría RGAA. Apunta a WCAG 2.2 nivel AAA, SEO multilingüe, posicionamiento como «el auditor que programa la solución».",
       "context": "El mercado francés de auditorías RGAA está saturado de informes PDF que nadie sabe implementar. Nuada nació con una idea simple: entregar el código de corrección, no solo el diagnóstico.",
       "role": "Product owner, dirección artística, desarrollo completo. Solo builder.",
       "stack": "Astro, TypeScript, MDX, i18n nativo fr/en/es, alojamiento Netlify.",
-      "highlights": "Posicionamiento raro frente a firmas clásicas («el auditor que programa»). Tarifas públicas transparentes. Demo de auditoría rápida en línea sobre URL enviada.",
-      "outcome": "En línea desde agosto 2026. Primeras conversaciones con 3 prospectos entre septiembre y octubre.",
+      "highlights": "Posicionamiento raro frente a firmas clásicas («el auditor que programa»). Tarifas públicas. Calculadora de estimación en línea: cuatro preguntas, una horquilla de precios.",
+      "outcome": "En línea desde agosto de 2026, en tres idiomas.",
       "cta": "Ver el sitio →",
       "detail": {
         "readMoreCta": "Leer el estudio completo →",
@@ -225,7 +225,7 @@
           },
           {
             "title": "La arquitectura del sitio",
-            "text": "Astro para la generación estática, i18n nativo para fr/en/es sin sobrecoste, MDX para los artículos de fondo, alojamiento en Netlify con ramas de previsualización para cada nuevo contenido. El sitio cumple él mismo el RGAA 4.1 por construcción: ningún apaño posterior a la auditoría, cada componente se piensa accesible desde su escritura inicial. Un enfoque de accesibilidad guiado por los tests, que sirve de ejemplo."
+            "text": "Astro para la generación estática, i18n nativo para fr/en/es sin sobrecoste, MDX para los artículos de fondo, alojamiento en Netlify con ramas de previsualización para cada nuevo contenido. El sitio apunta él mismo a WCAG 2.2 nivel AAA desde la escritura de cada componente, en lugar de corregirse después; su auditoría completa está por hacer. Un enfoque de accesibilidad guiado por los tests, que sirve de ejemplo."
           },
           {
             "title": "Lo que Nuada me enseña",
@@ -246,7 +246,7 @@
       "role": "Dirección artística, creación del logo, rediseño del tema WordPress a medida.",
       "stack": "WordPress, ACF Pro, tema responsivo a medida, animaciones GSAP sutiles.",
       "highlights": "Carta visual industrial sin caer en el cliché «heavy metal». Fototeca de productos organizada por sector (naval / offshore / defensa). SEO B2B multilingüe.",
-      "outcome": "Sitio en línea, tiempo de carga dividido por 3, mobile-friendly, formularios de presupuesto unificados.",
+      "outcome": "Sitio en línea, aligerado (imágenes WebP, caché de Cloudflare), mobile-friendly, formularios de presupuesto unificados.",
       "cta": "Ver el sitio →",
       "detail": {
         "readMoreCta": "Leer el estudio completo →",
@@ -267,7 +267,7 @@
           },
           {
             "title": "El impacto concreto",
-            "text": "Tiempo de carga dividido por 3 (WordPress optimizado, imágenes WebP, caché de Cloudflare). Diseño adaptable mobile-first. Formularios de presupuesto unificados, con condiciones precargadas según el sector objetivo. Comentarios del cliente: los primeros contactos entrantes son más cualificados, porque los prospectos llegan habiendo entendido la especialización antes de escribir."
+            "text": "Un sitio aligerado: WordPress optimizado, imágenes WebP, caché de Cloudflare. Diseño adaptable mobile-first. Formularios de presupuesto unificados, con condiciones precargadas según el sector objetivo. Comentarios del cliente: los primeros contactos entrantes son más cualificados, porque los prospectos llegan habiendo entendido la especialización antes de escribir."
           },
           {
             "title": "Lo que saco de aquí",
@@ -280,11 +280,11 @@
       "slug": "synapse",
       "title": "Synapse",
       "text": "Plugin de código abierto para Claude Code: sincroniza la memoria de un asistente de IA entre varias máquinas y proyectos en lugar de duplicarla.",
-      "context": "Usando Claude Code en 3 máquinas (personal, misión LR, laptop), perdía la continuidad: cada máquina tenía su propia memoria, ninguna conocía el contexto de las demás. Duplicación manual lenta y frágil.",
+      "context": "Usando Claude Code en varias máquinas (personal, trabajo, portátil), perdía la continuidad: cada máquina tenía su propia memoria, ninguna conocía el contexto de las demás. Duplicación manual lenta y frágil.",
       "role": "Concepto, arquitectura, desarrollo completo, tests, docs, publicación. Solo.",
       "stack": "Node.js, TypeScript, hooks de Claude Code, sincronización git en segundo plano, caché local inteligente.",
-      "highlights": "Detección de colisiones de sync (dos máquinas escribiendo al mismo tiempo). Estructura de memoria nombrada (feedback/project/user/reference). 283 tests, CI en verde desde el primer día. Publicado en código abierto desde el día 1.",
-      "outcome": "Publicado en github.com/smaurier/claude-synapse. Plugin adoptado diariamente en mis 3 máquinas. Base sólida para una comunidad futura.",
+      "highlights": "Detección de colisiones de sync (dos máquinas escribiendo al mismo tiempo). Estructura de memoria nombrada (feedback/project/user/reference). Más de 700 tests, CI en Ubuntu y Windows. Publicado en código abierto desde el día 1.",
+      "outcome": "Publicado en github.com/smaurier/claude-synapse. Plugin usado a diario en mis máquinas. Base sólida para una comunidad futura.",
       "cta": "Ver el código →",
       "detail": {
         "readMoreCta": "Leer el estudio completo →",
@@ -305,7 +305,7 @@
           },
           {
             "title": "La calidad como obligación",
-            "text": "283 tests desde la primera publicación, integración continua en verde, cobertura superior al 80 %. ¿Por qué tanto rigor para un plugin personal? Porque la memoria es un bien valioso: un fallo que sobrescribe una entrada en silencio es contexto perdido que no volveré a encontrar. Aquí el TDD no es un dogma, es la garantía de que la memoria no se corrompe."
+            "text": "Casi 300 tests desde la primera publicación, más de 700 hoy, integración continua en verde en Ubuntu y Windows. ¿Por qué tanto rigor para un plugin personal? Porque la memoria es un bien valioso: un fallo que sobrescribe una entrada en silencio es contexto perdido que no volveré a encontrar. Aquí el TDD no es un dogma, es la garantía de que la memoria no se corrompe."
           },
           {
             "title": "La apertura a la comunidad",
@@ -840,7 +840,7 @@
   },
   "accessibilite": {
     "title": "Declaración de accesibilidad",
-    "intro": "Nahual se compromete a hacer su sitio accesible conforme al Referencial general de mejora de la accesibilidad (RGAA) versión 4.1.",
+    "intro": "Nahual se compromete a hacer su sitio accesible conforme al Referencial general de mejora de la accesibilidad (RGAA) versión 4.1.2.",
     "demo": {
       "title": "Pruébalo tú mismo",
       "intro": "Una declaración dice lo que se hizo. No lo demuestra. Aquí hay tres cosas para probar, en esta misma página: la máquina responde en directo.",
@@ -858,19 +858,37 @@
     "sections": [
       {
         "title": "Estado de conformidad",
-        "text": "Todavía no se ha realizado ninguna auditoría RGAA completa de este sitio. Por lo tanto no puede declarar una tasa de conformidad, y no la declara. Lo que sigue es una autoevaluación, con sus mediciones.\n\nLo que está medido y automatizado: cero violaciones detectadas por axe-core en las cinco páginas, en las dos caras y en los tres idiomas; el recorrido con teclado se verifica mediante una prueba automática, al principio de la página y después del acto de salida; el contraste del texto del documento se verifica en ambas caras.\n\nLa auditoría completa, criterio por criterio, está prevista después del examen RGAA de octubre de 2026. Su tasa y su lista de no conformidades se publicarán aquí."
+        "text": "Nahual (nahual.fr) es no conforme con el RGAA versión 4.1.2. Es la mención que el referencial impone mientras no se haya realizado una auditoría completa: no dice que el sitio sea inaccesible, dice que todavía no se ha medido criterio por criterio.\n\nLa auditoría completa se publicará aquí, con su tasa y su lista de no conformidades."
+      },
+      {
+        "title": "Resultado de las pruebas",
+        "text": "Sin auditoría, no hay tasa. Esto es lo que se mide, y lo que la máquina comprueba.\n\nEl 28 de diciembre de 2026, axe-core, con las reglas WCAG 2.0, 2.1 y 2.2 de niveles A y AA y sus buenas prácticas, no detecta ninguna violación en ocho páginas (la portada, las cuatro direcciones, el Códice, el mapa del sitio, esta página), en los tres idiomas, en la cara clara y en la cara oscura, en ordenador y en móvil emulado. Una herramienta solo ve una parte de los criterios: esta verificación no equivale a una auditoría.\n\nEl recorrido con teclado se verifica mediante una prueba automática, al principio de la página y después del acto de salida; el contraste del texto del documento se verifica en ambas caras; el del texto sobre la escena animada se mide píxel a píxel, la herramienta no sabe leerlo."
       },
       {
         "title": "Contenidos no accesibles",
-        "text": "La escena tridimensional es INTERACTIVA, no decorativa: se recorre con el teclado y con el mando, se orienta, se pausa. Todo lo que cuenta existe también fuera de ella.\n\nLas alternativas: el modo relato apaga la escena y devuelve la misma página en texto, con sus cantos y sus capítulos; un control de pausa congela el movimiento (tecla G o el botón de la columna, WCAG 2.2.2); se respeta la preferencia de movimiento reducido del sistema; hay una descripción textual de la escena.\n\nLo que queda por verificar: la lectura con un lector de pantalla real aún no se ha probado en todas las páginas, y la demostración de esta página recalcula el nombre accesible en lugar de leer el del navegador, lo que puede divergir."
+        "text": "No conformidades conocidas, detectadas por la autoevaluación:\n- a 320 × 256 px (zoom al 400 %), los controles de la escena (Pausa, Herramientas, la paleta, la brújula, el sonido) tapan la tarjeta de texto (criterio 10.11);\n- el mismo modo, que apaga la escena y muestra la página en texto, tiene tres nombres según el lugar: «Leer el sitio en texto», «Texto» y «modo relato» (WCAG 3.2.4).\n\nPor verificar:\n- el enlace que cierra cada página está sobre la escena animada, con un halo: verificado letra por letra en el móvil, su contraste no está garantizado en todas partes en la cara clara (criterio 3.2);\n- en el móvil, tras unos veinte segundos sin gesto, la tarjeta de texto, el menú y los controles se desvanecen hasta el siguiente gesto;\n- la lectura con un lector de pantalla real aún no se ha probado en todas las páginas;\n- la demostración de esta página recalcula el nombre accesible en lugar de leer el del navegador, lo que puede divergir.\n\nLa escena tridimensional es INTERACTIVA, no decorativa: se recorre con el teclado y con el mando, se orienta, se pausa. Todo lo que cuenta existe también fuera de ella: el modo relato apaga la escena y devuelve la misma página en texto, con sus cantos y sus capítulos; un control de pausa congela el movimiento (tecla G o el botón de la columna, WCAG 2.2.2); se respeta la preferencia de movimiento reducido del sistema; hay una descripción textual de la escena.\n\nExenciones por carga desproporcionada: ninguna. Contenidos no sujetos a la obligación de accesibilidad: ninguno."
       },
       {
         "title": "Elaboración de esta declaración",
-        "text": "Declaración elaborada el 28 de agosto de 2026, actualizada el 15 de septiembre de 2026, sobre la base de una autoevaluación.\n\nTecnologías: HTML, CSS, JavaScript, WebGL. Herramientas: axe-core, Playwright. Entorno de prueba: Chromium y WebKit, en ordenador y en móvil emulado. Páginas probadas: la portada, las cuatro direcciones, el Códice, el mapa del sitio, esta página. Tres idiomas.\n\nUna auditoría externa está prevista tras la obtención de la certificación RGAA."
+        "text": "Declaración elaborada el 28 de agosto de 2026, actualizada el 28 de diciembre de 2026, sobre la base de una autoevaluación.\n\nTecnologías: HTML, CSS, JavaScript, WebGL. Herramientas: axe-core, Playwright, una medición del contraste píxel a píxel. Entorno de prueba: Chromium, en ordenador y en móvil emulado; WebKit para algunos recorridos. Páginas probadas: la portada, las cuatro direcciones, el Códice, el mapa del sitio, esta página. Tres idiomas."
       },
       {
         "title": "Retroalimentación y contacto",
-        "text": "Para reportar una dificultad de acceso u obtener una versión alternativa de un contenido, contactar bonjour@nahual.fr. En caso de no respuesta en 60 días, contactar al Defensor de derechos francés: https://www.defenseurdesdroits.fr."
+        "text": "Si no consigues acceder a un contenido o a un servicio, escribe a bonjour@nahual.fr para obtener una alternativa accesible, o el contenido en otra forma."
+      },
+      {
+        "title": "Vías de recurso",
+        "text": "Este procedimiento sirve si has señalado un defecto de accesibilidad que te impide acceder a un contenido o a un servicio del sitio, y no has obtenido una respuesta satisfactoria.\n\nPuedes escribir al Defensor de los Derechos francés (Défenseur des droits), contactar con su delegado más cercano, o enviar una carta por correo, gratuita y sin sello: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07, Francia.",
+        "links": [
+          {
+            "label": "Escribir al Défenseur des droits (en francés)",
+            "href": "https://www.defenseurdesdroits.fr/nous-contacter-355"
+          },
+          {
+            "label": "Encontrar un delegado del Défenseur des droits (en francés)",
+            "href": "https://www.defenseurdesdroits.fr/carte-des-delegues"
+          }
+        ]
       },
       {
         "title": "Atajos de teclado",
