@@ -691,6 +691,23 @@ body.nahual-lab-reveal main::before {
   mix-blend-mode: overlay;
 }
 
+/* LE PIED DE PAGE SORT DE L'IMAGE (29/12, #284, DA-22). En fin de page, la
+   bande arrivait comme un bord net pose sur la scene (« pied de page noir
+   sans transition », fin du Nord). La scene s'y fond desormais : un degrade
+   de 72 px vers la couleur de la bande, juste au-dessus d'elle. 72 et non
+   120 : au-dessus commence la cloture (« Retour au Centre »), qu'aucun voile
+   ne doit toucher. */
+body.nahual-lab-reveal:not(.reading-mode) .siteFooter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 72px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(var(--panel-deep-rgb), 0), rgba(var(--panel-deep-rgb), 0.92));
+}
+
 /* Variables de direction cardinale (Phase Codex 27/08). Le CSS lit
    data-direction sur <main> et pose les teintes cardinale + accent
    complémentaire pour tous les enfants — cards, liens, hover.
