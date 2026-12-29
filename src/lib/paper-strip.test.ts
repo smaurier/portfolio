@@ -63,6 +63,85 @@ describe("stepStrip (gravite, vent, contraintes de distance)", () => {
   });
 });
 
+/** Plus grand ecart d'un point a la corde ancre-bout, rapporte a la corde. */
+function bend(points: { x: number; y: number; z: number }[]): number {
+  const a = points[0];
+  const b = points[points.length - 1];
+  const ab = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z };
+  const l2 = ab.x * ab.x + ab.y * ab.y + ab.z * ab.z;
+  let worst = 0;
+  for (const p of points) {
+    const ap = { x: p.x - a.x, y: p.y - a.y, z: p.z - a.z };
+    const k = (ap.x * ab.x + ap.y * ab.y + ap.z * ab.z) / l2;
+    worst = Math.max(worst, Math.hypot(ap.x - ab.x * k, ap.y - ab.y * k, ap.z - ab.z * k));
+  }
+  return worst / Math.sqrt(l2);
+}
+
+describe("le battement (29/12, #284 : une bande droite se lit comme un piquet)", () => {
+  const WIND = { x: -2, y: 0, z: 0.4 };
+
+  it("sans battement, une chaine dans un vent constant se fige en ligne droite (le defaut)", () => {
+    const strip = createStrip(9, 0.45, PIN);
+    for (let i = 0; i < 240; i++) stepStrip(strip, 1 / 60, PIN, WIND, { gravity: 5 });
+    expect(bend(strip.points)).toBeLessThan(0.02);
+  });
+
+  it("avec battement, une onde court le long de la bande : elle ondule, sans se rompre", () => {
+    const strip = createStrip(9, 0.45, PIN);
+    let most = 0;
+    for (let i = 0; i < 240; i++) {
+      stepStrip(strip, 1 / 60, PIN, WIND, { gravity: 5, flutter: { amplitude: 6, frequency: 1.3, waves: 1.2, time: i / 60, phase: 0 } });
+      if (i >= 120) most = Math.max(most, bend(strip.points));
+    }
+    expect(most).toBeGreaterThan(0.06);
+    expect(most).toBeLessThan(0.4);
+    for (const len of segmentLengths(strip.points)) expect(Math.abs(len - strip.segment) / strip.segment).toBeLessThan(0.05);
+  });
+
+  it("le battement est une onde : le bout ne bat pas en phase avec le milieu", () => {
+    const strip = createStrip(9, 0.45, PIN);
+    const mid: number[] = [];
+    const tip: number[] = [];
+    for (let i = 0; i < 240; i++) {
+      stepStrip(strip, 1 / 60, PIN, NO_WIND, { gravity: 5, flutter: { amplitude: 6, frequency: 1.3, waves: 1.2, time: i / 60, phase: 0 } });
+      if (i >= 120) {
+        mid.push(strip.points[4].x);
+        tip.push(strip.points[8].x);
+      }
+    }
+    const peak = (s: number[]) => s.indexOf(Math.max(...s));
+    expect(peak(mid)).not.toBe(peak(tip));
+  });
+});
+
+describe("le collider (29/12, #284 : les bandes du dos se posent sur le corps au lieu de le traverser)", () => {
+  // Un tronc couche le long de z, rayon 0,3, la bande epinglee sur son flanc haut.
+  const A = { x: 0, y: 0, z: -1 };
+  const B = { x: 0, y: 0, z: 1 };
+  const ON_FLANK = { x: 0.2, y: 0.24, z: 0 };
+
+  it("sans collider, la bande pend a travers le tronc", () => {
+    const strip = createStrip(9, 0.5, ON_FLANK);
+    for (let i = 0; i < 120; i++) stepStrip(strip, 1 / 60, ON_FLANK, NO_WIND);
+    expect(Math.min(...strip.points.map((p) => Math.hypot(p.x, p.y)))).toBeLessThan(0.25);
+  });
+
+  it("avec collider, aucun point n'entre dans le tronc : elle s'y pose, meme poussee contre lui", () => {
+    const strip = createStrip(9, 0.5, ON_FLANK);
+    for (let i = 0; i < 120; i++) stepStrip(strip, 1 / 60, ON_FLANK, { x: -1.8, y: 0, z: 0 }, { gravity: 5, collider: { a: A, b: B, radius: 0.3 } });
+    for (const p of strip.points.slice(1)) expect(Math.hypot(p.x, p.y)).toBeGreaterThan(0.3 * 0.97);
+    // Et elle descend le long du flanc, sous l'epingle.
+    expect(strip.points[8].y).toBeLessThan(ON_FLANK.y - 0.2);
+  });
+
+  it("le collider suit ses extremites : au-dela du segment, c'est une calotte", () => {
+    const strip = createStrip(5, 0.3, { x: 0, y: 0.35, z: 1.2 });
+    for (let i = 0; i < 120; i++) stepStrip(strip, 1 / 60, { x: 0, y: 0.35, z: 1.2 }, NO_WIND, { collider: { a: A, b: B, radius: 0.3 } });
+    for (const p of strip.points.slice(1)) expect(Math.hypot(p.x, p.y, Math.max(0, p.z - 1))).toBeGreaterThan(0.3 * 0.97);
+  });
+});
+
 describe("la longueur d'un segment, sqrt plutot que Math.hypot", () => {
   it("donne le meme nombre a l'echelle du decor", () => {
     // Math.hypot protege du depassement de capacite : il met les
