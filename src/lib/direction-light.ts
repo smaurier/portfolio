@@ -157,12 +157,19 @@ export function sunDirection(t: number, afternoon = false): Dir3 {
   return afternoon ? { x: -d.x, y: d.y, z: d.z } : d;
 }
 
-/** Direction de la lune : 9 deg au-dessus de l'horizon la nuit (sous le
- * bandeau de navigation : le cadre s'arrete vers 19 deg), elle se couche
- * entre t = 0.02 et t = 0.18, pendant qu'elle est encore dans le cadre. */
+/** Hauteur du disque de la lune la nuit, en degres. */
+export const MOON_ELEVATION_DEG = 5;
+
+/** Direction du disque de la lune : 5 deg au-dessus de l'horizon la nuit,
+ * elle se couche entre t = 0.02 et t = 0.18, pendant qu'elle est encore
+ * dans le cadre. A 9 deg jusqu'au 29/12 (#284 DA-12) : le disque touchait
+ * la ligne de seuil en haut a gauche (a 1280 x 720, le haut de la lune
+ * sous la premiere ligne). A 5, elle se pose entre les deux collines, dont
+ * les cretes sont a 1-2 deg. La lumiere de nuit du Sud n'en depend pas
+ * (son propre reglage, `night` du rig) : rien ne change dans les ombres. */
 export function moonDirection(t: number): Dir3 {
   const set = smooth((t - 0.02) / 0.16);
-  return fromAngles(MOON_AZIMUTH, (9 - 22 * set) * (Math.PI / 180));
+  return fromAngles(MOON_AZIMUTH, (MOON_ELEVATION_DEG - 22 * set) * (Math.PI / 180));
 }
 
 /** Le soleil est-il leve (au-dessus de l'horizon) a t ? */

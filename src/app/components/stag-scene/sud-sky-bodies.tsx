@@ -153,7 +153,7 @@ export default function SudSkyBodies() {
     const k = refletStore.k;
 
     // La lune : a l'ouest, elle se couche quand le soleil monte (moonDirection,
-    // la meme direction que la lumiere de nuit) ; elle palit avec le jour.
+    // basse, entre les collines, DA-12) ; elle palit avec le jour.
     const moon = moonRef.current;
     if (moon) {
       const md = moonDirection(day);
