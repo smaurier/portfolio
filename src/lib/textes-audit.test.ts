@@ -34,7 +34,9 @@ describe("#288 une seule adresse LinkedIn", () => {
     expect(AUTHOR_LINKEDIN).toBe("https://www.linkedin.com/in/smaurier/");
     const enDur = fichiers(SRC).filter((f) => !f.endsWith(join("lib", "seo.ts")) && !f.endsWith(".test.ts") && /linkedin\.com\/in\//.test(readFileSync(f, "utf8")));
     expect(enDur).toEqual([]);
-  });
+    // Il lit tout `src` : 5 s ne suffisent pas quand une suite e2e tourne a
+    // cote (29/12, deux poussees refusees pour un depassement de temps, vert seul).
+  }, 20_000);
 });
 
 describe("#297 noms propres et crédits", () => {
