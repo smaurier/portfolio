@@ -147,6 +147,17 @@
   transform: scaleX(1);
 }
 
+/* LE TRAIT A L'ENCRE, LE JOUR (29/12, #284 DA-17). Les accents
+   complementaires sont faits pour la nuit : sur le papier, le vert de
+   l'Ouest, l'or du Sud et du Nord, le bleu de l'Est tombaient a 1,6-2,7:1,
+   un filet flou a 1 px. Le jour, le trait prend sa teinte melee d'encre,
+   comme un pigment de codex, et deux pixels : il tient 3:1 (WCAG 1.4.11).
+   L'oracle : fin-de-page-jour.spec. */
+:global(html[data-theme="light"]) .underline {
+  height: 2px;
+  background: color-mix(in srgb, var(--closure-accent) 45%, var(--ink));
+}
+
 /* Le lien de la suite (09/12, E3) : souligne comme les noms de la rose, sur
    le meme halo, sans pilule. Le rembourrage garde une cible de 44 px. */
 .cta {

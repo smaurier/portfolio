@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/immutability -- pattern gamedev r3f useFrame : mutation d'objets three a 60 fps (meme precedent que sud-sky). */
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import { aztecYear } from "aztec-year";
@@ -57,6 +57,13 @@ const TURQUOISE = new Color("#2aa6b8");
  * rendu translucide par le revelateur curseur (plancher d'opacite en tete
  * de page), la partie enfouie se voyait a travers ; le rocher est POSE. */
 const EMERGED = 0.95;
+/** LE CENTRE DE L'ARC, SELON LE CHEMIN DE LA CAMERA (29/12, #284 DA-17).
+ * Devant le cerf (0) pour le chemin du telephone ; au bureau, la camera
+ * finit le Sud de biais et le signe restait rogne au coin bas droit, une
+ * barre turquoise qu'on ne lisait pas (17 a 35 % du signe dans le cadre a
+ * 100 %, de 1280 a 1920 px). A -35 deg sur l'arc, il est entier tout le
+ * debut de la page, s'embrase dans le cadre, et en sort avant la fin. */
+const ARC_CENTER_BUREAU = (-35 * Math.PI) / 180;
 
 /** Un noeud du GLB (mesh ou groupe de primitives) en meshes statiques,
  * centre a l'origine, ramene a `width` u de large ; rend aussi l'epaisseur
@@ -88,6 +95,14 @@ export default function YearStones() {
   const year = useMemo(() => aztecYear(), []);
   const uniforms = useMemo(() => createXiuhcoatlUniforms(), []);
   const dissolutionPossible = sceneRefs?.perfProfile.departDissous ?? true;
+  // Le chemin de la camera change a 768 px (orbit-camera) : l'arc le suit.
+  const [telephone, setTelephone] = useState(() => window.innerWidth < 768);
+  useEffect(() => {
+    const lire = () => setTelephone(window.innerWidth < 768);
+    window.addEventListener("resize", lire);
+    return () => window.removeEventListener("resize", lire);
+  }, []);
+  const centre = telephone ? 0 : ARC_CENTER_BUREAU;
   const material = useMemo(() => {
     const m = createTurquoiseMaterial(TURQUOISE.clone(), getMictlanSky(), uniforms) as MeshPhysicalMaterial;
     m.transparent = false;
@@ -120,7 +135,10 @@ export default function YearStones() {
       // XY du GLB -> XZ du sol : le haut du glyphe (+y) part vers -z, le
       // loin ; l'epaisseur (z) devient la hauteur.
       group.rotation.x = -Math.PI / 2;
-      group.position.set(0, terrainHeightWorld(0, ARC_RADIUS) + thickness * (EMERGED - 0.5), ARC_RADIUS);
+      // Le haut du glyphe reste vers le loin, ou qu'il soit sur l'arc.
+      const gx = Math.sin(centre) * ARC_RADIUS;
+      const gz = Math.cos(centre) * ARC_RADIUS;
+      group.position.set(gx, terrainHeightWorld(gx, gz) + thickness * (EMERGED - 0.5), gz);
       glyphHolder.add(group);
       added.push({ holder: glyphHolder, node: group });
     }
@@ -130,7 +148,7 @@ export default function YearStones() {
       for (let i = 0; i < year.number; i++) {
         const side = i % 2 === 0 ? -1 : 1;
         const rank = Math.floor(i / 2) + 1;
-        const a = side * (rank * DOT_STEP * 1.2 + GLYPH_WIDTH / ARC_RADIUS / 2 + 0.06);
+        const a = centre + side * (rank * DOT_STEP * 1.2 + GLYPH_WIDTH / ARC_RADIUS / 2 + 0.06);
         const x = Math.sin(a) * ARC_RADIUS;
         const z = Math.cos(a) * ARC_RADIUS;
         const { group, thickness } = bakeFlat(dotSrc, material, dotWidth);
@@ -143,7 +161,7 @@ export default function YearStones() {
     return () => {
       for (const { holder, node } of added) holder.remove(node);
     };
-  }, [scene, year.bearer, year.number, material]);
+  }, [scene, year.bearer, year.number, material, centre]);
 
   useFrame((state) => {
     const south = direction === "turquoise";
@@ -209,7 +227,7 @@ export default function YearStones() {
   });
 
   return (
-    <group ref={groupRef} visible={false}>
+    <group ref={groupRef} name="pierres-de-l-annee" visible={false}>
       <group ref={glyphRef} />
       <group ref={dotsRef} />
     </group>
