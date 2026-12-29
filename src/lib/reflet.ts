@@ -152,8 +152,25 @@ export function fogPaperFor(direction?: DirectionKey): number {
   return (direction && REFLET_FOG_PAPER[direction]) ?? REFLET.fogPaper;
 }
 export function refletFogColorFor(night: ColorRgb255, k: number, direction?: DirectionKey): ColorRgb255 {
-  const t = fogPaperFor(direction) * k;
+  return refletFogColorPapier(night, k, fogPaperFor(direction));
+}
+/** La meme couleur, pour une part de papier donnee (celle qui traverse). */
+export function refletFogColorPapier(night: ColorRgb255, k: number, papier: number): ColorRgb255 {
+  const t = papier * k;
   return { r: lerp(night.r, REFLET_PAPER.r, t), g: lerp(night.g, REFLET_PAPER.g, t), b: lerp(night.b, REFLET_PAPER.b, t) };
+}
+
+/**
+ * LA PART DE PAPIER PASSE COMME LA TEINTE (29/12, N20). Elle suivait la
+ * route : au changement de page, elle sautait d'une image en face claire
+ * (Nord vers Est : 94 % du passage en une image ; le Nord est tout papier,
+ * l'Est a 0,78), quand la teinte traverse depuis le 16/09 (approachTint).
+ * Meme easing, meme alpha de traversee ; a la premiere image, elle se pose.
+ */
+export function approachPapier(courant: number | null, cible: number, alpha: number): number {
+  if (courant === null) return cible;
+  const suivant = courant + (cible - courant) * alpha;
+  return Math.abs(cible - suivant) < 1e-3 ? cible : suivant;
 }
 
 /** Le dome de ciel (Sud, Ouest, Est) : la photo, l'aube, le crepuscule
