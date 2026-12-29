@@ -3,9 +3,9 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { BufferGeometry, DataTexture, DoubleSide, LinearFilter, MeshStandardMaterial, RGBAFormat, SRGBColorSpace, UnsignedByteType, Vector3, type Object3D, type Group } from "three";
+import { BufferGeometry, DataTexture, DoubleSide, LinearFilter, MeshStandardMaterial, RGBAFormat, SRGBColorSpace, UnsignedByteType, Vector3, type Object3D, type Group, type Mesh, type SkinnedMesh } from "three";
 import { bakeAmate } from "@/lib/amate-texture";
-import { createStrip, stepStrip, type Strip } from "@/lib/paper-strip";
+import { createStrip, stepStrip, type Strip, type StripOptions } from "@/lib/paper-strip";
 import { createRibbonGeometry, updateRibbon } from "./ribbon-geometry";
 import { useCurrentDirection } from "./use-current-direction";
 import { useSceneRefs } from "./scene-refs-context";
@@ -19,7 +19,7 @@ import { useSceneRefs } from "./scene-refs-context";
  * propre au Mictlan (retour Sylvain 02/09).
  *
  * Simulation : chaines Verlet (lib/paper-strip.ts, testee), epinglees a
- * des os du cerf (position monde lue chaque frame), gravite legere, meme
+ * des sommets de la peau du cerf (lus chaque frame), gravite legere, meme
  * vent que les lames (Est -> Ouest) avec rafales et turbulence par
  * bandelette. Rendu : un ruban par bandelette (2 sommets par point,
  * geometrie mise a jour chaque frame), papier creme mat qui prend la
@@ -65,39 +65,57 @@ function textureAmate(): DataTexture {
   textureAmatePartagee = t;
   return t;
 }
-/** Ancrages : os (noms sans point, GLTFLoader) + decalage local monde. */
-const ANCHORS: { bone: string; offset: [number, number, number]; length: number }[] = [
-  // Ancrages EN SURFACE (deuxieme capture 02/09 : ancrees sur les os,
-  // a l'interieur du volume, les bandelettes pendaient dans le corps et
-  // ne se voyaient pas). Bois : aux pointes, de part et d'autre de la
-  // tete. Dos : au-dessus de l'echine.
-  // Troisieme capture 02/09 : ancres trop hautes, les bandelettes
-  // pendaient AU-DESSUS des bois. Ancres aux pointes des bois (a peine
-  // au-dessus du noeud, ecartees du crane pour pendre a cote de la
-  // tete) et sur le haut des flancs (ecartees de l'echine pour pendre
-  // le long du corps, pas dedans).
-  { bone: "Stag_Horns", offset: [-0.42, 0.26, 0.28], length: 0.7 },
-  { bone: "Stag_Horns", offset: [0.44, 0.28, 0.22], length: 0.65 },
-  { bone: "Stag_Horns", offset: [-0.34, 0.3, -0.28], length: 0.55 },
-  { bone: "Stag_Horns", offset: [0.36, 0.3, -0.3], length: 0.55 },
-  { bone: "Torso2", offset: [0.34, 0.22, 0], length: 0.6 },
-  { bone: "Back", offset: [-0.32, 0.2, 0.05], length: 0.55 },
-  { bone: "Torso3", offset: [0.33, 0.2, -0.05], length: 0.5 },
+/** LES BANDELETTES SONT NOUEES A LA PEAU (29/12, #284, DA-14). Elles
+ * etaient epinglees a un os PLUS un decalage pose dans le monde, regle sur
+ * le cerf vu de dos : deja au repos, l'ancre flottait de 5 a 31 cm de la
+ * peau, et quand le cerf broutait, une bande pendait dans le vide devant
+ * lui, droite comme un piquet plante. Chaque ancre est desormais UN SOMMET
+ * du maillage (le geste des accessoires sur un personnage anime) : la
+ * pointe d'un bois (maille rigide sous l'os de la tete) ou le haut d'un
+ * flanc (maille skinnee, `getVertexPosition`). Sommets choisis le 29/12 au
+ * plus pres des intentions du 02/09 : aux pointes des bois, de part et
+ * d'autre de la tete ; sur le haut des flancs, pour pendre le long du corps.
+ * Et plus courtes, recoupees a la silhouette (reco du 28/12). */
+const ANCHORS: { mesh: "Stag_Horns" | "Stag_2"; vertex: number; length: number }[] = [
+  { mesh: "Stag_Horns", vertex: 333, length: 0.42 }, // pointe avant du bois gauche
+  { mesh: "Stag_Horns", vertex: 1889, length: 0.4 }, // pointe avant du bois droit
+  { mesh: "Stag_Horns", vertex: 547, length: 0.34 }, // andouiller arriere gauche
+  { mesh: "Stag_Horns", vertex: 2160, length: 0.34 }, // andouiller arriere droit
+  { mesh: "Stag_2", vertex: 1804, length: 0.38 }, // haut du flanc droit, milieu du dos
+  { mesh: "Stag_2", vertex: 270, length: 0.36 }, // haut du flanc gauche, croupe
+  { mesh: "Stag_2", vertex: 1736, length: 0.34 }, // haut du flanc droit, garrot
 ];
 const WIND_BASE = { x: -1.8, y: 0.05, z: 0.4 };
 /** Papier : pend franchement (gravite 5 au lieu de 3.5 par defaut), le
- * vent le souleve sans l'emporter. */
-const STRIP_OPTIONS = { gravity: 5 };
+ * vent le souleve sans l'emporter. Le battement (lib/paper-strip) fait
+ * courir une onde le long de la bande : sans lui, une chaine dans un vent
+ * uniforme se fige en droite. Le tronc, une capsule de la croupe (os Back)
+ * au garrot (Neck1), mesuree sur la peau le 29/12 (demi-largeur 0,21) : les
+ * bandes du dos s'y posent au lieu de le traverser. */
+const GRAVITY = 5;
+const FLUTTER = { amplitude: 6, frequency: 1.3, waves: 1.2 };
+const TRUNK_RADIUS = 0.22;
+/** La bande s'effile du noeud au bout : un papier, pas une latte. */
+const taper = (u: number) => WIDTH * (1 - 0.4 * u);
 const LOOKUP_EVERY = 60;
 
-type Ribbon = { strip: Strip; geometry: BufferGeometry; bone: Object3D | null; anchor: (typeof ANCHORS)[number]; phase: number };
+type Skin = { horns: Mesh; body: SkinnedMesh; back: Object3D; neck: Object3D };
+type Ribbon = {
+  strip: Strip;
+  geometry: BufferGeometry;
+  anchor: (typeof ANCHORS)[number];
+  phase: number;
+  options: { gravity: number; flutter: NonNullable<StripOptions["flutter"]>; collider: NonNullable<StripOptions["collider"]> };
+};
 
 export default function AmateStrips() {
   const direction = useCurrentDirection();
   const sceneRefs = useSceneRefs();
   const fadeRef = useRef(direction === "obsidienne" ? 1 : 0);
   const lookupRef = useRef(0);
+  const skinRef = useRef<Skin | null>(null);
   const anchorPos = useMemo(() => new Vector3(), []);
+  const trunk = useMemo(() => ({ a: new Vector3(), b: new Vector3(), radius: TRUNK_RADIUS }), []);
 
   const texture = useMemo(() => textureAmate(), []);
   const material = useMemo(
@@ -132,9 +150,10 @@ export default function AmateStrips() {
         // UV : u le long de la bandelette (le sens des fibres), v en travers
         // dans la bande de texture propre a cette bandelette (ribbon-geometry).
         const geometry = createRibbonGeometry(POINTS, [(i + 0.02) / ANCHORS.length, (i + 0.98) / ANCHORS.length]);
-        return { strip, geometry, bone: null, anchor, phase: i * 1.7 };
+        const phase = i * 1.7;
+        return { strip, geometry, anchor, phase, options: { gravity: GRAVITY, flutter: { ...FLUTTER, time: 0, phase }, collider: trunk } };
       }),
-    []
+    [trunk]
   );
   // La texture n'est PAS liberee ici (14/09) : elle est partagee au niveau
   // du module et resservie au prochain montage. La detruire couterait une
@@ -150,20 +169,28 @@ export default function AmateStrips() {
     if (groupRef.current) groupRef.current.visible = fadeRef.current >= 0.01;
     if (fadeRef.current < 0.01) return;
 
-    // Os du cerf (arrive par Suspense) : recherche espacee tant qu'absents.
-    if (ribbons.some((r) => !r.bone) && lookupRef.current++ % LOOKUP_EVERY === 0) {
-      for (const r of ribbons) if (!r.bone) r.bone = state.scene.getObjectByName(r.anchor.bone) ?? null;
+    // Le cerf (arrive par Suspense) : recherche espacee tant qu'absent.
+    if (!skinRef.current && lookupRef.current++ % LOOKUP_EVERY === 0) {
+      const horns = state.scene.getObjectByName("Stag_Horns") as Mesh | undefined;
+      const body = state.scene.getObjectByName("Stag_2") as SkinnedMesh | undefined;
+      const back = body?.skeleton?.getBoneByName("Back");
+      const neck = body?.skeleton?.getBoneByName("Neck1");
+      if (horns?.isMesh && body?.isSkinnedMesh && back && neck) skinRef.current = { horns, body, back, neck };
     }
+    const skin = skinRef.current;
+    if (!skin) return;
     const t = state.clock.elapsedTime;
     const dt = Math.min(delta, 1 / 30);
     const gust = 1 + 0.45 * Math.sin(t * 0.7) + 0.25 * Math.sin(t * 1.9 + 1.3);
+    skin.back.getWorldPosition(trunk.a);
+    skin.neck.getWorldPosition(trunk.b);
 
     for (const r of ribbons) {
-      if (!r.bone) continue;
-      r.bone.getWorldPosition(anchorPos);
-      anchorPos.x += r.anchor.offset[0];
-      anchorPos.y += r.anchor.offset[1];
-      anchorPos.z += r.anchor.offset[2];
+      if (r.anchor.mesh === "Stag_2") skin.body.getVertexPosition(r.anchor.vertex, anchorPos);
+      else anchorPos.fromBufferAttribute(skin.horns.geometry.attributes.position, r.anchor.vertex);
+      (r.anchor.mesh === "Stag_2" ? skin.body : skin.horns).localToWorld(anchorPos);
+      r.options.flutter.time = t;
+      r.options.flutter.amplitude = reduced ? 0 : FLUTTER.amplitude * gust;
       const wind = reduced
         ? { x: 0, y: 0, z: 0 }
         : {
@@ -171,9 +198,9 @@ export default function AmateStrips() {
             y: WIND_BASE.y * gust + Math.sin(t * 3.1 + r.phase * 2) * 0.5,
             z: WIND_BASE.z * gust + Math.cos(t * 1.7 + r.phase) * 0.7,
           };
-      stepStrip(r.strip, dt, { x: anchorPos.x, y: anchorPos.y, z: anchorPos.z }, wind, STRIP_OPTIONS);
+      stepStrip(r.strip, dt, { x: anchorPos.x, y: anchorPos.y, z: anchorPos.z }, wind, r.options);
 
-      updateRibbon(r.geometry, r.strip, WIDTH);
+      updateRibbon(r.geometry, r.strip, taper);
     }
   });
 

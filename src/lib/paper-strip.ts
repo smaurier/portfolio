@@ -30,9 +30,75 @@ export type StripOptions = {
   iterations: number;
   /** Reponse au vent (acceleration = vent * windResponse). */
   windResponse: number;
+  /** Battement (29/12, #284). Une chaine dans un vent uniforme se fige en
+   * ligne droite, et une bande droite se lit comme un piquet. Un drapeau bat
+   * parce qu'une onde court de la hampe au bout : une acceleration selon la
+   * normale de la face, sinusoidale, dephasee le long de la bande et nulle a
+   * l'epingle. `time` en secondes, `frequency` en hertz, `waves` = longueurs
+   * d'onde sur la bande. */
+  flutter?: { amplitude: number; frequency: number; waves: number; time: number; phase: number };
+  /** Collider capsule (29/12, #284) : le segment `a`-`b` de rayon `radius`,
+   * dont aucun point libre ne peut entrer. Le geste des simulateurs de tissu
+   * (capsules attachees aux os) : la bande se pose sur le corps au lieu de
+   * le traverser. */
+  collider?: { a: P3; b: P3; radius: number };
 };
 
 const DEFAULTS: StripOptions = { gravity: 3.5, damping: 0.985, iterations: 6, windResponse: 1.2 };
+const TAU = Math.PI * 2;
+
+/** La normale de la face au point `i`, au sens du ruban (`ribbon-geometry`) :
+ * cote = tangente x haut, normale = tangente x cote. Ecrite dans `out`. */
+function faceNormal(points: P3[], i: number, out: P3): void {
+  const a = points[i - 1];
+  const b = points[Math.min(points.length - 1, i + 1)];
+  const tx = b.x - a.x;
+  const ty = b.y - a.y;
+  const tz = b.z - a.z;
+  let sx = -tz;
+  let sz = tx;
+  if (sx * sx + sz * sz < 1e-12) {
+    sx = 0;
+    sz = 1;
+  }
+  out.x = ty * sz;
+  out.y = tz * sx - tx * sz;
+  out.z = -ty * sx;
+  const l = Math.sqrt(out.x * out.x + out.y * out.y + out.z * out.z) || 1;
+  out.x /= l;
+  out.y /= l;
+  out.z /= l;
+}
+
+/** Repousse le point hors de la capsule, au plus court. */
+function pushOutOfCapsule(p: P3, c: { a: P3; b: P3; radius: number }): void {
+  const abx = c.b.x - c.a.x;
+  const aby = c.b.y - c.a.y;
+  const abz = c.b.z - c.a.z;
+  const l2 = abx * abx + aby * aby + abz * abz;
+  let k = l2 > 0 ? ((p.x - c.a.x) * abx + (p.y - c.a.y) * aby + (p.z - c.a.z) * abz) / l2 : 0;
+  k = Math.max(0, Math.min(1, k));
+  let dx = p.x - (c.a.x + abx * k);
+  let dy = p.y - (c.a.y + aby * k);
+  let dz = p.z - (c.a.z + abz * k);
+  const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+  if (d >= c.radius) return;
+  if (d < 1e-9) {
+    dx = 0;
+    dy = 1;
+    dz = 0;
+  } else {
+    dx /= d;
+    dy /= d;
+    dz /= d;
+  }
+  const push = c.radius - d;
+  p.x += dx * push;
+  p.y += dy * push;
+  p.z += dz * push;
+}
+
+const normal: P3 = { x: 0, y: 0, z: 0 };
 const MAX_DT = 1 / 30;
 
 export function createStrip(count: number, length: number, anchor: P3): Strip {
@@ -51,7 +117,7 @@ export function createStrip(count: number, length: number, anchor: P3): Strip {
 /** Un pas de simulation. `anchor` : position monde de l'epingle (peut
  * bouger, la bandelette suit). `wind` : vent monde (unites/s). */
 export function stepStrip(strip: Strip, dt: number, anchor: P3, wind: P3, options: Partial<StripOptions> = {}): void {
-  const { gravity, damping, iterations, windResponse } = { ...DEFAULTS, ...options };
+  const { gravity, damping, iterations, windResponse, flutter, collider } = { ...DEFAULTS, ...options };
   const h = Math.min(MAX_DT, Math.max(0, dt));
   const h2 = h * h;
   const { points, prev, segment } = strip;
@@ -78,6 +144,14 @@ export function stepStrip(strip: Strip, dt: number, anchor: P3, wind: P3, option
     p.x += vx + wind.x * windResponse * h2;
     p.y += vy + (wind.y * windResponse - gravity) * h2;
     p.z += vz + wind.z * windResponse * h2;
+    if (flutter && flutter.amplitude !== 0) {
+      const u = i / (n - 1);
+      const beat = flutter.amplitude * u * Math.sin(TAU * (flutter.frequency * flutter.time - flutter.waves * u) + flutter.phase) * h2;
+      faceNormal(points, i, normal);
+      p.x += normal.x * beat;
+      p.y += normal.y * beat;
+      p.z += normal.z * beat;
+    }
   }
 
   // Contraintes de distance (le premier point ne bouge jamais).
@@ -113,5 +187,8 @@ export function stepStrip(strip: Strip, dt: number, anchor: P3, wind: P3, option
         b.z -= dz * half;
       }
     }
+    // Dans la boucle de relaxation (Jakobsen) : contraintes et collisions
+    // se resolvent ensemble, la bande ne s'etire pas pour sortir du corps.
+    if (collider) for (let i = 1; i < n; i++) pushOutOfCapsule(points[i], collider);
   }
 }
