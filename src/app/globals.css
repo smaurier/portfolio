@@ -2401,7 +2401,16 @@ body.nahual-lab-reveal main[data-direction] .contentPage > .projetsSommaire {
 }
 /* Sur les pages echo, la ligne vit dans le calque fixe, en haut a gauche
    sous le bandeau, le premier quart de l'arc (13/09, X2 : au bas du
-   premier ecran elle passait sous le bouton du mode recit). */
+   premier ecran elle passait sous le bouton du mode recit).
+   UNE LEGENDE, PAS UNE PLAQUE (29/12, #284 DA-12). Sa plaque translucide a
+   bord net coupait la lune du Sud en deux (a 1280 x 720, le bord passait
+   dans le disque ; le jour, la feuille en cachait le haut). Mesure : au Sud
+   de nuit elle n'apportait rien (14,9:1 avec, 14,4:1 sans) ; seuls les ciels
+   clairs de la nuit en ont besoin (aube a l'Est, couchant a l'Ouest : 3,3 a
+   4,1:1 sans elle), et le jour l'encre tient 7:1 sur la scene. Le meme geste
+   que le hero (#278) : un voile fondu de la couleur du panneau, sans bord,
+   dont la densite suit la lumiere de la scene ; nul sous un ciel noir.
+   L'oracle : lune-du-sud.spec. */
 .seuilTete[data-seuil-tete="fixe"] {
   position: fixed;
   top: calc(var(--header-height) + 20px);
@@ -2410,12 +2419,32 @@ body.nahual-lab-reveal main[data-direction] .contentPage > .projetsSommaire {
   max-width: min(46ch, 60vw);
   margin: 0;
   padding: 0.5rem 0.9rem;
-  border-radius: 8px;
-  background: rgba(var(--panel-rgb), calc(0.25 + 0.35 * var(--scene-lum, 0)));
   color: var(--ink);
   text-shadow: 0 0 6px rgba(var(--shadow-rgb), 0.55);
   opacity: 1;
   pointer-events: none;
+}
+.seuilTete[data-seuil-tete="fixe"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  /* Un fondu long (9rem a droite, 6rem en bas) : sur 1,4rem, le voile se
+     lisait encore comme une bande sur le couchant de l'Ouest. */
+  inset: -1.4rem -9rem -6rem -6vw;
+  background: rgba(var(--panel-rgb), min(0.75, calc(0.8 * var(--scene-lum, 0))));
+  -webkit-mask-image:
+    linear-gradient(90deg, black calc(100% - 9rem), transparent),
+    linear-gradient(180deg, transparent, black 1.4rem, black calc(100% - 6rem), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, black calc(100% - 9rem), transparent),
+    linear-gradient(180deg, transparent, black 1.4rem, black calc(100% - 6rem), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+html[data-theme="light"] .seuilTete[data-seuil-tete="fixe"]::before,
+body.reading-mode .seuilTete[data-seuil-tete="fixe"]::before {
+  display: none;
 }
 @media (max-width: 767px) {
   .seuilTete[data-seuil-tete="fixe"] {
@@ -2423,11 +2452,15 @@ body.nahual-lab-reveal main[data-direction] .contentPage > .projetsSommaire {
     right: 5vw;
     max-width: none;
   }
+  .seuilTete[data-seuil-tete="fixe"]::before {
+    inset: -1.4rem -5vw -6rem;
+    -webkit-mask-image: linear-gradient(180deg, transparent, black 1.4rem, black calc(100% - 6rem), transparent);
+    mask-image: linear-gradient(180deg, transparent, black 1.4rem, black calc(100% - 6rem), transparent);
+  }
 }
 body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
   position: static;
   max-width: none;
-  background: transparent;
   opacity: 1 !important;
   visibility: visible !important;
   padding: 0;
@@ -2697,8 +2730,7 @@ html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p) {
     padding: 12px 10px;
   }
 }
-html[data-theme="light"] .cantar,
-html[data-theme="light"] .seuilTete[data-seuil-tete="fixe"] {
+html[data-theme="light"] .cantar {
   background: rgba(var(--panel-rgb), 0.86);
 }
 html[data-theme="light"] body.nahual-lab-reveal main[data-direction] > :where(section, article, div):not(.sr-only) {
@@ -2957,7 +2989,6 @@ html[data-theme="light"] .header,
 html[data-theme="light"] [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p),
 html[data-theme="light"] .cantar,
-html[data-theme="light"] .seuilTete[data-seuil-tete="fixe"],
 html[data-theme="light"] body.nahual-lab-reveal .serviceCard,
 html[data-theme="light"] body.nahual-lab-reveal main[data-direction] > :where(section, article, div):not(.sr-only) {
   background-image: var(--grain-amate-doux, none);
