@@ -108,3 +108,43 @@ for (const [nom, appareil] of [["bureau", { viewport: { width: 1440, height: 900
     });
   });
 }
+
+/**
+ * LA TRUELLE NE CHANGE PAS DE LARGEUR (29/12). Sylvain, sur la version de
+ * dev : « le composant truelle devrait avoir une largeur fixe definie [...]
+ * c'est genant de le voir changer de grandeur en fonction de l'item
+ * selectionne ». Pire au survol : le nom du glyphe survole remplacait celui
+ * du cran, la pilule s'elargissait ou se resserrait sous la souris, et les
+ * glyphes se deplacaient pendant qu'on visait. Sa largeur est celle du nom
+ * le plus long des trois, dans la langue de la page.
+ */
+for (const [nom, appareil] of [["bureau", { viewport: { width: 1440, height: 900 } }], ["telephone", PIXEL_7]] as const) {
+  test.describe(nom, () => {
+    test.use(appareil);
+    test("ni le survol ni le choix d'un cran ne changent la largeur de la truelle, ni la place de ses glyphes", async ({ page }) => {
+      await ouvrir(page);
+      const pilule = page.getByRole("region", { name: "Couche du site" });
+      const mesure = async () => {
+        const b = (await pilule.boundingBox())!;
+        const g = (await cran(page, SCENE).boundingBox())!;
+        return { largeur: Math.round(b.width * 2) / 2, gauche: Math.round(b.x * 2) / 2, glyphe: Math.round(g.x * 2) / 2 };
+      };
+      const depart = await mesure();
+      const vus: string[] = [];
+      for (const c of [PLANCHE, TEXTE, SCENE]) {
+        await cran(page, c).hover();
+        await page.waitForTimeout(150);
+        const m = await mesure();
+        if (JSON.stringify(m) !== JSON.stringify(depart)) vus.push(`survol de « ${c} » : ${JSON.stringify(m)}`);
+      }
+      for (const c of [PLANCHE, TEXTE, SCENE]) {
+        await cran(page, c).click();
+        await page.mouse.move(5, 5);
+        await page.waitForTimeout(400);
+        const m = await mesure();
+        if (JSON.stringify(m) !== JSON.stringify(depart)) vus.push(`choix de « ${c} » : ${JSON.stringify(m)}`);
+      }
+      expect(vus, `au depart ${JSON.stringify(depart)}`).toEqual([]);
+    });
+  });
+}

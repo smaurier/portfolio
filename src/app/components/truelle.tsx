@@ -78,8 +78,19 @@ export default function Truelle({ labels }: { labels: { nom: string; crans: stri
           </label>
         ))}
       </div>
-      <span className={styles.nom} data-truelle-nom="" aria-hidden="true">
-        {labels.crans[survol ?? affiche]}
+      {/* Les trois noms empiles au meme endroit, un seul visible : la
+          pilule prend la largeur du plus long et ne bouge plus, ni au survol
+          ni au choix (29/12, Sylvain : « c'est genant de le voir changer de
+          grandeur »). */}
+      <span className={styles.nom} aria-hidden="true">
+        {labels.crans.map((mot, i) => {
+          const vu = i === (survol ?? affiche);
+          return (
+            <span key={mot} className={styles.mot} data-truelle-nom={vu ? "" : undefined} data-vu={vu ? "" : undefined}>
+              {mot}
+            </span>
+          );
+        })}
       </span>
     </div>
   );
