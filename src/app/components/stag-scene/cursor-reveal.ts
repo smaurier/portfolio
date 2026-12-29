@@ -1,6 +1,6 @@
 import { DoubleSide, MeshStandardMaterial, Vector2, type Material, type Object3D } from "three";
 import { addShaderModifier } from "./shader-patch";
-import { FRANGE } from "@/lib/frange-revelation";
+import { FRANGE } from "../../../lib/frange-revelation";
 
 /**
  * Révélation par curseur : retour de Sylvain le 18/08 : "au départ, tous
@@ -68,21 +68,11 @@ export type CursorRevealUniforms = {
    * la couleur ne s'arrete plus sur un cercle parfait mais sur une frange
    * de fibres, comme une encre qui a bu dans le papier. */
   uRevealWobble: { value: number };
-  /** LE TRACE DU CODEX (13/09) : combien le monde est dessine (0 rendu
-   * normal, 1 trait d'encre sur papier), jusqu'ou le geste est alle, et
-   * dans quel sens (le dessin se pose, ou la couleur revient). L'origine
-   * est le disque du miroir, en pixels du framebuffer. Voir lib/theme
-   * codexDraw pour la choregraphie, `codex-store` pour le relais. */
   /** L'OBSIDIENNE (13/09, Sylvain : « on devrait avoir un traitement
    * d'obsidienne a l'opposee sur le darkmode [...] peut-etre avec de la
    * brillance »). Symetrique de l'encre : monte avec la nuit, tombe avec
    * le papier. */
   uRevealObsidienne: { value: number };
-  uCodex: { value: number };
-  uCodexFront: { value: number };
-  uCodexSign: { value: number };
-  uCodexMatiere: { value: number };
-  uCodexOrigin: { value: Vector2 };
   /** Force du trait d'encre qui borde la zone de couleur. Monte avec la
    * face claire (le papier) : sur la nuit, l'encre n'aurait rien a border. */
   uRevealInk: { value: number };
@@ -125,17 +115,33 @@ export function createCursorRevealUniforms(): CursorRevealUniforms {
     uMinSaturation: { value: MIN_SATURATION_START },
     uRevealWobble: { value: FRANGE.amplitude },
     uRevealObsidienne: { value: 1 },
-    uCodex: { value: 0 },
-    uCodexFront: { value: 0 },
-    uCodexSign: { value: 1 },
-    uCodexMatiere: { value: 1 },
-    uCodexOrigin: { value: new Vector2(0, 0) },
     uRevealInk: { value: 0 },
   };
   return sharedUniforms;
 }
 
 const patchedMaterials = new WeakSet<Material>();
+
+/**
+ * LE CERF ECHAPPE AU PLANCHER (29/12, #278). Tout le monde part translucide
+ * et gris, le cerf aussi : au premier cadre, sans souris passee sur lui, il
+ * n'etait qu'un fantome au bureau. Sylvain, le 29/12 : « Le point focal doit
+ * aussi toujours rester le cerf. » Un objet marque `userData.pointFocal`
+ * (le cerf, stag-model) lit ces planchers pleins, que rien ne fait bouger ;
+ * il garde le halo et ses effets (l'encre, l'obsidienne, le reflet du Nord).
+ */
+const PLANCHER_PLEIN = { opacite: { value: 1 }, saturation: { value: 1 } } as const;
+
+/** Marque le point focal (le cerf) : rend l'objet, pour s'enchainer. */
+export function marquerPointFocal<T extends Object3D>(o: T): T {
+  o.userData.pointFocal = true;
+  return o;
+}
+
+function sousLePointFocal(o: Object3D): boolean {
+  for (let p: Object3D | null = o; p; p = p.parent) if (p.userData.pointFocal) return true;
+  return false;
+}
 
 /**
  * Parcourt `root` et patche chaque MeshStandardMaterial rencontré : via
@@ -150,6 +156,7 @@ export function applyCursorReveal(root: Object3D, uniforms: CursorRevealUniforms
     const mesh = child as unknown as { material?: Material | Material[] };
     if (!mesh.material) return;
     const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    const focal = sousLePointFocal(child);
 
     for (const material of materials) {
       if (!(material instanceof MeshStandardMaterial)) continue;
@@ -169,16 +176,11 @@ export function applyCursorReveal(root: Object3D, uniforms: CursorRevealUniforms
         shader.uniforms.uMirror = uniforms.uMirror;
         shader.uniforms.uResolution = uniforms.uResolution;
         shader.uniforms.uRevealRadius = uniforms.uRevealRadius;
-        shader.uniforms.uMinOpacity = uniforms.uMinOpacity;
-        shader.uniforms.uMinSaturation = uniforms.uMinSaturation;
+        shader.uniforms.uMinOpacity = focal ? PLANCHER_PLEIN.opacite : uniforms.uMinOpacity;
+        shader.uniforms.uMinSaturation = focal ? PLANCHER_PLEIN.saturation : uniforms.uMinSaturation;
         shader.uniforms.uRevealWobble = uniforms.uRevealWobble;
         shader.uniforms.uRevealInk = uniforms.uRevealInk;
         shader.uniforms.uRevealObsidienne = uniforms.uRevealObsidienne;
-        shader.uniforms.uCodex = uniforms.uCodex;
-        shader.uniforms.uCodexFront = uniforms.uCodexFront;
-        shader.uniforms.uCodexSign = uniforms.uCodexSign;
-        shader.uniforms.uCodexMatiere = uniforms.uCodexMatiere;
-        shader.uniforms.uCodexOrigin = uniforms.uCodexOrigin;
 
         shader.fragmentShader = shader.fragmentShader
           .replace(
@@ -194,11 +196,6 @@ export function applyCursorReveal(root: Object3D, uniforms: CursorRevealUniforms
             uniform float uRevealWobble;
             uniform float uRevealInk;
             uniform float uRevealObsidienne;
-            uniform float uCodex;
-            uniform float uCodexFront;
-            uniform float uCodexSign;
-            uniform float uCodexMatiere;
-            uniform vec2 uCodexOrigin;
             // Bruit en espace ecran : la frange du bord. Deux octaves
             // suffisent pour que l'oeil lise « fibre », pas « cercle ».
             // A gradients et non de valeurs (13/12, N7) : un bruit de valeurs
@@ -332,45 +329,6 @@ export function applyCursorReveal(root: Object3D, uniforms: CursorRevealUniforms
               gl_FragColor.rgb += vec3(0.42, 0.40, 0.52) * nahualIncise * nahualPoli * 0.6;
             }
             gl_FragColor.a *= mix(uMinOpacity, 1.0, nahualMord);
-            // LE TRACE DU CODEX (13/09) : pendant la ceremonie du miroir, le
-            // monde se reduit a son dessin. Le trait suit le bord des
-            // volumes (l'angle rasant : c'est la que le tlacuilo pose son
-            // encre), le reste devient papier, et la frange de bruit fait
-            // trembler la ligne comme une main. Le front part du disque :
-            // le dessin se pose vers les bords, la couleur revient de meme.
-            if (uCodex > 0.001) {
-              // Distance au disque, rapportee a la DIAGONALE de l'ecran, donc
-              // dans [0, 1] (13/09 : le facteur 2 d'une premiere version la
-              // portait a 2, et le front, plafonne a 1,3, n'atteignait jamais
-              // la moitie eloignee de l'ecran : la moitie du monde n'etait
-              // jamais dessinee, ce qui rendait la matiere illisible).
-              float dCodex = distance(gl_FragCoord.xy, uCodexOrigin) / max(1.0, length(uResolution));
-              // Le front n'est pas un compas : il avance comme une main, par
-              // avancees et retards, d'ou le meme grain que la frange.
-              float nahualBord = smoothstep(uCodexFront - 0.2, uCodexFront, dCodex + (nahualGrain - 0.5) * 0.11);
-              float dessine = (uCodexSign > 0.0 ? 1.0 - nahualBord : nahualBord) * uCodex;
-              if (dessine > 0.001) {
-                vec3 nahualVue = normalize(vViewPosition);
-                float rasant = 1.0 - abs(dot(normalize(normal), nahualVue));
-                // Largeur du trait (13/09, troisieme reglage). A 0,16-0,58,
-                // presque tout devenait LIGNE : sur une prairie d'herbes
-                // fines, chaque brin est un angle rasant, donc le fond ne se
-                // voyait jamais et les deux matieres rendaient la meme image
-                // pale. Un trait se pose sur les silhouettes, pas sur toute
-                // la surface : la bande est etroite, et le grain la fait
-                // trembler comme une main.
-                float trait = smoothstep(0.58, 0.93, rasant + (nahualGrain - 0.5) * 0.16);
-                // DEUX MATIERES POUR LE TRACE (13/09) : vers le papier, une
-                // encre sombre sur un fond clair ; vers la pierre, une
-                // INCISION claire sur un fond d'obsidienne. Le meme geste,
-                // le meme grain, la matiere du monde ou l'on va.
-                vec3 nahualFond = mix(vec3(0.045, 0.04, 0.065), vec3(0.95, 0.92, 0.86), uCodexMatiere);
-                vec3 nahualEncre = mix(vec3(0.74, 0.72, 0.88), vec3(0.07, 0.06, 0.10), uCodexMatiere);
-                vec3 nahualDessin = mix(nahualFond, nahualEncre, trait);
-                gl_FragColor.rgb = mix(gl_FragColor.rgb, nahualDessin, dessine);
-                gl_FragColor.a = mix(gl_FragColor.a, max(gl_FragColor.a, 0.96), dessine);
-              }
-            }
             #include <dithering_fragment>`,
           );
       });

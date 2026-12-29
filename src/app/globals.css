@@ -1368,42 +1368,111 @@ body.reading-mode main {
   justify-content: flex-start !important;
 }
 
-/* LA COUCHE TEXTE, UNE PAGE DE LECTURE (28/12, #258). Elle ressemblait a un
-   etat d'erreur : au telephone, le couloir de 72 px des commandes de scene
-   (X3) restait sans les commandes, et la colonne partait a gauche ; nulle
-   part on ne voyait la direction. La colonne se centre et se mesure pour la
-   lecture, un filet porte la couleur de la direction. */
+/* LA COUCHE TEXTE, UNE PAGE (28/12). Le matin (#258), elle ressemblait a un
+   etat d'erreur : une colonne etroite partie a gauche, rien de la direction ;
+   elle a pris une colonne centree et un filet a la couleur de la direction.
+   Le soir, Sylvain sur la prod : « La couche texte devrait alors prendre
+   toute la surface je pense et ne pas rester dans des encadres ! ».
+
+   La page entiere est le papier : plus aucun cadre (ni fond, ni ombre, ni
+   flou, ni halo, qui n'etaient la que pour lire par-dessus la scene). Les
+   cartes deviennent des sections separees d'un filet. Le texte grandit avec
+   l'ecran, et la colonne, mesuree pour la lecture (38 em, environ 70 signes),
+   prend plus de la moitie d'un ecran de bureau. Le contre, ecarte : le texte
+   sur toute la largeur ferait des lignes de 180 signes, illisibles (WCAG
+   1.4.8). Oracle : tests/e2e/couche-texte-mise-en-page.spec.ts. */
+body.reading-mode {
+  --lecture-corps: clamp(1.0625rem, 0.8rem + 0.75vw, 1.3125rem);
+  --lecture-colonne: 38em;
+  --lecture-filet: color-mix(in srgb, var(--ink) 18%, transparent);
+}
 body.reading-mode.nahual-lab-reveal main[data-direction],
 body.reading-mode main[data-direction] {
   padding-left: 5vw !important;
   padding-right: 5vw !important;
   border-top: 3px solid var(--direction-color, var(--accent));
 }
-/* Plus specifique que la colonne au tiers gauche du bureau (10/09) : sans
-   scene, il n'y a rien a laisser voir a droite. */
+/* La colonne, plus specifique que celle du tiers gauche du bureau (10/09) :
+   sans scene, il n'y a rien a laisser voir a droite. Les paliers de
+   l'echelle passent en em : ils suivent le corps de la page. */
 body.reading-mode.nahual-lab-reveal main[data-direction] .contentPage,
-body.reading-mode main[data-direction] .contentPage {
+body.reading-mode main[data-direction] .contentPage,
+body.reading-mode [data-scene-overlay] > div,
+body.reading-mode main[data-direction] .chantEcho,
+body.reading-mode .cantarFlow .cantar {
+  --t-corps: 1em;
+  --t-petit: 0.8em;
+  --t-chapeau: 1.25em;
+  --t-section: 1.6em;
+  --t-page: 2.25em;
+  font-size: var(--lecture-corps);
   width: 100%;
-  max-width: 68ch;
+  max-width: var(--lecture-colonne);
   margin-left: auto;
   margin-right: auto;
 }
-
-/* Serve cards en fond opaque plutot que blur transparent —
-   scene 3D absente, blur nu ne donnerait rien. */
-body.reading-mode .serviceCard,
-body.reading-mode .projectCase {
-  background: rgba(20, 16, 24, 0.95) !important;
+body.reading-mode.nahual-lab-reveal main[data-direction] .contentPage {
+  gap: 1.6em;
+}
+/* Aucun cadre. Les controles gardent leur forme (un bouton reste un
+   bouton) ; l'echo de la demonstration d'accessibilite garde le sien. */
+body.reading-mode :is(main, [data-scene-overlay], .cantarFlow) :is(div, section, article, aside, nav, figure, header, footer, p, blockquote, ul, ol, li, dl):not(.demoA11yEcho),
+body.reading-mode main .contentPage,
+body.reading-mode .seuilTete {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  text-shadow: none !important;
 }
-/* 01/11 : ce fond restait ce noir en dur meme en face claire (le mode
-   lecture, lui-meme une fonction d'accessibilite, cassait alors le
-   contraste qu'il est censse garantir). Le papier de la face claire,
-   presque opaque comme l'intention d'origine. */
-html[data-theme="light"] body.reading-mode .serviceCard,
-html[data-theme="light"] body.reading-mode .projectCase {
-  background: rgba(var(--panel-rgb), 0.98) !important;
+body.reading-mode main .contentPage :is(h1, h2, h3) {
+  text-shadow: none !important;
+}
+/* Les cartes deviennent des sections : un filet au-dessus, ni bord, ni
+   coin, ni frise, ni marge interieure. */
+body.reading-mode main[data-direction] .contentPage > :is(.serviceCard, .projectCase, .projetDetailSection, .codexSection) {
+  border: 0 !important;
+  border-top: 1px solid var(--lecture-filet) !important;
+  border-radius: 0 !important;
+  padding: 1.6em 0 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+body.reading-mode main[data-direction] .contentPage > :is(.serviceCard, .projectCase)::before,
+body.reading-mode main[data-direction] .contentPage > :is(.serviceCard, .projectCase)::after {
+  display: none !important;
+}
+body.reading-mode main[data-direction] .contentPage > :is(p, .projetsSommaire, .projetDetailBack, .projetDetailHero, .projetDetailCta),
+body.reading-mode main[data-direction] > .contentPage {
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+/* L'accueil : ses cartes sont dessinees par les regles de theme, par
+   sous-chaine de classe (`[class*="block"]`, `[class*="chapter"]`) ; on les
+   defait au meme endroit. Les blocs prennent toute la colonne, chaque
+   chapitre (le III nu compris) s'ouvre sur un filet. */
+body.reading-mode [data-scene-overlay] main {
+  align-items: stretch !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+body.reading-mode [data-scene-overlay] :is([class*="block"], [class*="chapter"]:not(p)) {
+  max-width: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  align-self: stretch !important;
+}
+body.reading-mode [data-scene-overlay] [class*="chapter"]:not(p) {
+  padding-top: 1.6em !important;
+  border-top: 1px solid var(--lecture-filet);
+}
+/* La ligne de seuil des pages, dans la colonne et a son corps. */
+body.reading-mode main[data-direction] > .seuilTete {
+  width: 100%;
+  max-width: var(--lecture-colonne);
+  margin: 0 auto 1rem !important;
+  font-size: var(--lecture-corps);
 }
 
 /* Utilitaire sr-only (29/08 chantier a11y). Pattern WCAG standard :
@@ -2490,10 +2559,17 @@ body.reading-mode .blocEnFlux {
     transform: translateY(var(--decalage, 0px));
   }
 }
+/* En couche Texte, le chant n'est plus une boite (28/12 au soir) : une
+   epigraphe dans la colonne, un trait a la couleur de la direction. */
 body.reading-mode .cantar {
-  background: rgba(var(--panel-rgb), 0.6);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  padding: 0 0 0 1.2em;
+  border-left: 2px solid var(--direction-color, var(--accent));
+}
+body.reading-mode .cantarFlow {
+  align-items: stretch;
+  padding-left: 5vw;
+  padding-right: 5vw;
 }
 
 /* LA 404 DANS LE MONDE (13/09, X14) : trois langues, un seul retour. */
@@ -2579,8 +2655,11 @@ body.reading-mode .cantar {
 }
 /* Tant que la scene garde sa nuit (lot 2 : la scene refletee), le texte
    d'encre ne peut pas flotter nu sur elle : les blocs de scene prennent un
-   panneau de papier. */
-html[data-theme="light"] [data-scene-overlay] [class*="block"],
+   panneau de papier. Sauf le hero depuis le 29/12 (#278) : il est une
+   legende posee sur la scene, lisible par son fondu
+   (scene-text-overlay.module.css), et aucune plaque ne lui revient, ni ici
+   ni dans les regles de matiere plus bas. */
+html[data-theme="light"] [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p) {
   background: rgba(var(--panel-rgb), 0.82);
   padding: 18px 20px;
@@ -2596,7 +2675,7 @@ html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p) {
    380 px, ce qui peut se resserrer se resserre, et le corps du texte ne
    bouge pas. */
 @media (max-width: 380px) {
-  html[data-theme="light"] [data-scene-overlay] [class*="block"],
+  html[data-theme="light"] [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
   html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p) {
     padding: 12px 10px;
   }
@@ -2719,21 +2798,38 @@ html[data-theme="light"] .logoLink img {
   margin-top: 8px;
 }
 
-/* La fumee : plein cadre, au-dessus de tout sauf du voile de chargement,
-   floutee pour que le cinquieme de resolution devienne de la fumee. */
-.miroirFumant {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 9400;
-  pointer-events: none;
-  display: none;
-  filter: blur(4px);
-  transform: scale(1.03);
+/* LE PASSAGE DU MIROIR (28/12 au soir, miroir-fumant.tsx) : la transition
+   de vue du navigateur. L'ancienne face est une photographie ; la nouvelle,
+   vivante, s'ouvre en cercle depuis le disque, au bord fondu sur 48 px, en
+   pleine resolution, en une seconde a peine. Pendant le passage, rien ne
+   transite en CSS : la nouvelle face est deja posee sous la photographie. */
+@property --miroir-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
-.miroirFumant[data-miroir="en-cours"] {
-  display: block;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  -webkit-mask-image: radial-gradient(circle at var(--miroir-x, 100%) var(--miroir-y, 0px), #000 calc(var(--miroir-r) - 48px), transparent var(--miroir-r));
+  mask-image: radial-gradient(circle at var(--miroir-x, 100%) var(--miroir-y, 0px), #000 calc(var(--miroir-r) - 48px), transparent var(--miroir-r));
+  animation: miroirReflet 1000ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes miroirReflet {
+  from {
+    --miroir-r: 0px;
+  }
+  to {
+    --miroir-r: calc(var(--miroir-r-max, 150vmax) + 48px);
+  }
+}
+html[data-miroir="en-cours"] *,
+html[data-miroir="en-cours"] *::before,
+html[data-miroir="en-cours"] *::after {
+  transition: none !important;
 }
 /* Les surfaces suivent la face en douceur ; sous mouvement reduit, la
    fumee ne joue pas et ce fondu court fait tout le geste. */
@@ -2841,7 +2937,7 @@ html[data-theme="light"] .grainAmate {
    le contraste ne bouge pas.
    =================================================================== */
 html[data-theme="light"] .header,
-html[data-theme="light"] [data-scene-overlay] [class*="block"],
+html[data-theme="light"] [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p),
 html[data-theme="light"] .cantar,
 html[data-theme="light"] .seuilTete[data-seuil-tete="fixe"],
@@ -2854,7 +2950,7 @@ html[data-theme="light"] body.nahual-lab-reveal main[data-direction] > :where(se
   background-blend-mode: multiply;
 }
 /* L'ombre de la feuille : courte, basse, sans flou de projecteur. */
-html[data-theme="light"] [data-scene-overlay] [class*="block"],
+html[data-theme="light"] [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p),
 html[data-theme="light"] .cantar,
 html[data-theme="light"] body.nahual-lab-reveal .serviceCard,
@@ -2909,7 +3005,7 @@ html:not([data-theme="light"]) .poliObsidienne {
    discrete, et surtout l'arete du dessus, la seule ligne qu'une pierre
    polie renvoie vraiment. */
 html:not([data-theme="light"]) .header,
-html:not([data-theme="light"]) [data-scene-overlay] [class*="block"],
+html:not([data-theme="light"]) [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html:not([data-theme="light"]) [data-scene-overlay] [class*="chapter"]:not(p),
 html:not([data-theme="light"]) .cantar,
 html:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard,
@@ -2953,7 +3049,7 @@ html:not([data-theme="light"]) .siteFooter {
    darkmode, on n'a plus de padding ». On leur rend donc une pierre sombre
    SOUS la nappe, exactement comme le grain de la face claire se melange sur
    son papier. */
-html:not([data-theme="light"]) [data-scene-overlay] [class*="block"],
+html:not([data-theme="light"]) [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html:not([data-theme="light"]) [data-scene-overlay] [class*="chapter"]:not(p),
 html:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard {
   background-image:
@@ -2964,7 +3060,7 @@ html:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard {
   background-repeat: repeat, no-repeat;
   background-blend-mode: screen, normal;
 }
-html:not([data-theme="light"]) [data-scene-overlay] [class*="block"],
+html:not([data-theme="light"]) [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html:not([data-theme="light"]) [data-scene-overlay] [class*="chapter"]:not(p),
 html:not([data-theme="light"]) .cantar,
 html:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard {

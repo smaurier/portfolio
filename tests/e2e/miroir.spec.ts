@@ -13,7 +13,7 @@ import { defilerDansLArc } from "./arc";
  *    reellement peint derriere eux ;
  *  - la face survit au rechargement (posee avant le premier paint : au
  *    premier rendu, deja claire) ;
- *  - sous mouvement reduit, pas de fumee, la face change tout de suite ;
+ *  - sous mouvement reduit, pas de passage, la face change tout de suite ;
  *  - au clavier, le disque se prend et se presse.
  */
 /**
@@ -56,11 +56,11 @@ test("le disque retourne le monde, la face survit au rechargement", async ({ pag
   const libelle = await disque.getAttribute("aria-label");
   expect(libelle).toMatch(/miroir/i);
   await disque.click();
-  // La fumee joue : la face ne change qu'au milieu de la tenue.
-  await expect(page.locator("canvas.miroirFumant")).toHaveAttribute("data-miroir", "en-cours");
+  // Le passage joue (28/12 au soir : la transition de vue, plus de fumee).
+  await expect(page.locator("html")).toHaveAttribute("data-miroir", "en-cours");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light", { timeout: 5_000 });
   await page.waitForTimeout(2200);
-  await expect(page.locator("canvas.miroirFumant")).not.toHaveAttribute("data-miroir", "en-cours");
+  await expect(page.locator("html")).not.toHaveAttribute("data-miroir", "en-cours");
   const libelleJour = await disque.getAttribute("aria-label");
   expect(libelleJour, "le libelle dit maintenant l'autre geste").not.toBe(libelle);
   const fond = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -116,7 +116,7 @@ for (const chemin of ["fr", "fr/services", "fr/projets", "fr/contact", "fr/memoi
   });
 }
 
-test("mouvement reduit : pas de fumee, la face change tout de suite", async ({ browser }) => {
+test("mouvement reduit : pas de passage, la face change tout de suite", async ({ browser }) => {
   test.setTimeout(150_000);
   // Contexte monte a la main : le `test.use` du fichier ne l'atteint pas,
   // la nuit se redemande ici.
@@ -126,8 +126,7 @@ test("mouvement reduit : pas de fumee, la face change tout de suite", async ({ b
   await attendre(page);
   await page.locator("[data-theme-toggle]").first().click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light", { timeout: 800 });
-  const fumee = await page.locator("canvas.miroirFumant").getAttribute("data-miroir");
-  expect(fumee).toBeNull();
+  expect(await page.locator("html").getAttribute("data-miroir")).toBeNull();
   await ctx.close();
 });
 
@@ -181,28 +180,67 @@ test("l'eclat designe le disque a la premiere visite, et seulement a elle", asyn
   await expect(page.locator("[data-theme-toggle]").first()).not.toHaveAttribute("data-eclat", "");
 });
 
-// E15 (10/12, choix A) : l'interface ne decroche plus. Elle prend sa face
-// avec le trace de la scene, au debut de la ceremonie, au lieu d'attendre la
-// tenue de la fumee ; et toute la ceremonie tient en 1,2 s.
-test("le miroir court : l'interface bascule avec le trace, et tout tient en 1,2 s", async ({ page }) => {
+// LE PASSAGE, NET ET ENTIER (28/12 au soir). Sylvain sur la prod : « l'ecran
+// de neige (comme a la tv hertzienne) grossier, c'est flou et moche [...]
+// une transition lechee, et ne pas utiliser d'images grossieres ». La fumee
+// etait un canvas a 1/2,5 de la resolution, agrandi et floute ; et le monde
+// mettait encore des secondes a prendre sa lumiere apres elle (#276 :
+// l'interface sombre sur un monde encore clair). Desormais : aucune image
+// basse resolution, tout tient en 1,6 s, et a la fin du passage le monde a
+// deja sa lumiere, dans les deux sens. Vu rouge sur la prod le 28/12 au soir.
+const SCENE = { x: 660, y: 130, width: 560, height: 520 };
+async function luminanceScene(page: import("@playwright/test").Page): Promise<number> {
+  const png = await page.screenshot({ clip: SCENE });
+  return page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = "data:image/png;base64," + b64;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = img.width;
+    c.height = img.height;
+    const ctx = c.getContext("2d")!;
+    ctx.drawImage(img, 0, 0);
+    const d = ctx.getImageData(0, 0, c.width, c.height).data;
+    let somme = 0;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 16) {
+      somme += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+      n++;
+    }
+    return somme / n;
+  }, png.toString("base64"));
+}
+
+test("le passage du miroir : aucune image grossiere, 1,6 s, et le monde a sa lumiere a la fin", async ({ page }) => {
   test.setTimeout(150_000);
   await page.goto("/fr?shaders-prod&veille=off");
   await attendre(page);
   await page.evaluate(() => {
-    const w = window as unknown as { __miroir: { clic: number; face?: number; fin?: number } };
-    w.__miroir = { clic: 0 };
+    const w = window as unknown as { __miroir: { clic: number; fin?: number; enCours: boolean } };
+    w.__miroir = { clic: 0, enCours: false };
+    // La fin du passage : la fumee d'avant (canvas.miroirFumant) ou la transition de vue.
     new MutationObserver(() => {
-      if (document.documentElement.getAttribute("data-theme") === "light" && w.__miroir.face === undefined) w.__miroir.face = performance.now();
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    const c = document.querySelector("canvas.miroirFumant")!;
-    new MutationObserver(() => {
-      if (!c.hasAttribute("data-miroir") && w.__miroir.clic > 0) w.__miroir.fin = performance.now();
-    }).observe(c, { attributes: true, attributeFilter: ["data-miroir"] });
-    document.querySelector("[data-theme-toggle]")!.addEventListener("click", () => (w.__miroir.clic = performance.now()), { capture: true });
+      const c = document.querySelector("canvas.miroirFumant");
+      const actif = document.documentElement.hasAttribute("data-miroir") || (c?.hasAttribute("data-miroir") ?? false);
+      if (actif) w.__miroir.enCours = true;
+      else if (w.__miroir.enCours && w.__miroir.fin === undefined) w.__miroir.fin = performance.now();
+    }).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ["data-miroir"] });
+    document.querySelector("[data-theme-toggle]")!.addEventListener("click", () => {
+      w.__miroir.clic = performance.now();
+      w.__miroir.fin = undefined;
+      w.__miroir.enCours = false;
+    }, { capture: true });
   });
-  await page.locator("[data-theme-toggle]").first().click();
-  await page.waitForFunction(() => (window as unknown as { __miroir: { fin?: number } }).__miroir.fin !== undefined, null, { timeout: 10_000 });
-  const m = await page.evaluate(() => (window as unknown as { __miroir: { clic: number; face: number; fin: number } }).__miroir);
-  expect(m.face - m.clic, "l'interface prend la face au trace, pas sous la fumee").toBeLessThan(150);
-  expect(m.fin - m.clic, "la ceremonie entiere").toBeLessThan(1600);
+  for (const vers of ["light", "dark"]) {
+    await page.locator("[data-theme-toggle]").first().click();
+    await page.waitForFunction(() => (window as unknown as { __miroir: { fin?: number } }).__miroir.fin !== undefined, null, { timeout: 10_000 });
+    const m = await page.evaluate(() => (window as unknown as { __miroir: { clic: number; fin: number } }).__miroir);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", vers);
+    expect(m.fin - m.clic, `vers ${vers} : le passage entier`).toBeLessThan(1600);
+    const aLaFin = await luminanceScene(page);
+    await page.waitForTimeout(3000);
+    const pose = await luminanceScene(page);
+    expect(Math.abs(pose - aLaFin), `vers ${vers} : le monde a sa lumiere a la fin du passage (${aLaFin.toFixed(3)} puis ${pose.toFixed(3)})`).toBeLessThanOrEqual(0.03);
+    expect(await page.locator("canvas.miroirFumant").count(), "aucune image basse resolution").toBe(0);
+  }
 });

@@ -26,7 +26,7 @@ import { useSceneRefs } from "./scene-refs-context";
 import { useTheme } from "../theme-store";
 import { approachReflet, refletFogColorFor, refletFogRange, refletK, refletLight, REFLET_PAPER } from "@/lib/reflet";
 import { apresMidiIci } from "@/lib/heure-du-lieu";
-import { refletStore } from "./reflet-store";
+import { consommerSaut, refletStore } from "./reflet-store";
 import { nuitMobileStore } from "./nuit-mobile-store";
 import { poserArc } from "./arc-store";
 import { poserFondu } from "@/lib/presence-direction";
@@ -199,9 +199,9 @@ export default function RevealLighting({
       ? { ...rigTarget }
       : approachRig(lightRigRef.current, rigTarget, alphaTraversee());
     const rig = lightRigRef.current;
-    // La part de reflet : snap sous mouvement reduit (la fumee ne joue pas),
-    // sinon la meme cadence que le rig, sous la fumee qui couvre l'ecran.
-    refletStore.k = sceneRefs?.reducedMotionRef.current
+    // La part de reflet saute sous mouvement reduit et au passage du miroir
+    // (28/12, #276, reflet-store) ; sinon la meme cadence que le rig.
+    refletStore.k = sceneRefs?.reducedMotionRef.current || consommerSaut(theme)
       ? refletK(theme)
       : approachReflet(refletStore.k, refletK(theme), TRAVERSEE_ALPHA);
     const reflet = refletLight(refletStore.k);

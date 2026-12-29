@@ -6,7 +6,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import type { PerspectiveCamera } from "three";
 import { getOrbitCameraPosition, getOrbitCameraTarget } from "@/lib/camera-path";
 import { zenithTargetY } from "@/lib/zenith-arc";
-import { filmOffsetFor, FRAME_RISE, FRAME_SHIFT, poserMontee } from "@/lib/frame-offset";
+import { filmOffsetFor, FRAME_SHIFT, frameRiseFor, poserMontee } from "@/lib/frame-offset";
 import { swingAzimuth, swingSpeed } from "@/lib/nepantla";
 import { arrivalCamera } from "@/lib/foyer";
 import { foyerStore } from "./foyer-store";
@@ -407,7 +407,7 @@ export default function OrbitCamera({
       if (perspCam.isPerspectiveCamera) {
         perspCam.fov = baseFov + speed * SWING_FOV;
         perspCam.filmOffset = cadre;
-        poserMontee(perspCam, isMobile ? FRAME_RISE * (1 - jb) : 0);
+        poserMontee(perspCam, frameRiseFor(isMobile));
         perspCam.updateProjectionMatrix();
       }
     } else {
@@ -417,13 +417,13 @@ export default function OrbitCamera({
       const baseFov = (isMobile ? 58 : 45) - nb * 5 + solarBlend * (sud.fov - 45) + arrival.fovOffset;
       const cadre = filmOffsetFor(isMobile ? 0 : FRAME_SHIFT * (1 - jb), camera as PerspectiveCamera);
       const perspCam = camera as PerspectiveCamera;
-      // LE CADRE DECALE (10/09, lib/frame-offset) : au bureau, hors du
-      // Centre, le sujet tombe aux deux tiers et la colonne prend le tiers
-      // gauche ; au telephone, il monte (17/12) : les cartes entrent par le
-      // bas. Ni la trajectoire ni la visee ne changent : c'est la projection
-      // qui glisse. Fondu par jb, comme les autres rigs, pour qu'un passage
+      // LE CADRE DECALE (10/09, lib/frame-offset) : au bureau, hors du Centre,
+      // le sujet tombe aux deux tiers et la colonne prend le tiers gauche ; au
+      // telephone il monte, Centre compris depuis le 29/12 : les cartes entrent
+      // par le bas. Ni la trajectoire ni la visee ne changent, la projection
+      // glisse. Le decalage du bureau est fondu par jb, pour qu'un passage
       // vers ou depuis le Centre glisse le cadre au lieu de le faire sauter.
-      const montee = perspCam.isPerspectiveCamera && poserMontee(perspCam, isMobile ? FRAME_RISE * (1 - jb) : 0);
+      const montee = perspCam.isPerspectiveCamera && poserMontee(perspCam, frameRiseFor(isMobile));
       if (
         perspCam.isPerspectiveCamera &&
         (montee || Math.abs(perspCam.fov - baseFov) > 0.05 || Math.abs(perspCam.filmOffset - cadre) > 1e-3)

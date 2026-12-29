@@ -111,6 +111,68 @@
   }
 }
 
+/* LE HERO EST UNE LEGENDE (29/12, #278). Sylvain, sur la prod : « le
+   probleme est la carte qui prend toute la place [...] Le point focal doit
+   aussi toujours rester le cerf. » Au telephone, la carte recouvrait le cerf ;
+   au bureau, elle pesait plus que lui. Sa reco prise : plus de plaque, le
+   titre en grand, la ligne qui dit qui et quoi (E8) et l'appel posent sur la
+   scene, et un fondu discret de la couleur du panneau (sombre la nuit, papier
+   le jour) les rend lisibles du cote du texte seulement : au bureau il vient
+   de la gauche et s'eteint avant le cerf, au telephone il monte du bas.
+   L'etat de l'art du texte sur image (NN/g, Smashing) : de l'espace libre et
+   un voile du cote du texte d'abord, une boite pleine en dernier recours.
+   Les plaques des autres blocs (globals.css) ne le visent plus. L'oracle :
+   premier-regard.spec (le cerf jamais couvert, 4,5:1 sur la scene). */
+:global(body:not(.reading-mode)) .block[data-bloc="hero"] {
+  position: relative;
+  isolation: isolate;
+  max-width: 30rem;
+  padding: 0;
+  gap: 18px;
+  background: none;
+}
+:global(body:not(.reading-mode)) .block[data-bloc="hero"] h1 {
+  font-size: clamp(2.4rem, 3.7vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+:global(body:not(.reading-mode)) .block[data-bloc="hero"] p {
+  max-width: 26rem;
+  font-size: 1.08rem;
+  color: rgba(var(--ink-warm-rgb), 0.9);
+}
+:global(body:not(.reading-mode)) .block[data-bloc="hero"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -28vh -10vw -26vh -30vw;
+  background: linear-gradient(90deg, rgba(var(--panel-rgb), 0.78) 0%, rgba(var(--panel-rgb), 0.62) 50%, rgba(var(--panel-rgb), 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 32%, black 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, black 32%, black 68%, transparent 100%);
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  :global(body:not(.reading-mode)) .block[data-bloc="hero"] {
+    max-width: none;
+    gap: 12px;
+  }
+  /* L'echelle du telephone (globals.css) se resserre sous 400 et 380 px : le
+     titre la suit, d'un huitieme au-dessus des titres de page. */
+  :global(body:not(.reading-mode)) .block[data-bloc="hero"] h1 {
+    font-size: calc(var(--t-page) * 1.125);
+  }
+  :global(body:not(.reading-mode)) .block[data-bloc="hero"] p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  :global(body:not(.reading-mode)) .block[data-bloc="hero"]::before {
+    inset: -14vh -20vw -40vh -40vw;
+    background: linear-gradient(0deg, rgba(var(--panel-rgb), 0.86) 0%, rgba(var(--panel-rgb), 0.72) 62%, rgba(var(--panel-rgb), 0) 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 /* LA GRAMMAIRE D'APPARITION (11/10, partition du texte, lib/partition-texte).
    Le bloc entre en montant de 12 px sur les premiers 15 % de sa fenetre,
    tient, puis sort en derivant de 8 px vers le haut sur les derniers 15 %.
@@ -271,4 +333,31 @@
   .stack {
     gap: 12px;
   }
+}
+
+/* LA COUCHE TEXTE (28/12 au soir, Sylvain : « La couche texte devrait alors
+   prendre toute la surface je pense et ne pas rester dans des encadres ! »).
+   L'accueil se lit d'un trait, comme les autres pages : plus de cartes
+   placees pour la scene dans le coin bas gauche, une colonne centree (sa
+   mesure et son corps sont dans globals.css, avec ceux des autres pages),
+   le texte a gauche, chaque chapitre separe d'un filet (les cartes, elles,
+   sont defaites dans globals.css : les regles de theme qui les dessinent y
+   vivent, par sous-chaine de classe). */
+:global(body.reading-mode) .overlay {
+  justify-content: center;
+  padding-left: 5vw;
+  padding-right: 5vw;
+  padding-bottom: 0;
+}
+:global(body.reading-mode) .stack {
+  gap: 1.6em;
+}
+:global(body.reading-mode) .chapterKicker,
+:global(body.reading-mode) .chapterLine {
+  /* En bloc : le decoupage en mots (RevealText) les pose en ligne, et sur
+     une colonne large le titre et une phrase courte se collaient. */
+  display: block;
+  text-align: left;
+  max-width: none;
+  margin-left: 0;
 }

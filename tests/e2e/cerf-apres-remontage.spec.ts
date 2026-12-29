@@ -24,7 +24,7 @@ test("la planche puis la scene : le cerf a des programmes lies", async ({ page }
   test.setTimeout(180_000);
   await page.goto("/fr?shaders-prod&veille=off");
   await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 120_000 });
-  const truelle = page.locator('[class*="truelle"] input[type="range"]').first();
+  const truelle = page.getByRole("radiogroup", { name: "Couche du site" }).getByRole("radio", { checked: true });
   await truelle.focus();
   await page.keyboard.press("ArrowRight");
   await page.waitForSelector("[data-amatl]", { timeout: 20_000 });

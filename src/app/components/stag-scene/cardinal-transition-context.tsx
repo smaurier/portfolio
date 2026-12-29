@@ -8,6 +8,7 @@ import type { CardinalDirection } from "@/lib/direction";
 import { moteurDefilement } from "../smooth-scroll";
 import { SHADERS_WARM_EVENT, WARMUP_FALLBACK_MS, getWarmDirection } from "./shader-warmup";
 import { demandeDeVoyage } from "@/lib/voyage-demande";
+import { RANGS } from "@/lib/depart-du-monde";
 
 /**
  * Contexte de la transition cardinale, refondu 03/09 (chantier
@@ -130,7 +131,11 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
     // pousse plus la sienne par-dessus le choix du visiteur.
     const depart = window.location.pathname;
     const arriver = () => {
-      if (window.location.pathname === depart) onComplete();
+      if (window.location.pathname !== depart) return;
+      // Le cadre se vide AVANT le changement de route (29/12, #277) : sinon la
+      // premiere image de la page d'arrivee se peint encore a 0,3.
+      if (frameRef.current && !prefersReducedMotion()) gsap.set(frameRef.current, { opacity: 0 });
+      onComplete();
     };
     directionRef.current = direction;
     setTransitionDirection(direction);
@@ -263,8 +268,13 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
     // programmes de la nouvelle direction compiles (shader-warmup), pour
     // que le premier rendu visible ne fige pas le fil principal en plein
     // mouvement. Secours partage, au cas ou la chauffe ne vient pas.
+    // LE TEXTE APRES LE MONDE (29/12, #277) : le nouveau contenu, cache des la
+    // fin de la sortie (il flottait a 0,3 sur l'ancien monde), n'entre qu'une
+    // fois le foyer du monde d'arrivee pose (premier rang, depart-du-monde).
+    const reduit = prefersReducedMotion();
+    const entrer = () => (reduit ? playArrival(direction) : window.setTimeout(() => playArrival(direction), RANGS.foyer.finMs));
     if (getWarmDirection() === direction) {
-      playArrival(direction);
+      entrer();
       return;
     }
     let lance = false;
@@ -273,7 +283,7 @@ export function CardinalTransitionProvider({ children }: { children: ReactNode }
       lance = true;
       window.removeEventListener(SHADERS_WARM_EVENT, onWarm);
       window.clearTimeout(secours);
-      playArrival(direction);
+      entrer();
     };
     const onWarm = (event: Event) => {
       if ((event as CustomEvent<{ direction?: string }>).detail?.direction === direction) lancer();

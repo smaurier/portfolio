@@ -25,7 +25,7 @@ test("la deuxieme tabulation offre de lire le site en texte, et y mene", async (
   await expect(bouton, "il se montre au focus").toBeInViewport();
   await page.keyboard.press("Enter");
   await expect(page.locator("body"), "le site passe en texte").toHaveClass(/reading-mode/);
-  await expect(page.getByRole("slider", { name: "Couche du site" }), "la truelle le dit").toHaveAttribute("aria-valuetext", "Le texte seul");
+  await expect(page.getByRole("radio", { name: "Le texte seul" }), "la truelle le dit").toBeChecked();
   await expect.poll(() => page.evaluate(() => document.activeElement?.id), { message: "le focus au debut du contenu" }).toBe("main");
   await expect(bouton, "en texte, il n'a plus rien a offrir").toBeHidden();
 });

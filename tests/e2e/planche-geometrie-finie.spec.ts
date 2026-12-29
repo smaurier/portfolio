@@ -18,7 +18,7 @@ test("la planche montee en cours de visite garde une geometrie finie", async ({ 
   });
   await page.goto("/fr?veille=off");
   await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 90_000 });
-  const truelle = page.locator('[class*="truelle"] input[type="range"]').first();
+  const truelle = page.getByRole("radiogroup", { name: "Couche du site" }).getByRole("radio", { checked: true });
   await truelle.focus();
   await page.keyboard.press("ArrowRight");
   await page.waitForSelector("[data-amatl] svg", { timeout: 20_000 });

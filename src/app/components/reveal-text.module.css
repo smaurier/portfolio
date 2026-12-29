@@ -6,11 +6,14 @@
   display: inline-block;
 }
 
+/* Sans marge a droite (28/12 au soir) : l'espace entre deux mots est deja
+   dans le texte (reveal-text.tsx garde les blancs du decoupage) ; la marge
+   de 0,25 em le doublait, et les chapitres de l'accueil se lisaient
+   « Il  broute  dans  la  penombre ». */
 .word {
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  margin-right: 0.25em;
 }
 
 .inner {

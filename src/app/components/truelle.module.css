@@ -1,27 +1,29 @@
-/* La truelle (K2, 12/12) : elle a pris la place du bouton du mode recit, a
-   droite du bouton son. Au bureau, depuis le 14/12 (N2), elle se tient en
-   haut de la colonne, au-dessus de « Figer » : avec 136 px au lieu des 44
-   du bouton, elle couvrait le texte de Memoire a mi-page, et le volume se
-   depliait sur elle (controls-overlap). Le bas des commandes (3rem + 52px),
-   puis Outils et Figer (52px chacun). 120 px de large : elle tient dans le
-   couloir des commandes, avant les cartes du recit (154 px) ; ses trois
-   mots en font 89, sans espacement de lettres. Un curseur natif a trois
-   crans, sa poignee a 24 px (WCAG 2.5.8). */
+/* La truelle, sa forme du 28/12 (choisie par Sylvain sur trois maquettes) :
+   trois glyphes ronds de 38 px (WCAG 2.5.8 en demande 24) et le nom du cran
+   choisi, horizontale. Jusqu'au 28/12 elle tenait en 120 px en haut de la
+   colonne, pour ne pas mordre sur les cartes du recit, et ses trois mots s'y
+   collaient.
+
+   AU BUREAU, A GAUCHE DE LA BOUSSOLE, sur sa ligne (son centre a 2,5 rem +
+   40 px du bas, la pilule en fait 48). Posee d'abord a droite du bouton son,
+   elle recouvrait le texte : la colonne de lecture occupe la moitie gauche
+   de l'ecran (de 140 a 630 px a 1440), la moitie droite est libre sur toutes
+   les pages (controls-overlap, Memoire a mi-parcours et la cloture des pages
+   echo, vus rouges le 28/12). */
 .truelle {
   position: fixed;
-  bottom: calc(3rem + 156px);
-  left: 2rem;
+  bottom: calc(2.5rem + 16px);
+  right: calc(2rem + 96px);
   z-index: 9000;
-  width: 120px;
-  height: 44px;
-  padding: 3px 5px 0;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 4px 16px 4px 4px;
   border: 1px solid rgba(var(--ink-rgb), 0.3);
-  border-radius: 22px;
-  background: rgba(var(--panel-deep-rgb), 0.72);
-  backdrop-filter: blur(8px);
+  border-radius: 26px;
+  background: rgba(var(--panel-deep-rgb), 0.78);
+  backdrop-filter: blur(10px);
   color: var(--ink);
   transition: border-color 0.2s;
 }
@@ -31,101 +33,102 @@
   border-color: rgba(var(--accent-rgb), 0.6);
 }
 
-/* La poignee seule ne laisse pas la page defiler sous le doigt (decision du 07/12). */
-.curseur {
-  appearance: none;
-  width: 100%;
-  height: 24px;
-  margin: 0;
-  background: transparent;
+.glyphes {
+  display: flex;
+  gap: 8px;
+}
+
+.cran {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(var(--ink-rgb), 0.32);
+  border-radius: 50%;
   cursor: pointer;
-  touch-action: none;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
 }
 
-.curseur::-webkit-slider-runnable-track {
-  height: 2px;
-  background: rgba(var(--ink-rgb), 0.5);
+.cran:hover {
+  border-color: rgba(var(--ink-rgb), 0.7);
 }
 
-.curseur::-moz-range-track {
-  height: 2px;
-  background: rgba(var(--ink-rgb), 0.5);
-}
-
-.curseur::-webkit-slider-thumb {
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  margin-top: -11px;
-  border: 2px solid rgba(var(--panel-deep-rgb), 1);
-  border-radius: 50%;
+.cran[data-actif] {
+  border-color: var(--ink);
   background: var(--ink);
+  color: rgb(var(--panel-deep-rgb));
 }
 
-.curseur::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border: 2px solid rgba(var(--panel-deep-rgb), 1);
+/* Le radio natif couvre tout le rond : c'est lui la cible, au doigt comme a
+   la souris, et lui qui prend le focus. */
+.radio {
+  position: absolute;
+  inset: 0;
+  margin: 0;
   border-radius: 50%;
-  background: var(--ink);
+  opacity: 0;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
 /* Meme anneau que ses voisins (cf sound-design.module.css). */
-.curseur:focus-visible {
+.cran:has(.radio:focus-visible) {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 12px;
 }
 
-/* 12 px et a portee du doigt (28/12, #261) : a 10 px et 65 %, les mots se
-   lisaient mal, et toucher « Scene » depuis « Texte » ne faisait rien. La
-   pilule garde ses 120 px (au bureau, le couloir s'arrete a 154 px du bord,
-   la ou commencent les cartes du recit) et resserre ses marges ; sous
-   l'espacement de texte (WCAG 1.4.12), les mots peuvent deborder, jamais
-   coupes ni chevauches. Le curseur reste le controle accessible ; les mots
-   sont un raccourci au doigt. */
-.crans {
-  display: flex;
-  justify-content: space-between;
-  margin-top: -1px;
+/* 12 px au moins (28/12, #261) ; en capitales espacees, comme une legende
+   de planche. Sous l'espacement de texte (WCAG 1.4.12), le mot peut
+   s'allonger, jamais etre coupe. */
+.nom {
+  margin-left: 4px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(var(--ink-rgb), 0.3);
   font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0;
+  font-weight: 650;
+  line-height: 20px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.crans span {
-  opacity: 0.8;
-  cursor: pointer;
-}
-
-.crans span[data-actif] {
-  opacity: 1;
-  font-weight: 600;
-}
-
-/* Telephone et ecran couche : la place du bouton du recit, perdue avec lui
-   le 12/12 (14/12, N2). Sans elle, la truelle gardait sa place d'ordinateur
-   et se posait sur « Outils » et sur la jauge. A droite du bouton son, sur
-   sa ligne de base ; le volume ne s'y deplie plus (sound-design). Au-dessus
-   de la colonne, elle se poserait sur la carte du hero. controls-overlap la
-   garde. */
+/* Telephone : a droite du bouton son, sur sa ligne (1,2 rem, 44 px), ou
+   elle se tenait deja ; le texte y prend toute la largeur, quel que soit le
+   bord. */
 @media (max-width: 767px) {
   .truelle {
-    bottom: 1.2rem;
-    left: calc(1rem + 52px);
-    width: 140px;
-    padding: 3px 8px 0;
+    right: auto;
+    bottom: calc(1.2rem - 2px);
+    left: calc(1rem + 56px);
   }
 }
 
+/* Telephone etroit : le nom laisse la place a la boussole ; les glyphes
+   restent, et leur nom accessible avec eux. */
+@media (max-width: 399px) {
+  .truelle {
+    padding-right: 4px;
+  }
+
+  .nom {
+    display: none;
+  }
+}
+
+/* Telephone couche (moins de 500 px de haut) : la jauge des chapitres tient
+   le milieu du bas et la boussole la droite ; la truelle revient a droite du
+   bouton son, comme en portrait (le son y est a 8 px du bas). */
 @media (max-height: 500px) {
   .truelle {
-    bottom: 8px;
+    right: auto;
+    bottom: 6px;
+    left: calc(2rem + 56px);
   }
 }
 
-@media (max-height: 500px) and (min-width: 768px) {
+@media (max-height: 500px) and (max-width: 767px) {
   .truelle {
-    left: calc(2rem + 52px);
+    left: calc(1rem + 56px);
   }
 }

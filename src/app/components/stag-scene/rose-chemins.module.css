@@ -208,3 +208,75 @@
     transform: scale(1);
   }
 }
+
+/* LES NOMS A COTE DU DESSIN, PAS DESSUS (29/12, N9). En planche, a la fin de
+   l'accueil, la rose se posait sur le dessin : la bande jaune traversait
+   « Centre · Tlalxicco » et « Services », « Contact » tombait sur la frise,
+   « Memoire » sur un arbre au telephone. La regle des cartographes (Ordnance
+   Survey, Esri, Penn State) : un nom ne se pose pas sur le trait, on
+   l'essaie a d'autres places autour de son point ; s'il doit malgre tout
+   croiser un trait, un halo fin de la couleur du papier le detache. Les
+   points ne bougent pas (ils tiennent le bout de leur chemin) : les noms
+   passent a cote. Seul « Contact » au bureau reste sur la frise, qui tient
+   toute la largeur sous le cerf : c'est son halo qui le porte. L'oracle :
+   libelles-hors-du-dessin.spec. */
+:global(html[data-couche="amatl"]) .rose {
+  /* Le papier tel que la fibre le rend, pas le papier nu (trop clair). */
+  --halo: color-mix(in srgb, var(--amatl-papier) 90%, var(--amatl-encre));
+}
+:global(html[data-couche="amatl"]:not([data-theme="light"])) .rose {
+  --halo: var(--amatl-papier-nuit);
+}
+/* Un halo serre, en ombres empilees (et non en contour : sans `paint-order`
+   sur le texte HTML, un contour mange la lettre). */
+:global(html[data-couche="amatl"]) .centre,
+:global(html[data-couche="amatl"]) .nom {
+  text-shadow: 0 0 1px var(--halo), 0 0 1px var(--halo), 0 0 2px var(--halo), 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 8px var(--halo);
+}
+/* Le nom du Centre quitte la ligne du milieu, ou passent les chemins. */
+:global(html[data-couche="amatl"]) .centre {
+  left: auto;
+  right: calc(50% + 28px);
+  transform: none;
+}
+/* L'Est et le Sud : le nom a droite de son point, le point reste sur la
+   ligne du milieu (10 px de marge du lien + la moitie du point). */
+:global(html[data-couche="amatl"]) .haut,
+:global(html[data-couche="amatl"]) .bas {
+  transform: translateX(-17px);
+}
+:global(html[data-couche="amatl"]) :is(.haut, .bas) .chemin {
+  flex-direction: row;
+  gap: 8px;
+}
+/* Au telephone, la frise tient le haut de la planche : le nom du Centre et
+   l'Est descendent dans le papier libre qui la suit, l'Est a gauche de son
+   chemin (a droite part la route jaune) ; le nom de l'Ouest descend sous son
+   arbre. */
+@media (max-width: 767px) {
+  :global(html[data-couche="amatl"]) .centre {
+    top: calc(var(--header-height) + 132px);
+    right: auto;
+    left: 16px;
+  }
+  :global(html[data-couche="amatl"]) .haut {
+    top: calc(var(--header-height) + 180px);
+    transform: translateX(calc(-100% + 17px));
+  }
+  :global(html[data-couche="amatl"]) .haut .chemin {
+    flex-direction: row-reverse;
+  }
+  :global(html[data-couche="amatl"]) .gauche .nom {
+    top: 30px;
+  }
+}
+/* Au bureau, sur la planche du jour, le cerf leve la tete en broutant : ses
+   bois et son mufle balaient la place de l'Ouest et du Sud a mi-hauteur. Les
+   deux montent dans le ciel de papier, au-dessus de ce que la tete atteint.
+   (La planche de nuit, ou le cerf broute tete basse, les garde ou ils sont :
+   ses constellations tiennent ce ciel.) */
+@media (min-width: 901px) {
+  :global(html[data-theme="light"][data-couche="amatl"]) :is(.gauche, .droite) {
+    top: 24%;
+  }
+}

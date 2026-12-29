@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type MutableRefObject } from "react";
+import { creerSuivi } from "@/lib/amatl/suivi";
 import { getSceneControls } from "../scene-controls-store";
 import { animerCentre, type EntreesPlanche } from "./animer-centre";
 import { animerEst } from "./animer-est";
@@ -54,6 +55,7 @@ export default function PlancheAmatl({
     const racine = document.documentElement;
     const reduit = () => reducedMotionRef.current;
     const calme = () => reduit() || getSceneControls().paused;
+    const suivre = creerSuivi();
     let arreter = () => {};
     let fini = false;
     fetch(`/amatl/${planche.fichier}.svg`)
@@ -67,7 +69,9 @@ export default function PlancheAmatl({
           // En mouvement reduit, l'arc du site ne progresse pas (scene-refs-context) :
           // la planche est alors posee a sa fin, une image complete (la regle des
           // planches d'essai), et non figee sur son arrivee.
-          progres: () => (reduit() ? 1 : progressRef.current),
+          // Le progres suivi avec de l'inertie (lib/amatl/suivi, 28/12) : un
+          // cran de molette ne fait plus sauter la vue.
+          progres: () => (reduit() ? 1 : suivre(progressRef.current, performance.now())),
           nuit: () => racine.getAttribute("data-theme") === "dark",
           reduit,
           calme,
