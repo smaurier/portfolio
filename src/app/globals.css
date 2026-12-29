@@ -2655,8 +2655,11 @@ body.reading-mode .cantarFlow {
 }
 /* Tant que la scene garde sa nuit (lot 2 : la scene refletee), le texte
    d'encre ne peut pas flotter nu sur elle : les blocs de scene prennent un
-   panneau de papier. */
-html[data-theme="light"] [data-scene-overlay] [class*="block"],
+   panneau de papier. Sauf le hero depuis le 29/12 (#278) : il est une
+   legende posee sur la scene, lisible par son fondu
+   (scene-text-overlay.module.css), et aucune plaque ne lui revient, ni ici
+   ni dans les regles de matiere plus bas. */
+html[data-theme="light"] [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p) {
   background: rgba(var(--panel-rgb), 0.82);
   padding: 18px 20px;
@@ -2672,7 +2675,7 @@ html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p) {
    380 px, ce qui peut se resserrer se resserre, et le corps du texte ne
    bouge pas. */
 @media (max-width: 380px) {
-  html[data-theme="light"] [data-scene-overlay] [class*="block"],
+  html[data-theme="light"] [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
   html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p) {
     padding: 12px 10px;
   }
@@ -2934,7 +2937,7 @@ html[data-theme="light"] .grainAmate {
    le contraste ne bouge pas.
    =================================================================== */
 html[data-theme="light"] .header,
-html[data-theme="light"] [data-scene-overlay] [class*="block"],
+html[data-theme="light"] [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p),
 html[data-theme="light"] .cantar,
 html[data-theme="light"] .seuilTete[data-seuil-tete="fixe"],
@@ -2947,7 +2950,7 @@ html[data-theme="light"] body.nahual-lab-reveal main[data-direction] > :where(se
   background-blend-mode: multiply;
 }
 /* L'ombre de la feuille : courte, basse, sans flou de projecteur. */
-html[data-theme="light"] [data-scene-overlay] [class*="block"],
+html[data-theme="light"] [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html[data-theme="light"] [data-scene-overlay] [class*="chapter"]:not(p),
 html[data-theme="light"] .cantar,
 html[data-theme="light"] body.nahual-lab-reveal .serviceCard,
@@ -3002,7 +3005,7 @@ html:not([data-theme="light"]) .poliObsidienne {
    discrete, et surtout l'arete du dessus, la seule ligne qu'une pierre
    polie renvoie vraiment. */
 html:not([data-theme="light"]) .header,
-html:not([data-theme="light"]) [data-scene-overlay] [class*="block"],
+html:not([data-theme="light"]) [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html:not([data-theme="light"]) [data-scene-overlay] [class*="chapter"]:not(p),
 html:not([data-theme="light"]) .cantar,
 html:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard,
@@ -3046,7 +3049,7 @@ html:not([data-theme="light"]) .siteFooter {
    darkmode, on n'a plus de padding ». On leur rend donc une pierre sombre
    SOUS la nappe, exactement comme le grain de la face claire se melange sur
    son papier. */
-html:not([data-theme="light"]) [data-scene-overlay] [class*="block"],
+html:not([data-theme="light"]) [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html:not([data-theme="light"]) [data-scene-overlay] [class*="chapter"]:not(p),
 html:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard {
   background-image:
@@ -3057,7 +3060,7 @@ html:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard {
   background-repeat: repeat, no-repeat;
   background-blend-mode: screen, normal;
 }
-html:not([data-theme="light"]) [data-scene-overlay] [class*="block"],
+html:not([data-theme="light"]) [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html:not([data-theme="light"]) [data-scene-overlay] [class*="chapter"]:not(p),
 html:not([data-theme="light"]) .cantar,
 html:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard {
