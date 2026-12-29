@@ -24,7 +24,7 @@ import { alphaTraversee, useCurrentDirection } from "./use-current-direction";
 import { useAtmosphereHour } from "./use-atmosphere-hour";
 import { useSceneRefs } from "./scene-refs-context";
 import { useTheme } from "../theme-store";
-import { approachReflet, refletFogColorFor, refletFogRange, refletK, refletLight, REFLET_PAPER } from "@/lib/reflet";
+import { approachPapier, approachReflet, fogPaperFor, refletFogColorPapier, refletFogRange, refletK, refletLight, REFLET_PAPER } from "@/lib/reflet";
 import { apresMidiIci } from "@/lib/heure-du-lieu";
 import { consommerSaut, refletStore } from "./reflet-store";
 import { nuitMobileStore } from "./nuit-mobile-store";
@@ -107,6 +107,7 @@ export default function RevealLighting({
   // direction par le meme easing que la portee. null tant que la
   // premiere image ne l'a pas posee.
   const fogTintRef = useRef<FogTint | null>(null);
+  const papierRef = useRef<number | null>(null); // la part de papier du miroir, qui traverse (N20)
   // Fondu d'un arc a l'autre (16/09, voir arc-fondu) : l'arc de la route
   // ne bascule plus d'un coup, il traverse comme le reste de l'atmosphere.
   const fonduRef = useRef<FonduArc>(fonduArcInitial(direction));
@@ -305,19 +306,18 @@ export default function RevealLighting({
       // elle traverse, et c'est le passage cardinal lui-meme qu'on
       // regarde : deux secondes de tour de camera pendant lesquelles la
       // lumiere d'une direction devient celle d'une autre.
-      // Premiere image : on se pose sur la cible, jamais de fondu depuis
-      // une teinte qui ne serait celle d'aucune direction. Mouvement
-      // reduit : snap direct, meme convention que la portee juste en
-      // dessous.
+      // Premiere image : on se pose sur la cible (jamais de fondu depuis une teinte
+      // d'aucune direction). Mouvement reduit : snap direct, comme la portee.
       const teintePrecedente = fogTintRef.current;
       fogTintRef.current =
         teintePrecedente && !sceneRefs?.reducedMotionRef.current
           ? approachTint(teintePrecedente, cibleTeinte, alphaTraversee())
           : { ...cibleTeinte };
       const fogHex = getFogColor(p, fogTintRef.current);
+      papierRef.current = sceneRefs?.reducedMotionRef.current ? fogPaperFor(direction) : approachPapier(papierRef.current, fogPaperFor(direction), alphaTraversee());
       if (refletStore.k > 0) {
-        // Dans le miroir, la brume est du papier qui garde un souvenir de la direction.
-        const m = refletFogColorFor(hexToRgb255(fogHex), refletStore.k, direction);
+        // Dans le miroir, la brume est du papier qui garde un souvenir de la direction ; sa part traverse (N20).
+        const m = refletFogColorPapier(hexToRgb255(fogHex), refletStore.k, papierRef.current);
         fogRef.current.color.setRGB(m.r / 255, m.g / 255, m.b / 255, SRGBColorSpace);
       } else {
         fogRef.current.color.set(fogHex);

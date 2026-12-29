@@ -156,3 +156,34 @@ describe("le reflet, lot 3 : direction par direction", () => {
     expect(haloSurPapier(-0.1)).toBe(1);
   });
 });
+
+import { approachPapier, refletFogColorPapier } from "./reflet";
+
+/**
+ * LA PART DE PAPIER PASSE COMME LA TEINTE (29/12, N20). En face claire, le
+ * brouillard est du papier qui garde un souvenir de la direction, dans une
+ * part propre a chacune (le Nord tout papier, l'Est 0,78). Cette part
+ * suivait la route : au changement de page, elle sautait d'une image
+ * (Nord vers Est, 94 % du passage en une image), quand la teinte, elle,
+ * traverse depuis le 16/09. Elle traverse a son tour.
+ */
+describe("approachPapier (la part de papier en fondu)", () => {
+  it("premiere image : elle se pose sur sa cible", () => {
+    expect(approachPapier(null, 0.78, 0.1)).toBe(0.78);
+  });
+  it("ensuite elle va vers la cible d'une fraction par image, sans sauter", () => {
+    const a = approachPapier(1, 0.78, 0.1);
+    expect(a).toBeLessThan(1);
+    expect(a).toBeGreaterThan(0.78);
+    expect(a).toBeCloseTo(1 - 0.022, 6);
+  });
+  it("elle finit par s'y poser", () => {
+    let p = 1;
+    for (let i = 0; i < 200; i++) p = approachPapier(p, 0.78, 0.1);
+    expect(p).toBe(0.78);
+  });
+  it("avec la part de la direction, la couleur est celle d'avant", () => {
+    const nuit = { r: 40, g: 30, b: 60 };
+    expect(refletFogColorPapier(nuit, 0.7, fogPaperFor("dore"))).toEqual(refletFogColorFor(nuit, 0.7, "dore"));
+  });
+});
