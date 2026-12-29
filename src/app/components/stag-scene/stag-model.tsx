@@ -23,6 +23,7 @@ import StagAura from "./stag-aura";
 import SpiritParticles from "./spirit-particles";
 import { CARDINAL_VECTORS, useCardinalTransition } from "./cardinal-transition-context";
 import { useSceneRefs } from "./scene-refs-context";
+import { marquerPointFocal } from "./cursor-reveal";
 import { tezcatlStore } from "./tezcatl-store";
 import { poserPelage } from "@/lib/cerf-pelage";
 
@@ -125,8 +126,7 @@ export default function StagModel({
   }, [mixer]);
   const currentClipRef = useRef<string | null>(null);
   const { camera } = useThree();
-  // Scratch réutilisé d'une frame à l'autre (pas d'allocation dans la boucle
-  // de rendu) : même principe que les scratch de head-look.ts.
+  // Scratch réutilisé d'une frame à l'autre, sans allocation dans la boucle (comme head-look.ts).
   const cameraWorldPos = useMemo(() => new Vector3(), []);
   // useMemo plutôt qu'un ref réassigné dans un effet : eslint-plugin-react-hooks
   // (compilateur React 19) refuse de muter une valeur affectée dans/à partir d'un
@@ -147,7 +147,7 @@ export default function StagModel({
       const m = o as Mesh;
       if (m.isMesh && !(m as unknown as { isSkinnedMesh?: boolean }).isSkinnedMesh && m.material && !Array.isArray(m.material) && skinnedMaterials.has(m.material)) m.material = m.material.clone();
     });
-    return applyRimLight(scene);
+    return applyRimLight(marquerPointFocal(scene)); // le point focal (#278) : jamais translucide ni gris
   }, [scene]);
   // Nord (02/09) : cerf noir (crossfade) + gestes varies (clips alternes
   // par segments deterministes, cf lib/north-clips.ts).

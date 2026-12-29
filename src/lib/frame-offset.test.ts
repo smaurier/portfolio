@@ -125,16 +125,15 @@ describe("poserMontee (le sujet plus haut dans le cadre)", () => {
 });
 
 describe("frameRiseFor (qui a droit a la montee)", () => {
-  it("nulle au Centre, dont le cerf reste au centre (10/10), et au bureau", () => {
-    expect(frameRiseFor("jade", true)).toBe(0);
-    for (const d of ["dore", "turquoise", "cendre", "obsidienne"] as const) {
-      expect(frameRiseFor(d, false), d + " bureau").toBe(0);
-    }
+  it("nulle au bureau, ou la colonne tient le tiers gauche", () => {
+    expect(frameRiseFor(false)).toBe(0);
   });
 
-  it("pleine sur les quatre directions, au telephone", () => {
-    for (const d of ["dore", "turquoise", "cendre", "obsidienne"] as const) {
-      expect(frameRiseFor(d, true), d).toBe(FRAME_RISE);
-    }
+  // Le Centre en etait exclu depuis le 10/10 (« le cerf au centre ») ; le
+  // 29/12 (#278), la carte du hero le recouvrait au telephone, et Sylvain :
+  // « Le point focal doit aussi toujours rester le cerf ». Le texte de
+  // l'accueil vient d'en bas comme ailleurs : le cerf monte comme ailleurs.
+  it("pleine au telephone, sur les cinq pages, le Centre compris", () => {
+    expect(frameRiseFor(true)).toBe(FRAME_RISE);
   });
 });

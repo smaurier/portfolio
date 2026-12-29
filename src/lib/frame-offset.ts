@@ -70,10 +70,15 @@ export function frameShiftFor(direction: DirectionKey, isMobile: boolean): numbe
 /** Un huitieme de la hauteur : du milieu a 37,5 % du haut. */
 export const FRAME_RISE = 1 / 8;
 
-/** Qui a droit a la montee : les quatre directions, au telephone. */
-export function frameRiseFor(direction: DirectionKey, isMobile: boolean): number {
-  if (!isMobile || direction === "jade") return 0;
-  return FRAME_RISE;
+/**
+ * Qui a droit a la montee : les cinq pages, au telephone. Le Centre en etait
+ * exclu (le cerf au centre, 10/10) jusqu'au 29/12 (#278) : la carte du hero,
+ * ancree en bas, le recouvrait au premier cadre. Son texte vient d'en bas
+ * comme celui des autres pages : le cerf monte comme ailleurs, et le passage
+ * vers ou depuis le Centre n'a plus de montee a fondre.
+ */
+export function frameRiseFor(isMobile: boolean): number {
+  return isMobile ? FRAME_RISE : 0;
 }
 
 /**

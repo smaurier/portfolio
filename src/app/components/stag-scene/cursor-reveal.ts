@@ -1,6 +1,6 @@
 import { DoubleSide, MeshStandardMaterial, Vector2, type Material, type Object3D } from "three";
 import { addShaderModifier } from "./shader-patch";
-import { FRANGE } from "@/lib/frange-revelation";
+import { FRANGE } from "../../../lib/frange-revelation";
 
 /**
  * Révélation par curseur : retour de Sylvain le 18/08 : "au départ, tous
@@ -123,6 +123,27 @@ export function createCursorRevealUniforms(): CursorRevealUniforms {
 const patchedMaterials = new WeakSet<Material>();
 
 /**
+ * LE CERF ECHAPPE AU PLANCHER (29/12, #278). Tout le monde part translucide
+ * et gris, le cerf aussi : au premier cadre, sans souris passee sur lui, il
+ * n'etait qu'un fantome au bureau. Sylvain, le 29/12 : « Le point focal doit
+ * aussi toujours rester le cerf. » Un objet marque `userData.pointFocal`
+ * (le cerf, stag-model) lit ces planchers pleins, que rien ne fait bouger ;
+ * il garde le halo et ses effets (l'encre, l'obsidienne, le reflet du Nord).
+ */
+const PLANCHER_PLEIN = { opacite: { value: 1 }, saturation: { value: 1 } } as const;
+
+/** Marque le point focal (le cerf) : rend l'objet, pour s'enchainer. */
+export function marquerPointFocal<T extends Object3D>(o: T): T {
+  o.userData.pointFocal = true;
+  return o;
+}
+
+function sousLePointFocal(o: Object3D): boolean {
+  for (let p: Object3D | null = o; p; p = p.parent) if (p.userData.pointFocal) return true;
+  return false;
+}
+
+/**
  * Parcourt `root` et patche chaque MeshStandardMaterial rencontré : via
  * addShaderModifier (shader-patch.ts) pour composer proprement avec un
  * autre traitement déjà posé sur le même matériau (ex. le cerf a aussi
@@ -135,6 +156,7 @@ export function applyCursorReveal(root: Object3D, uniforms: CursorRevealUniforms
     const mesh = child as unknown as { material?: Material | Material[] };
     if (!mesh.material) return;
     const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    const focal = sousLePointFocal(child);
 
     for (const material of materials) {
       if (!(material instanceof MeshStandardMaterial)) continue;
@@ -154,8 +176,8 @@ export function applyCursorReveal(root: Object3D, uniforms: CursorRevealUniforms
         shader.uniforms.uMirror = uniforms.uMirror;
         shader.uniforms.uResolution = uniforms.uResolution;
         shader.uniforms.uRevealRadius = uniforms.uRevealRadius;
-        shader.uniforms.uMinOpacity = uniforms.uMinOpacity;
-        shader.uniforms.uMinSaturation = uniforms.uMinSaturation;
+        shader.uniforms.uMinOpacity = focal ? PLANCHER_PLEIN.opacite : uniforms.uMinOpacity;
+        shader.uniforms.uMinSaturation = focal ? PLANCHER_PLEIN.saturation : uniforms.uMinSaturation;
         shader.uniforms.uRevealWobble = uniforms.uRevealWobble;
         shader.uniforms.uRevealInk = uniforms.uRevealInk;
         shader.uniforms.uRevealObsidienne = uniforms.uRevealObsidienne;
