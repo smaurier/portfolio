@@ -9,8 +9,8 @@ import { passerLeVoile } from "./voile";
  *
  * De la scene a la planche : l'image figee de la scene se degage au-dessus
  * de la planche (data-bascule="image"). De la planche a la scene : la
- * planche reste au-dessus le temps que la scene se pose, puis se degage
- * (data-bascule="planche").
+ * planche reste au-dessus jusqu'a ce que la scene ait rendu, puis se degage
+ * (data-bascule="planche", 30/12).
  */
 
 // Le cran coche de la truelle (sa forme du 28/12 : trois boutons radio).
@@ -31,7 +31,9 @@ test("de la scene a la planche : l'image de la scene se degage, puis s'en va", a
   await expect(page.locator('[data-bascule="image"]')).toBeAttached({ timeout: 5_000 });
   await expect(page.locator('[data-amatl="jade"] svg.amatl-planche')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator("[data-bascule]")).toHaveCount(0, { timeout: 5_000 });
-  await expect(page.locator("[data-direction] canvas")).toHaveCount(0);
+  // 30/12 : la scene reste montee sous la planche, cachee et en pause, le
+  // temps d'un aller-retour (retour-vers-la-scene.spec).
+  await expect(page.locator("[data-direction]")).toBeHidden();
 });
 
 test("de la planche a la scene : la planche reste au-dessus, puis se degage", async ({ page }) => {

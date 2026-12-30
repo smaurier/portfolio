@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, type MutableRefObject } from "react";
-import { ATTENTE_SCENE, DUREE_DEGAGEMENT, passage } from "@/lib/bascule-couche";
+import { useCallback, useEffect, useState, type MutableRefObject } from "react";
+import { DUREE_DEGAGEMENT, GARDE_SCENE, PLAFOND_POSE, garderLaScene, passage } from "@/lib/bascule-couche";
 import type { Couche } from "@/lib/couche";
 import { getCouche } from "../couche-store";
 
@@ -11,23 +11,49 @@ import { getCouche } from "../couche-store";
  * passage ; ce hook le tient : la couche RENDUE (`vue`), qui ne suit la
  * couche choisie qu'apres avoir fige ce qui s'en va (`sortante`).
  *
- * De la scene a la planche, l'image est prise sur le canvas AVANT son
- * demontage (le rendu suit `vue`, pas la couche) : le tampon est conserve
- * (`preserveDrawingBuffer`, deja la pour la photo). Si la capture echoue,
- * la bascule est directe, sans morph.
+ * De la scene a la planche, l'image est prise sur le canvas au moment du
+ * choix (le tampon est conserve : `preserveDrawingBuffer`). Si la capture
+ * echoue, la bascule est directe, sans morph. La scene, elle, reste montee en
+ * pause (`garde`) le temps d'un aller-retour (30/12).
+ *
+ * De la planche a la scene, la planche reste au-dessus jusqu'a ce que la
+ * scene annonce ses premieres images (`annoncerScenePosee`), puis part
+ * (`part`) ; au plus tard apres PLAFOND_POSE.
  *
  * Interruptible : une autre couche choisie en plein passage recommence le
  * calcul depuis la couche rendue, et le passage en cours s'efface.
  */
-export type Sortante = { passage: "image"; src: string } | { passage: "planche" };
+export type Sortante = { passage: "image"; src: string } | { passage: "planche"; part: boolean };
+
+type Etat = {
+  vue: Couche;
+  sortante: Sortante | null;
+  /** La scene quittee pour la planche reste montee, en pause. */
+  garde: boolean;
+  /** L'instant du dernier changement de couche rendue. */
+  depuis: number;
+};
+
+/** L'evenement de la scene qui a rendu apres sa reprise ou son montage. */
+export const SCENE_POSEE_EVENT = "nahual:scene-posee";
+
+let instantDePose = Number.NEGATIVE_INFINITY;
+
+/** La scene a rendu ses premieres images depuis sa reprise ou son montage (SignalDePose). */
+export function annoncerScenePosee(): void {
+  instantDePose = performance.now();
+  window.dispatchEvent(new Event(SCENE_POSEE_EVENT));
+}
 
 export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObject<boolean> | undefined) {
   // B2 (12/12) : la couche rendue part de celle du DOCUMENT, jamais de la valeur
   // prudente du serveur (l'amatl) : sinon le rattrapage de l'hydratation
   // passait pour un choix, et la planche se degageait a chaque chargement.
-  const [etat, setEtat] = useState<{ vue: Couche; sortante: Sortante | null }>(() => ({
+  const [etat, setEtat] = useState<Etat>(() => ({
     vue: typeof document === "undefined" ? couche : getCouche(),
     sortante: null,
+    garde: false,
+    depuis: 0,
   }));
 
   useEffect(() => {
@@ -42,17 +68,43 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
         // Un canvas qui refuse sa lecture : la bascule est directe.
       }
     }
-    if (p === "planche") sortante = { passage: "planche" };
-    setEtat({ vue: couche, sortante });
+    if (p === "planche") sortante = { passage: "planche", part: false };
+    setEtat({ vue: couche, sortante, garde: garderLaScene(etat.vue, couche), depuis: performance.now() });
   }, [couche, etat.vue, reducedMotionRef]);
+
+  // La planche part quand la scene a rendu, ou au plafond.
+  useEffect(() => {
+    const s = etat.sortante;
+    if (s?.passage !== "planche" || s.part) return;
+    const partir = () =>
+      setEtat((e) => (e.sortante?.passage === "planche" && !e.sortante.part ? { ...e, sortante: { passage: "planche", part: true } } : e));
+    // La scene a pu rendre avant que cet effet ne s'abonne.
+    const deja = instantDePose >= etat.depuis;
+    const minuteur = window.setTimeout(partir, deja ? 0 : PLAFOND_POSE);
+    window.addEventListener(SCENE_POSEE_EVENT, partir);
+    return () => {
+      clearTimeout(minuteur);
+      window.removeEventListener(SCENE_POSEE_EVENT, partir);
+    };
+  }, [etat.sortante, etat.depuis]);
 
   // Ce qui s'en va se retire de lui-meme une fois degage.
   useEffect(() => {
-    if (!etat.sortante) return;
-    const ms = etat.sortante.passage === "image" ? DUREE_DEGAGEMENT : ATTENTE_SCENE + DUREE_DEGAGEMENT;
-    const minuteur = window.setTimeout(() => setEtat((e) => ({ ...e, sortante: null })), ms + 100);
+    const s = etat.sortante;
+    if (!s || (s.passage === "planche" && !s.part)) return;
+    const minuteur = window.setTimeout(() => setEtat((e) => ({ ...e, sortante: null })), DUREE_DEGAGEMENT + 100);
     return () => clearTimeout(minuteur);
   }, [etat.sortante]);
 
-  return etat;
+  // La scene gardee en pause rend son contexte passe le delai.
+  useEffect(() => {
+    if (etat.vue !== "amatl" || !etat.garde) return;
+    const minuteur = window.setTimeout(() => setEtat((e) => ({ ...e, garde: false })), GARDE_SCENE);
+    return () => clearTimeout(minuteur);
+  }, [etat.vue, etat.garde]);
+
+  /** Le navigateur a repris le contexte de la scene en pause : on la demonte, le retour la recreera. */
+  const relacher = useCallback(() => setEtat((e) => (e.garde ? { ...e, garde: false } : e)), []);
+
+  return { vue: etat.vue, sortante: etat.sortante, garde: etat.garde, relacher };
 }
