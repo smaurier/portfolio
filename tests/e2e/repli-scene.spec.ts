@@ -44,3 +44,19 @@ test("la scene tombe : le recit prend le relais, sans memoire, sans voler le foc
   await page.waitForFunction(() => document.documentElement.getAttribute("data-foyer") === "done", null, { timeout: 150_000 });
   await expect(page.locator("body")).not.toHaveClass(/reading-mode/);
 });
+
+/**
+ * UN MODELE QUI NE VIENT PAS (30/12, #255, ROB-06). Le repli est propre (le
+ * recit prend le relais), mais l'echec du chargement sortait aussi en erreur
+ * non rattrapee : “Could not load /models/agave.glb: Failed to fetch”.
+ */
+test("un modele qui ne vient pas : le recit prend le relais, sans erreur non rattrapee", async ({ page }) => {
+  test.setTimeout(180_000);
+  const erreurs: string[] = [];
+  page.on("pageerror", (e) => erreurs.push(`${e.message}\n${(e.stack ?? "").split("\n").slice(0, 8).join("\n")}`));
+  await page.route("**/models/agave.glb", (r) => r.abort("failed"));
+  await page.goto("/fr?shaders-prod&veille=off");
+  await expect(page.locator("body"), "le recit prend le relais").toHaveClass(/reading-mode/, { timeout: 60_000 });
+  await page.waitForTimeout(3000);
+  expect(erreurs, erreurs.join("\n---\n")).toEqual([]);
+});

@@ -45,3 +45,18 @@ export function lectureSelonCouche(e: EtatLecture, couche: "scene" | "amatl" | "
 export function aMemoriser(e: EtatLecture): "1" | "0" {
   return e.choisi ? "1" : "0";
 }
+
+/**
+ * LE DOUBLON DE FIBER (30/12/2026, #255, ROB-06). react-three-fiber 9 cree sa
+ * racine React avec `reportError` pour les erreurs RATTRAPEES (son propre
+ * commentaire : « emulating an uncaught JavaScript error »). Un modele qui ne
+ * vient pas est rattrape par sa frontiere, relance vers le filet de la scene
+ * (le Canvas : `if (error) throw error`), qui passe la main au recit ; le
+ * navigateur le recevait pourtant aussi comme une erreur non rattrapee. Le
+ * filet reconnait ce doublon et le dit traite. Seules les erreurs du
+ * chargeur de fiber (« Could not load <url>: ... ») : elles naissent au
+ * rendu, dans la scene, donc toujours sous le filet.
+ */
+export function estUnEchecDeChargement(erreur: unknown): boolean {
+  return erreur instanceof Error && /^Could not load \S+: /.test(erreur.message);
+}
