@@ -12,9 +12,12 @@ describe("la bascule entre les couches", () => {
   it("de la planche a la scene : la planche reste au-dessus, puis se degage", () => {
     expect(passage("amatl", "scene", false)).toBe("planche");
   });
-  it("entre la scene et la parole : le mode recit a son propre passage", () => {
+  it("de la scene a la parole : le mode recit a son propre passage", () => {
     expect(passage("scene", "parole", false)).toBeNull();
-    expect(passage("parole", "scene", false)).toBeNull();
+  });
+  it("de la parole a la scene : la page devient papier, le trait de la scene s'y dessine (30/12)", () => {
+    expect(passage("parole", "scene", false)).toBe("papier");
+    expect(passage("parole", "scene", true)).toBeNull();
   });
   it("entre la planche et la parole : le paravent se replie, ou se deplie (30/12)", () => {
     expect(passage("amatl", "parole", false)).toBe("paravent");

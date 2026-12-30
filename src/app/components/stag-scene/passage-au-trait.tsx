@@ -1,9 +1,10 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { DUREE_TRAIT, phasesDuRetour, phasesDuTrait, type Phases } from "@/lib/trait/passage";
 import type { Lumiere } from "@/lib/trait/pinceau";
 import { rendrePasses } from "./passes-du-trait";
+import { SHADERS_WARM_EVENT, WARMUP_FALLBACK_MS } from "./shader-warmup";
 import { tirerLeTrait } from "./travail-du-trait";
 import styles from "./scene-stage.module.css";
 
@@ -23,6 +24,12 @@ import styles from "./scene-stage.module.css";
  * tire de la scene revenue, s'y dessine quand il est la ; puis la couleur
  * revient, lue a chaque image sur la scene vivante : la fin tombe sur la 3D
  * qui reprend, sans saut.
+ *
+ * DEPUIS LE TEXTE (`depuisPapier`, 30/12) : le meme retour, parti d'une
+ * feuille vide. La page devient papier tout de suite ; quand la scene, qui se
+ * monte dessous, a rendu (`pret`) ET chauffe ses programmes (ses modeles
+ * restent caches jusque-la : sans cette attente, le trait ne trouvait que le
+ * sol), son trait s'y dessine, puis sa couleur revient.
  */
 const ATTENTE_TRAIT = 1500;
 const ATTENTE_PLANCHE = 2000;
@@ -73,8 +80,36 @@ function couleurCss(nom: string, repli: [number, number, number]): [number, numb
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-export default function PassageAuTrait({ sens, finir }: { sens: "aller" | "retour"; finir: () => void }) {
+export default function PassageAuTrait({
+  sens,
+  finir,
+  depuisPapier = false,
+  pret = true,
+}: {
+  sens: "aller" | "retour";
+  finir: () => void;
+  depuisPapier?: boolean;
+  /** La scene a rendu : on peut lire ses passes. */
+  pret?: boolean;
+}) {
   const toile = useRef<HTMLCanvasElement>(null);
+  const pretRef = useRef(pret);
+  useLayoutEffect(() => {
+    pretRef.current = pret;
+  }, [pret]);
+  // Depuis le texte, la scene remontee chauffe ses programmes : on attend la fin
+  // de la chauffe (le meme signal que le voile), au plus WARMUP_FALLBACK_MS.
+  const chaudeRef = useRef(!depuisPapier);
+  useEffect(() => {
+    if (!depuisPapier) return;
+    const chaude = () => (chaudeRef.current = true);
+    window.addEventListener(SHADERS_WARM_EVENT, chaude);
+    const garde = window.setTimeout(chaude, WARMUP_FALLBACK_MS);
+    return () => {
+      window.removeEventListener(SHADERS_WARM_EVENT, chaude);
+      clearTimeout(garde);
+    };
+  }, [depuisPapier]);
 
   // Avant la premiere image : la planche est deja montee dessous.
   useLayoutEffect(() => {
@@ -154,8 +189,10 @@ export default function PassageAuTrait({ sens, finir }: { sens: "aller" | "retou
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     el.dataset.phase = "attente";
-    // A l'aller, la derniere image de la scene ; au retour, rien : la planche dessous.
-    dessiner(sens === "aller" ? { retrait: 0, monte: 0, bu: 0 } : { retrait: 1, monte: 1, bu: 1 });
+    // A l'aller, la derniere image de la scene ; au retour, rien : la planche
+    // dessous ; depuis le texte, une feuille vide.
+    const DEPART_PAPIER = 0.44;
+    dessiner(sens === "aller" ? { retrait: 0, monte: 0, bu: 0 } : depuisPapier ? { retrait: 1, monte: 0, bu: 0 } : { retrait: 1, monte: 1, bu: 1 });
 
     let arrete = false;
     let image = 0;
@@ -168,7 +205,9 @@ export default function PassageAuTrait({ sens, finir }: { sens: "aller" | "retou
     // Deux horloges : celle du retrait court toujours ; celle du trait attend
     // qu'il soit la pour le faire monter, et la planche pour que l'encre boive.
     let horlogeRetrait = 0;
-    let horlogeTrait = 0;
+    let horlogeTrait = depuisPapier ? DEPART_PAPIER * DUREE_TRAIT : 0;
+    // Le trait a ATTENTE_TRAIT a partir du moment ou l'on peut lire les passes.
+    let debutTrait = -1;
     let attente = 0;
     let dernier = debut;
     let pretDepuis = -1;
@@ -176,7 +215,7 @@ export default function PassageAuTrait({ sens, finir }: { sens: "aller" | "retou
       if (arrete) return;
       const dt = Math.min(100, maintenant - dernier);
       dernier = maintenant;
-      if (!el.dataset.trait && maintenant - debut > ATTENTE_TRAIT) poserTrait("sans");
+      if (!el.dataset.trait && debutTrait >= 0 && maintenant - debutTrait > ATTENTE_TRAIT) poserTrait("sans");
       if (el.dataset.trait === "pret" && pretDepuis < 0) pretDepuis = maintenant;
       // L'encre se retire tout de suite ; la couleur attend que le trait soit la.
       if (!(horlogeTrait / DUREE_TRAIT >= 0.44 && !el.dataset.trait)) horlogeTrait += dt;
@@ -197,7 +236,7 @@ export default function PassageAuTrait({ sens, finir }: { sens: "aller" | "retou
       if (arrete) return;
       const dt = Math.min(100, maintenant - dernier);
       dernier = maintenant;
-      if (!el.dataset.trait && maintenant - debut > ATTENTE_TRAIT) poserTrait("sans");
+      if (!el.dataset.trait && debutTrait >= 0 && maintenant - debutTrait > ATTENTE_TRAIT) poserTrait("sans");
       horlogeRetrait += dt;
       const avant = horlogeTrait / DUREE_TRAIT;
       if (avant >= 0.56 && !plancheLa() && attente < ATTENTE_PLANCHE) attente += dt;
@@ -212,8 +251,8 @@ export default function PassageAuTrait({ sens, finir }: { sens: "aller" | "retou
 
     // Apres la premiere image peinte : les passes (rendues tout de suite, lues
     // sans bloquer), le trait dans le travailleur, et le passage commence.
-    image = requestAnimationFrame((maintenant) => {
-      if (arrete) return;
+    const lirePasses = () => {
+      debutTrait = performance.now();
       void rendrePasses()
         .then((passes) => (passes ? tirerLeTrait(passes, nuit ? LUMIERE_NUIT : LUMIERE_JOUR, 4).then((encre) => ({ passes, encre })) : null))
         .then((r) => {
@@ -225,6 +264,20 @@ export default function PassageAuTrait({ sens, finir }: { sens: "aller" | "retou
           for (let i = 0; i < r.encre.length; i++) if (r.encre[i] > 128) n++;
           poserTrait(n > 500 ? "pret" : "sans");
         });
+    };
+    // Les passes se lisent des que la scene a rendu (tout de suite, sauf
+    // depuis le texte, ou elle se monte encore).
+    // Apres la chauffe, quelques images : la direction montre ses modeles.
+    let imagesChaudes = 0;
+    const guetter = () => {
+      if (arrete) return;
+      if (pretRef.current && chaudeRef.current) imagesChaudes++;
+      if (imagesChaudes > 4) lirePasses();
+      else requestAnimationFrame(guetter);
+    };
+    image = requestAnimationFrame((maintenant) => {
+      if (arrete) return;
+      guetter();
       dernier = maintenant;
       image = requestAnimationFrame(sens === "aller" ? boucle : boucleRetour);
     });
@@ -234,7 +287,7 @@ export default function PassageAuTrait({ sens, finir }: { sens: "aller" | "retou
       cancelAnimationFrame(image);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [finir, sens]);
+  }, [finir, sens, depuisPapier]);
 
   return <canvas ref={toile} className={styles.passageTrait} data-bascule={sens === "aller" ? "traits" : "traits-retour"} aria-hidden="true" />;
 }

@@ -344,6 +344,15 @@ revenue, s'y dessine en se posant ; la couleur revient le long des fibres,
 lue à chaque image sur la scène vivante, pour que la fin tombe sur la 3D qui
 reprend, sans saut. Il remplace le dégagement de gauche à droite.
 
+**Le retour du texte vers la scène, construit le 30/12** : le même retour,
+parti d'une feuille vide. La page devient papier tout de suite ; la scène se
+monte dessous (le mode récit l'avait démontée) ; la feuille attend qu'elle
+ait rendu et chauffé ses programmes (au plus 4 s : avant, ses modèles restent
+cachés, et le trait ne trouvait que le sol) ; puis son trait se dessine et sa
+couleur revient. *Contre* : environ 1,4 s de feuille blanche au bureau, le
+temps de remonter la scène ; la garder montée sous le texte irait contre le
+choix du mode récit (le calme, la batterie).
+
 **Pourquoi celle-là** : elle respecte la règle du 02/11, jamais deux couches
 vivantes, car la 3D ne rend qu'une fois ; le prix est le même sur le
 bureau et sur le Redmi, puisque c'est un filtre sur des images fixes ; le
@@ -380,8 +389,8 @@ le chemin de capture qui existe.
    30/12) ; ~~la scène vers la planche avec le trait choisi~~ (fait le 30/12,
    sans le calage du cerf, qui attend la décision de dessin : de face ou de
    profil, et l'écart de 2,2 fois) ; les retours : ~~de la planche vers la
-   scène~~ (fait le 30/12), du texte vers la scène. Chaque fois dans les deux
-   faces. À mesurer sur le Redmi.
+   scène~~ et ~~du texte vers la scène~~ (faits le 30/12). Chaque fois dans
+   les deux faces. À mesurer sur le Redmi.
 4. **Ensuite, un audit et un nouvel état de l'art** de ce qui aura été
    construit, pour voir ce qui s'améliore encore (demande de Sylvain).
 

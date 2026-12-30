@@ -32,7 +32,7 @@ import { getCouche } from "../couche-store";
  */
 export type Sortante =
   | { passage: "traits" }
-  | { passage: "planche"; part: boolean }
+  | { passage: "planche" | "papier"; part: boolean }
   | { passage: "paravent"; sens: Sens; source: HTMLElement | null };
 
 /** Le paravent se retire de lui-meme ; au plus tard apres ce delai. */
@@ -76,7 +76,7 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
     const p = passage(etat.vue, couche, reducedMotionRef?.current ?? true);
     let sortante: Sortante | null = null;
     if (p === "traits" && document.querySelector("[data-direction] canvas")) sortante = { passage: "traits" };
-    if (p === "planche") sortante = { passage: "planche", part: false };
+    if (p === "planche" || p === "papier") sortante = { passage: p, part: false };
     if (p === "paravent" && etat.vue === "amatl") {
       // La planche est encore rendue (persistent-scene la garde pour ce
       // moment) : on la copie telle qu'elle est. Sans planche, bascule directe.
@@ -87,12 +87,14 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
     setEtat({ vue: couche, sortante, garde: garderLaScene(etat.vue, couche), depuis: performance.now() });
   }, [couche, etat.vue, reducedMotionRef]);
 
-  // La planche part quand la scene a rendu, ou au plafond.
+  // La planche (ou la feuille, depuis le texte) part quand la scene a rendu, ou au plafond.
   useEffect(() => {
     const s = etat.sortante;
-    if (s?.passage !== "planche" || s.part) return;
+    if ((s?.passage !== "planche" && s?.passage !== "papier") || s.part) return;
     const partir = () =>
-      setEtat((e) => (e.sortante?.passage === "planche" && !e.sortante.part ? { ...e, sortante: { passage: "planche", part: true } } : e));
+      setEtat((e) =>
+        (e.sortante?.passage === "planche" || e.sortante?.passage === "papier") && !e.sortante.part ? { ...e, sortante: { passage: e.sortante.passage, part: true } } : e,
+      );
     // La scene a pu rendre avant que cet effet ne s'abonne.
     const deja = instantDePose >= etat.depuis;
     const minuteur = window.setTimeout(partir, deja ? 0 : PLAFOND_POSE);
@@ -106,7 +108,7 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
   // Ce qui s'en va se retire de lui-meme une fois degage.
   useEffect(() => {
     const s = etat.sortante;
-    if (!s || (s.passage === "planche" && !s.part)) return;
+    if (!s || ((s.passage === "planche" || s.passage === "papier") && !s.part)) return;
     const duree = s.passage === "paravent" ? PLAFOND_PARAVENT : PLAFOND_TRAIT;
     const minuteur = window.setTimeout(() => setEtat((e) => ({ ...e, sortante: null })), duree);
     return () => clearTimeout(minuteur);

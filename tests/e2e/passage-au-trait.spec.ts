@@ -29,7 +29,7 @@ async function suivreLePassage(page: Page, nom: "traits" | "traits-retour" = "tr
     let trait = "";
     let vu = false;
     const debut = performance.now();
-    while (performance.now() - debut < 9000) {
+    while (performance.now() - debut < 15000) {
       const p = document.querySelector<HTMLElement>(`[data-bascule="${n}"]`);
       if (p) {
         vu = true;
@@ -75,6 +75,23 @@ for (const face of ["light", "dark"] as const) {
       expect(phases.filter((p) => p !== "attente"), "ses phases, dans l'ordre").toEqual(["encre", "trait", "retrait"]);
       await expect(page.locator("[data-bascule]")).toHaveCount(0, { timeout: 5_000 });
       await expect(page.locator("[data-direction]")).toBeVisible();
+    });
+
+    test("du texte a la scene : la page devient papier, puis la couleur de la scene revient", async ({ page }) => {
+      test.setTimeout(150_000);
+      await ouvrirSurLaScene(page);
+      await crans(page).nth(2).click();
+      await expect(page.locator("body")).toHaveClass(/reading-mode/);
+      await page.waitForTimeout(1500);
+      const suivi = suivreLePassage(page, "traits-retour");
+      await crans(page).nth(0).click();
+      await expect(page.locator('[data-bascule="papier"]')).toBeAttached({ timeout: 5_000 });
+      const { vu, phases, trait } = await suivi;
+      expect(vu, "le retour est la").toBe(true);
+      expect(trait, "le trait a ete tente sur la scene revenue").not.toBe("");
+      expect(phases.filter((p) => p !== "attente"), "ses phases, dans l'ordre").toEqual(["trait", "retrait"]);
+      await expect(page.locator("[data-bascule]")).toHaveCount(0, { timeout: 8_000 });
+      await expect(page.locator("[data-direction] canvas")).toBeVisible();
     });
   });
 }

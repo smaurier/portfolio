@@ -241,21 +241,22 @@ export default function PersistentScene() {
   const plancheQuiPart = !surLaPlanche && bascule.sortante?.passage === "planche" && aUnePlanche(direction);
   const sceneMontee = !surLaPlanche || bascule.garde;
   const parLeTrait = surLaPlanche ? bascule.sortante?.passage === "traits" : plancheQuiPart && bascule.sortante?.passage === "planche" && bascule.sortante.part;
+  const papier = bascule.sortante?.passage === "papier" ? bascule.sortante : null; // du texte a la scene
 
   return (
     <>
     {/* La planche rendue, ou celle qui part au-dessus de la scene (K5) : le meme element, pour qu'elle
         ne se recharge pas en partant. Elle part par le trait, quand la scene a rendu (30/12). */}
-    {(surLaPlanche || plancheQuiPart) && (
+    {(surLaPlanche || plancheQuiPart || papier) && (
       <div
         className={`${styles.stage}${surLaPlanche ? "" : ` ${styles.degagePlanche}`}${paravent ? ` ${styles.sousParavent}` : ""}${plancheACopier ? ` ${styles.aCopier}` : ""}`}
         data-amatl={surLaPlanche ? direction : undefined}
-        data-bascule={plancheQuiPart ? "planche" : undefined}
+        data-bascule={plancheQuiPart ? "planche" : papier ? "papier" : undefined}
         aria-hidden="true"
       >
-        {planche}
-        {/* 30/12 : la scene devient la planche par le trait du pinceau, et la planche la scene. */}
-        {parLeTrait && <PassageAuTrait sens={surLaPlanche ? "aller" : "retour"} finir={bascule.finirPassage} />}
+        {!papier && planche}
+        {/* 30/12 : la scene devient la planche par le trait du pinceau, et la planche (ou la feuille) la scene. */}
+        {(parLeTrait || papier) && <PassageAuTrait sens={surLaPlanche ? "aller" : "retour"} depuisPapier={!!papier} pret={!papier || papier.part} finir={bascule.finirPassage} />}
       </div>
     )}
     {leParavent}
