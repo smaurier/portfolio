@@ -131,12 +131,21 @@
 
 /* Telephone couche (moins de 500 px de haut) : la jauge des chapitres tient
    le milieu du bas et la boussole la droite ; la truelle revient a droite du
-   bouton son, comme en portrait (le son y est a 8 px du bas). */
+   bouton son, comme en portrait (le son y est a 8 px du bas). Son nom laisse
+   la place a la jauge (30/12 : depuis que la pilule prend la largeur du nom
+   le plus long, #341, elle mordait de 5 px sur « I · L'approche », Pixel 7
+   couche, controls-overlap.spec) ; les glyphes restent, et leur nom
+   accessible avec eux. */
 @media (max-height: 500px) {
   .truelle {
     right: auto;
     bottom: 6px;
     left: calc(2rem + 56px);
+    padding-right: 4px;
+  }
+
+  .nom {
+    display: none;
   }
 }
 
