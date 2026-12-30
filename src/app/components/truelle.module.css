@@ -91,6 +91,19 @@
   letter-spacing: 0.13em;
   text-transform: uppercase;
   white-space: nowrap;
+  /* Une largeur stable (29/12) : les trois noms partagent la meme case de
+     grille, la case prend le plus long ; seul le nom vu est visible. */
+  display: inline-grid;
+}
+
+.mot {
+  grid-area: 1 / 1;
+  justify-self: center;
+  visibility: hidden;
+}
+
+.mot[data-vu] {
+  visibility: visible;
 }
 
 /* Telephone : a droite du bouton son, sur sa ligne (1,2 rem, 44 px), ou

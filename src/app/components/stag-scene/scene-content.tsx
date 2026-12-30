@@ -30,6 +30,7 @@ import XiuhcoatlStrikeDirector from "./xiuhcoatl-strike-director";
 import YearStones from "./year-stones";
 import SudSpines from "./sud-spines";
 import AmateStrips from "./amate-strips";
+import SortieDeTerre from "./sortie-de-terre";
 import FurShells from "./fur-shells";
 import CempasuchilPath from "./cempasuchil-path";
 import CopalBraziers from "./copal-braziers";
@@ -117,8 +118,9 @@ export default function SceneContent({
           {/* Aucune plante au Nord (03/09, retour Sylvain "enlever toutes les
             * plantes, meme les cactus") : le Mictlan est le lieu sans pousse,
             * seul le cempasuchil y est depose. Flore de fond, ocotillos,
-            * herbe : caches d'un bloc ; milpa et lianes ont leur propre fondu. */}
-          <group visible={!north}>
+            * herbe : elles rentrent sous la terre et en ressortent comme les
+            * mondes (29/12, N20) ; milpa et lianes ont leur propre fondu. */}
+          <SortieDeTerre presente={!north}>
             <Suspense fallback={null}>
               <BackgroundFlora />
             </Suspense>
@@ -128,7 +130,7 @@ export default function SceneContent({
             <Suspense fallback={null}>
               <Grass />
             </Suspense>
-          </group>
+          </SortieDeTerre>
           </CardinalOrientation>
         </EnvironmentDepthFade>
         <Suspense fallback={null}>

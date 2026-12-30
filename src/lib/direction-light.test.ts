@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { approachRig, DIRECTION_LIGHT_RIG, getLightRig, moonDirection, NEUTRAL_RIG, rigAtArc, sunDirection, sunUp } from "./direction-light";
+import { approachRig, DIRECTION_LIGHT_RIG, getLightRig, MOON_ELEVATION_DEG, moonDirection, NEUTRAL_RIG, rigAtArc, sunDirection, sunUp } from "./direction-light";
 import type { DirectionKey } from "@/lib/direction";
 import { getOrbitCameraPosition } from "./camera-path";
 import { getRevealFloor } from "./reveal-arc";
@@ -178,7 +178,7 @@ describe("astronomie du Sud (sunDirection / moonDirection)", () => {
 
   it("la lune est dans le cadre en tete de page, basse, et se couche avant de sortir du cadre", () => {
     const night = moonDirection(0);
-    expect(night.y).toBeGreaterThan(0.1);
+    expect(night.y).toBeGreaterThan(0.07); // au-dessus des cretes (1-2 deg)
     expect(night.y).toBeLessThan(0.45);
     for (const progress of [0, 0.05, 0.1]) {
       expect(Math.abs(relativeAzimuth(moonDirection(getRevealFloor(progress)), progress))).toBeLessThan(HALF_FIELD_DEG);
@@ -191,6 +191,16 @@ describe("astronomie du Sud (sunDirection / moonDirection)", () => {
       expect(y).toBeLessThanOrEqual(prev + 1e-12);
       prev = y;
     }
+  });
+
+  // #284 DA-12 (29/12) : a 9 deg, le haut du disque touchait la ligne de
+  // seuil a 1280 x 720 ; au-dessus des collines, dont les cretes sont a
+  // 1-2 deg, elle descend a 5.
+  it("la lune se pose entre les collines, sous la ligne de seuil", () => {
+    const elevation = (Math.asin(moonDirection(0).y) * 180) / Math.PI;
+    expect(elevation).toBeCloseTo(MOON_ELEVATION_DEG, 6);
+    expect(elevation).toBeGreaterThan(4);
+    expect(elevation).toBeLessThan(6);
   });
 
   it("la lumiere suit les astres : lune a l'ouest la nuit, zenith a midi, et jamais sous l'horizon", () => {
