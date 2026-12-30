@@ -5,9 +5,10 @@ import type { Couche } from "./couche";
  * docs/superpowers/specs/2026-11-02-trois-couches-design.md, section 5.
  * Pure : elle dit ce que l'on voit pendant le passage, le composant le pose.
  *
- *  - De la scene a l'amatl : la scene rend une image, qu'on fige au-dessus
- *    de la planche, puis qu'on degage (un degagement, pas un fondu : le geste
- *    est une fouille). La scene reste montee en pause le temps d'un
+ *  - De la scene a l'amatl : le trait (30/12, lib/trait/passage). La scene
+ *    rend une fois ses passes, le trait du pinceau en est tire ; la couleur
+ *    se retire le long des fibres, le trait monte, l'encre le boit et la
+ *    planche apparait. La scene reste montee en pause le temps d'un
  *    aller-retour, puis libere son contexte (30/12, ci-dessous).
  *  - De l'amatl a la scene : la planche reste au-dessus jusqu'a ce que la
  *    scene ait rendu, puis se degage a son tour (30/12, ci-dessous).
@@ -16,11 +17,11 @@ import type { Couche } from "./couche";
  *  - Entre la scene et la parole : le mode recit a deja son passage.
  *  - Sous mouvement reduit : aucune morph, bascule directe.
  */
-export type Passage = "image" | "planche" | "paravent" | null;
+export type Passage = "traits" | "planche" | "paravent" | null;
 
 export function passage(de: Couche, vers: Couche, reduit: boolean): Passage {
   if (reduit || de === vers) return null;
-  if (de === "scene" && vers === "amatl") return "image";
+  if (de === "scene" && vers === "amatl") return "traits";
   if (de === "amatl" && vers === "scene") return "planche";
   if ((de === "amatl" && vers === "parole") || (de === "parole" && vers === "amatl")) return "paravent";
   return null;

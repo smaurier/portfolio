@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type MutableRefObject } from "react";
 import { DUREE_DEGAGEMENT, GARDE_SCENE, PLAFOND_POSE, garderLaScene, passage } from "@/lib/bascule-couche";
 import { ATTENTE_PLANCHE, DUREE_PARAVENT, type Sens } from "@/lib/paravent";
+import { DUREE_TRAIT } from "@/lib/trait/passage";
 import type { Couche } from "@/lib/couche";
 import { getCouche } from "../couche-store";
 
@@ -12,10 +13,10 @@ import { getCouche } from "../couche-store";
  * passage ; ce hook le tient : la couche RENDUE (`vue`), qui ne suit la
  * couche choisie qu'apres avoir fige ce qui s'en va (`sortante`).
  *
- * De la scene a la planche, l'image est prise sur le canvas au moment du
- * choix (le tampon est conserve : `preserveDrawingBuffer`). Si la capture
- * echoue, la bascule est directe, sans morph. La scene, elle, reste montee en
- * pause (`garde`) le temps d'un aller-retour (30/12).
+ * De la scene a la planche, le passage au trait (30/12, passage-au-trait) :
+ * il lit la derniere image de la scene en pause et ses passes, puis se
+ * retire (`finirPassage`). La scene reste montee en pause (`garde`) le temps
+ * d'un aller-retour.
  *
  * De la planche a la scene, la planche reste au-dessus jusqu'a ce que la
  * scene annonce ses premieres images (`annoncerScenePosee`), puis part
@@ -30,12 +31,14 @@ import { getCouche } from "../couche-store";
  * calcul depuis la couche rendue, et le passage en cours s'efface.
  */
 export type Sortante =
-  | { passage: "image"; src: string }
+  | { passage: "traits" }
   | { passage: "planche"; part: boolean }
   | { passage: "paravent"; sens: Sens; source: HTMLElement | null };
 
 /** Le paravent se retire de lui-meme ; au plus tard apres ce delai. */
 const PLAFOND_PARAVENT = ATTENTE_PLANCHE + DUREE_PARAVENT + 500;
+/** Le passage au trait aussi : le trait, la planche, puis sa duree. */
+const PLAFOND_TRAIT = 1500 + 2000 + DUREE_TRAIT + 500;
 
 type Etat = {
   vue: Couche;
@@ -72,14 +75,7 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
     if (couche === etat.vue) return;
     const p = passage(etat.vue, couche, reducedMotionRef?.current ?? true);
     let sortante: Sortante | null = null;
-    if (p === "image") {
-      try {
-        const src = document.querySelector<HTMLCanvasElement>("[data-direction] canvas")?.toDataURL("image/jpeg", 0.85);
-        if (src && src.length > 64) sortante = { passage: "image", src };
-      } catch {
-        // Un canvas qui refuse sa lecture : la bascule est directe.
-      }
-    }
+    if (p === "traits" && document.querySelector("[data-direction] canvas")) sortante = { passage: "traits" };
     if (p === "planche") sortante = { passage: "planche", part: false };
     if (p === "paravent" && etat.vue === "amatl") {
       // La planche est encore rendue (persistent-scene la garde pour ce
@@ -111,7 +107,7 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
   useEffect(() => {
     const s = etat.sortante;
     if (!s || (s.passage === "planche" && !s.part)) return;
-    const duree = s.passage === "paravent" ? PLAFOND_PARAVENT : DUREE_DEGAGEMENT + 100;
+    const duree = s.passage === "paravent" ? PLAFOND_PARAVENT : s.passage === "traits" ? PLAFOND_TRAIT : DUREE_DEGAGEMENT + 100;
     const minuteur = window.setTimeout(() => setEtat((e) => ({ ...e, sortante: null })), duree);
     return () => clearTimeout(minuteur);
   }, [etat.sortante]);
@@ -126,8 +122,11 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
   /** Le navigateur a repris le contexte de la scene en pause : on la demonte, le retour la recreera. */
   const relacher = useCallback(() => setEtat((e) => (e.garde ? { ...e, garde: false } : e)), []);
 
-  /** Le paravent a fini de se plier ou de se deplier. */
-  const finirPassage = useCallback(() => setEtat((e) => (e.sortante?.passage === "paravent" ? { ...e, sortante: null } : e)), []);
+  /** Le paravent ou le trait a fini de se jouer. */
+  const finirPassage = useCallback(
+    () => setEtat((e) => (e.sortante?.passage === "paravent" || e.sortante?.passage === "traits" ? { ...e, sortante: null } : e)),
+    [],
+  );
 
   return { vue: etat.vue, sortante: etat.sortante, garde: etat.garde, relacher, finirPassage };
 }

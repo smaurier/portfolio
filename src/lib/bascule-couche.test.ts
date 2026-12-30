@@ -6,8 +6,8 @@ import { garderLaScene, passage, scenePosee } from "./bascule-couche";
  * pendant le passage d'une couche a l'autre.
  */
 describe("la bascule entre les couches", () => {
-  it("de la scene a la planche : l'image figee de la scene se degage au-dessus de la planche", () => {
-    expect(passage("scene", "amatl", false)).toBe("image");
+  it("de la scene a la planche : le trait de la 3D, puis l'encre qui le boit (30/12)", () => {
+    expect(passage("scene", "amatl", false)).toBe("traits");
   });
   it("de la planche a la scene : la planche reste au-dessus, puis se degage", () => {
     expect(passage("amatl", "scene", false)).toBe("planche");
