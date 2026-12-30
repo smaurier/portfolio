@@ -7,6 +7,8 @@ import {
   oiseauLePlusProche,
   passageInitial,
   pointDevantLaCamera,
+  LUEUR,
+  profilLueur,
 } from "./passage-colibri";
 
 describe("le passage du colibri : quand", () => {
@@ -122,5 +124,36 @@ describe("le passage du colibri : l'eclat", () => {
     expect(cibleEclat("stationnaire")).toBe(PASSAGE.eclat);
     expect(cibleEclat("chasse")).toBe(0);
     expect(cibleEclat("fini")).toBe(0);
+  });
+});
+
+/**
+ * LA LUEUR DU COLIBRI (30/12/2026, #284 DA-20). Le halo etait un sprite de
+ * fumee teinte : la nuit, un nuage ocre enorme et plat autour de l'oiseau
+ * (2,4 % de l'ecran au telephone). Il devient une lueur : un disque degrade,
+ * au coeur chaud, derriere la silhouette sombre.
+ */
+describe("la lueur du colibri", () => {
+  it("pleine au coeur, nulle au bord", () => {
+    expect(profilLueur(0)).toBeCloseTo(1);
+    expect(profilLueur(1)).toBeCloseTo(0);
+    expect(profilLueur(1.4)).toBe(0);
+  });
+
+  it("decroit du coeur au bord, sans palier", () => {
+    let avant = profilLueur(0);
+    for (let r = 0.05; r <= 1; r += 0.05) {
+      const v = profilLueur(r);
+      expect(v).toBeLessThan(avant);
+      avant = v;
+    }
+  });
+
+  it("un coeur serre : a mi-rayon, il ne reste qu'un quart de la lumiere", () => {
+    expect(profilLueur(0.5)).toBeLessThanOrEqual(0.25);
+  });
+
+  it("plus petite que l'ancien nuage", () => {
+    expect(LUEUR.echelle).toBeLessThan(0.5);
   });
 });

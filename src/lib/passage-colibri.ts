@@ -130,3 +130,23 @@ export function avancerPassage(passage: Passage, o: Observation): Passage {
 export function cibleEclat(etat: EtatPassage): number {
   return etat === "approche" || etat === "stationnaire" ? PASSAGE.eclat : 0;
 }
+
+/**
+ * LA LUEUR DU COLIBRI (30/12/2026, #284 DA-20). Le halo etait un sprite de
+ * fumee teinte en orange, large d'une demi-unite : la nuit, un nuage ocre
+ * enorme et plat autour de l'oiseau du passage (2,4 % de l'ecran d'un
+ * telephone, mesure du 30/12). C'est desormais une lueur : un disque degrade,
+ * au coeur serre, derriere la silhouette sombre, qui se lit a contre-jour.
+ */
+export const LUEUR = {
+  /** Diametre du disque (u), a 1,3 u de l'objectif. */
+  echelle: 0.28,
+  /** Part de l'eclat du passage portee par la lueur. */
+  part: 0.6,
+} as const;
+
+/** L'intensite de la lueur a la distance `r` du coeur (0) au bord (1). */
+export function profilLueur(r: number): number {
+  if (r >= 1) return 0;
+  return Math.pow(1 - Math.max(0, r), 2.5);
+}
