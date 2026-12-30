@@ -321,6 +321,22 @@ nuit, copiés quatre fois, coûtaient 0,4 s à peindre et mangeaient tout le
 pli. Vers la planche, le paravent attend qu'elle ait posé son premier
 cadrage avant de la copier.
 
+**La scène vers la planche, construite le 30/12** (`lib/trait`,
+`passage-au-trait.tsx`), sans le calage du cerf. Au geste, la scène en pause
+rend quatre passes hors écran (normales, profondeur, une couleur par objet,
+l'herbe), lues sans bloquer le pipeline ; un worker en tire le trait du
+pinceau (environ 110 ms pour 1440 × 900 au bureau) ; un seul quad WebGL joue
+le passage au-dessus de la planche, qui apparaît là où l'encre a bu. Ce que
+le film a appris :
+- compiler les programmes des passes au geste figeait l'écran 700 ms : ils
+  se compilent désormais sous le voile, avec les chauffes annexes ;
+- la cible hors écran rend en linéaire : le worker ramène les passes en
+  sRGB, où les seuils de l'essai ont été réglés ;
+- la couleur se retire dès le geste, sur sa propre horloge ; le trait monte
+  quand il est là, l'encre attend la planche ;
+- au téléphone, l'herbe a moins de brins : elle se reconnaît à son nom, pas
+  à son nombre.
+
 **Pourquoi celle-là** : elle respecte la règle du 02/11, jamais deux couches
 vivantes, car la 3D ne rend qu'une fois ; le prix est le même sur le
 bureau et sur le Redmi, puisque c'est un filtre sur des images fixes ; le
@@ -354,8 +370,10 @@ le chemin de capture qui existe.
    section 5) et le trait figé s'y épaissit.
 3. ~~Choisir le trait~~ : C, le pinceau (section 2 bis). Construire, dans
    l'ordre : ~~le paravent de la planche au texte et retour~~ (fait le
-   30/12) ; la scène vers la planche avec le trait choisi ; les retours.
-   Chaque fois dans les deux faces.
+   30/12) ; ~~la scène vers la planche avec le trait choisi~~ (fait le 30/12,
+   sans le calage du cerf, qui attend la décision de dessin : de face ou de
+   profil, et l'écart de 2,2 fois) ; les retours. Chaque fois dans les deux
+   faces. À mesurer sur le Redmi.
 4. **Ensuite, un audit et un nouvel état de l'art** de ce qui aura été
    construit, pour voir ce qui s'améliore encore (demande de Sylvain).
 

@@ -387,10 +387,10 @@ export default function Grass() {
     uniforms.uTintMix.value += (tint.mix - uniforms.uTintMix.value) * 0.05;
     uniforms.uGreenBase.value += (tint.greenBase - uniforms.uGreenBase.value) * 0.05;
   });
-
   return (
     <instancedMesh
       ref={meshRef}
+      name="herbe" // le passage au trait la reconnait a son nom (passes-du-trait)
       args={[geometry, material, blades.length]}
       frustumCulled={false}
       castShadow={false}

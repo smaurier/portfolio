@@ -25,8 +25,10 @@ import { useReadingMode } from "@/lib/reading-mode-context";
 import { getCouche, marquerCouche, useCoucheDuDocument } from "../couche-store";
 import { useBasculeCouche } from "./use-bascule-couche";
 import { SignalDePose } from "./signal-de-pose";
+import { TraitDeLaScene } from "./trait-de-la-scene";
 import PlancheAmatl, { aUnePlanche } from "../amatl/planche-amatl";
 import Paravent from "../amatl/paravent";
+import PassageAuTrait from "./passage-au-trait";
 import XolotlCompanion from "./xolotl-companion";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
 import { BRAISE_DE_XOLOTL } from "./persistent-lights";
@@ -253,11 +255,8 @@ export default function PersistentScene() {
         aria-hidden="true"
       >
         {planche}
-        {/* K5 : l'image figee de la scene se degage au-dessus de la planche. */}
-        {surLaPlanche && bascule.sortante?.passage === "image" && (
-          // eslint-disable-next-line @next/next/no-img-element -- une image de passage, prise sur le canvas, jamais optimisable
-          <img className={styles.degage} data-bascule="image" src={bascule.sortante.src} alt="" />
-        )}
+        {/* 30/12 : la scene devient la planche par le trait du pinceau. */}
+        {surLaPlanche && bascule.sortante?.passage === "traits" && <PassageAuTrait finir={bascule.finirPassage} />}
       </div>
     )}
     {leParavent}
@@ -352,6 +351,7 @@ export default function PersistentScene() {
       >
         {/* La planche qui la couvre part quand elle a rendu (30/12). */}
         <SignalDePose enPause={surLaPlanche} />
+        <TraitDeLaScene />
         <SceneContent
           progressRef={refs.progressRef}
           noticedRef={refs.noticedRef}
