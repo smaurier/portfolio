@@ -7,9 +7,10 @@ import type { Couche } from "./couche";
  *
  *  - De la scene a l'amatl : la scene rend une image, qu'on fige au-dessus
  *    de la planche, puis qu'on degage (un degagement, pas un fondu : le geste
- *    est une fouille). Le contexte WebGL est libere au demontage du canvas.
- *  - De l'amatl a la scene : la planche reste au-dessus le temps que la
- *    scene se pose, puis se degage a son tour.
+ *    est une fouille). La scene reste montee en pause le temps d'un
+ *    aller-retour, puis libere son contexte (30/12, ci-dessous).
+ *  - De l'amatl a la scene : la planche reste au-dessus jusqu'a ce que la
+ *    scene ait rendu, puis se degage a son tour (30/12, ci-dessous).
  *  - Vers la parole, ou depuis elle : le mode recit a deja son passage.
  *  - Sous mouvement reduit : aucune morph, bascule directe.
  */
@@ -22,6 +23,37 @@ export function passage(de: Couche, vers: Couche, reduit: boolean): Passage {
   return null;
 }
 
-/** La duree du degagement, en millisecondes ; la planche attend que la scene se pose avant le sien. */
+/** La duree du degagement, en millisecondes. */
 export const DUREE_DEGAGEMENT = 1100;
-export const ATTENTE_SCENE = 1200;
+
+/*
+ * LE RETOUR VERS LA SCENE (30/12/2026). Mesure :
+ * docs/da/transitions-couches-etat-de-l-art.md, section 1. La planche se
+ * degageait sur une horloge fixe (1,2 s), que la scene soit prete ou non :
+ * 900 ms d'ecran fige au bureau, ou la scene remontee rendait en 300 ms ; un
+ * ecran noir au telephone, ou elle rendait apres. Et chaque retour recreait
+ * le contexte, les geometries, les textures et les programmes.
+ */
+
+/**
+ * La scene quittee pour la planche reste montee, en pause (`frameloop`
+ * a `never` : elle ne dessine plus rien), le temps d'un aller-retour. Passe
+ * ce delai, elle rend son contexte, comme le voulait la spec du 02/11.
+ */
+export const GARDE_SCENE = 120_000;
+
+/** La planche part quand la scene a rendu ses premieres images depuis sa reprise ou son montage. */
+export const IMAGES_DE_POSE = 2;
+
+/** Et au plus tard apres ce delai, meme si la scene ne dit rien. */
+export const PLAFOND_POSE = 6000;
+
+/** Garde-t-on la scene montee, en pause, en passant de `de` a `vers` ? */
+export function garderLaScene(de: Couche, vers: Couche): boolean {
+  return de === "scene" && vers === "amatl";
+}
+
+/** La scene est-elle posee apres `images` images rendues ? La premiere porte la compilation. */
+export function scenePosee(images: number): boolean {
+  return images >= IMAGES_DE_POSE;
+}

@@ -76,7 +76,7 @@
 /* K5 (12/12) : la bascule entre la scene et la planche. Un degagement, pas
    un fondu (design des couches, section 5 : le geste est une fouille) : ce
    qui s'en va se retire de gauche a droite et decouvre ce qui vient. La
-   duree est celle de lib/bascule-couche (DUREE_DEGAGEMENT, ATTENTE_SCENE). */
+   duree est celle de lib/bascule-couche (DUREE_DEGAGEMENT). */
 .degage {
   position: absolute;
   inset: 0;
@@ -87,10 +87,22 @@
   animation: degage 1.1s cubic-bezier(0.6, 0, 0.3, 1) forwards;
 }
 
+/* La planche qui part (30/12) : elle attend que la scene ait rendu
+   (`data-part`, use-bascule-couche), plus une horloge fixe de 1,2 s qui
+   figeait l'ecran au bureau et decouvrait du noir au telephone. */
 .degagePlanche {
   z-index: 1;
   pointer-events: none;
-  animation: degage 1.1s cubic-bezier(0.6, 0, 0.3, 1) 1.2s forwards;
+}
+
+.degagePlanche[data-part] {
+  animation: degage 1.1s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+
+/* La scene en pause sous la planche (30/12) : montee, cachee, sans rien
+   dessiner (frameloop a never), le temps d'un aller-retour. */
+.enPause {
+  visibility: hidden;
 }
 
 @keyframes degage {
