@@ -63,10 +63,9 @@
 .amatl :global(.pinceau) {
   stroke-dashoffset: 1;
 }
-/* La nuit garde l'encre seule. */
-.amatl[data-face="nuit"]:not([data-transition]) :global(.couleur-g) {
-  display: none;
-}
+/* La nuit gardait l'encre seule ; depuis le 30/12 (#281), elle garde ses
+   couleurs : une planche de nuit par direction, dans la palette du jour sur
+   le papier de nuit (peinture.ts). */
 
 /* Le ciel n'existe que la nuit : ses liaisons se tracent, ses astres viennent apres. */
 .amatl :global(#am-ciel) {
