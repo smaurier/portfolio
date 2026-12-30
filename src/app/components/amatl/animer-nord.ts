@@ -18,8 +18,8 @@ export function animerNord(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entr
     svg
       .querySelectorAll<SVGElement>(`#am-${id} use[data-p], #am-${id}-r use[data-p]`)
       .forEach((u) => u.setAttribute("visibility", u.dataset.p === pose ? "visible" : "hidden"));
-  const peinture = new Peinture(svg, entrees.reduit, () => cadre.dataset.face === "nuit", "lavis");
-  const face = creerFace(cadre, peinture, entrees.nuit, entrees.reduit);
+  const peinture = new Peinture(svg, entrees.reduit, "lavis");
+  const face = creerFace(cadre, entrees.nuit, entrees.reduit);
   let dernier = "";
   const souffle = creerSouffle({ debout: "regard" }, entrees.calme, () => (dernier = ""));
   const traits = Object.keys(GOMMES).map((id) => [id, $(`gm-${id}`)] as const);

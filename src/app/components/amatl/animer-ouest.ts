@@ -15,8 +15,8 @@ export function animerOuest(cadre: HTMLElement, svg: SVGSVGElement, entrees: Ent
   const montrer = (id: string, pose: string) =>
     svg.querySelectorAll<SVGElement>(`#am-${id} use[data-p]`).forEach((u) => u.setAttribute("visibility", u.dataset.p === pose ? "visible" : "hidden"));
   // La couleur s'en va avec la lumiere : elle se retire en lavis.
-  const peinture = new Peinture(svg, entrees.reduit, () => cadre.dataset.face === "nuit", "lavis");
-  const face = creerFace(cadre, peinture, entrees.nuit, entrees.reduit);
+  const peinture = new Peinture(svg, entrees.reduit, "lavis");
+  const face = creerFace(cadre, entrees.nuit, entrees.reduit);
   let dernier = "";
   const souffle = creerSouffle({ debout: "regard" }, entrees.calme, () => (dernier = ""));
 

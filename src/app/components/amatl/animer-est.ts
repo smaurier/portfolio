@@ -14,8 +14,8 @@ export function animerEst(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entre
   const $ = (id: string) => svg.querySelector<SVGElement>(`#am-${id}`);
   const montrer = (id: string, pose: string) =>
     svg.querySelectorAll<SVGElement>(`#am-${id} use[data-p]`).forEach((u) => u.setAttribute("visibility", u.dataset.p === pose ? "visible" : "hidden"));
-  const peinture = new Peinture(svg, entrees.reduit, () => cadre.dataset.face === "nuit");
-  const face = creerFace(cadre, peinture, entrees.nuit, entrees.reduit);
+  const peinture = new Peinture(svg, entrees.reduit);
+  const face = creerFace(cadre, entrees.nuit, entrees.reduit);
   let dernier = "";
   const souffle = creerSouffle({ debout: "regard" }, entrees.calme, () => (dernier = ""));
   const dards = [...Array(NOMBRE_DARDS)].map((_, k) => $(`dard-${k}`));

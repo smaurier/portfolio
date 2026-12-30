@@ -1,18 +1,17 @@
 import { borne, douce } from "@/lib/amatl/moteur";
-import type { Peinture } from "./peinture";
 
 /**
  * LA FACE D'UNE PLANCHE, celle du site (12/12/2026, K4), commune aux cinq
- * planches. Vers la nuit : la peinture se defait (chaque element a son
- * rythme), le papier passe par le crepuscule, puis le ciel se deplie. Vers
- * le jour : le ciel se replie, le papier passe par l'aube, la peinture se
- * refait. Le cadrage glisse en meme temps (`nuitK`, de 0 a 1). En mouvement
+ * planches. Vers la nuit : le papier passe par le crepuscule, les traits
+ * passent au clair, puis le ciel se deplie. Vers le jour : le ciel se
+ * replie, le papier passe par l'aube. La couleur reste (30/12, #281 : une
+ * planche de nuit par direction, dans la palette du jour, peinture.ts). Le cadrage glisse en meme temps (`nuitK`, de 0 a 1). En mouvement
  * reduit, la bascule est immediate.
  *
  * Les attributs poses sur le cadre (data-face, data-ciel, data-transition)
  * sont lus par planche-amatl.module.css.
  */
-export function creerFace(cadre: HTMLElement, peinture: Peinture, nuit: () => boolean, reduit: () => boolean) {
+export function creerFace(cadre: HTMLElement, nuit: () => boolean, reduit: () => boolean) {
   const minuteurs: number[] = [];
   const plusTard = (ms: number, f: () => void) => minuteurs.push(window.setTimeout(f, ms));
   let nuitK = nuit() ? 1 : 0;
@@ -38,13 +37,11 @@ export function creerFace(cadre: HTMLElement, peinture: Peinture, nuit: () => bo
       cadre.dataset.face = versNuit ? "nuit" : "jour";
       cadre.dataset.ciel = versNuit ? "deplie" : "plie";
       delete cadre.dataset.transition;
-      peinture.basculer(versNuit);
       return;
     }
     allerNuitK(versNuit ? 1 : 0);
     cadre.dataset.transition = versNuit ? "crepuscule" : "1";
     if (versNuit) {
-      peinture.basculer(true);
       cadre.dataset.face = "nuit";
       cadre.dataset.ciel = "plie";
       plusTard(700, () => (cadre.dataset.ciel = "deplie"));
@@ -54,7 +51,6 @@ export function creerFace(cadre: HTMLElement, peinture: Peinture, nuit: () => bo
       plusTard(900, () => {
         cadre.dataset.transition = "aube";
         cadre.dataset.face = "jour";
-        peinture.basculer(false);
       });
       plusTard(4200, () => delete cadre.dataset.transition);
     }

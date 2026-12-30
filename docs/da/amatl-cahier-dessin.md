@@ -284,6 +284,14 @@ foyer, et *citlalxonecuilli*, le S enroulé aux deux bouts. L'article dit
 l'identification des constellations discutée : nous dessinons la forme que dit
 le texte, et la source sous la planche le dit comme notre lecture.
 
+**Renversé le 30/12/2026 (#281) : la nuit garde ses couleurs.** En encre seule,
+la face nuit montrait partout un cerf en fil blanc sur l'indigo, la même
+planche sur les cinq directions. Tranché par Sylvain le 28/12 : une planche
+de nuit par direction, dans la palette du jour sur fond sombre. La peinture
+ne dépend plus de la face (`peinture.ts`, `face.ts`) ; le ciel sourcé, le
+crépuscule et l'aube restent. Ce qui suit sur la nuit en encre seule, ici et
+dans les planches plus bas, décrit l'état d'avant.
+
 **La bascule entre le codex et les étoiles.** Vers la nuit : la peinture se
 défait, le fond passe par un crépuscule corail (la couleur de l'Ouest), les
 étoiles se déplient depuis le foyer, chacune vers sa place (le geste du

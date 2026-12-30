@@ -30,8 +30,8 @@ export function animerCentre(cadre: HTMLElement, svg: SVGSVGElement, entrees: En
   const $ = (id: string) => svg.querySelector<SVGElement>(`#am-${id}`);
   const montrer = (id: string, pose: string) =>
     svg.querySelectorAll<SVGElement>(`#am-${id} use[data-p]`).forEach((u) => u.setAttribute("visibility", u.dataset.p === pose ? "visible" : "hidden"));
-  const peinture = new Peinture(svg, entrees.reduit, () => cadre.dataset.face === "nuit");
-  const face = creerFace(cadre, peinture, entrees.nuit, entrees.reduit);
+  const peinture = new Peinture(svg, entrees.reduit);
+  const face = creerFace(cadre, entrees.nuit, entrees.reduit);
   const cartouches = [...svg.querySelectorAll<SVGGElement>(".etiquette")].map((el) => ({ el, cx: +el.dataset.cx!, cy: +el.dataset.cy!, w: +el.dataset.w! }));
   let dernier = "";
   const souffle = creerSouffle({ debout: "regard", broute: "debout" }, entrees.calme, () => (dernier = ""));
