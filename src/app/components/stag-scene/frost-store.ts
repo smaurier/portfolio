@@ -46,6 +46,10 @@ export const frostUniforms = {
    * depart = la nuit, exactement les anciennes constantes du shader. */
   uFrostDeep: { value: new Vector3(0.14, 0.32, 0.6) },
   uFrostThrough: { value: new Vector3(0.55, 0.72, 1.0) },
+  /** Le bord du givre sur le cerf : blanc la nuit, encre le jour (lib/givre-reflet, DA-10). */
+  uFrostBordCerf: { value: new Vector3(0.9, 0.96, 1.0) },
+  /** La part de jour du bord du cerf : il s'elargit d'autant (0 la nuit). */
+  uFrostBordJour: { value: 0 },
 };
 
 // Lecture et pilotage externes (verifications Playwright, console) : sans ca,
@@ -109,6 +113,9 @@ export function applyFrost(root: Object3D): void {
       // (sinon on voit le vide dessous), le reste est du verre.
       const name = (child.name || "").toLowerCase();
       const alpha = name.includes("ground") ? 0.8 : name === "piedra" ? 0.66 : 0.4;
+      // Le cerf a son propre bord : encre le jour, pour que sa silhouette se
+      // detache du givre blanc (30/12, DA-10) ; le reste du monde garde le sien.
+      const cerf = name.startsWith("stag");
       addShaderModifier(material, (shader) => {
         shader.uniforms.uFrost = frostUniforms.uFrost;
         shader.uniforms.uFrostTime = frostUniforms.uFrostTime;
@@ -118,6 +125,8 @@ export function applyFrost(root: Object3D): void {
         shader.uniforms.uSweepSoft = { value: FROST_SWEEP_SOFT };
         shader.uniforms.uFrostDeep = frostUniforms.uFrostDeep;
         shader.uniforms.uFrostThrough = frostUniforms.uFrostThrough;
+        shader.uniforms.uFrostBord = cerf ? frostUniforms.uFrostBordCerf : { value: new Vector3(0.9, 0.96, 1.0) };
+        shader.uniforms.uFrostBordJour = cerf ? frostUniforms.uFrostBordJour : { value: 0 };
         shader.vertexShader = shader.vertexShader
           .replace("#include <common>", "#include <common>\n varying vec3 vFrostW;\n varying vec3 vFrostN;")
           .replace(
@@ -142,6 +151,8 @@ export function applyFrost(root: Object3D): void {
              uniform float uSweepSoft;
              uniform vec3 uFrostDeep;
              uniform vec3 uFrostThrough;
+             uniform vec3 uFrostBord;
+             uniform float uFrostBordJour;
              varying vec3 vFrostW;
              varying vec3 vFrostN;
              ${FROST_GLSL}`,
@@ -175,7 +186,9 @@ export function applyFrost(root: Object3D): void {
                float gNV = abs(dot(normalize(vFrostN), gV));
                // Liseree blanc serre (exposant 4), coeur bleu profond : aux angles
                // rasants (sol, herbe) tout devenait blanc neige (essai 07/09).
-               float gFres = pow(1.0 - gNV, 4.0);
+               // Le jour, le bord du cerf s'elargit (exposant 4 vers 1,8) :
+               // un fil d'encre ne suffisait pas a le detacher du givre (DA-10).
+               float gFres = pow(1.0 - gNV, mix(4.0, 1.8, uFrostBordJour));
                // Paillettes FILTREES (08/09). L'effet est voulu, son
                // implementation aliasait : a la frequence 70 la periode du
                // bruit valait 0,014 unite monde, plus fin qu'un brin
@@ -194,7 +207,7 @@ export function applyFrost(root: Object3D): void {
                float spark = pow(frostNoise(vFrostW * 24.0), 7.0)
                  * smoothstep(20.0, 5.0, gDist);
                // Coeur et teinte suivent la face (08/12, F4b, lib/givre-reflet).
-               vec3 glass = mix(uFrostDeep, vec3(0.9, 0.96, 1.0), gFres);
+               vec3 glass = mix(uFrostDeep, uFrostBord, gFres);
                // La couleur d'origine reste lisible dans l'epaisseur, teintee bleu.
                vec3 through = gl_FragColor.rgb * uFrostThrough;
                vec3 iced = glass * (0.5 + 0.5 * gFres) + through * 0.45 + vec3(spark);

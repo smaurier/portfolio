@@ -6,7 +6,7 @@ import { useGLTF } from "@react-three/drei";
 import type { Mesh, MeshStandardMaterial } from "three";
 import { applyFrost, frostUniforms } from "./frost-store";
 import { MATERIAL_SWEEP_EVERY, addShaderModifier } from "./shader-patch";
-import { givreCouleurs } from "@/lib/givre-reflet";
+import { bordDuVerre, givreCouleurs } from "@/lib/givre-reflet";
 import { refletStore } from "./reflet-store";
 
 const STAG_PATH = "/models/stag.glb";
@@ -35,6 +35,10 @@ export default function FrostPatch() {
     const givre = givreCouleurs(refletStore.k);
     frostUniforms.uFrostDeep.value.set(givre.profond[0], givre.profond[1], givre.profond[2]);
     frostUniforms.uFrostThrough.value.set(givre.traverse[0], givre.traverse[1], givre.traverse[2]);
+    // Le bord du givre sur le cerf : encre le jour (30/12, DA-10).
+    const bord = bordDuVerre(refletStore.k);
+    frostUniforms.uFrostBordCerf.value.set(bord[0], bord[1], bord[2]);
+    frostUniforms.uFrostBordJour.value = Math.min(1, Math.max(0, refletStore.k));
     // `glassRef` ne garde que CE montage ; c'est le nom de la retouche
     // (« verre-du-cerf », shader-patch) qui la garde d'un montage a l'autre :
     // les materiaux du cerf survivent au canvas dans le cache de useGLTF
