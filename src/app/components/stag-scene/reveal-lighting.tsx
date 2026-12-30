@@ -18,7 +18,7 @@ import { eastFogTint } from "@/lib/est-arc";
 import { sunInTheWest } from "@/lib/arc-day";
 import { TRAVERSEE_ALPHA, avancerFonduArc, fonduArcInitial, jourDuFondu, pDuFondu, type FonduArc } from "@/lib/arc-fondu";
 import { frostStore } from "./frost-store";
-import { approachFog, approachTint, getFogRange, type FogRange, type FogTint } from "@/lib/direction-fog";
+import { approachFog, approachTint, fogSelonLaNuit, getFogRange, type FogRange, type FogTint } from "@/lib/direction-fog";
 import { approachRig, getLightRig, rigAtArc, type LightRig } from "@/lib/direction-light";
 import { alphaTraversee, useCurrentDirection } from "./use-current-direction";
 import { useAtmosphereHour } from "./use-atmosphere-hour";
@@ -99,7 +99,7 @@ export default function RevealLighting({
   // crossfadent vers la cible de la direction courante, meme cadence
   // que les ambiances cardinales (~800ms). Init sur la direction du
   // mount : pas de lerp-in depuis une valeur d'une autre page.
-  const fogRangeRef = useRef<FogRange>({ ...getFogRange(hour) });
+  const fogRangeRef = useRef<FogRange>({ ...fogSelonLaNuit(hour, getFogRange(hour), theme === "light" ? 1 : 0) });
   // Rig lumiere par direction (01/09, etage 2 sprint identites) : meme
   // logique de crossfade que le fog. Init sur la direction du mount.
   const lightRigRef = useRef<LightRig>({ ...getLightRig(hour) });
@@ -325,7 +325,7 @@ export default function RevealLighting({
       // Densite par direction : snap direct si prefers-reduced-motion
       // (RGAA 13.6, meme convention que le crossfade des ambiances),
       // sinon easing exponentiel vers la cible.
-      const target = getFogRange(hour);
+      const target = fogSelonLaNuit(hour, getFogRange(hour), refletStore.k); // l'Ouest de nuit s'ouvre (DA-19)
       fogRangeRef.current = sceneRefs?.reducedMotionRef.current
         ? { ...target }
         : approachFog(fogRangeRef.current, target, alphaTraversee());
