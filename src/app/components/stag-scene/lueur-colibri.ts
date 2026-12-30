@@ -1,4 +1,4 @@
-import { CanvasTexture } from "three";
+import { CanvasTexture, type Sprite, type SpriteMaterial, type Vector3 } from "three";
 import { profilLueur } from "@/lib/passage-colibri";
 
 /** La lueur du passage (30/12, DA-20, lib/passage-colibri) : un disque degrade
@@ -17,4 +17,13 @@ export function texteLueur(): CanvasTexture {
     }
   c.putImageData(img, 0, 0);
   return new CanvasTexture(toile);
+}
+
+/** Pose une lueur sur un oiseau : sa matrice est figee, elle ne se recompose qu'ici. */
+export function poserLueur(halo: Sprite, position: Vector3, echelle: number, opacite: number): void {
+  halo.visible = true;
+  halo.position.copy(position);
+  halo.scale.setScalar(echelle);
+  halo.updateMatrix();
+  (halo.material as SpriteMaterial).opacity = opacite;
 }
