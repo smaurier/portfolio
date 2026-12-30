@@ -35,3 +35,31 @@ export function givreCouleurs(k: number): { profond: Rgb; traverse: Rgb } {
   if (t === 0) return { profond: GIVRE.nuit.profond, traverse: GIVRE.nuit.traverse };
   return { profond: lerp3(GIVRE.nuit.profond, GIVRE.jour.profond, t), traverse: lerp3(GIVRE.nuit.traverse, GIVRE.jour.traverse, t) };
 }
+
+/**
+ * LE BORD DU GIVRE SUR LE CERF (30/12/2026, #284 DA-10, frost-store). Le
+ * givre du monde de l'Est blanchit les bords de chaque surface (fresnel) :
+ * la nuit, ce lisere blanc decoupe le cerf de verre sur le fond sombre ; le
+ * jour, sur le givre blanc, il disparaissait avec sa silhouette (0,5 % des
+ * points de sa boite se detachaient en sombre, 7 % la nuit). Le jour, le bord
+ * du cerf fonce vers une encre bleu-gris, comme le bord d'un verre epais vu
+ * de biais ; le coeur de la glace (le dosage choisi le 08/12), le reste du
+ * monde et la nuit ne bougent pas.
+ */
+export const BORD_DU_VERRE = { nuit: [0.9, 0.96, 1.0] as Rgb, jour: [0.16, 0.24, 0.36] as Rgb } as const;
+
+export function bordDuVerre(k: number): Rgb {
+  const t = Math.min(1, Math.max(0, k));
+  if (t === 0) return BORD_DU_VERRE.nuit;
+  return lerp3(BORD_DU_VERRE.nuit, BORD_DU_VERRE.jour, t);
+}
+
+/**
+ * LE CERF DE VERRE DE JOUR (30/12/2026, #284 DA-10). Sylvain, devant l'essai
+ * du bord encre : “c'est encore noye ! et on doit faire quelque chose pour le
+ * contraste”. Ce qui le noyait surtout : le coeur clair de la glace de jour,
+ * opaque a 40 % sur le givre blanc. Le jour, et pour le cerf seul, sa glace
+ * prend un coeur d'encre bleue et s'opacifie ; le reste du monde gele garde
+ * le dosage du 08/12, et la nuit ne bouge pas.
+ */
+export const CERF_DE_JOUR = { coeur: [0.24, 0.34, 0.48] as Rgb, opacite: 0.82 } as const;

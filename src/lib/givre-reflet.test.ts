@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GIVRE, givreCouleurs } from "./givre-reflet";
+import { CERF_DE_JOUR, GIVRE, bordDuVerre, givreCouleurs } from "./givre-reflet";
 
 /**
  * LE GEL EN PLEIN JOUR (08/12/2026, F4b du backlog).
@@ -42,5 +42,40 @@ describe("le givre suit la face", () => {
       expect(a.profond[i]).toBeGreaterThanOrEqual(min);
       expect(a.profond[i]).toBeLessThanOrEqual(max);
     }
+  });
+});
+
+/**
+ * LE BORD DU GIVRE SUR LE CERF (30/12/2026, #284 DA-10) : “face jour, l'Est
+ * noie le sujet”. Le givre blanchit les bords du cerf de verre : la nuit, ce
+ * lisere blanc le decoupe ; le jour, sur le givre blanc, il disparaissait.
+ * Le jour, le bord fonce vers une encre bleu-gris ; la nuit ne bouge pas.
+ */
+describe("le bord du verre suit la face", () => {
+  const lum = (c: readonly number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+
+  it("la nuit, le bord reste blanc, au pixel pres", () => {
+    expect(bordDuVerre(0)).toEqual([0.9, 0.96, 1.0]);
+  });
+
+  it("le jour, il fonce : une encre, pas un lisere", () => {
+    expect(lum(bordDuVerre(1))).toBeLessThan(0.3);
+  });
+
+  it("entre les faces, il passe sans saut", () => {
+    expect(lum(bordDuVerre(0.5))).toBeLessThan(lum(bordDuVerre(0)));
+    expect(lum(bordDuVerre(0.5))).toBeGreaterThan(lum(bordDuVerre(1)));
+  });
+});
+
+describe("le cerf de verre de jour", () => {
+  const lum = (c: readonly number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+
+  it("son coeur est plus sombre que celui du givre de jour", () => {
+    expect(lum(CERF_DE_JOUR.coeur)).toBeLessThan(lum(GIVRE.jour.profond) - 0.2);
+  });
+
+  it("sa glace est plus opaque que celle du monde (0,4)", () => {
+    expect(CERF_DE_JOUR.opacite).toBeGreaterThan(0.6);
   });
 });

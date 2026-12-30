@@ -1,6 +1,7 @@
 import { MeshStandardMaterial, Vector2, Vector3, type Material, type Object3D } from "three";
 import { createFrostState, type FrostState } from "@/lib/frost";
 import { addShaderModifier } from "./shader-patch";
+import { CERF_DE_JOUR } from "@/lib/givre-reflet";
 
 /**
  * Le gel de l'Est (06/09) : etat partage (machine d'etat lib/frost, avancee
@@ -46,6 +47,10 @@ export const frostUniforms = {
    * depart = la nuit, exactement les anciennes constantes du shader. */
   uFrostDeep: { value: new Vector3(0.14, 0.32, 0.6) },
   uFrostThrough: { value: new Vector3(0.55, 0.72, 1.0) },
+  /** Le bord du givre sur le cerf : blanc la nuit, encre le jour (lib/givre-reflet, DA-10). */
+  uFrostBordCerf: { value: new Vector3(0.9, 0.96, 1.0) },
+  /** La part de jour du cerf de verre : son bord s'elargit, son coeur fonce et s'opacifie (0 la nuit, DA-10). */
+  uFrostCerfJour: { value: 0 },
 };
 
 // Lecture et pilotage externes (verifications Playwright, console) : sans ca,
@@ -109,6 +114,9 @@ export function applyFrost(root: Object3D): void {
       // (sinon on voit le vide dessous), le reste est du verre.
       const name = (child.name || "").toLowerCase();
       const alpha = name.includes("ground") ? 0.8 : name === "piedra" ? 0.66 : 0.4;
+      // Le cerf a son propre bord : encre le jour, pour que sa silhouette se
+      // detache du givre blanc (30/12, DA-10) ; le reste du monde garde le sien.
+      const cerf = name.startsWith("stag");
       addShaderModifier(material, (shader) => {
         shader.uniforms.uFrost = frostUniforms.uFrost;
         shader.uniforms.uFrostTime = frostUniforms.uFrostTime;
@@ -118,6 +126,8 @@ export function applyFrost(root: Object3D): void {
         shader.uniforms.uSweepSoft = { value: FROST_SWEEP_SOFT };
         shader.uniforms.uFrostDeep = frostUniforms.uFrostDeep;
         shader.uniforms.uFrostThrough = frostUniforms.uFrostThrough;
+        shader.uniforms.uFrostBord = cerf ? frostUniforms.uFrostBordCerf : { value: new Vector3(0.9, 0.96, 1.0) };
+        shader.uniforms.uFrostCerfJour = cerf ? frostUniforms.uFrostCerfJour : { value: 0 };
         shader.vertexShader = shader.vertexShader
           .replace("#include <common>", "#include <common>\n varying vec3 vFrostW;\n varying vec3 vFrostN;")
           .replace(
@@ -142,6 +152,8 @@ export function applyFrost(root: Object3D): void {
              uniform float uSweepSoft;
              uniform vec3 uFrostDeep;
              uniform vec3 uFrostThrough;
+             uniform vec3 uFrostBord;
+             uniform float uFrostCerfJour;
              varying vec3 vFrostW;
              varying vec3 vFrostN;
              ${FROST_GLSL}`,
@@ -175,7 +187,9 @@ export function applyFrost(root: Object3D): void {
                float gNV = abs(dot(normalize(vFrostN), gV));
                // Liseree blanc serre (exposant 4), coeur bleu profond : aux angles
                // rasants (sol, herbe) tout devenait blanc neige (essai 07/09).
-               float gFres = pow(1.0 - gNV, 4.0);
+               // Le jour, le bord du cerf s'elargit (exposant 4 vers 1,8) :
+               // un fil d'encre ne suffisait pas a le detacher du givre (DA-10).
+               float gFres = pow(1.0 - gNV, mix(4.0, 1.8, uFrostCerfJour));
                // Paillettes FILTREES (08/09). L'effet est voulu, son
                // implementation aliasait : a la frequence 70 la periode du
                // bruit valait 0,014 unite monde, plus fin qu'un brin
@@ -194,12 +208,14 @@ export function applyFrost(root: Object3D): void {
                float spark = pow(frostNoise(vFrostW * 24.0), 7.0)
                  * smoothstep(20.0, 5.0, gDist);
                // Coeur et teinte suivent la face (08/12, F4b, lib/givre-reflet).
-               vec3 glass = mix(uFrostDeep, vec3(0.9, 0.96, 1.0), gFres);
+               // Le cerf de jour : un coeur d'encre bleue (CERF_DE_JOUR, DA-10).
+               vec3 glass = mix(mix(uFrostDeep, vec3(${CERF_DE_JOUR.coeur.map(String).join(", ")}), uFrostCerfJour), uFrostBord, gFres);
                // La couleur d'origine reste lisible dans l'epaisseur, teintee bleu.
                vec3 through = gl_FragColor.rgb * uFrostThrough;
                vec3 iced = glass * (0.5 + 0.5 * gFres) + through * 0.45 + vec3(spark);
                gl_FragColor.rgb = mix(gl_FragColor.rgb, iced, gFrost);
-               gl_FragColor.a = mix(gl_FragColor.a, uFrostAlpha + (1.0 - uFrostAlpha) * gFres, gFrost);
+               float gCoeur = mix(uFrostAlpha, ${CERF_DE_JOUR.opacite.toFixed(2)}, uFrostCerfJour);
+               gl_FragColor.a = mix(gl_FragColor.a, gCoeur + (1.0 - gCoeur) * gFres, gFrost);
              }
 `,
           );
