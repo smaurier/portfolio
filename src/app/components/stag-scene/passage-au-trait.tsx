@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { DUREE_TRAIT, phasesDuTrait, type Phases } from "@/lib/trait/passage";
+import { DUREE_TRAIT, phasesDuRetour, phasesDuTrait, type Phases } from "@/lib/trait/passage";
 import type { Lumiere } from "@/lib/trait/pinceau";
 import { rendrePasses } from "./passes-du-trait";
 import { tirerLeTrait } from "./travail-du-trait";
@@ -17,6 +17,12 @@ import styles from "./scene-stage.module.css";
  * La couleur se retire des le choix ; le trait a ATTENTE_TRAIT pour arriver,
  * sinon le passage se joue sans lui ; l'encre attend la planche (son premier
  * fichier), au plus ATTENTE_PLANCHE.
+ *
+ * AU RETOUR (sens « retour », 30/12) : la planche part quand la scene a
+ * rendu. L'encre se retire tout de suite et decouvre le papier ; le trait,
+ * tire de la scene revenue, s'y dessine quand il est la ; puis la couleur
+ * revient, lue a chaque image sur la scene vivante : la fin tombe sur la 3D
+ * qui reprend, sans saut.
  */
 const ATTENTE_TRAIT = 1500;
 const ATTENTE_PLANCHE = 2000;
@@ -67,7 +73,7 @@ function couleurCss(nom: string, repli: [number, number, number]): [number, numb
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-export default function PassageAuTrait({ finir }: { finir: () => void }) {
+export default function PassageAuTrait({ sens, finir }: { sens: "aller" | "retour"; finir: () => void }) {
   const toile = useRef<HTMLCanvasElement>(null);
 
   // Avant la premiere image : la planche est deja montee dessous.
@@ -148,7 +154,8 @@ export default function PassageAuTrait({ finir }: { finir: () => void }) {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     el.dataset.phase = "attente";
-    dessiner({ retrait: 0, monte: 0, bu: 0 });
+    // A l'aller, la derniere image de la scene ; au retour, rien : la planche dessous.
+    dessiner(sens === "aller" ? { retrait: 0, monte: 0, bu: 0 } : { retrait: 1, monte: 1, bu: 1 });
 
     let arrete = false;
     let image = 0;
@@ -164,6 +171,28 @@ export default function PassageAuTrait({ finir }: { finir: () => void }) {
     let horlogeTrait = 0;
     let attente = 0;
     let dernier = debut;
+    let pretDepuis = -1;
+    const boucleRetour = (maintenant: number) => {
+      if (arrete) return;
+      const dt = Math.min(100, maintenant - dernier);
+      dernier = maintenant;
+      if (!el.dataset.trait && maintenant - debut > ATTENTE_TRAIT) poserTrait("sans");
+      if (el.dataset.trait === "pret" && pretDepuis < 0) pretDepuis = maintenant;
+      // L'encre se retire tout de suite ; la couleur attend que le trait soit la.
+      if (!(horlogeTrait / DUREE_TRAIT >= 0.44 && !el.dataset.trait)) horlogeTrait += dt;
+      const u = horlogeTrait / DUREE_TRAIT;
+      const p = phasesDuRetour(u);
+      if (p.retrait < 1) {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, scene);
+      }
+      el.dataset.phase = p.bu > 0 ? "encre" : p.retrait >= 1 ? "trait" : "retrait";
+      // Le trait arrive en se posant, pas d'un coup.
+      const apparition = pretDepuis < 0 ? 0 : Math.min(1, (maintenant - pretDepuis) / 300);
+      dessiner({ ...p, monte: p.monte * apparition });
+      if (u >= 1) finir();
+      else image = requestAnimationFrame(boucleRetour);
+    };
     const boucle = (maintenant: number) => {
       if (arrete) return;
       const dt = Math.min(100, maintenant - dernier);
@@ -197,7 +226,7 @@ export default function PassageAuTrait({ finir }: { finir: () => void }) {
           poserTrait(n > 500 ? "pret" : "sans");
         });
       dernier = maintenant;
-      image = requestAnimationFrame(boucle);
+      image = requestAnimationFrame(sens === "aller" ? boucle : boucleRetour);
     });
 
     return () => {
@@ -205,7 +234,7 @@ export default function PassageAuTrait({ finir }: { finir: () => void }) {
       cancelAnimationFrame(image);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [finir]);
+  }, [finir, sens]);
 
-  return <canvas ref={toile} className={styles.passageTrait} data-bascule="traits" aria-hidden="true" />;
+  return <canvas ref={toile} className={styles.passageTrait} data-bascule={sens === "aller" ? "traits" : "traits-retour"} aria-hidden="true" />;
 }

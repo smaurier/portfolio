@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type MutableRefObject } from "react";
-import { DUREE_DEGAGEMENT, GARDE_SCENE, PLAFOND_POSE, garderLaScene, passage } from "@/lib/bascule-couche";
+import { GARDE_SCENE, PLAFOND_POSE, garderLaScene, passage } from "@/lib/bascule-couche";
 import { ATTENTE_PLANCHE, DUREE_PARAVENT, type Sens } from "@/lib/paravent";
 import { DUREE_TRAIT } from "@/lib/trait/passage";
 import type { Couche } from "@/lib/couche";
@@ -20,7 +20,7 @@ import { getCouche } from "../couche-store";
  *
  * De la planche a la scene, la planche reste au-dessus jusqu'a ce que la
  * scene annonce ses premieres images (`annoncerScenePosee`), puis part
- * (`part`) ; au plus tard apres PLAFOND_POSE.
+ * (`part`) par le trait, a l'envers ; au plus tard apres PLAFOND_POSE.
  *
  * Entre la planche et le texte, le paravent (30/12, lib/paravent) : vers le
  * texte, la planche est copiee au moment du choix, et ses copies se replient ;
@@ -107,7 +107,7 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
   useEffect(() => {
     const s = etat.sortante;
     if (!s || (s.passage === "planche" && !s.part)) return;
-    const duree = s.passage === "paravent" ? PLAFOND_PARAVENT : s.passage === "traits" ? PLAFOND_TRAIT : DUREE_DEGAGEMENT + 100;
+    const duree = s.passage === "paravent" ? PLAFOND_PARAVENT : PLAFOND_TRAIT;
     const minuteur = window.setTimeout(() => setEtat((e) => ({ ...e, sortante: null })), duree);
     return () => clearTimeout(minuteur);
   }, [etat.sortante]);
@@ -122,11 +122,8 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
   /** Le navigateur a repris le contexte de la scene en pause : on la demonte, le retour la recreera. */
   const relacher = useCallback(() => setEtat((e) => (e.garde ? { ...e, garde: false } : e)), []);
 
-  /** Le paravent ou le trait a fini de se jouer. */
-  const finirPassage = useCallback(
-    () => setEtat((e) => (e.sortante?.passage === "paravent" || e.sortante?.passage === "traits" ? { ...e, sortante: null } : e)),
-    [],
-  );
+  /** Le paravent ou le trait, a l'aller ou au retour, a fini de se jouer. */
+  const finirPassage = useCallback(() => setEtat((e) => (e.sortante ? { ...e, sortante: null } : e)), []);
 
   return { vue: etat.vue, sortante: etat.sortante, garde: etat.garde, relacher, finirPassage };
 }

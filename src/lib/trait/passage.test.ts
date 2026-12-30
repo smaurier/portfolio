@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { phasesDuTrait } from "./passage";
+import { phasesDuRetour, phasesDuTrait } from "./passage";
 
 /**
  * LE PASSAGE DE LA SCENE A LA PLANCHE PAR LE TRAIT (30/12/2026) : la couleur
@@ -40,6 +40,42 @@ describe("les phases du passage au trait", () => {
         expect(p[cle]).toBeGreaterThanOrEqual(avant[cle]);
         expect(p[cle]).toBeGreaterThanOrEqual(0);
         expect(p[cle]).toBeLessThanOrEqual(1);
+      }
+      avant = p;
+    }
+  });
+});
+
+/**
+ * LE RETOUR DE LA PLANCHE VERS LA SCENE PAR LE TRAIT (30/12/2026) : le meme
+ * passage a l'envers. L'encre se retire et decouvre le papier, le trait de la
+ * 3D s'y dessine, puis la couleur revient le long des fibres.
+ */
+describe("les phases du retour par le trait", () => {
+  it("au depart, c'est la planche : l'encre couvre tout", () => {
+    expect(phasesDuRetour(0)).toEqual({ retrait: 1, monte: 1, bu: 1 });
+  });
+
+  it("a la fin, c'est la scene : la couleur est revenue, le trait est parti", () => {
+    expect(phasesDuRetour(1)).toEqual({ retrait: 0, monte: 0, bu: 0 });
+  });
+
+  it("dans l'ordre : l'encre se retire d'abord, la couleur revient en dernier", () => {
+    const fin = (cle: "retrait" | "monte" | "bu") => {
+      for (let u = 0; u <= 1.0001; u += 0.01) if (phasesDuRetour(u)[cle] === 0) return u;
+      return 2;
+    };
+    expect(fin("bu")).toBeLessThan(fin("monte"));
+    expect(fin("monte")).toBeLessThan(fin("retrait"));
+  });
+
+  it("chaque phase ne fait que decroitre, et reste bornee", () => {
+    let avant = phasesDuRetour(-0.2);
+    for (let u = 0; u <= 1.2; u += 0.02) {
+      const p = phasesDuRetour(u);
+      for (const cle of ["retrait", "monte", "bu"] as const) {
+        expect(p[cle]).toBeLessThanOrEqual(avant[cle]);
+        expect(p[cle]).toBeGreaterThanOrEqual(0);
       }
       avant = p;
     }

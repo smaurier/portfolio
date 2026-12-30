@@ -23,14 +23,14 @@ async function ouvrirSurLaScene(page: Page) {
 }
 
 /** Ce que le passage montre : ses phases dans l'ordre, et si son trait est la. */
-async function suivreLePassage(page: Page) {
-  return page.evaluate(async () => {
+async function suivreLePassage(page: Page, nom: "traits" | "traits-retour" = "traits") {
+  return page.evaluate(async (n) => {
     const phases: string[] = [];
     let trait = "";
     let vu = false;
     const debut = performance.now();
     while (performance.now() - debut < 9000) {
-      const p = document.querySelector<HTMLElement>('[data-bascule="traits"]');
+      const p = document.querySelector<HTMLElement>(`[data-bascule="${n}"]`);
       if (p) {
         vu = true;
         const phase = p.dataset.phase ?? "";
@@ -40,7 +40,7 @@ async function suivreLePassage(page: Page) {
       await new Promise((r) => requestAnimationFrame(r));
     }
     return { vu, phases, trait };
-  });
+  }, nom);
 }
 
 for (const face of ["light", "dark"] as const) {
@@ -58,6 +58,23 @@ for (const face of ["light", "dark"] as const) {
       expect(phases.filter((p) => p !== "attente"), "ses phases, dans l'ordre").toEqual(["retrait", "trait", "encre"]);
       await expect(page.locator("[data-bascule]")).toHaveCount(0, { timeout: 5_000 });
       await expect(page.locator('[data-amatl="jade"] svg.amatl-planche')).toBeVisible();
+    });
+
+    test("de la planche a la scene : l'encre se retire, le trait de la 3D se dessine, la couleur revient", async ({ page }) => {
+      test.setTimeout(150_000);
+      await ouvrirSurLaScene(page);
+      await crans(page).nth(1).click();
+      await expect(page.locator('[data-amatl="jade"] svg.amatl-planche')).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator("[data-bascule]")).toHaveCount(0, { timeout: 10_000 });
+      await page.waitForTimeout(1500);
+      const suivi = suivreLePassage(page, "traits-retour");
+      await crans(page).nth(0).click();
+      const { vu, phases, trait } = await suivi;
+      expect(vu, "le retour est la").toBe(true);
+      expect(trait, "le trait du pinceau a ete tire de la scene revenue").toBe("pret");
+      expect(phases.filter((p) => p !== "attente"), "ses phases, dans l'ordre").toEqual(["encre", "trait", "retrait"]);
+      await expect(page.locator("[data-bascule]")).toHaveCount(0, { timeout: 5_000 });
+      await expect(page.locator("[data-direction]")).toBeVisible();
     });
   });
 }

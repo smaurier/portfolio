@@ -337,6 +337,13 @@ le film a appris :
 - au téléphone, l'herbe a moins de brins : elle se reconnaît à son nom, pas
   à son nombre.
 
+**Le retour de la planche vers la scène, construit le 30/12** : le même
+quad, à l'envers. La planche attend que la scène ait rendu (#343), puis
+l'encre se retire et découvre le papier ; le trait, tiré de la scène
+revenue, s'y dessine en se posant ; la couleur revient le long des fibres,
+lue à chaque image sur la scène vivante, pour que la fin tombe sur la 3D qui
+reprend, sans saut. Il remplace le dégagement de gauche à droite.
+
 **Pourquoi celle-là** : elle respecte la règle du 02/11, jamais deux couches
 vivantes, car la 3D ne rend qu'une fois ; le prix est le même sur le
 bureau et sur le Redmi, puisque c'est un filtre sur des images fixes ; le
@@ -372,7 +379,8 @@ le chemin de capture qui existe.
    l'ordre : ~~le paravent de la planche au texte et retour~~ (fait le
    30/12) ; ~~la scène vers la planche avec le trait choisi~~ (fait le 30/12,
    sans le calage du cerf, qui attend la décision de dessin : de face ou de
-   profil, et l'écart de 2,2 fois) ; les retours. Chaque fois dans les deux
+   profil, et l'écart de 2,2 fois) ; les retours : ~~de la planche vers la
+   scène~~ (fait le 30/12), du texte vers la scène. Chaque fois dans les deux
    faces. À mesurer sur le Redmi.
 4. **Ensuite, un audit et un nouvel état de l'art** de ce qui aura été
    construit, pour voir ce qui s'améliore encore (demande de Sylvain).
