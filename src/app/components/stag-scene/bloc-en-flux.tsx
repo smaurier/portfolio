@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MutableRefObject, type ReactNode } from "react";
-import { etatBloc, type Fenetre } from "@/lib/partition-texte";
+import { etatBloc, partDeLaTraduction, type EtatBloc, type Fenetre } from "@/lib/partition-texte";
 import { fenetreEnFlux } from "@/lib/partition-echo";
 import { arcScrollHeight } from "@/lib/reveal-arc";
 import { isBot } from "@/lib/is-bot";
@@ -27,7 +27,23 @@ const REF_ZERO: MutableRefObject<number> = { current: 0 };
 const REF_PLEIN: MutableRefObject<boolean> = { current: true };
 const FENETRE_ENTIERE: Fenetre = { debut: 0, fin: 1 };
 
-export default function BlocEnFlux({ fenetre: donnee, nom, children }: { fenetre?: Fenetre; nom: string; children: ReactNode }) {
+/** Le chant en deux temps (30/12, TEL-08) : le CSS du telephone lit `--traduction`. */
+function poserDeuxTemps(el: HTMLElement, etat: EtatBloc): void {
+  el.style.setProperty("--traduction", partDeLaTraduction(etat).toFixed(3));
+}
+
+export default function BlocEnFlux({
+  fenetre: donnee,
+  nom,
+  deuxTemps = false,
+  children,
+}: {
+  fenetre?: Fenetre;
+  nom: string;
+  /** Au telephone, le chant se pose sous le cerf et se dit en deux temps (globals.css, `[data-deux-temps]`). */
+  deuxTemps?: boolean;
+  children: ReactNode;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [derivee, setDerivee] = useState<Fenetre | null>(null);
   useEffect(() => {
@@ -55,9 +71,11 @@ export default function BlocEnFlux({ fenetre: donnee, nom, children }: { fenetre
     if (isBot()) setBot(true);
   }, []);
   // Hors provider (rendu sans scene) : pas de pilote, le bloc reste visible.
+  const actif = refs !== null && !bot && fenetre !== null;
   usePiloteFenetre(ref, fenetre ?? FENETRE_ENTIERE, refs?.progressRef ?? REF_ZERO, refs?.reducedMotionRef ?? REF_PLEIN, {
     cacher: "visibility",
-    actif: refs !== null && !bot && fenetre !== null,
+    actif,
+    poser: deuxTemps ? poserDeuxTemps : undefined,
   });
   const initial = bot || !refs || !fenetre ? ETAT_PLEIN : etatBloc(0, fenetre);
   const inlineStyle = {
@@ -66,7 +84,7 @@ export default function BlocEnFlux({ fenetre: donnee, nom, children }: { fenetre
     pointerEvents: (initial.opacite > 0.05 ? "auto" : "none") as "auto" | "none",
   };
   return (
-    <div ref={ref} className="blocEnFlux" style={inlineStyle} data-bloc={nom} data-phase={initial.phase}>
+    <div ref={ref} className="blocEnFlux" style={inlineStyle} data-bloc={nom} data-phase={initial.phase} data-deux-temps={deuxTemps && actif ? "" : undefined}>
       {children}
     </div>
   );

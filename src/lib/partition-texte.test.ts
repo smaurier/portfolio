@@ -7,6 +7,7 @@ import {
   TENUE_MIN,
   TITRES_SEULS_CENTRE,
   etatBloc,
+  partDeLaTraduction,
   partitionValide,
   tenueDe,
   type Fenetre,
@@ -154,5 +155,47 @@ describe("la partition du Centre : un seul bloc a la fois", () => {
 
   it("rien n'est visible au climax 0,75", () => {
     expect(Object.values(PARTITION_CENTRE).every((f) => etatBloc(0.75, f).opacite === 0)).toBe(true);
+  });
+});
+
+/**
+ * LE CHANT EN DEUX TEMPS, AU TELEPHONE (30/12/2026, #284 TEL-08). Entier, il
+ * couvrait le cerf ; a la place des chapitres, sous lui, il se dit en deux
+ * temps : le nahuatl, puis sa traduction.
+ */
+describe("le chant en deux temps", () => {
+  const fenetre = PARTITION_CENTRE.chant;
+
+  it("il entre en nahuatl et sort traduit", () => {
+    expect(partDeLaTraduction(etatBloc(fenetre.debut + 0.01, fenetre))).toBe(0);
+    expect(partDeLaTraduction(etatBloc(fenetre.fin - 0.01, fenetre))).toBe(1);
+    expect(partDeLaTraduction({ opacite: 0, phase: "avant", avancement: 0 })).toBe(0);
+    expect(partDeLaTraduction({ opacite: 0, phase: "apres", avancement: 1 })).toBe(1);
+  });
+
+  it("la traduction, qu'on lit, tient plus longtemps que le nahuatl, qu'on voit", () => {
+    const pas = 0.001;
+    let nahuatl = 0;
+    let traduction = 0;
+    for (let p = fenetre.debut; p < fenetre.fin; p += pas) {
+      const e = etatBloc(p, fenetre);
+      if (e.opacite < 0.99) continue;
+      const part = partDeLaTraduction(e);
+      if (part === 0) nahuatl += pas;
+      if (part === 1) traduction += pas;
+    }
+    expect(nahuatl).toBeGreaterThan(0.03);
+    expect(traduction).toBeGreaterThan(nahuatl);
+    expect(traduction).toBeGreaterThan(TENUE_MIN * 0.85);
+  });
+
+  it("de l'un a l'autre sans saut", () => {
+    let avant = 0;
+    for (let p = fenetre.debut; p <= fenetre.fin; p += 0.0005) {
+      const part = partDeLaTraduction(etatBloc(p, fenetre));
+      expect(part).toBeGreaterThanOrEqual(avant);
+      expect(part - avant).toBeLessThan(0.05);
+      avant = part;
+    }
   });
 });
