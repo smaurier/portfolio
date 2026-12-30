@@ -168,3 +168,24 @@ export function partitionValide(
   }
   return violations;
 }
+
+/**
+ * LE CHANT EN DEUX TEMPS, AU TELEPHONE (30/12/2026, #284 TEL-08). Constat
+ * d'audit : “le poeme masque le cerf”. Entier, le chant du Centre (387 px)
+ * montait avec la page et couvrait le cerf ; sous lui, a la place des
+ * chapitres, il n'y a que 216 px. Il s'y dit en deux temps : le nahuatl
+ * entre seul, puis se fond dans sa traduction, qui tient le plus longtemps
+ * (le nahuatl, on le voit ; la traduction, on la lit). BASCULE_DU_CHANT :
+ * la part de la tenue ou l'un se fond dans l'autre. Les deux restent dans
+ * la page, lus tous deux par un lecteur d'ecran.
+ */
+export const BASCULE_DU_CHANT = { debut: 0.28, fin: 0.44 } as const;
+
+/** La part de la traduction, de 0 (le nahuatl seul) a 1 (la traduction seule). */
+export function partDeLaTraduction(etat: EtatBloc): number {
+  if (etat.phase === "avant" || etat.phase === "entree") return 0;
+  if (etat.phase === "sortie" || etat.phase === "apres") return 1;
+  const { debut, fin } = BASCULE_DU_CHANT;
+  const u = Math.min(1, Math.max(0, (etat.avancement - debut) / (fin - debut)));
+  return u * u * (3 - 2 * u);
+}

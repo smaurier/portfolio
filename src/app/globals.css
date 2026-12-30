@@ -2560,6 +2560,46 @@ body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
   }
 }
 
+/* LE CHANT EN DEUX TEMPS, AU TELEPHONE (30/12/2026, #284 TEL-08). Constat
+   d'audit : “le poeme masque le cerf”. Entier (387 px), le chant montait
+   avec la page et couvrait le cerf de 0,36 a 0,46 de l'arc. Au telephone,
+   il se pose ou se posent les chapitres I et II, sous le cerf, sur leur
+   ligne de base (711 px sur 839, mesuree), et se dit en deux temps : le
+   nahuatl, puis sa traduction (`--traduction`, lib/partition-texte,
+   partDeLaTraduction), la source sous les deux. Les deux couches restent
+   dans la page, pour un lecteur d'ecran comme pour la couche Texte. Hors
+   du flux, il ne change pas la hauteur de la page (son contenu, 1 534 px,
+   tient sous le plancher de 300vh, 2 517 px) : l'arc ne bouge pas. Sous
+   mouvement reduit, ou sans pilote (un robot), il reste dans le flux,
+   entier. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  body:not(.reading-mode) .cantarFlow .blocEnFlux[data-deux-temps] {
+    --decalage: 0px;
+    position: fixed;
+    left: 72px;
+    right: 5vw;
+    bottom: calc(var(--footer-height, 0px) + 128px);
+    z-index: 5;
+  }
+  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantar {
+    display: grid;
+    padding: 14px 16px;
+  }
+  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantar > blockquote {
+    grid-area: 1 / 1;
+    margin: 0 0 0.8rem;
+  }
+  /* Un relais, pas un fondu enchaine : le nahuatl s'efface sur la premiere
+     moitie de la bascule, la traduction parait sur la seconde. Fondus l'un
+     dans l'autre, les deux textes se superposaient a demi (vu sur capture). */
+  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantarNahuatl {
+    opacity: clamp(0, 1 - 2 * var(--traduction, 0), 1);
+  }
+  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantar > blockquote:not(.cantarNahuatl) {
+    opacity: clamp(0, 2 * var(--traduction, 0) - 1, 1);
+  }
+}
+
 /* LE BLOC EN FLUX (11/10, partition du texte, bloc-en-flux.tsx) : meme
    grammaire que le calque fixe (scene-text-overlay.module.css), le
    mouvement scrube par `--avancement`. En mode recit, visible quoi qu'il
