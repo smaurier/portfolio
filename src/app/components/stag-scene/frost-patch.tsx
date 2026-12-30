@@ -38,7 +38,7 @@ export default function FrostPatch() {
     // Le bord du givre sur le cerf : encre le jour (30/12, DA-10).
     const bord = bordDuVerre(refletStore.k);
     frostUniforms.uFrostBordCerf.value.set(bord[0], bord[1], bord[2]);
-    frostUniforms.uFrostBordJour.value = Math.min(1, Math.max(0, refletStore.k));
+    frostUniforms.uFrostCerfJour.value = Math.min(1, Math.max(0, refletStore.k));
     // `glassRef` ne garde que CE montage ; c'est le nom de la retouche
     // (« verre-du-cerf », shader-patch) qui la garde d'un montage a l'autre :
     // les materiaux du cerf survivent au canvas dans le cache de useGLTF

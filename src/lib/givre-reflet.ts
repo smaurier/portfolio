@@ -53,3 +53,13 @@ export function bordDuVerre(k: number): Rgb {
   if (t === 0) return BORD_DU_VERRE.nuit;
   return lerp3(BORD_DU_VERRE.nuit, BORD_DU_VERRE.jour, t);
 }
+
+/**
+ * LE CERF DE VERRE DE JOUR (30/12/2026, #284 DA-10). Sylvain, devant l'essai
+ * du bord encre : “c'est encore noye ! et on doit faire quelque chose pour le
+ * contraste”. Ce qui le noyait surtout : le coeur clair de la glace de jour,
+ * opaque a 40 % sur le givre blanc. Le jour, et pour le cerf seul, sa glace
+ * prend un coeur d'encre bleue et s'opacifie ; le reste du monde gele garde
+ * le dosage du 08/12, et la nuit ne bouge pas.
+ */
+export const CERF_DE_JOUR = { coeur: [0.24, 0.34, 0.48] as Rgb, opacite: 0.82 } as const;
