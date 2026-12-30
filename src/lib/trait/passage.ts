@@ -9,6 +9,10 @@
  *  3. il reste seul sur le papier un instant ;
  *  4. l'encre le boit, et la planche apparait par le meme masque.
  *
+ * Le retour de la planche vers la scene joue le meme passage a l'envers
+ * (phasesDuRetour) : l'encre se retire et decouvre le papier, le trait de la
+ * 3D s'y dessine, puis la couleur revient le long des fibres.
+ *
  * Pure : la part de chaque phase a la fraction `t` du passage.
  */
 
@@ -35,4 +39,9 @@ export function phasesDuTrait(t: number): Phases {
     monte: fenetre(t, 0.1, 0.4),
     bu: fenetre(t, 0.56, 1),
   };
+}
+
+/** Le retour : le meme passage, de la planche a la scene. */
+export function phasesDuRetour(u: number): Phases {
+  return phasesDuTrait(1 - Math.min(1, Math.max(0, u)));
 }

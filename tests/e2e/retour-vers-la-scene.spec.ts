@@ -55,11 +55,10 @@ async function poserLesSondes(page: Page) {
           const rendue = s !== scene ? s.gl.info.render.frame > 0 : s.gl.info.render.frame > image;
           if (rendue) w.__image = t - w.__t0;
         }
-        const planche = document.querySelector<HTMLElement>('[data-bascule="planche"]');
-        if (w.__depart === undefined && planche) {
-          const clip = getComputedStyle(planche).clipPath;
-          if (clip !== "none" && clip !== "inset(0px)") w.__depart = t - w.__t0;
-        }
+        // La planche part quand le retour par le trait commence a la
+        // decouvrir (30/12) : l'encre se retire.
+        const retour = document.querySelector<HTMLElement>('[data-bascule="traits-retour"]');
+        if (w.__depart === undefined && retour && retour.dataset.phase && retour.dataset.phase !== "attente") w.__depart = t - w.__t0;
       }
       requestAnimationFrame(tick);
     };

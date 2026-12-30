@@ -11,7 +11,8 @@ import type { Couche } from "./couche";
  *    planche apparait. La scene reste montee en pause le temps d'un
  *    aller-retour, puis libere son contexte (30/12, ci-dessous).
  *  - De l'amatl a la scene : la planche reste au-dessus jusqu'a ce que la
- *    scene ait rendu, puis se degage a son tour (30/12, ci-dessous).
+ *    scene ait rendu (30/12, ci-dessous), puis s'en va par le trait, a
+ *    l'envers (lib/trait/passage, phasesDuRetour).
  *  - Entre la planche et la parole : le paravent, qui se replie sur le texte
  *    ou se deplie sur la planche (30/12, lib/paravent).
  *  - Entre la scene et la parole : le mode recit a deja son passage.
@@ -26,9 +27,6 @@ export function passage(de: Couche, vers: Couche, reduit: boolean): Passage {
   if ((de === "amatl" && vers === "parole") || (de === "parole" && vers === "amatl")) return "paravent";
   return null;
 }
-
-/** La duree du degagement, en millisecondes. */
-export const DUREE_DEGAGEMENT = 1100;
 
 /*
  * LE RETOUR VERS LA SCENE (30/12/2026). Mesure :

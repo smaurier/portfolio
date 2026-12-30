@@ -240,23 +240,22 @@ export default function PersistentScene() {
   const surLaPlanche = bascule.vue === "amatl" && aUnePlanche(direction);
   const plancheQuiPart = !surLaPlanche && bascule.sortante?.passage === "planche" && aUnePlanche(direction);
   const sceneMontee = !surLaPlanche || bascule.garde;
+  const parLeTrait = surLaPlanche ? bascule.sortante?.passage === "traits" : plancheQuiPart && bascule.sortante?.passage === "planche" && bascule.sortante.part;
 
   return (
     <>
-    {/* La planche rendue, ou celle qui part au-dessus de la scene (K5) : le
-        meme element, pour qu'elle ne se recharge pas en partant. Elle part
-        quand la scene a rendu (`data-part`), pas sur une horloge fixe. */}
+    {/* La planche rendue, ou celle qui part au-dessus de la scene (K5) : le meme element, pour qu'elle
+        ne se recharge pas en partant. Elle part par le trait, quand la scene a rendu (30/12). */}
     {(surLaPlanche || plancheQuiPart) && (
       <div
         className={`${styles.stage}${surLaPlanche ? "" : ` ${styles.degagePlanche}`}${paravent ? ` ${styles.sousParavent}` : ""}${plancheACopier ? ` ${styles.aCopier}` : ""}`}
         data-amatl={surLaPlanche ? direction : undefined}
         data-bascule={plancheQuiPart ? "planche" : undefined}
-        data-part={bascule.sortante?.passage === "planche" && bascule.sortante.part ? "" : undefined}
         aria-hidden="true"
       >
         {planche}
-        {/* 30/12 : la scene devient la planche par le trait du pinceau. */}
-        {surLaPlanche && bascule.sortante?.passage === "traits" && <PassageAuTrait finir={bascule.finirPassage} />}
+        {/* 30/12 : la scene devient la planche par le trait du pinceau, et la planche la scene. */}
+        {parLeTrait && <PassageAuTrait sens={surLaPlanche ? "aller" : "retour"} finir={bascule.finirPassage} />}
       </div>
     )}
     {leParavent}

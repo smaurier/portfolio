@@ -36,7 +36,7 @@ test("de la scene a la planche : le passage au trait se joue, puis s'en va", asy
   await expect(page.locator("[data-direction]")).toBeHidden();
 });
 
-test("de la planche a la scene : la planche reste au-dessus, puis se degage", async ({ page }) => {
+test("de la planche a la scene : la planche reste au-dessus, puis s'en va par le trait", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("nahual-couche", "amatl"));
   await page.goto("/fr");
   await passerLeVoile(page);

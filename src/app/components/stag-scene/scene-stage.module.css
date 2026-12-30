@@ -85,21 +85,12 @@
   pointer-events: none;
 }
 
-/* De la planche a la scene (K5, 12/12) : un degagement, pas un fondu (design
-   des couches, section 5 : le geste est une fouille) ; ce qui s'en va se
-   retire de gauche a droite et decouvre ce qui vient. La duree est celle de
-   lib/bascule-couche (DUREE_DEGAGEMENT). */
-
 /* La planche qui part (30/12) : elle attend que la scene ait rendu
-   (`data-part`, use-bascule-couche), plus une horloge fixe de 1,2 s qui
-   figeait l'ecran au bureau et decouvrait du noir au telephone. */
+   (use-bascule-couche), puis s'en va par le trait (passage-au-trait,
+   sens retour), au-dessus de la scene. */
 .degagePlanche {
   z-index: 1;
   pointer-events: none;
-}
-
-.degagePlanche[data-part] {
-  animation: degage 1.1s cubic-bezier(0.6, 0, 0.3, 1) forwards;
 }
 
 /* La planche qu'on copie pour le paravent (30/12) : le texte se met deja en
@@ -119,13 +110,4 @@
    dessiner (frameloop a never), le temps d'un aller-retour. */
 .enPause {
   visibility: hidden;
-}
-
-@keyframes degage {
-  from {
-    clip-path: inset(0 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 100%);
-  }
 }
