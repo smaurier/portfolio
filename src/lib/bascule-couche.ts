@@ -11,15 +11,18 @@ import type { Couche } from "./couche";
  *    aller-retour, puis libere son contexte (30/12, ci-dessous).
  *  - De l'amatl a la scene : la planche reste au-dessus jusqu'a ce que la
  *    scene ait rendu, puis se degage a son tour (30/12, ci-dessous).
- *  - Vers la parole, ou depuis elle : le mode recit a deja son passage.
+ *  - Entre la planche et la parole : le paravent, qui se replie sur le texte
+ *    ou se deplie sur la planche (30/12, lib/paravent).
+ *  - Entre la scene et la parole : le mode recit a deja son passage.
  *  - Sous mouvement reduit : aucune morph, bascule directe.
  */
-export type Passage = "image" | "planche" | null;
+export type Passage = "image" | "planche" | "paravent" | null;
 
 export function passage(de: Couche, vers: Couche, reduit: boolean): Passage {
   if (reduit || de === vers) return null;
   if (de === "scene" && vers === "amatl") return "image";
   if (de === "amatl" && vers === "scene") return "planche";
+  if ((de === "amatl" && vers === "parole") || (de === "parole" && vers === "amatl")) return "paravent";
   return null;
 }
 

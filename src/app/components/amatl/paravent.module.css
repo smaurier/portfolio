@@ -1,0 +1,43 @@
+/* LE PARAVENT (30/12/2026) : quatre panneaux qui tournent chacun autour de
+   leur bord gauche (lib/paravent), sous une meme perspective. */
+.paravent {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+}
+
+/* Vers le texte : au-dessus du texte qu'il decouvre, sous l'en-tete (100). */
+.replie {
+  z-index: 60;
+}
+
+/* Vers la planche : sous le texte d'accueil (5), au-dessus de la scene (0). */
+.deplie {
+  z-index: 2;
+}
+
+.panneau {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+}
+
+/* Le grain de la page, ramene dans le panneau : il plie avec lui. */
+.grain {
+  position: absolute !important;
+  inset: 0;
+  z-index: auto !important;
+}
+
+/* L'ombre du pli, posee image par image (son opacite). */
+.ombre {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--shadow-rgb));
+  opacity: 0;
+}
