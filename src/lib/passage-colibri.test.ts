@@ -9,6 +9,8 @@ import {
   pointDevantLaCamera,
   LUEUR,
   profilLueur,
+  NUIT_COLIBRI,
+  lumiereDesColibris,
 } from "./passage-colibri";
 
 describe("le passage du colibri : quand", () => {
@@ -155,5 +157,36 @@ describe("la lueur du colibri", () => {
 
   it("plus petite que l'ancien nuage", () => {
     expect(LUEUR.echelle).toBeLessThan(0.5);
+  });
+});
+
+/**
+ * LES COLIBRIS DE NUIT (30/12/2026). Sylvain : “on doit prevoir une
+ * alternative pour les colibris de nuit pour la scene ou on doit les faire
+ * lumineux, ce n'est pas possible !”. La nuit, ils etaient des formes
+ * sombres sur un ciel sombre, et celui du passage une silhouette. La nuit, ils
+ * brillent de leurs couleurs et portent une petite lueur ; le jour ne change
+ * pas.
+ */
+describe("les colibris de nuit", () => {
+  it("le jour, rien ne change : ni lumiere propre, ni lueur", () => {
+    expect(lumiereDesColibris(1)).toEqual({ emission: 0, lueur: 0, assombrir: 1 });
+  });
+
+  it("la nuit, ils brillent et portent une lueur ; le passage ne les assombrit plus", () => {
+    const n = lumiereDesColibris(0);
+    expect(n.emission).toBeGreaterThan(1);
+    expect(n.lueur).toBeGreaterThan(0.3);
+    expect(n.assombrir).toBe(0);
+  });
+
+  it("entre les faces, sans saut", () => {
+    const mi = lumiereDesColibris(0.5);
+    expect(mi.emission).toBeGreaterThan(0);
+    expect(mi.emission).toBeLessThan(lumiereDesColibris(0).emission);
+  });
+
+  it("la lueur de chaque oiseau reste plus petite que celle du passage", () => {
+    expect(NUIT_COLIBRI.echelleLueur).toBeLessThan(LUEUR.echelle);
   });
 });
