@@ -26,6 +26,7 @@ import { getCouche, marquerCouche, useCoucheDuDocument } from "../couche-store";
 import { useBasculeCouche } from "./use-bascule-couche";
 import { SignalDePose } from "./signal-de-pose";
 import PlancheAmatl, { aUnePlanche } from "../amatl/planche-amatl";
+import Paravent from "../amatl/paravent";
 import XolotlCompanion from "./xolotl-companion";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
 import { BRAISE_DE_XOLOTL } from "./persistent-lights";
@@ -144,7 +145,8 @@ export default function PersistentScene() {
     marquerCouche("parole");
   }, [replierLecture]);
   // K5 (12/12) : la couche RENDUE suit la couche choisie apres avoir fige ce qui s'en va.
-  const bascule = useBasculeCouche(useCoucheDuDocument(), refs?.reducedMotionRef);
+  const coucheDuDocument = useCoucheDuDocument();
+  const bascule = useBasculeCouche(coucheDuDocument, refs?.reducedMotionRef);
   const relacherScene = bascule.relacher;
   // Frameloop demand quand tab hidden (28/08 task #60 perf). Canvas
   // r3f prop frameloop "always" (defaut) tourne rAF permanent meme
@@ -216,10 +218,15 @@ export default function PersistentScene() {
 
   if (!refs || !monte) return null;
   if (bot) return null;
+  // LE PARAVENT (30/12) : au choix du texte, la planche reste rendue le temps que la
+  // bascule la copie ; ses copies se replient sur le texte, ou se deplient sur elle.
+  const plancheACopier = readingMode.active && coucheDuDocument === "parole" && bascule.vue === "amatl" && aUnePlanche(direction);
+  const paravent = bascule.sortante?.passage === "paravent" && aUnePlanche(direction) ? bascule.sortante : null;
+  const leParavent = paravent && <Paravent sens={paravent.sens} source={paravent.source} finir={bascule.finirPassage} />;
   // Mode recit accessible : demonte le Canvas WebGL pour une lecture
   // calme sans layer 3D. Les rAF Three.js s'arretent, gains CPU et
   // batterie. Le contenu HTML reste visible sur fond noir opaque.
-  if (readingMode.active) return null;
+  if (readingMode.active && !plancheACopier) return leParavent || null;
   // K4 (12/12) : la couche amatl monte la planche a la place du canvas, une
   // couche a la fois. Les pages dont la planche n'est pas encore sur le site
   // gardent la scene.
@@ -239,7 +246,7 @@ export default function PersistentScene() {
         quand la scene a rendu (`data-part`), pas sur une horloge fixe. */}
     {(surLaPlanche || plancheQuiPart) && (
       <div
-        className={surLaPlanche ? styles.stage : `${styles.stage} ${styles.degagePlanche}`}
+        className={`${styles.stage}${surLaPlanche ? "" : ` ${styles.degagePlanche}`}${paravent ? ` ${styles.sousParavent}` : ""}${plancheACopier ? ` ${styles.aCopier}` : ""}`}
         data-amatl={surLaPlanche ? direction : undefined}
         data-bascule={plancheQuiPart ? "planche" : undefined}
         data-part={bascule.sortante?.passage === "planche" && bascule.sortante.part ? "" : undefined}
@@ -253,6 +260,7 @@ export default function PersistentScene() {
         )}
       </div>
     )}
+    {leParavent}
     {/* aria-hidden (11/09, axe « region ») : la scene est decorative pour les
         technologies d'assistance, son equivalent textuel vit dans <main>
         (common.sceneDescriptions). Rien de focalisable ne vit ici : les

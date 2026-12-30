@@ -192,6 +192,13 @@ occidentale, pas du codex. *Coût* : un quatrième rendu au geste (les
 identifiants), puis le squelette et la vectorisation, une fois, dans un
 worker **[supposé, à mesurer sur le Redmi]**.
 
+**Sylvain choisit C, le pinceau** (30/12). Ce qui le porte : le passage
+devient une progression, de la 3D au dessin à la main (C), puis au codex
+(le trait égal de la planche) ; avec B, l'étape du milieu serait déjà le
+codex. Ses contres : une épaisseur minimale pour le trait lointain (sinon il
+scintille) ; de nuit, l'ombre vient du foyer et non de la lumière du jour ;
+un coût par point à mesurer sur le Redmi.
+
 ## 3. Des lignes au codex
 
 **Pas de morph trait pour trait** : le morphing de chemins (MorphSVG,
@@ -306,6 +313,13 @@ d'intention. La planche se replie en accordéon et découvre le texte, en
 moins d'une seconde. Ma reco était un trait par ligne, sans rotation : le
 contre du paravent reste la rotation (section 5), et sous mouvement réduit
 la bascule reste directe. Les deux faces, claire et obscure, sont à tenir.
+**Construit le 30/12** (`lib/paravent`, `components/amatl/paravent.tsx`) :
+quatre copies de la planche, chacune tournant autour de son bord gauche,
+posées image par image (le mode récit coupe les animations CSS). Le pli part
+après la première image peinte des panneaux : les masques de la planche de
+nuit, copiés quatre fois, coûtaient 0,4 s à peindre et mangeaient tout le
+pli. Vers la planche, le paravent attend qu'elle ait posé son premier
+cadrage avant de la copier.
 
 **Pourquoi celle-là** : elle respecte la règle du 02/11, jamais deux couches
 vivantes, car la 3D ne rend qu'une fois ; le prix est le même sur le
@@ -338,9 +352,9 @@ le chemin de capture qui existe.
    face) ; et le cerf de la planche est 2,2 fois plus grand que le cerf 3D,
    donc caler l'un sur l'autre zoome toute l'image (un mouvement à risque,
    section 5) et le trait figé s'y épaissit.
-3. **Choisir le trait** (section 2 bis), puis construire, dans l'ordre : le
-   paravent de la planche au texte et retour (décidé, indépendant du
-   trait) ; la scène vers la planche avec le trait choisi ; les retours.
+3. ~~Choisir le trait~~ : C, le pinceau (section 2 bis). Construire, dans
+   l'ordre : ~~le paravent de la planche au texte et retour~~ (fait le
+   30/12) ; la scène vers la planche avec le trait choisi ; les retours.
    Chaque fois dans les deux faces.
 4. **Ensuite, un audit et un nouvel état de l'art** de ce qui aura été
    construit, pour voir ce qui s'améliore encore (demande de Sylvain).

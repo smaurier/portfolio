@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type MutableRefObject } from "react";
 import { DUREE_DEGAGEMENT, GARDE_SCENE, PLAFOND_POSE, garderLaScene, passage } from "@/lib/bascule-couche";
+import { ATTENTE_PLANCHE, DUREE_PARAVENT, type Sens } from "@/lib/paravent";
 import type { Couche } from "@/lib/couche";
 import { getCouche } from "../couche-store";
 
@@ -20,10 +21,21 @@ import { getCouche } from "../couche-store";
  * scene annonce ses premieres images (`annoncerScenePosee`), puis part
  * (`part`) ; au plus tard apres PLAFOND_POSE.
  *
+ * Entre la planche et le texte, le paravent (30/12, lib/paravent) : vers le
+ * texte, la planche est copiee au moment du choix, et ses copies se replient ;
+ * vers la planche, le paravent attend qu'elle soit la, se deplie, puis se
+ * retire (`finirPassage`).
+ *
  * Interruptible : une autre couche choisie en plein passage recommence le
  * calcul depuis la couche rendue, et le passage en cours s'efface.
  */
-export type Sortante = { passage: "image"; src: string } | { passage: "planche"; part: boolean };
+export type Sortante =
+  | { passage: "image"; src: string }
+  | { passage: "planche"; part: boolean }
+  | { passage: "paravent"; sens: Sens; source: HTMLElement | null };
+
+/** Le paravent se retire de lui-meme ; au plus tard apres ce delai. */
+const PLAFOND_PARAVENT = ATTENTE_PLANCHE + DUREE_PARAVENT + 500;
 
 type Etat = {
   vue: Couche;
@@ -69,6 +81,13 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
       }
     }
     if (p === "planche") sortante = { passage: "planche", part: false };
+    if (p === "paravent" && etat.vue === "amatl") {
+      // La planche est encore rendue (persistent-scene la garde pour ce
+      // moment) : on la copie telle qu'elle est. Sans planche, bascule directe.
+      const planche = document.querySelector<HTMLElement>("[data-amatl]");
+      if (planche?.querySelector("svg.amatl-planche")) sortante = { passage: "paravent", sens: "replie", source: planche.cloneNode(true) as HTMLElement };
+    }
+    if (p === "paravent" && etat.vue === "parole") sortante = { passage: "paravent", sens: "deplie", source: null };
     setEtat({ vue: couche, sortante, garde: garderLaScene(etat.vue, couche), depuis: performance.now() });
   }, [couche, etat.vue, reducedMotionRef]);
 
@@ -92,7 +111,8 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
   useEffect(() => {
     const s = etat.sortante;
     if (!s || (s.passage === "planche" && !s.part)) return;
-    const minuteur = window.setTimeout(() => setEtat((e) => ({ ...e, sortante: null })), DUREE_DEGAGEMENT + 100);
+    const duree = s.passage === "paravent" ? PLAFOND_PARAVENT : DUREE_DEGAGEMENT + 100;
+    const minuteur = window.setTimeout(() => setEtat((e) => ({ ...e, sortante: null })), duree);
     return () => clearTimeout(minuteur);
   }, [etat.sortante]);
 
@@ -106,5 +126,8 @@ export function useBasculeCouche(couche: Couche, reducedMotionRef: MutableRefObj
   /** Le navigateur a repris le contexte de la scene en pause : on la demonte, le retour la recreera. */
   const relacher = useCallback(() => setEtat((e) => (e.garde ? { ...e, garde: false } : e)), []);
 
-  return { vue: etat.vue, sortante: etat.sortante, garde: etat.garde, relacher };
+  /** Le paravent a fini de se plier ou de se deplier. */
+  const finirPassage = useCallback(() => setEtat((e) => (e.sortante?.passage === "paravent" ? { ...e, sortante: null } : e)), []);
+
+  return { vue: etat.vue, sortante: etat.sortante, garde: etat.garde, relacher, finirPassage };
 }
