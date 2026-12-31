@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PerspectiveCamera, Vector3 } from "three";
-import { FRAME_RISE, FRAME_SHIFT, filmOffsetFor, frameRiseFor, frameShiftFor, poserMontee } from "./frame-offset";
+import { estPortraitTablette, FRAME_RISE, FRAME_SHIFT, filmOffsetFor, frameRiseFor, frameShiftFor, poserMontee } from "./frame-offset";
 
 /**
  * LE CADRE DECALE (10/09, arbitrage de Sylvain : colonne a gauche, sujet a
@@ -135,5 +135,15 @@ describe("frameRiseFor (qui a droit a la montee)", () => {
   // l'accueil vient d'en bas comme ailleurs : le cerf monte comme ailleurs.
   it("pleine au telephone, sur les cinq pages, le Centre compris", () => {
     expect(frameRiseFor(true)).toBe(FRAME_RISE);
+  });
+
+  // 31/12 (#281) : en portrait, de 768 a 1024 px, le chant des pages se pose
+  // en bas comme au telephone ; le texte vient d'en bas, le sujet monte.
+  it("pleine sur tablette en portrait, nulle en paysage", () => {
+    expect(frameRiseFor(false, estPortraitTablette(768, 1024))).toBe(FRAME_RISE);
+    expect(frameRiseFor(false, estPortraitTablette(1024, 1366))).toBe(FRAME_RISE);
+    expect(frameRiseFor(false, estPortraitTablette(1024, 768))).toBe(0);
+    expect(frameRiseFor(false, estPortraitTablette(1440, 900))).toBe(0);
+    expect(estPortraitTablette(1200, 1600)).toBe(false);
   });
 });

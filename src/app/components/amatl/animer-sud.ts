@@ -1,4 +1,4 @@
-import { borne } from "@/lib/amatl/moteur";
+import { borne, decalerVue } from "@/lib/amatl/moteur";
 import { COLIBRIS, DUREE_CHUTE, etatSud, prochainFeu, teinteSud, traitEnChute, type Feu } from "@/lib/amatl/sud";
 import type { EntreesPlanche } from "./animer-centre";
 import { creerCalage } from "./calage-planche";
@@ -92,7 +92,8 @@ export function animerSud(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entre
     const e = etatSud(t, w / h, face.nuitK());
     const forme = e.portrait ? "haute" : "large";
     if (cadre.dataset.forme !== forme) cadre.dataset.forme = forme;
-    svg.setAttribute("viewBox", e.vb.map((n) => n.toFixed(1)).join(" "));
+    // Au bureau, le sujet aux deux tiers, comme celui de la scene (lib/amatl/moteur, decalerVue).
+    svg.setAttribute("viewBox", decalerVue(e.vb, w, h).map((n) => n.toFixed(1)).join(" "));
     // Le soleil monte au zenith (en style : la regle d'attente du CSS l'emporterait sur l'attribut).
     const soleil = $("soleil-monte");
     if (soleil) soleil.style.transform = `translate(${e.soleil[0].toFixed(1)}px,${e.soleil[1].toFixed(1)}px)`;

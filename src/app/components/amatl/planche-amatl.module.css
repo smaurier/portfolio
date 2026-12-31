@@ -36,13 +36,21 @@
 /* LA JAUGE NE SE POSE PAS SUR LE SOCLE (31/12/2026, #281). A l'accueil, au
    bureau, « I II III IV » est en bas au centre (jauge-recit.module.css : 22 px
    du bord, 48 de haut), la ou la planche pose sa pierre : le dessin s'arrete
-   au-dessus d'elle, avec 14 px d'air. Il se resserre d'autant ; ce qui deborde
+   au-dessus d'elle, avec 14 px d'air (96 depuis le 31/12, plus bas). Il se resserre d'autant ; ce qui deborde
    du cadrage (le bas des chemins au IV) continue dessous, sans coupure. La
-   rose de la cloture prend la place de la jauge : elle garde cet air aussi. */
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+   rose de la cloture prend la place de la jauge : elle garde cet air aussi.
+
+   TOUTES LES PLANCHES (31/12, meme jour). Sur les pages, la planche glisse
+   son sujet aux deux tiers (lib/amatl/moteur, decalerVue) : son socle
+   passait sous la truelle et la boussole, en bas a droite. La bande des
+   commandes vaut pour les cinq, et en mouvement reduit aussi (la truelle y
+   reste). La truelle commence a 99 px du bord, la boussole a 120, mais elle
+   est ronde : 96 px la tiennent hors du socle (a 1024, son coin mordait de
+   3 px sur celui du Sud). Oracle : jauge-hors-du-socle.spec. */
+@media (min-width: 768px) {
   /* Un element remplace ne s'etire pas entre top et bottom : sa hauteur est dite. */
-  .amatl[data-planche="centre"] :global(.amatl-planche) {
-    height: calc(100% - 84px);
+  .amatl :global(.amatl-planche) {
+    height: calc(100% - 96px);
     overflow: visible;
   }
 }

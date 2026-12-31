@@ -6,7 +6,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import type { PerspectiveCamera } from "three";
 import { getOrbitCameraPosition, getOrbitCameraTarget } from "@/lib/camera-path";
 import { zenithTargetY } from "@/lib/zenith-arc";
-import { filmOffsetFor, FRAME_SHIFT, frameRiseFor, poserMontee } from "@/lib/frame-offset";
+import { estPortraitTablette, filmOffsetFor, FRAME_SHIFT, frameRiseFor, poserMontee } from "@/lib/frame-offset";
 import { swingAzimuth, swingSpeed } from "@/lib/nepantla";
 import { arrivalCamera } from "@/lib/foyer";
 import { foyerStore } from "./foyer-store";
@@ -153,9 +153,11 @@ export default function OrbitCamera({
   // devant les matrices de three. On la lit au montage et au
   // redimensionnement, ce qui reagit aussi bien et ne coute rien.
   const largeurRef = useRef(typeof window === "undefined" ? 1024 : window.innerWidth);
+  const hauteurRef = useRef(typeof window === "undefined" ? 768 : window.innerHeight);
   useEffect(() => {
     const relire = () => {
       largeurRef.current = window.innerWidth;
+      hauteurRef.current = window.innerHeight;
     };
     relire();
     window.addEventListener("resize", relire, { passive: true });
@@ -244,11 +246,9 @@ export default function OrbitCamera({
     mouseSmoothRef.current.x += (mouseTargetRef.current.x - mouseSmoothRef.current.x) * MOUSE_LERP;
     mouseSmoothRef.current.y += (mouseTargetRef.current.y - mouseSmoothRef.current.y) * MOUSE_LERP;
 
-    // Mobile-aware camera path (28/08 retour Sylvain "le cerf doit
-    // etre totalement visible en fin de page aussi"). Sur mobile
-    // <768px, augmente radius + height pour garder cerf entier dans
-    // le cadre malgre FOV plus large. Recalcule chaque frame (cheap)
-    // pour reagir au resize.
+    // Sous 768 px (28/08, « le cerf doit etre totalement visible en fin de
+    // page aussi ») : rayon et hauteur plus grands, le cerf entier malgre
+    // le champ plus large. La largeur est lue au redimensionnement (15/09).
     const isMobile = largeurRef.current < 768;
     // Blend Nord crossfadé (même cadence que fog/rig/grade).
     const northTarget = direction === "obsidienne" ? 1 : 0;
@@ -407,7 +407,7 @@ export default function OrbitCamera({
       if (perspCam.isPerspectiveCamera) {
         perspCam.fov = baseFov + speed * SWING_FOV;
         perspCam.filmOffset = cadre;
-        poserMontee(perspCam, frameRiseFor(isMobile));
+        poserMontee(perspCam, frameRiseFor(isMobile, estPortraitTablette(largeurRef.current, hauteurRef.current)));
         perspCam.updateProjectionMatrix();
       }
     } else {
@@ -423,7 +423,7 @@ export default function OrbitCamera({
       // par le bas. Ni la trajectoire ni la visee ne changent, la projection
       // glisse. Le decalage du bureau est fondu par jb, pour qu'un passage
       // vers ou depuis le Centre glisse le cadre au lieu de le faire sauter.
-      const montee = perspCam.isPerspectiveCamera && poserMontee(perspCam, frameRiseFor(isMobile));
+      const montee = perspCam.isPerspectiveCamera && poserMontee(perspCam, frameRiseFor(isMobile, estPortraitTablette(largeurRef.current, hauteurRef.current)));
       if (
         perspCam.isPerspectiveCamera &&
         (montee || Math.abs(perspCam.fov - baseFov) > 0.05 || Math.abs(perspCam.filmOffset - cadre) > 1e-3)

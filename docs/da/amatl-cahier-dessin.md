@@ -292,6 +292,16 @@ ne dépend plus de la face (`peinture.ts`, `face.ts`) ; le ciel sourcé, le
 crépuscule et l'aube restent. Ce qui suit sur la nuit en encre seule, ici et
 dans les planches plus bas, décrit l'état d'avant.
 
+**Le cadre décalé, sur la planche (31/12/2026, #281).** Au bureau et sur
+tablette en paysage, la planche des pages glisse son sujet aux deux tiers,
+comme la scène (l'arbitrage du 10/09 : « colonne à gauche, sujet à droite »,
+`lib/frame-offset`). Centrée, elle passait sous la colonne : à 1024 px, le
+chant de l'Est couvrait son soleil et son cerf, et les cartes du Sud et du
+Nord couvraient le cerf à 1440. Ni au Centre (pas de colonne), ni au
+téléphone, ni en portrait (la composition en colonne ; le chant s'y pose en
+bas). Les cinq planches s'arrêtent aussi au-dessus de la bande des commandes
+(96 px) : la truelle ne se pose plus sur le socle.
+
 **La bascule entre le codex et les étoiles.** Vers la nuit : la peinture se
 défait, le fond passe par un crépuscule corail (la couleur de l'Ouest), les
 étoiles se déplient depuis le foyer, chacune vers sa place (le geste du

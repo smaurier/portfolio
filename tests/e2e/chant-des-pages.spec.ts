@@ -15,7 +15,9 @@ import { croise, type Boite } from "./cerf-et-texte";
  * silhouette) ; a l'Ouest, il couvre ses pattes.
  */
 const { defaultBrowserType: _p, ...PIXEL_7 } = devices["Pixel 7"];
+const { defaultBrowserType: _d, ...BUREAU } = devices["Desktop Chrome"];
 void _p;
+void _d;
 
 const PAGES = { est: "/fr/services", sud: "/fr/projets", ouest: "/fr/contact", nord: "/fr/memoire" } as const;
 
@@ -116,3 +118,52 @@ for (const face of ["light", "dark"] as const) {
     }
   });
 }
+
+/**
+ * SUR TABLETTE (31/12, meme jour). En portrait (768 x 1024), la colonne du
+ * bureau tient presque tout l'ecran : le chant des pages prend la pose du
+ * telephone. En paysage, la planche des pages glisse son sujet aux deux
+ * tiers, comme la scene : le chant, dans la colonne, ne couvre plus ni le
+ * soleil de l'Est ni le cerf de la planche.
+ */
+const teteEtCorps = (b: Boite) => ({ ...b, h: b.h * 0.7 });
+
+for (const [l, h] of [[768, 1024], [1024, 768], [1180, 820]] as const) {
+  test(`tablette ${l} x ${h}, a l'Est, sur la planche : ni le soleil ni le cerf sous le chant`, async ({ browser }) => {
+    test.setTimeout(240_000);
+    const ctx = await browser.newContext({ ...BUREAU, viewport: { width: l, height: h }, colorScheme: "dark", hasTouch: true });
+    await ctx.addInitScript(() => localStorage.setItem("nahual-couche", "amatl"));
+    const page = await ctx.newPage();
+    await page.goto("/fr/services?veille=off");
+    await expect(page.locator("[data-amatl] svg.amatl-planche")).toBeVisible({ timeout: 90_000 });
+    await page.waitForTimeout(3000);
+    await pendantLaTenue(page, async (f) => {
+      const c = await plaque(page);
+      const s = (await page.locator("[data-amatl] #am-soleil").boundingBox())!;
+      expect(croise(c, { x: s.x, y: s.y, w: s.width, h: s.height }), `a ${f.toFixed(2)} : le chant ${JSON.stringify(c)} couvre le soleil ${JSON.stringify(s)}`).toBe(false);
+      const e = (await page.locator("[data-amatl] #am-cerf .encre-g use[visibility='visible']").boundingBox())!;
+      const cerf = { x: e.x, y: e.y, w: e.width, h: e.height };
+      expect(croise(c, teteEtCorps(cerf)), `a ${f.toFixed(2)} : le chant ${JSON.stringify(c)} couvre le cerf ${JSON.stringify(cerf)}`).toBe(false);
+    });
+    await ctx.close();
+  });
+}
+
+for (const [nom, chemin] of Object.entries(PAGES)) {
+  test(`tablette en portrait, ${nom}, dans la scene : le chant laisse voir la tete et le corps du cerf`, async ({ browser }) => {
+    test.setTimeout(240_000);
+    const ctx = await browser.newContext({ ...BUREAU, viewport: { width: 768, height: 1024 }, colorScheme: "dark", hasTouch: true });
+    await ctx.addInitScript(() => localStorage.setItem("nahual-couche", "scene"));
+    const page = await ctx.newPage();
+    await page.goto(`${chemin}?shaders-prod&veille=off`);
+    await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, { timeout: 120_000 });
+    await page.waitForTimeout(2500);
+    await pendantLaTenue(page, async (f) => {
+      const cerf = await silhouetteDuCerf(page);
+      const c = await plaque(page);
+      if (cerf) expect(croise(c, teteEtCorps(cerf)), `a ${f.toFixed(2)} : le chant ${JSON.stringify(c)} couvre la tete ou le corps du cerf ${JSON.stringify(cerf)}`).toBe(false);
+    });
+    await ctx.close();
+  });
+}
+

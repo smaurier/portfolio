@@ -7,7 +7,7 @@
 
 import { resolveQuality } from "./scene-controls";
 
-const MOBILE_BREAKPOINT_PX = 768;
+export const MOBILE_BREAKPOINT_PX = 768;
 
 // react-three-fiber plafonne déjà le devicePixelRatio à 2 par défaut (prop
 // `dpr` du Canvas) : un vrai plafond, mais pas assez bas pour beaucoup de

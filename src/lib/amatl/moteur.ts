@@ -10,6 +10,9 @@
  * rendent.
  */
 
+import { FRAME_SHIFT } from "../frame-offset";
+import { MOBILE_BREAKPOINT_PX } from "../mobile-perf";
+
 export type Cadre = { x: number; y: number; w: number; h: number };
 export type VueBox = readonly [number, number, number, number];
 
@@ -102,4 +105,19 @@ export function teinteEntre(cles: readonly (readonly [number, readonly number[],
   const [t1, c1, o1] = cles[k + 1];
   const u = rampe(t, t0, t1);
   return { couleur: `rgb(${c0.map((v, i) => Math.round(lerp(v, c1[i], u))).join(",")})`, opacite: lerp(o0, o1, u) };
+}
+
+/**
+ * LE CADRE DECALE, SUR LA PLANCHE (31/12/2026, #281). Au bureau, la colonne
+ * de texte tient le tiers gauche et la scene glisse son sujet aux deux tiers
+ * (lib/frame-offset, arbitrage de Sylvain du 10/09 : « colonne a gauche,
+ * sujet a droite »). La planche des pages restait centree, sous la colonne :
+ * a 1024 px, le chant de l'Est couvrait son soleil et son cerf. Elle glisse
+ * de meme, d'un sixieme de sa vue. Pas au telephone, ou la colonne est
+ * pleine largeur, ni en portrait (sa composition en colonne, et le chant y
+ * pose en bas) ; le Centre, sans colonne, ne l'appelle pas.
+ */
+export function decalerVue(vb: VueBox, largeurEcran: number, hauteurEcran: number): VueBox {
+  if (largeurEcran < MOBILE_BREAKPOINT_PX || largeurEcran / hauteurEcran < SEUIL_PORTRAIT) return vb;
+  return [vb[0] - vb[2] * FRAME_SHIFT, vb[1], vb[2], vb[3]];
 }

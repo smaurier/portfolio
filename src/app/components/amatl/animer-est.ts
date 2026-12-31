@@ -1,5 +1,5 @@
 import { dardEnVol, DUREE_VOLEE, etatEst, NOMBRE_DARDS, PEINTS_EN_GEL, prochainGel, teinteEst, type Gel } from "@/lib/amatl/est";
-import { borne } from "@/lib/amatl/moteur";
+import { borne, decalerVue } from "@/lib/amatl/moteur";
 import type { EntreesPlanche } from "./animer-centre";
 import { creerCalage } from "./calage-planche";
 import { creerFace, creerSouffle } from "./face";
@@ -82,7 +82,8 @@ export function animerEst(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entre
     const e = etatEst(t, w / h, face.nuitK(), chaud);
     const forme = e.portrait ? "haute" : "large";
     if (cadre.dataset.forme !== forme) cadre.dataset.forme = forme;
-    svg.setAttribute("viewBox", e.vb.map((n) => n.toFixed(1)).join(" "));
+    // Au bureau, le sujet aux deux tiers, comme celui de la scene (lib/amatl/moteur, decalerVue).
+    svg.setAttribute("viewBox", decalerVue(e.vb, w, h).map((n) => n.toFixed(1)).join(" "));
     const soleil = $("soleil-monte");
     if (soleil) soleil.style.transform = `translateY(${e.soleilBas.toFixed(1)}px)`;
     const { couleur, opacite } = teinteEst(t);

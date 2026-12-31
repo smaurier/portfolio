@@ -77,9 +77,17 @@ export const FRAME_RISE = 1 / 8;
  * comme celui des autres pages : le cerf monte comme ailleurs, et le passage
  * vers ou depuis le Centre n'a plus de montee a fondre.
  */
-export function frameRiseFor(isMobile: boolean): number {
-  return isMobile ? FRAME_RISE : 0;
+export function frameRiseFor(isMobile: boolean, portraitTablette = false): number {
+  return isMobile || portraitTablette ? FRAME_RISE : 0;
 }
+
+/**
+ * EN PORTRAIT SUR TABLETTE (31/12/2026, #281). De 768 a 1024 px de large, la
+ * mise en page est celle du bureau, mais en portrait la colonne tient presque
+ * tout l'ecran et le chant des pages se pose en bas, comme au telephone : le
+ * texte vient d'en bas, le sujet monte aussi.
+ */
+export const estPortraitTablette = (largeur: number, hauteur: number): boolean => largeur >= 768 && largeur <= 1024 && hauteur > largeur;
 
 /**
  * Pose la montee (une fraction de la hauteur du cadre) sur la camera. Rend
