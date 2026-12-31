@@ -1,4 +1,4 @@
-import { borne } from "@/lib/amatl/moteur";
+import { borne, decalerVue } from "@/lib/amatl/moteur";
 import { etatNord, GOMMES, teinteNord } from "@/lib/amatl/nord";
 import type { EntreesPlanche } from "./animer-centre";
 import { creerCalage } from "./calage-planche";
@@ -56,7 +56,8 @@ export function animerNord(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entr
 
   function poser(t: number, w: number, h: number) {
     const e = etatNord(t, w / h, face.nuitK());
-    svg.setAttribute("viewBox", e.vb.map((n) => n.toFixed(1)).join(" "));
+    // Au bureau, le sujet aux deux tiers, comme celui de la scene (lib/amatl/moteur, decalerVue).
+    svg.setAttribute("viewBox", decalerVue(e.vb, w, h).map((n) => n.toFixed(1)).join(" "));
     const { couleur, opacite } = teinteNord(t);
     $("ciel-lavis")?.setAttribute("fill", couleur);
     $("ciel-lavis")?.setAttribute("fill-opacity", opacite.toFixed(2));
