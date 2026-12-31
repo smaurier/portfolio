@@ -22,6 +22,8 @@ import { ETAT_PLEIN, usePiloteFenetre } from "./use-pilote-fenetre";
  * Sans `fenetre` (les pages echo, 10/12, DA-5) : elle se derive de sa place
  * dans la page, lue au montage, a la fin du premier chargement et au
  * redimensionnement (lib/partition-echo, fenetreEnFlux), jamais par image.
+ * En deux temps (31/12, #281), cette place est celle du parent, qui garde la
+ * hauteur du chant dans le flux quand le telephone le pose sous le cerf.
  */
 const REF_ZERO: MutableRefObject<number> = { current: 0 };
 const REF_PLEIN: MutableRefObject<boolean> = { current: true };
@@ -51,7 +53,14 @@ export default function BlocEnFlux({
     const mesurer = () => {
       const el = ref.current;
       if (!el) return;
-      const r = el.getBoundingClientRect();
+      // En deux temps (le telephone), le chant sort du flux : sa place est
+      // celle de son parent, qui garde la hauteur qu'il avait dans le flux
+      // (la page ne raccourcit pas, l'arc ne bouge pas).
+      const parent = deuxTemps ? el.parentElement : null;
+      // Sa hauteur a lui, marge du chant comprise (un element flexible garde
+      // les marges de ses enfants) : 48 px de moins sinon, mesure.
+      if (parent && !el.hasAttribute("data-deux-temps")) parent.style.minHeight = `${parent.getBoundingClientRect().height}px`;
+      const r = (parent ?? el).getBoundingClientRect();
       const vh = window.innerHeight;
       setDerivee(fenetreEnFlux(r.top + window.scrollY, r.bottom + window.scrollY, vh, arcScrollHeight(vh, document.documentElement.scrollHeight - vh)));
     };
@@ -62,7 +71,7 @@ export default function BlocEnFlux({
       window.clearTimeout(tard);
       window.removeEventListener("resize", mesurer);
     };
-  }, [donnee]);
+  }, [donnee, deuxTemps]);
   const fenetre = donnee ?? derivee;
   const refs = useSceneRefs();
   const [bot, setBot] = useState(false);

@@ -82,8 +82,10 @@ export default function EchoScenePage({
             pour tout le monde et en mode lecture (M4, 11/09). */}
         {/* Un ecran de silence, puis le chant dans la partition (10/12, DA-5) :
             il ne tombe plus sous le bouton d'appel. */}
+        {/* Au telephone, il se pose sous le cerf et se dit en deux temps,
+            comme celui de l'accueil (31/12, #281 ; TEL-08). */}
         <div className="chantEcho">
-          <BlocEnFlux nom="chant">
+          <BlocEnFlux nom="chant" deuxTemps>
             <Cantar direction={directionKey} locale={locale} texts={cantar.texts} newWindow={cantar.newWindow} />
           </BlocEnFlux>
         </div>
