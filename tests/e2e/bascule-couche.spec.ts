@@ -7,10 +7,10 @@ import { passerLeVoile } from "./voile";
  * oracle 3 de la section 10 : la morph existe, elle se retire d'elle-meme,
  * et elle est absente sous mouvement reduit (bascule directe).
  *
- * De la scene a la planche : l'image figee de la scene se degage au-dessus
- * de la planche (data-bascule="image"). De la planche a la scene : la
- * planche reste au-dessus le temps que la scene se pose, puis se degage
- * (data-bascule="planche").
+ * De la scene a la planche : le trait de la 3D monte, puis l'encre le boit
+ * (data-bascule="traits", 30/12 ; passage-au-trait.spec). De la planche a la scene : la
+ * planche reste au-dessus jusqu'a ce que la scene ait rendu, puis se degage
+ * (data-bascule="planche", 30/12).
  */
 
 // Le cran coche de la truelle (sa forme du 28/12 : trois boutons radio).
@@ -24,17 +24,19 @@ async function ouvrirSurLaScene(page: Page) {
   await page.waitForTimeout(3000);
 }
 
-test("de la scene a la planche : l'image de la scene se degage, puis s'en va", async ({ page }) => {
+test("de la scene a la planche : le passage au trait se joue, puis s'en va", async ({ page }) => {
   await ouvrirSurLaScene(page);
   await truelle(page).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator('[data-bascule="image"]')).toBeAttached({ timeout: 5_000 });
+  await expect(page.locator('[data-bascule="traits"]')).toBeAttached({ timeout: 5_000 });
   await expect(page.locator('[data-amatl="jade"] svg.amatl-planche')).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator("[data-bascule]")).toHaveCount(0, { timeout: 5_000 });
-  await expect(page.locator("[data-direction] canvas")).toHaveCount(0);
+  await expect(page.locator("[data-bascule]")).toHaveCount(0, { timeout: 10_000 });
+  // 30/12 : la scene reste montee sous la planche, cachee et en pause, le
+  // temps d'un aller-retour (retour-vers-la-scene.spec).
+  await expect(page.locator("[data-direction]")).toBeHidden();
 });
 
-test("de la planche a la scene : la planche reste au-dessus, puis se degage", async ({ page }) => {
+test("de la planche a la scene : la planche reste au-dessus, puis s'en va par le trait", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("nahual-couche", "amatl"));
   await page.goto("/fr");
   await passerLeVoile(page);

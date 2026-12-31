@@ -73,31 +73,41 @@
 }
 
 
-/* K5 (12/12) : la bascule entre la scene et la planche. Un degagement, pas
-   un fondu (design des couches, section 5 : le geste est une fouille) : ce
-   qui s'en va se retire de gauche a droite et decouvre ce qui vient. La
-   duree est celle de lib/bascule-couche (DUREE_DEGAGEMENT, ATTENTE_SCENE). */
-.degage {
+/* De la scene a la planche (30/12) : le quad du passage au trait, au-dessus
+   de la planche qui arrive (passage-au-trait.tsx). Ou l'encre a bu, il est
+   transparent. */
+.passageTrait {
   position: absolute;
   inset: 0;
   z-index: 2;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  animation: degage 1.1s cubic-bezier(0.6, 0, 0.3, 1) forwards;
 }
 
+/* La planche qui part (30/12) : elle attend que la scene ait rendu
+   (use-bascule-couche), puis s'en va par le trait (passage-au-trait,
+   sens retour), au-dessus de la scene. */
 .degagePlanche {
   z-index: 1;
   pointer-events: none;
-  animation: degage 1.1s cubic-bezier(0.6, 0, 0.3, 1) 1.2s forwards;
 }
 
-@keyframes degage {
-  from {
-    clip-path: inset(0 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 100%);
-  }
+/* La planche qu'on copie pour le paravent (30/12) : le texte se met deja en
+   page dessous ; elle le couvre, comme le fera le paravent. */
+.aCopier {
+  z-index: 60;
+}
+
+/* La planche sous le paravent qui se deplie (30/12) : chargee, invisible,
+   jusqu'a ce qu'il l'ait couverte. `opacity` et non `visibility` : ses
+   masques servent aussi aux copies du paravent. */
+.sousParavent {
+  opacity: 0;
+}
+
+/* La scene en pause sous la planche (30/12) : montee, cachee, sans rien
+   dessiner (frameloop a never), le temps d'un aller-retour. */
+.enPause {
+  visibility: hidden;
 }

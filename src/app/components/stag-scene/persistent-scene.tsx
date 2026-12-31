@@ -24,7 +24,11 @@ import { getFogTint } from "@/lib/direction-fog";
 import { useReadingMode } from "@/lib/reading-mode-context";
 import { getCouche, marquerCouche, useCoucheDuDocument } from "../couche-store";
 import { useBasculeCouche } from "./use-bascule-couche";
+import { SignalDePose } from "./signal-de-pose";
+import { TraitDeLaScene } from "./trait-de-la-scene";
 import PlancheAmatl, { aUnePlanche } from "../amatl/planche-amatl";
+import Paravent from "../amatl/paravent";
+import PassageAuTrait from "./passage-au-trait";
 import XolotlCompanion from "./xolotl-companion";
 import MountForDirection, { PreloadOnIntent } from "./mount-for-direction";
 import { BRAISE_DE_XOLOTL } from "./persistent-lights";
@@ -143,7 +147,9 @@ export default function PersistentScene() {
     marquerCouche("parole");
   }, [replierLecture]);
   // K5 (12/12) : la couche RENDUE suit la couche choisie apres avoir fige ce qui s'en va.
-  const bascule = useBasculeCouche(useCoucheDuDocument(), refs?.reducedMotionRef);
+  const coucheDuDocument = useCoucheDuDocument();
+  const bascule = useBasculeCouche(coucheDuDocument, refs?.reducedMotionRef);
+  const relacherScene = bascule.relacher;
   // Frameloop demand quand tab hidden (28/08 task #60 perf). Canvas
   // r3f prop frameloop "always" (defaut) tourne rAF permanent meme
   // en tab background = drain CPU/GPU + batterie. "demand" gele le
@@ -214,42 +220,52 @@ export default function PersistentScene() {
 
   if (!refs || !monte) return null;
   if (bot) return null;
+  // LE PARAVENT (30/12) : au choix du texte, la planche reste rendue le temps que la
+  // bascule la copie ; ses copies se replient sur le texte, ou se deplient sur elle.
+  const plancheACopier = readingMode.active && coucheDuDocument === "parole" && bascule.vue === "amatl" && aUnePlanche(direction);
+  const paravent = bascule.sortante?.passage === "paravent" && aUnePlanche(direction) ? bascule.sortante : null;
+  const leParavent = paravent && <Paravent sens={paravent.sens} source={paravent.source} finir={bascule.finirPassage} />;
   // Mode recit accessible : demonte le Canvas WebGL pour une lecture
   // calme sans layer 3D. Les rAF Three.js s'arretent, gains CPU et
   // batterie. Le contenu HTML reste visible sur fond noir opaque.
-  if (readingMode.active) return null;
+  if (readingMode.active && !plancheACopier) return leParavent || null;
   // K4 (12/12) : la couche amatl monte la planche a la place du canvas, une
   // couche a la fois. Les pages dont la planche n'est pas encore sur le site
   // gardent la scene.
   const planche = (
     <PlancheAmatl key={direction} direction={direction} progressRef={refs.progressRef} reducedMotionRef={refs.reducedMotionRef} />
   );
-  if (bascule.vue === "amatl" && aUnePlanche(direction)) {
-    return (
-      <div className={styles.stage} data-amatl={direction} aria-hidden="true">
-        {planche}
-        {/* K5 : l'image figee de la scene se degage au-dessus de la planche. */}
-        {bascule.sortante?.passage === "image" && (
-          // eslint-disable-next-line @next/next/no-img-element -- une image de passage, prise sur le canvas, jamais optimisable
-          <img className={styles.degage} data-bascule="image" src={bascule.sortante.src} alt="" />
-        )}
-      </div>
-    );
-  }
+  // LE RETOUR VERS LA SCENE (30/12) : sur la planche, la scene quittee reste
+  // montee sous elle, cachee et en pause (`garde`), le temps d'un aller-retour.
+  const surLaPlanche = bascule.vue === "amatl" && aUnePlanche(direction);
+  const plancheQuiPart = !surLaPlanche && bascule.sortante?.passage === "planche" && aUnePlanche(direction);
+  const sceneMontee = !surLaPlanche || bascule.garde;
+  const parLeTrait = surLaPlanche ? bascule.sortante?.passage === "traits" : plancheQuiPart && bascule.sortante?.passage === "planche" && bascule.sortante.part;
+  const papier = bascule.sortante?.passage === "papier" ? bascule.sortante : null; // du texte a la scene
 
   return (
     <>
-    {/* K5 : la planche reste au-dessus le temps que la scene se pose, puis se degage. */}
-    {bascule.sortante?.passage === "planche" && aUnePlanche(direction) && (
-      <div className={`${styles.stage} ${styles.degagePlanche}`} data-bascule="planche" aria-hidden="true">
-        {planche}
+    {/* La planche rendue, ou celle qui part au-dessus de la scene (K5) : le meme element, pour qu'elle
+        ne se recharge pas en partant. Elle part par le trait, quand la scene a rendu (30/12). */}
+    {(surLaPlanche || plancheQuiPart || papier) && (
+      <div
+        className={`${styles.stage}${surLaPlanche ? "" : ` ${styles.degagePlanche}`}${paravent ? ` ${styles.sousParavent}` : ""}${plancheACopier ? ` ${styles.aCopier}` : ""}`}
+        data-amatl={surLaPlanche ? direction : undefined}
+        data-bascule={plancheQuiPart ? "planche" : papier ? "papier" : undefined}
+        aria-hidden="true"
+      >
+        {!papier && planche}
+        {/* 30/12 : la scene devient la planche par le trait du pinceau, et la planche (ou la feuille) la scene. */}
+        {(parLeTrait || papier) && <PassageAuTrait sens={surLaPlanche ? "aller" : "retour"} depuisPapier={!!papier} pret={!papier || papier.part} finir={bascule.finirPassage} />}
       </div>
     )}
+    {leParavent}
     {/* aria-hidden (11/09, axe « region ») : la scene est decorative pour les
         technologies d'assistance, son equivalent textuel vit dans <main>
         (common.sceneDescriptions). Rien de focalisable ne vit ici : les
         commandes sont dans le rail, hors de la scene. */}
-    <div className={styles.stage} data-direction={direction} aria-hidden="true">
+    {sceneMontee && (
+    <div className={surLaPlanche ? `${styles.stage} ${styles.enPause}` : styles.stage} data-direction={direction} aria-hidden="true">
       {/* R4 (09/12) : une scene qui tombe passe la main au mode recit. */}
       <FiletDeScene onErreur={replier}>
       <Canvas
@@ -286,6 +302,9 @@ export default function PersistentScene() {
             "webglcontextlost",
             () => {
               if (getCouche() === "scene") replier();
+              // 30/12 : la scene en pause sous la planche, reprise par le
+              // navigateur, se demonte ; le retour la recreera.
+              else relacherScene();
             },
             { once: true },
           );
@@ -328,8 +347,11 @@ export default function PersistentScene() {
         gl={{ preserveDrawingBuffer: true }}
         camera={{ fov: 45, near: 0.1, far: 100 }}
         dpr={[1, refs.perfProfile.dprCap]}
-        frameloop={frameloop}
+        frameloop={surLaPlanche ? "never" : frameloop}
       >
+        {/* La planche qui la couvre part quand elle a rendu (30/12). */}
+        <SignalDePose enPause={surLaPlanche} />
+        <TraitDeLaScene />
         <SceneContent
           progressRef={refs.progressRef}
           noticedRef={refs.noticedRef}
@@ -372,6 +394,7 @@ export default function PersistentScene() {
       </Canvas>
       </FiletDeScene>
     </div>
+    )}
     </>
   );
 }

@@ -25,6 +25,9 @@ import { etatBloc, type EtatBloc, type Fenetre } from "@/lib/partition-texte";
  *  - "opacite" : une navigation reste atteignable au clavier et au lecteur
  *    d'ecran meme invisible (la rose, 13/12, N4) ; c'est a elle de ne pas
  *    attraper le doigt tant qu'on ne la voit pas.
+ *
+ * `poser` (30/12, TEL-08) : ce qu'un bloc tire de plus de son etat, a chaque
+ * image (le chant en deux temps pose `--traduction`).
  */
 export type Cacher = "display" | "visibility" | "opacite";
 
@@ -46,18 +49,22 @@ export function usePiloteFenetre(
   fenetre: Fenetre,
   progressRef: MutableRefObject<number>,
   reducedMotionRef: MutableRefObject<boolean>,
-  options: { cacher: Cacher; actif: boolean },
+  options: { cacher: Cacher; actif: boolean; poser?: (el: HTMLElement, etat: EtatBloc) => void },
 ): void {
-  const { cacher, actif } = options;
+  const { cacher, actif, poser } = options;
   useEffect(() => {
     if (!actif) return;
     let raf = 0;
     const tick = () => {
       const el = ref.current;
-      if (el) appliquerEtat(el, reducedMotionRef.current ? ETAT_PLEIN : etatBloc(progressRef.current, fenetre), cacher);
+      if (el) {
+        const etat = reducedMotionRef.current ? ETAT_PLEIN : etatBloc(progressRef.current, fenetre);
+        appliquerEtat(el, etat, cacher);
+        poser?.(el, etat);
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [ref, fenetre, progressRef, reducedMotionRef, cacher, actif]);
+  }, [ref, fenetre, progressRef, reducedMotionRef, cacher, actif, poser]);
 }

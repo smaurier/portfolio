@@ -1,6 +1,7 @@
 import { borne } from "@/lib/amatl/moteur";
 import { COLIBRIS, DUREE_CHUTE, etatSud, prochainFeu, teinteSud, traitEnChute, type Feu } from "@/lib/amatl/sud";
 import type { EntreesPlanche } from "./animer-centre";
+import { creerCalage } from "./calage-planche";
 import { creerFace, creerSouffle } from "./face";
 import { Peinture } from "./peinture";
 
@@ -17,8 +18,9 @@ export function animerSud(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entre
   const $ = (id: string) => svg.querySelector<SVGElement>(`#am-${id}`);
   const montrer = (id: string, pose: string) =>
     svg.querySelectorAll<SVGElement>(`#am-${id} use[data-p]`).forEach((u) => u.setAttribute("visibility", u.dataset.p === pose ? "visible" : "hidden"));
-  const peinture = new Peinture(svg, entrees.reduit, () => cadre.dataset.face === "nuit", "lavis");
-  const face = creerFace(cadre, peinture, entrees.nuit, entrees.reduit);
+  const peinture = new Peinture(svg, entrees.reduit, "lavis");
+  const face = creerFace(cadre, entrees.nuit, entrees.reduit);
+  const calage = creerCalage(svg);
   let dernier = "";
   const souffle = creerSouffle({ debout: "regard" }, entrees.calme, () => (dernier = ""));
   const trait = $("trait");
@@ -80,7 +82,7 @@ export function animerSud(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entre
     suivreFeu(t);
     const w = cadre.clientWidth;
     const h = Math.max(1, cadre.clientHeight);
-    const cle = `${t.toFixed(4)}|${w}|${h}|${face.nuitK().toFixed(3)}|${souffle.cle()}|${feu}`;
+    const cle = `${t.toFixed(4)}|${w}|${h}|${face.nuitK().toFixed(3)}|${souffle.cle()}|${feu}|${calage.cle()}`;
     if (cle === dernier) return;
     dernier = cle;
     poser(t, w, h);
@@ -112,8 +114,9 @@ export function animerSud(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entre
       el.setAttribute("transform", `translate(${e.colibris[k][0].toFixed(1)} ${e.colibris[k][1].toFixed(1)})`);
       el.style.display = colibrisLa ? "" : "none";
     });
-    montrer("cerf", souffle.pose(e.cerf));
+    montrer("cerf", calage.pose() ?? souffle.pose(e.cerf));
     for (const [id, oui] of Object.entries(e.peints)) peinture.peindre(id, oui);
+    calage.poser();
   }
 
   // Arrive au-dela de la frappe (une page rechargee), la trace est deja la.

@@ -2560,6 +2560,46 @@ body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
   }
 }
 
+/* LE CHANT EN DEUX TEMPS, AU TELEPHONE (30/12/2026, #284 TEL-08). Constat
+   d'audit : “le poeme masque le cerf”. Entier (387 px), le chant montait
+   avec la page et couvrait le cerf de 0,36 a 0,46 de l'arc. Au telephone,
+   il se pose ou se posent les chapitres I et II, sous le cerf, sur leur
+   ligne de base (711 px sur 839, mesuree), et se dit en deux temps : le
+   nahuatl, puis sa traduction (`--traduction`, lib/partition-texte,
+   partDeLaTraduction), la source sous les deux. Les deux couches restent
+   dans la page, pour un lecteur d'ecran comme pour la couche Texte. Hors
+   du flux, il ne change pas la hauteur de la page (son contenu, 1 534 px,
+   tient sous le plancher de 300vh, 2 517 px) : l'arc ne bouge pas. Sous
+   mouvement reduit, ou sans pilote (un robot), il reste dans le flux,
+   entier. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  body:not(.reading-mode) .cantarFlow .blocEnFlux[data-deux-temps] {
+    --decalage: 0px;
+    position: fixed;
+    left: 72px;
+    right: 5vw;
+    bottom: calc(var(--footer-height, 0px) + 128px);
+    z-index: 5;
+  }
+  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantar {
+    display: grid;
+    padding: 14px 16px;
+  }
+  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantar > blockquote {
+    grid-area: 1 / 1;
+    margin: 0 0 0.8rem;
+  }
+  /* Un relais, pas un fondu enchaine : le nahuatl s'efface sur la premiere
+     moitie de la bascule, la traduction parait sur la seconde. Fondus l'un
+     dans l'autre, les deux textes se superposaient a demi (vu sur capture). */
+  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantarNahuatl {
+    opacity: clamp(0, 1 - 2 * var(--traduction, 0), 1);
+  }
+  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantar > blockquote:not(.cantarNahuatl) {
+    opacity: clamp(0, 2 * var(--traduction, 0) - 1, 1);
+  }
+}
+
 /* LE BLOC EN FLUX (11/10, partition du texte, bloc-en-flux.tsx) : meme
    grammaire que le calque fixe (scene-text-overlay.module.css), le
    mouvement scrube par `--avancement`. En mode recit, visible quoi qu'il
@@ -2622,16 +2662,68 @@ body.reading-mode .cantarFlow {
   padding-right: 5vw;
 }
 
-/* LA 404 DANS LE MONDE (13/09, X14) : trois langues, un seul retour. */
-.notFoundCode {
-  font-size: var(--t-page);
-  letter-spacing: 0.3em;
-  opacity: 0.5;
-  margin: 0 0 0.5rem;
+/* LA 404 DANS LE MONDE (13/09, X14) : trois langues, un seul retour.
+   UNE LEGENDE A COTE DU CERF (30/12, #284 DA-18) : la colonne etait centree
+   dans les 720 px de la page ; a 1024 et 1280 px elle passait sur le cerf,
+   bois et corps, et le 404, a la moitie de son opacite et au corps d'un
+   titre, se perdait dans la brume du jour. Le texte s'aligne a gauche et sa
+   colonne s'arrete avant le cerf (40 % de la largeur, le cerf commence vers
+   43 %) ; le 404 devient un signe. L'oracle : introuvable-sur-la-scene.spec. */
+main.contentPage[data-not-found] {
+  align-items: flex-start;
+}
+/* La regle des paragraphes de la page (body.nahual-lab-reveal .contentPage p :
+   corps, interligne) est plus forte qu'une classe seule. */
+body.nahual-lab-reveal .contentPage .notFoundCode {
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  opacity: 0.3;
+  margin: 0;
 }
 .notFoundLang {
   max-width: 52ch;
   margin: 0 0 1.5rem;
+}
+@media (min-width: 768px) {
+  .notFoundLang {
+    max-width: min(52ch, 34vw);
+  }
+}
+/* Et lisible par le meme voile que le titre de l'accueil (#278) : fondu de
+   la couleur du panneau, du cote du texte, eteint avant le cerf (44 % de la
+   largeur ; il commence vers 43 %). A gauche, la brume du jour est plus
+   claire : sans lui, « Revenir au Centre » descendait sous 4,5:1. Au
+   telephone, il monte du bas et s'arrete aux sabots. `::after` : le
+   `::before` de main porte le grain du site (1,2 %, en overlay). */
+main.contentPage[data-not-found] {
+  position: relative;
+  isolation: isolate;
+}
+main.contentPage[data-not-found]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 44vw;
+  background: linear-gradient(90deg, rgba(var(--panel-rgb), 0.8) 0%, rgba(var(--panel-rgb), 0.62) 55%, rgba(var(--panel-rgb), 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 25%, black 75%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, black 25%, black 75%, transparent 100%);
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  main.contentPage[data-not-found]::after {
+    top: auto;
+    width: auto;
+    right: 0;
+    height: 52%;
+    background: linear-gradient(0deg, rgba(var(--panel-rgb), 0.86) 0%, rgba(var(--panel-rgb), 0.7) 62%, rgba(var(--panel-rgb), 0) 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 .notFoundLang h1 {
   font-size: var(--t-section);
@@ -2650,7 +2742,9 @@ body.reading-mode .cantarFlow {
    devant la regle de .contentPage du bloc nahual-lab-reveal. */
 @media (max-width: 767px) {
   html body main.contentPage[data-not-found] {
-    padding-bottom: calc(1.2rem + 52px + 96px + 24px);
+    /* 12 px d'ecart aux commandes, et non 24 (30/12, DA-18) : le titre
+       touchait les sabots du cerf (0,6 px, Pixel 7) ; il descend d'autant. */
+    padding-bottom: calc(1.2rem + 52px + 96px + 12px);
   }
 }
 
@@ -3107,6 +3201,22 @@ html:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard {
   background-position: 29px 61px, 0 0;
   background-repeat: repeat, no-repeat;
   background-blend-mode: screen, normal;
+}
+/* SUR LA PLANCHE, UNE CARTE COUVRE LE DESSIN (31/12/2026, #281). Constat
+   d'audit : au telephone, a l'Ouest, les cartes de verre laissaient voir le
+   soleil et le cerf dessines derriere le texte. Le verre va a la scene, qu'on
+   devine floue dessous ; la planche a un trait net, qui se lit a travers.
+   Le jour, chaque carte y est deja une feuille (0,86) : la nuit, la pierre
+   prend la meme epaisseur, et garde sa nappe. La scene garde son verre.
+   Oracle : tests/e2e/planche-sous-les-cartes.spec.ts. */
+html[data-couche="amatl"]:not([data-theme="light"]) body.nahual-lab-reveal main[data-direction] .contentPage > :is(p, .projetsSommaire),
+html[data-couche="amatl"]:not([data-theme="light"]) .cantar {
+  background-color: rgba(var(--panel-rgb), 0.86);
+}
+html[data-couche="amatl"]:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard {
+  background-image:
+    var(--poli-obsidienne-doux, var(--poli-obsidienne, none)),
+    linear-gradient(135deg, rgba(13, 12, 17, 0.86), rgba(13, 12, 17, 0.9));
 }
 html:not([data-theme="light"]) [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html:not([data-theme="light"]) [data-scene-overlay] [class*="chapter"]:not(p),

@@ -137,6 +137,68 @@ leurs courbes existent déjà.
 trouvé et confirmé. Une piste non regardée : la page “3D sketches”
 d'Awwwards.
 
+## 2 bis. Styliser le trait (30/12)
+
+Devant la planche d'intention, Sylvain : “le tracé fait grossier [...] de
+la 3d a la 2d, on pourrait peut etre styliser non ?”. Le Sobel brut de la
+section 2 donne un trait épais et baveux, et bruité : chaque brin d'herbe
+fait un trait, l'herbe devient une masse noire.
+
+**Le trait à rejoindre.** Covarrubias, sur les codex mixtèques : les scènes
+sont “painted in flat colours, outlined with a remarkably precise and even
+black or red line” (*Indian Art of Mexico & Central America*, 1957, extrait
+publié par [Mexicolore](https://www.mexicolore.co.uk/aztecs/writing/mixtec-designs)) **[lu]**.
+Le même passage décrit le support, “folded into regular squares like a
+screen” : le paravent **[lu]**. Le “frame line” de Donald Robertson (1959),
+cité pour ce trait qui cerne les aplats, n'a pas été lu dans son texte : à
+vérifier avant de le citer. Le défaut du trait actuel n'est donc pas d'être
+égal : c'est d'être sale.
+
+| Technique | Ce qu'elle donne | Coût | Contre |
+| --- | --- | --- | --- |
+| Identifiants de surface ou d'objet (Omar Shehata, [2022](https://omar-shehata.medium.com/better-outline-rendering-using-surface-ids-with-webgl-e13cdab1fd94)) **[extrait]** | des contours propres, sans les faux bords des normales et de la profondeur | un rendu de plus | il faut numéroter les maillages ; des défauts là où les objets se touchent ([Red Blob Games](https://www.redblobgames.com/x/1942-isometric/)) **[extrait]** |
+| Épaisseur par sommet, *Guilty Gear Xrd* ([Arc System Works](https://docswell.com/s/ASW_Academy/5LVY67-GG-Toonline-Eng)) **[lu]** | un trait “au stylo” : fin sur les détails, épais sur les grands volumes, mis à l'échelle par la distance | une coque inversée | réglé à la main, sommet par sommet |
+| Quels traits tracer ([Cole et al., 2008](https://gfx.cs.princeton.edu/proj/ld3d/)) **[extrait]** | les contours occultants portent 50 à 65 % des traits des dessinateurs | un calcul sur le maillage | hors de portée sur des images figées **[supposé]** |
+| XDoG ([Winnemöller, 2012](https://users.cs.northwestern.edu/~sco590/winnemoeller-cag2012.pdf)) **[extrait]** | un trait d'encre et des valeurs, sur la couleur | une passe, très parallèle | bruité sur les textures, ici l'herbe |
+| Vectoriser une fois ([Potrace en JS](https://github.com/kilobtye/potrace)), puis tracer d'épaisseur variable ([perfect-freehand](https://github.com/steveruizok/perfect-freehand) : `thinning`, `taper`) **[lu]** | des courbes lisses, un trait effilé aux bouts | aucun chiffre trouvé | à mesurer sur le Redmi ; une fois au geste, pas en direct (section 2) |
+
+**Les essais, sur la vraie scène de l'accueil**, en face claire et en face
+obscure, calculés sur ses vraies passes :
+- **A, aujourd'hui** : le Sobel brut ;
+- **B, le trait égal** : les bords d'objet (une couleur par maillage, les
+  décors plats fondus dans le sol), les fortes ruptures de profondeur et
+  les arêtes vives, réduits à un squelette d'un pixel puis tracés d'une
+  seule épaisseur ; l'herbe sort des passes et revient en touffes de trois
+  brins, clairsemées ;
+- **C, le pinceau** : le même squelette, plus épais près et à l'ombre,
+  effilé aux bouts ;
+- **D, le lavis** : XDoG sur la couleur.
+
+Ce qu'ils montrent :
+- les identifiants d'objet font l'essentiel : sans eux l'herbe (20 086
+  brins) noie tout, et le carré de pierre sous le cerf dessinait un trapèze
+  tant qu'il avait son propre identifiant ;
+- la planche de nuit est déjà un trait, couleur d'os sur l'indigo : de nuit,
+  le passage va du trait au trait ;
+- D reste bruité dans l'herbe, de jour comme de nuit ;
+- en gros plan, le squelette fait des marches ; la vectorisation et le
+  lissage les effacent **[supposé]**.
+
+**Reco : B, le trait égal**, à l'épaisseur du contour de la planche, de
+jour comme de nuit : c'est le trait des codex. *Contre* : plus raide que C
+en gros plan, et les montagnes lointaines y pèsent autant que le cerf. C a
+plus de main, mais sa modulation par la lumière vient de l'illustration
+occidentale, pas du codex. *Coût* : un quatrième rendu au geste (les
+identifiants), puis le squelette et la vectorisation, une fois, dans un
+worker **[supposé, à mesurer sur le Redmi]**.
+
+**Sylvain choisit C, le pinceau** (30/12). Ce qui le porte : le passage
+devient une progression, de la 3D au dessin à la main (C), puis au codex
+(le trait égal de la planche) ; avec B, l'étape du milieu serait déjà le
+codex. Ses contres : une épaisseur minimale pour le trait lointain (sinon il
+scintille) ; de nuit, l'ombre vient du foyer et non de la lumière du jour ;
+un coût par point à mesurer sur le Redmi.
+
 ## 3. Des lignes au codex
 
 **Pas de morph trait pour trait** : le morphing de chemins (MorphSVG,
@@ -246,9 +308,69 @@ fixes, en un seul quad :
 
 Le retour joue la même chose à l'envers, à condition que la scène soit
 prête à la fin : c'est ce que la mesure doit établir. Le codex vers le
-texte : les traits se couchent en lignes, puis le vrai texte s'y pose ;
-court (moins d'une seconde), à plat, sans rotation. Le paravent est la
-variante à montrer sur la planche, pas à construire en plus.
+texte : **le paravent**, choisi par Sylvain le 30/12 devant la planche
+d'intention. La planche se replie en accordéon et découvre le texte, en
+moins d'une seconde. Ma reco était un trait par ligne, sans rotation : le
+contre du paravent reste la rotation (section 5), et sous mouvement réduit
+la bascule reste directe. Les deux faces, claire et obscure, sont à tenir.
+**Construit le 30/12** (`lib/paravent`, `components/amatl/paravent.tsx`) :
+quatre copies de la planche, chacune tournant autour de son bord gauche,
+posées image par image (le mode récit coupe les animations CSS). Le pli part
+après la première image peinte des panneaux : les masques de la planche de
+nuit, copiés quatre fois, coûtaient 0,4 s à peindre et mangeaient tout le
+pli. Vers la planche, le paravent attend qu'elle ait posé son premier
+cadrage avant de la copier.
+
+**La scène vers la planche, construite le 30/12** (`lib/trait`,
+`passage-au-trait.tsx`), d'abord sans le calage du cerf (fait le 31/12, plus
+bas). Au geste, la scène en pause
+rend quatre passes hors écran (normales, profondeur, une couleur par objet,
+l'herbe), lues sans bloquer le pipeline ; un worker en tire le trait du
+pinceau (environ 110 ms pour 1440 × 900 au bureau) ; un seul quad WebGL joue
+le passage au-dessus de la planche, qui apparaît là où l'encre a bu. Ce que
+le film a appris :
+- compiler les programmes des passes au geste figeait l'écran 700 ms : ils
+  se compilent désormais sous le voile, avec les chauffes annexes ;
+- la cible hors écran rend en linéaire : le worker ramène les passes en
+  sRGB, où les seuils de l'essai ont été réglés ;
+- la couleur se retire dès le geste, sur sa propre horloge ; le trait monte
+  quand il est là, l'encre attend la planche ;
+- au téléphone, l'herbe a moins de brins : elle se reconnaît à son nom, pas
+  à son nombre.
+
+**Le cerf calé, construit le 31/12** (`lib/trait/calage`,
+`components/amatl/calage-planche.ts`), reco appliquée : seul le cerf bouge,
+de face puis de profil. Les passes rendent le cerf seul (rien devant lui :
+au Nord en gros plan, des fleurs cachent ses pattes) ; sa silhouette donne
+ses pieds et sa hauteur à l'écran, et s'il nous fait face (plus haut que
+large). La planche, montée dessous, pose son cerf sur ces pieds, à cette
+hauteur, dans sa pose de face (le corps de profil, la tête vers nous) tant
+que le passage dure ; le passage fini, il va à sa place en 1,1 s, et reprend
+sa pose à mi-chemin. Le reflet du Nord suit. Pris dans la glace de l'Est, il
+ne quitte pas son bloc : pas de calage. Mesure du jour : l'écart n'était
+plus de 2,2 fois (le cerf de la planche fait 0,97 à 1,3 fois le cerf 3D à
+l'accueil) ; c'est la place et la pose qui sautaient. *Contres* : le retour
+de la planche vers la scène n'a pas de calage (la planche part avant que le
+trait de la scène se dessine, les deux cerfs ne sont jamais à l'écran
+ensemble) ; le cerf de face de la planche garde le corps de profil.
+Oracle : `tests/e2e/cerf-cale.spec.ts`, mesuré contre les sommets du cerf
+3D projetés un à un.
+
+**Le retour de la planche vers la scène, construit le 30/12** : le même
+quad, à l'envers. La planche attend que la scène ait rendu (#343), puis
+l'encre se retire et découvre le papier ; le trait, tiré de la scène
+revenue, s'y dessine en se posant ; la couleur revient le long des fibres,
+lue à chaque image sur la scène vivante, pour que la fin tombe sur la 3D qui
+reprend, sans saut. Il remplace le dégagement de gauche à droite.
+
+**Le retour du texte vers la scène, construit le 30/12** : le même retour,
+parti d'une feuille vide. La page devient papier tout de suite ; la scène se
+monte dessous (le mode récit l'avait démontée) ; la feuille attend qu'elle
+ait rendu et chauffé ses programmes (au plus 4 s : avant, ses modèles restent
+cachés, et le trait ne trouvait que le sol) ; puis son trait se dessine et sa
+couleur revient. *Contre* : environ 1,4 s de feuille blanche au bureau, le
+temps de remonter la scène ; la garder montée sous le texte irait contre le
+choix du mode récit (le calme, la batterie).
 
 **Pourquoi celle-là** : elle respecte la règle du 02/11, jamais deux couches
 vivantes, car la 3D ne rend qu'une fois ; le prix est le même sur le
@@ -273,12 +395,23 @@ le chemin de capture qui existe.
 
 ## 7. La suite
 
-1. **Mesurer le retour vers la 3D** (section 1), avant tout dessin du
-   passage : c'est elle qui dit si la scène peut être prête à la fin d'une
-   transition d'une seconde.
-2. **Une planche de 6 à 8 images** du passage scène, lignes, codex, texte,
-   avec les deux variantes (trois calques figés ; 3D vivante) et le paravent,
-   regardée par Sylvain avant tout code.
+1. ~~Mesurer le retour vers la 3D~~ : fait le 30/12 ; la scène reste
+   montée en pause sous la planche, qui part quand la scène a rendu (#343).
+2. ~~Une planche de 6 à 8 images~~ : faite le 30/12 avec la vraie matière
+   du site. Elle a montré deux choses : le cerf 3D de l'accueil nous fait
+   face quand celui de la planche est de profil (la planche a une pose de
+   face) ; et le cerf de la planche est 2,2 fois plus grand que le cerf 3D,
+   donc caler l'un sur l'autre zoome toute l'image (un mouvement à risque,
+   section 5) et le trait figé s'y épaissit.
+3. ~~Choisir le trait~~ : C, le pinceau (section 2 bis). Construire, dans
+   l'ordre : ~~le paravent de la planche au texte et retour~~ (fait le
+   30/12) ; ~~la scène vers la planche avec le trait choisi~~ (fait le 30/12)
+   et ~~le calage du cerf~~ (fait le 31/12 : de face puis de profil, seul le
+   cerf bouge, section 6) ; les retours : ~~de la planche vers la
+   scène~~ et ~~du texte vers la scène~~ (faits le 30/12). Chaque fois dans
+   les deux faces. À mesurer sur le Redmi.
+4. **Ensuite, un audit et un nouvel état de l'art** de ce qui aura été
+   construit, pour voir ce qui s'améliore encore (demande de Sylvain).
 
 ## Références à regarder
 

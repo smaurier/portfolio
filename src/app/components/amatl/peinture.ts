@@ -5,8 +5,14 @@ import { borne, douce } from "@/lib/amatl/moteur";
  * Chaque element apparait d'abord en traits (l'encre) ; sa couleur vient
  * apres, en LAVIS qui s'etend d'un point ou en COUPS DE PINCEAU qui
  * balaient la forme, chacun a son delai et sa duree (ecrits sur sa forme
- * par le generateur : data-delai, data-duree). La nuit, un element qui
- * apparait reste en traits : il se peindra au retour du jour.
+ * par le generateur : data-delai, data-duree).
+ *
+ * LA NUIT GARDE SES COULEURS (30/12/2026, #281). La nuit gardait l'encre
+ * seule : la peinture se defaisait au crepuscule, et la face nuit montrait
+ * partout un cerf en fil blanc sur l'indigo, la meme planche sur les cinq
+ * directions. Tranche par Sylvain le 28/12 : une planche de nuit par
+ * direction, dans la palette du jour sur fond sombre. La couleur ne depend
+ * donc plus de la face.
  *
  * Imperatif par nature (une boucle d'images sur des masques SVG) ; ce qui se
  * decide (ou en est le recit) vit dans lib/amatl, pur et teste.
@@ -23,7 +29,6 @@ export class Peinture {
   constructor(
     racine: Element,
     private readonly reduit: () => boolean,
-    private readonly nuit: () => boolean,
     /** Quand un element s'en va : sa couleur disparait d'un coup (le Centre, l'Est), ou se retire en lavis (le Sud, l'Ouest). */
     private readonly retrait: "net" | "lavis" = "net",
   ) {
@@ -72,33 +77,17 @@ export class Peinture {
     const s = this.etat(id);
     if (visible === s.peint) return;
     s.peint = visible;
-    if (!visible && this.retrait === "lavis" && !this.reduit() && !this.nuit()) {
+    if (!visible && this.retrait === "lavis" && !this.reduit()) {
       this.lancer(id, 1, 0, Math.random() * 300, 500 + Math.random() * 300);
       return;
     }
-    if (!visible || this.reduit() || this.nuit()) {
+    if (!visible || this.reduit()) {
       this.actifs.delete(id);
-      this.appliquer(id, visible && !this.nuit() ? 1 : 0);
+      this.appliquer(id, visible ? 1 : 0);
       return;
     }
     const f = this.formes.get(id)!;
     this.lancer(id, 0, 1, f.delai, f.duree);
-  }
-
-  /**
-   * La bascule de face : vers la nuit, la peinture se defait (chaque element
-   * a son rythme) ; vers le jour, elle se refait. En mouvement reduit, sans
-   * transition.
-   */
-  basculer(versNuit: boolean, delaiJour = 0): void {
-    for (const [id, s] of this.etats) {
-      if (!s.peint) continue;
-      if (this.reduit()) {
-        this.actifs.delete(id);
-        this.appliquer(id, versNuit ? 0 : 1);
-      } else if (versNuit) this.lancer(id, 1, 0, Math.random() * 500, 700 + Math.random() * 500);
-      else this.lancer(id, 0, 1, delaiJour + 250 + Math.random() * 900, this.formes.get(id)!.duree);
-    }
   }
 
   /** Retire la couleur de tout ce qui est peint, sauf `sauf` (le regel de l'Est). */

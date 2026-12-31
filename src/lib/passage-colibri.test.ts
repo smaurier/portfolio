@@ -7,6 +7,10 @@ import {
   oiseauLePlusProche,
   passageInitial,
   pointDevantLaCamera,
+  LUEUR,
+  profilLueur,
+  NUIT_COLIBRI,
+  lumiereDesColibris,
 } from "./passage-colibri";
 
 describe("le passage du colibri : quand", () => {
@@ -122,5 +126,67 @@ describe("le passage du colibri : l'eclat", () => {
     expect(cibleEclat("stationnaire")).toBe(PASSAGE.eclat);
     expect(cibleEclat("chasse")).toBe(0);
     expect(cibleEclat("fini")).toBe(0);
+  });
+});
+
+/**
+ * LA LUEUR DU COLIBRI (30/12/2026, #284 DA-20). Le halo etait un sprite de
+ * fumee teinte : la nuit, un nuage ocre enorme et plat autour de l'oiseau
+ * (2,4 % de l'ecran au telephone). Il devient une lueur : un disque degrade,
+ * au coeur chaud, derriere la silhouette sombre.
+ */
+describe("la lueur du colibri", () => {
+  it("pleine au coeur, nulle au bord", () => {
+    expect(profilLueur(0)).toBeCloseTo(1);
+    expect(profilLueur(1)).toBeCloseTo(0);
+    expect(profilLueur(1.4)).toBe(0);
+  });
+
+  it("decroit du coeur au bord, sans palier", () => {
+    let avant = profilLueur(0);
+    for (let r = 0.05; r <= 1; r += 0.05) {
+      const v = profilLueur(r);
+      expect(v).toBeLessThan(avant);
+      avant = v;
+    }
+  });
+
+  it("un coeur serre : a mi-rayon, il ne reste qu'un quart de la lumiere", () => {
+    expect(profilLueur(0.5)).toBeLessThanOrEqual(0.25);
+  });
+
+  it("plus petite que l'ancien nuage", () => {
+    expect(LUEUR.echelle).toBeLessThan(0.5);
+  });
+});
+
+/**
+ * LES COLIBRIS DE NUIT (30/12/2026). Sylvain : “on doit prevoir une
+ * alternative pour les colibris de nuit pour la scene ou on doit les faire
+ * lumineux, ce n'est pas possible !”. La nuit, ils etaient des formes
+ * sombres sur un ciel sombre, et celui du passage une silhouette. La nuit, ils
+ * brillent de leurs couleurs et portent une petite lueur ; le jour ne change
+ * pas.
+ */
+describe("les colibris de nuit", () => {
+  it("le jour, rien ne change : ni lumiere propre, ni lueur", () => {
+    expect(lumiereDesColibris(1)).toEqual({ emission: 0, lueur: 0, assombrir: 1 });
+  });
+
+  it("la nuit, ils brillent et portent une lueur ; le passage ne les assombrit plus", () => {
+    const n = lumiereDesColibris(0);
+    expect(n.emission).toBeGreaterThan(1);
+    expect(n.lueur).toBeGreaterThan(0.3);
+    expect(n.assombrir).toBe(0);
+  });
+
+  it("entre les faces, sans saut", () => {
+    const mi = lumiereDesColibris(0.5);
+    expect(mi.emission).toBeGreaterThan(0);
+    expect(mi.emission).toBeLessThan(lumiereDesColibris(0).emission);
+  });
+
+  it("la lueur de chaque oiseau reste plus petite que celle du passage", () => {
+    expect(NUIT_COLIBRI.echelleLueur).toBeLessThan(LUEUR.echelle);
   });
 });

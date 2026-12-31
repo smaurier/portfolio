@@ -1,6 +1,7 @@
 import { borne } from "@/lib/amatl/moteur";
 import { etatNord, GOMMES, teinteNord } from "@/lib/amatl/nord";
 import type { EntreesPlanche } from "./animer-centre";
+import { creerCalage } from "./calage-planche";
 import { creerFace, creerSouffle } from "./face";
 import { Peinture } from "./peinture";
 
@@ -18,8 +19,9 @@ export function animerNord(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entr
     svg
       .querySelectorAll<SVGElement>(`#am-${id} use[data-p], #am-${id}-r use[data-p]`)
       .forEach((u) => u.setAttribute("visibility", u.dataset.p === pose ? "visible" : "hidden"));
-  const peinture = new Peinture(svg, entrees.reduit, () => cadre.dataset.face === "nuit", "lavis");
-  const face = creerFace(cadre, peinture, entrees.nuit, entrees.reduit);
+  const peinture = new Peinture(svg, entrees.reduit, "lavis");
+  const face = creerFace(cadre, entrees.nuit, entrees.reduit);
+  const calage = creerCalage(svg);
   let dernier = "";
   const souffle = creerSouffle({ debout: "regard" }, entrees.calme, () => (dernier = ""));
   const traits = Object.keys(GOMMES).map((id) => [id, $(`gm-${id}`)] as const);
@@ -46,7 +48,7 @@ export function animerNord(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entr
     const t = borne(entrees.progres());
     const w = cadre.clientWidth;
     const h = Math.max(1, cadre.clientHeight);
-    const cle = `${t.toFixed(4)}|${w}|${h}|${face.nuitK().toFixed(3)}|${souffle.cle()}`;
+    const cle = `${t.toFixed(4)}|${w}|${h}|${face.nuitK().toFixed(3)}|${souffle.cle()}|${calage.cle()}`;
     if (cle === dernier) return;
     dernier = cle;
     poser(t, w, h);
@@ -78,9 +80,10 @@ export function animerNord(cadre: HTMLElement, svg: SVGSVGElement, entrees: Entr
     r?.setAttribute("x", (210 - largeur).toFixed(1));
     r?.setAttribute("width", largeur.toFixed(1));
     $("cn-centre")?.querySelectorAll("circle").forEach((s, j, tous) => s.setAttribute("opacity", e.route >= (j + 1) / tous.length ? "1" : "0"));
-    montrer("cerf", souffle.pose(e.cerf));
+    montrer("cerf", calage.pose() ?? souffle.pose(e.cerf));
     montrer("feu", feuPose);
     for (const [id, oui] of Object.entries(e.peints)) peinture.peindre(id, oui);
+    calage.poser();
   }
 
   raf = requestAnimationFrame(image);

@@ -172,7 +172,7 @@ export default function StagScene({
           la figure (cantar.tsx), sur les cinq pages. Un <aside> depuis le
           23/12 (#267) : hors de <main>, le chant vivait hors de tout repere. */}
       <aside className="cantarFlow">
-        <BlocEnFlux fenetre={PARTITION_CENTRE.chant} nom="chant">
+        <BlocEnFlux fenetre={PARTITION_CENTRE.chant} nom="chant" deuxTemps>
           <Cantar direction="jade" locale={locale} texts={cantar.texts} newWindow={cantar.newWindow} />
         </BlocEnFlux>
       </aside>

@@ -33,6 +33,26 @@ export function getFogRange(direction: DirectionKey): FogRange {
   return DIRECTION_FOG_RANGE[direction];
 }
 
+/**
+ * LA NUIT DE L'OUEST (30/12/2026, #284 DA-19) : “montagnes grises sans relief
+ * a l'arrivee”. Les montagnes (le sol sculpte, ground.tsx) sont au-dela de
+ * 26 u, la ou le brouillard de l'Ouest est plein : il n'en restait que la
+ * silhouette, gris sur gris. La nuit, il s'ouvre jusqu'a 38 u : leurs
+ * facettes reviennent sous la lumiere du couchant, et l'air reste epais
+ * devant (near inchange). Le jour garde son air ; entre les deux faces,
+ * la portee suit `k` (0 la nuit, 1 le jour), sans saut.
+ */
+export const FOG_FAR_NUIT: Partial<Record<DirectionKey, number>> = {
+  cendre: 38,
+};
+
+export function fogSelonLaNuit(direction: DirectionKey, range: FogRange, k: number): FogRange {
+  const nuit = FOG_FAR_NUIT[direction];
+  if (nuit === undefined) return range;
+  const t = Math.min(1, Math.max(0, k));
+  return { near: range.near, far: nuit + (range.far - nuit) * t };
+}
+
 export type FogTint = { r: number; g: number; b: number };
 
 /**

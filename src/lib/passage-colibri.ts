@@ -130,3 +130,47 @@ export function avancerPassage(passage: Passage, o: Observation): Passage {
 export function cibleEclat(etat: EtatPassage): number {
   return etat === "approche" || etat === "stationnaire" ? PASSAGE.eclat : 0;
 }
+
+/**
+ * LA LUEUR DU COLIBRI (30/12/2026, #284 DA-20). Le halo etait un sprite de
+ * fumee teinte en orange, large d'une demi-unite : la nuit, un nuage ocre
+ * enorme et plat autour de l'oiseau du passage (2,4 % de l'ecran d'un
+ * telephone, mesure du 30/12). C'est desormais une lueur : un disque degrade,
+ * au coeur serre, derriere la silhouette sombre, qui se lit a contre-jour.
+ */
+export const LUEUR = {
+  /** Diametre du disque (u), a 1,3 u de l'objectif. */
+  echelle: 0.28,
+  /** Part de l'eclat du passage portee par la lueur. */
+  part: 0.6,
+} as const;
+
+/** L'intensite de la lueur a la distance `r` du coeur (0) au bord (1). */
+export function profilLueur(r: number): number {
+  if (r >= 1) return 0;
+  return Math.pow(1 - Math.max(0, r), 2.5);
+}
+
+/**
+ * LES COLIBRIS DE NUIT (30/12/2026). Sylvain : “on doit prevoir une
+ * alternative pour les colibris de nuit pour la scene ou on doit les faire
+ * lumineux, ce n'est pas possible !”. La nuit, c'etaient des formes sombres
+ * sur un ciel sombre, et celui du passage une silhouette assombrie. La nuit,
+ * chaque colibri brille de ses propres couleurs (emission) et porte une
+ * petite lueur, comme une braise qui vole ; le passage ne l'assombrit plus.
+ * Le jour ne change pas : la silhouette sombre y lit bien sur le ciel clair.
+ */
+export const NUIT_COLIBRI = {
+  /** La force de la lumiere propre, multipliee par la couleur de l'espece. */
+  emission: 1.6,
+  /** L'opacite de la petite lueur de chaque oiseau. */
+  lueur: 0.55,
+  /** Son diametre (u), plus petit que celui du passage. */
+  echelleLueur: 0.12,
+} as const;
+
+/** Ce que la nuit fait aux colibris, selon `k` (0 la nuit, 1 le jour). */
+export function lumiereDesColibris(k: number): { emission: number; lueur: number; assombrir: number } {
+  const nuit = 1 - Math.min(1, Math.max(0, k));
+  return { emission: NUIT_COLIBRI.emission * nuit, lueur: NUIT_COLIBRI.lueur * nuit, assombrir: 1 - nuit };
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { approachFog, approachTint, DIRECTION_FOG_RANGE, FOG_TINT_OVERRIDE, getFogRange, getFogTint } from "./direction-fog";
+import { approachFog, approachTint, DIRECTION_FOG_RANGE, FOG_TINT_OVERRIDE, fogSelonLaNuit, getFogRange, getFogTint } from "./direction-fog";
 import type { DirectionKey } from "@/lib/direction";
 
 const DIRECTIONS = Object.keys(DIRECTION_FOG_RANGE) as DirectionKey[];
@@ -143,5 +143,36 @@ describe("approachTint (le passage d'une direction a l'autre)", () => {
     expect(imagesTeinte).toBeGreaterThan(0);
     expect(imagesPortee).toBeGreaterThan(0);
     expect(Math.abs(imagesTeinte - imagesPortee)).toBeLessThan(60);
+  });
+});
+
+/**
+ * L'OUEST DE NUIT (30/12/2026, #284 DA-19) : “montagnes grises sans relief a
+ * l'arrivee”. Les montagnes sont au-dela de 26 u, la ou le brouillard de
+ * l'Ouest est plein : il n'en restait que la silhouette. La nuit, il
+ * s'ouvre jusqu'a 38 u : leurs facettes reviennent, l'air reste epais devant.
+ */
+describe("le brouillard selon la nuit", () => {
+  it("a l'Ouest, la nuit, il s'ouvre sur le relief des montagnes", () => {
+    const nuit = fogSelonLaNuit("cendre", getFogRange("cendre"), 0);
+    expect(nuit.far).toBe(38);
+    expect(nuit.near).toBe(getFogRange("cendre").near);
+  });
+
+  it("le jour, l'Ouest garde son air (26 u)", () => {
+    expect(fogSelonLaNuit("cendre", getFogRange("cendre"), 1)).toEqual(getFogRange("cendre"));
+  });
+
+  it("entre les deux faces, il passe sans saut", () => {
+    const mi = fogSelonLaNuit("cendre", getFogRange("cendre"), 0.5).far;
+    expect(mi).toBeGreaterThan(26);
+    expect(mi).toBeLessThan(38);
+  });
+
+  it("les autres directions ne changent pas la nuit", () => {
+    for (const dir of DIRECTIONS) {
+      if (dir === "cendre") continue;
+      expect(fogSelonLaNuit(dir, getFogRange(dir), 0)).toEqual(getFogRange(dir));
+    }
   });
 });

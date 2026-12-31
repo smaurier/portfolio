@@ -3,10 +3,11 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useGLTF, useTexture } from "@react-three/drei";
+import { useGLTF } from "@react-three/drei";
 import { AdditiveBlending, Color, Group, Mesh, MeshStandardMaterial, type PerspectiveCamera, Quaternion, Sprite, SpriteMaterial, Vector3 } from "three";
 import { birdTangent, commencerVisite, HUITZILIN_SPEC, HUITZILIN_SPECIES, initialBird, stepBird, suivreVisite, type BirdState, type Prey, type Vec3 } from "@/lib/huitzilin";
-import { avancerPassage, cibleEclat, doitDeclencher, oiseauLePlusProche, PASSAGE, passageInitial, pointDevantLaCamera, type Passage } from "@/lib/passage-colibri";
+import { avancerPassage, cibleEclat, doitDeclencher, LUEUR, lumiereDesColibris, NUIT_COLIBRI, oiseauLePlusProche, PASSAGE, passageInitial, pointDevantLaCamera, type Passage } from "@/lib/passage-colibri";
+import { poserLueur, texteLueur } from "./lueur-colibri";
 import { CENTZON_COUNT, CENTZON_SPEC, makeStarField, throwFactor } from "@/lib/centzon-stars";
 import { centzonStore } from "./centzon-store";
 import { markTrace } from "../traces-store";
@@ -45,13 +46,14 @@ const MODEL_PITCH = 0.68; // rad, redresse le corps : +atan(0.63/0.78), le bec v
 const FLAP_HZ = 14;
 const FLAP_AMPLITUDE = 0.75; // rad
 
-const SMOKE_SPRITE = "/img/particles/smoke_07.png"; // deja preload par d'autres modules (voir Tache 5 ci-dessus) : aucun cout de chargement de plus ici.
 const HALO_COLOR = new Color("#ff7a2a"); // meme teinte que les braises (copal-braziers.tsx) : chaude et restreinte, pas l'arc-en-ciel par espece.
-const HALO_SCALE = 0.5; // u, billboard carre ; assez grand pour que les ailes en vibration ne depassent jamais net du halo (a doser a la capture).
+
 
 // Pas de preload au niveau module (08/09) : monte au Sud seulement.
 
-type BirdUniforms = { uTime: { value: number }; uFlap: { value: number }; uHue: { value: number }; uSat: { value: number }; uPhase: { value: number }; uEclat: { value: number } };
+type U = { value: number };
+/** uLumiere, uAssombrir : la lumiere propre de nuit, ce qui reste de l'assombrissement du passage (lumiereDesColibris). */
+type BirdUniforms = { uTime: U; uFlap: U; uHue: U; uSat: U; uPhase: U; uEclat: U; uLumiere: U; uAssombrir: U };
 
 function makeMaterial(base: MeshStandardMaterial, uniforms: BirdUniforms): MeshStandardMaterial {
   const mat = base.clone();
@@ -63,6 +65,8 @@ function makeMaterial(base: MeshStandardMaterial, uniforms: BirdUniforms): MeshS
     shader.uniforms.uSat = uniforms.uSat;
     shader.uniforms.uPhase = uniforms.uPhase;
     shader.uniforms.uEclat = uniforms.uEclat;
+    shader.uniforms.uLumiere = uniforms.uLumiere;
+    shader.uniforms.uAssombrir = uniforms.uAssombrir;
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
@@ -98,6 +102,8 @@ vec3 hRotate(vec3 p, vec3 axis, float a) {
 uniform float uHue;
 uniform float uSat;
 uniform float uEclat;
+uniform float uLumiere;
+uniform float uAssombrir;
 vec3 hHueShift(vec3 c, float h, float sat) {
   // Rotation de teinte dans l'espace YIQ, puis saturation.
   const vec3 k = vec3(0.57735);
@@ -116,7 +122,8 @@ vec3 hHueShift(vec3 c, float h, float sat) {
         // silhouette sombre, jamais la peinture a plat. La couleur et la
         // chaleur viennent du halo (sprite), pas du mesh. uEclat = 0 hors
         // passage : rien ne change.
-        "#include <emissivemap_fragment>\ndiffuseColor.rgb *= 1.0 - uEclat;"
+        // La nuit (30/12) : il brille de sa couleur, le passage ne l'assombrit plus.
+        "#include <emissivemap_fragment>\nvec3 hCouleur = diffuseColor.rgb;\ndiffuseColor.rgb *= 1.0 - uEclat * uAssombrir;\ntotalEmissiveRadiance += hCouleur * uLumiere;"
       );
   });
   mat.customProgramCacheKey = () => "huitzilin";
@@ -128,10 +135,10 @@ export default function HuitzilinBirds() {
   const direction = useCurrentDirection();
   const sceneRefs = useSceneRefs();
   const { scene } = useGLTF(MODEL_PATH);
-  const smokeTexture = useTexture(SMOKE_SPRITE);
+  const lueur = useMemo(() => texteLueur(), []);
   const haloMaterial = useMemo(
-    () => new SpriteMaterial({ map: smokeTexture, color: HALO_COLOR, transparent: true, opacity: 0, depthWrite: false, blending: AdditiveBlending, fog: false }),
-    [smokeTexture]
+    () => new SpriteMaterial({ map: lueur, color: HALO_COLOR, transparent: true, opacity: 0, depthWrite: false, blending: AdditiveBlending, fog: false }),
+    [lueur]
   );
   const blendRef = useRef(direction === "turquoise" ? 1 : 0);
   const statesRef = useRef<BirdState[]>(HUITZILIN_SPECIES.map((_, i) => initialBird(11 + i * 17, HUITZILIN_SPEC)));
@@ -173,7 +180,7 @@ export default function HuitzilinBirds() {
     const src = source as Mesh;
     const base = src.material as MeshStandardMaterial;
     return HUITZILIN_SPECIES.map((sp, i) => {
-      const uniforms: BirdUniforms = { uTime: { value: 0 }, uFlap: { value: FLAP_AMPLITUDE }, uHue: { value: (sp.hueShift * Math.PI) / 180 }, uSat: { value: sp.saturation }, uPhase: { value: i * 1.3 }, uEclat: { value: 0 } };
+      const uniforms: BirdUniforms = { uTime: { value: 0 }, uFlap: { value: FLAP_AMPLITUDE }, uHue: { value: (sp.hueShift * Math.PI) / 180 }, uSat: { value: sp.saturation }, uPhase: { value: i * 1.3 }, uEclat: { value: 0 }, uLumiere: { value: 0 }, uAssombrir: { value: 1 } };
       const mesh = new Mesh(src.geometry, makeMaterial(base, uniforms));
       mesh.frustumCulled = false;
       mesh.userData.uniforms = uniforms;
@@ -181,7 +188,7 @@ export default function HuitzilinBirds() {
       mesh.userData.aPrev = false;
       mesh.userData.scale = BASE_SCALE * sp.scale;
       const halo = new Sprite(haloMaterial.clone());
-      halo.scale.setScalar(HALO_SCALE);
+      halo.scale.setScalar(LUEUR.echelle);
       halo.raycast = () => null;
       halo.visible = false;
       // IL NE RECOMPOSE SA MATRICE QUE QUAND IL BOUGE (28/10, oracle
@@ -215,6 +222,7 @@ export default function HuitzilinBirds() {
     };
   }, [birds]);
   useEffect(() => () => haloMaterial.dispose(), [haloMaterial]);
+  useEffect(() => () => lueur.dispose(), [lueur]);
   // Hors du Sud, plus d'oiseau a entendre (le bourdon lit ce magasin).
   useEffect(() => () => {
     colibriSonStore.distance = Number.POSITIVE_INFINITY;
@@ -225,6 +233,7 @@ export default function HuitzilinBirds() {
     const south = direction === "turquoise";
     blendRef.current += ((south ? 1 : 0) - blendRef.current) * alphaTraversee();
     const blend = blendRef.current;
+    const nuit = lumiereDesColibris(refletStore.k);
     const g = groupRef.current;
     if (!g) return;
     g.visible = blend > 0.01;
@@ -346,6 +355,8 @@ export default function HuitzilinBirds() {
       const u = mesh.userData.uniforms as BirdUniforms;
       u.uTime.value = state.clock.elapsedTime;
       u.uFlap.value = reduced ? 0 : FLAP_AMPLITUDE;
+      u.uLumiere.value = nuit.emission;
+      u.uAssombrir.value = nuit.assombrir;
       // L'eclat ne concerne que l'oiseau du passage ; lisse (0,15 par image
       // a 60 Hz, ~0,5 s), visible en venant et en tenant, eteint en partant.
       // Assombrit le corps (uEclat, shader) ET pilote l'opacite du halo
@@ -355,13 +366,16 @@ export default function HuitzilinBirds() {
         eclatRef.current += (cibleEclat(passageRef.current.etat) - eclatRef.current) * 0.15;
         u.uEclat.value = eclatRef.current;
         // Additif, il brulait le papier (F4c, 11/12) : rien en face claire.
-        const chaleur = eclatRef.current * blend * haloSurPapier(refletStore.k);
+        const chaleur = eclatRef.current * blend * haloSurPapier(refletStore.k) * LUEUR.part;
         halo.visible = chaleur > 0.01;
         halo.position.copy(mesh.position);
         // Sa matrice est figee (voir sa creation) : elle ne se recompose
         // que la, quand il suit l'oiseau du passage.
+        halo.scale.setScalar(LUEUR.echelle);
         halo.updateMatrix();
         (halo.material as SpriteMaterial).opacity = chaleur;
+      } else if (nuit.lueur * blend > 0.01) {
+        poserLueur(halo, mesh.position, NUIT_COLIBRI.echelleLueur, nuit.lueur * blend); // la nuit, chaque oiseau (30/12)
       } else if (halo.visible) {
         halo.visible = false;
       }
