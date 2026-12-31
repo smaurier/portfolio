@@ -2571,9 +2571,15 @@ body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
    du flux, il ne change pas la hauteur de la page (son contenu, 1 534 px,
    tient sous le plancher de 300vh, 2 517 px) : l'arc ne bouge pas. Sous
    mouvement reduit, ou sans pilote (un robot), il reste dans le flux,
-   entier. */
+   entier.
+
+   LE CHANT DES PAGES AUSSI (31/12/2026, #281). Dans le flux, celui de
+   l'Est montait sur le soleil levant (tout entier vers 0,8) et passait sur
+   le cerf des quatre pages. Il se pose au meme endroit, en deux temps ; son
+   parent (.chantEcho) garde sa hauteur dans le flux (bloc-en-flux.tsx), la
+   page ne raccourcit pas. Oracle : chant-des-pages.spec. */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-  body:not(.reading-mode) .cantarFlow .blocEnFlux[data-deux-temps] {
+  body:not(.reading-mode) :is(.cantarFlow, .chantEcho) .blocEnFlux[data-deux-temps] {
     --decalage: 0px;
     position: fixed;
     left: 72px;
@@ -2581,21 +2587,36 @@ body.reading-mode .seuilTete[data-seuil-tete="fixe"] {
     bottom: calc(var(--footer-height, 0px) + 128px);
     z-index: 5;
   }
-  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantar {
+  body:not(.reading-mode) :is(.cantarFlow, .chantEcho) [data-deux-temps] .cantar {
     display: grid;
-    padding: 14px 16px;
+    padding: 8px 14px;
   }
-  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantar > blockquote {
+  body:not(.reading-mode) :is(.cantarFlow, .chantEcho) [data-deux-temps] .cantar > blockquote {
     grid-area: 1 / 1;
-    margin: 0 0 0.8rem;
+    margin: 0 0 0.25rem;
+  }
+  /* Serre (31/12) : sur les pages, le cerf est en gros plan et il reste
+     environ 250 px entre ses sabots et les commandes. Les vers a 1,3, la
+     source sur un interligne court ; l'Est passe de 265 a 214 px, l'Ouest
+     (onze vers) de 334 a 277 : il couvre les pattes du cerf, pas plus. */
+  body:not(.reading-mode) :is(.cantarFlow, .chantEcho) [data-deux-temps] .cantar blockquote p {
+    line-height: 1.3;
+  }
+  body:not(.reading-mode) :is(.cantarFlow, .chantEcho) [data-deux-temps] .cantarSource {
+    line-height: 1.2;
+  }
+  /* Sur les pages, pas de chapitres a suivre : il descend jusqu'au-dessus
+     de la boussole (740 px sur 839), 24 px plus bas qu'a l'accueil. */
+  body:not(.reading-mode) .chantEcho .blocEnFlux[data-deux-temps] {
+    bottom: calc(var(--footer-height, 0px) + 104px);
   }
   /* Un relais, pas un fondu enchaine : le nahuatl s'efface sur la premiere
      moitie de la bascule, la traduction parait sur la seconde. Fondus l'un
      dans l'autre, les deux textes se superposaient a demi (vu sur capture). */
-  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantarNahuatl {
+  body:not(.reading-mode) :is(.cantarFlow, .chantEcho) [data-deux-temps] .cantarNahuatl {
     opacity: clamp(0, 1 - 2 * var(--traduction, 0), 1);
   }
-  body:not(.reading-mode) .cantarFlow [data-deux-temps] .cantar > blockquote:not(.cantarNahuatl) {
+  body:not(.reading-mode) :is(.cantarFlow, .chantEcho) [data-deux-temps] .cantar > blockquote:not(.cantarNahuatl) {
     opacity: clamp(0, 2 * var(--traduction, 0) - 1, 1);
   }
 }
