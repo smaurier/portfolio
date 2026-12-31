@@ -322,7 +322,8 @@ pli. Vers la planche, le paravent attend qu'elle ait posé son premier
 cadrage avant de la copier.
 
 **La scène vers la planche, construite le 30/12** (`lib/trait`,
-`passage-au-trait.tsx`), sans le calage du cerf. Au geste, la scène en pause
+`passage-au-trait.tsx`), d'abord sans le calage du cerf (fait le 31/12, plus
+bas). Au geste, la scène en pause
 rend quatre passes hors écran (normales, profondeur, une couleur par objet,
 l'herbe), lues sans bloquer le pipeline ; un worker en tire le trait du
 pinceau (environ 110 ms pour 1440 × 900 au bureau) ; un seul quad WebGL joue
@@ -336,6 +337,24 @@ le film a appris :
   quand il est là, l'encre attend la planche ;
 - au téléphone, l'herbe a moins de brins : elle se reconnaît à son nom, pas
   à son nombre.
+
+**Le cerf calé, construit le 31/12** (`lib/trait/calage`,
+`components/amatl/calage-planche.ts`), reco appliquée : seul le cerf bouge,
+de face puis de profil. Les passes rendent le cerf seul (rien devant lui :
+au Nord en gros plan, des fleurs cachent ses pattes) ; sa silhouette donne
+ses pieds et sa hauteur à l'écran, et s'il nous fait face (plus haut que
+large). La planche, montée dessous, pose son cerf sur ces pieds, à cette
+hauteur, dans sa pose de face (le corps de profil, la tête vers nous) tant
+que le passage dure ; le passage fini, il va à sa place en 1,1 s, et reprend
+sa pose à mi-chemin. Le reflet du Nord suit. Pris dans la glace de l'Est, il
+ne quitte pas son bloc : pas de calage. Mesure du jour : l'écart n'était
+plus de 2,2 fois (le cerf de la planche fait 0,97 à 1,3 fois le cerf 3D à
+l'accueil) ; c'est la place et la pose qui sautaient. *Contres* : le retour
+de la planche vers la scène n'a pas de calage (la planche part avant que le
+trait de la scène se dessine, les deux cerfs ne sont jamais à l'écran
+ensemble) ; le cerf de face de la planche garde le corps de profil.
+Oracle : `tests/e2e/cerf-cale.spec.ts`, mesuré contre les sommets du cerf
+3D projetés un à un.
 
 **Le retour de la planche vers la scène, construit le 30/12** : le même
 quad, à l'envers. La planche attend que la scène ait rendu (#343), puis
@@ -386,9 +405,9 @@ le chemin de capture qui existe.
    section 5) et le trait figé s'y épaissit.
 3. ~~Choisir le trait~~ : C, le pinceau (section 2 bis). Construire, dans
    l'ordre : ~~le paravent de la planche au texte et retour~~ (fait le
-   30/12) ; ~~la scène vers la planche avec le trait choisi~~ (fait le 30/12,
-   sans le calage du cerf, qui attend la décision de dessin : de face ou de
-   profil, et l'écart de 2,2 fois) ; les retours : ~~de la planche vers la
+   30/12) ; ~~la scène vers la planche avec le trait choisi~~ (fait le 30/12)
+   et ~~le calage du cerf~~ (fait le 31/12 : de face puis de profil, seul le
+   cerf bouge, section 6) ; les retours : ~~de la planche vers la
    scène~~ et ~~du texte vers la scène~~ (faits le 30/12). Chaque fois dans
    les deux faces. À mesurer sur le Redmi.
 4. **Ensuite, un audit et un nouvel état de l'art** de ce qui aura été

@@ -1,6 +1,7 @@
 import { borne } from "@/lib/amatl/moteur";
 import { etatOuest, teinteOuest } from "@/lib/amatl/ouest";
 import type { EntreesPlanche } from "./animer-centre";
+import { creerCalage } from "./calage-planche";
 import { creerFace, creerSouffle } from "./face";
 import { Peinture } from "./peinture";
 
@@ -17,6 +18,7 @@ export function animerOuest(cadre: HTMLElement, svg: SVGSVGElement, entrees: Ent
   // La couleur s'en va avec la lumiere : elle se retire en lavis.
   const peinture = new Peinture(svg, entrees.reduit, "lavis");
   const face = creerFace(cadre, entrees.nuit, entrees.reduit);
+  const calage = creerCalage(svg);
   let dernier = "";
   const souffle = creerSouffle({ debout: "regard" }, entrees.calme, () => (dernier = ""));
 
@@ -27,7 +29,7 @@ export function animerOuest(cadre: HTMLElement, svg: SVGSVGElement, entrees: Ent
     const t = borne(entrees.progres());
     const w = cadre.clientWidth;
     const h = Math.max(1, cadre.clientHeight);
-    const cle = `${t.toFixed(4)}|${w}|${h}|${face.nuitK().toFixed(3)}|${souffle.cle()}`;
+    const cle = `${t.toFixed(4)}|${w}|${h}|${face.nuitK().toFixed(3)}|${souffle.cle()}|${calage.cle()}`;
     if (cle === dernier) return;
     dernier = cle;
     poser(t, w, h);
@@ -55,8 +57,9 @@ export function animerOuest(cadre: HTMLElement, svg: SVGSVGElement, entrees: Ent
     for (const id of ["nord", "nord-h"]) {
       $(`cn-${id}`)?.querySelectorAll("circle").forEach((s, j, tous) => s.setAttribute("opacity", e.route >= (j + 1) / tous.length ? "1" : "0"));
     }
-    montrer("cerf", souffle.pose(e.cerf));
+    montrer("cerf", calage.pose() ?? souffle.pose(e.cerf));
     for (const [id, oui] of Object.entries(e.peints)) peinture.peindre(id, oui);
+    calage.poser();
   }
 
   raf = requestAnimationFrame(image);

@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { vuDeFace } from "@/lib/trait/calage";
 import { DUREE_TRAIT, phasesDuRetour, phasesDuTrait, type Phases } from "@/lib/trait/passage";
 import type { Lumiere } from "@/lib/trait/pinceau";
+import { lacherLeCalage, poserLeCalage } from "./calage-store";
 import { rendrePasses } from "./passes-du-trait";
 import { SHADERS_WARM_EVENT, WARMUP_FALLBACK_MS } from "./shader-warmup";
 import { tirerLeTrait } from "./travail-du-trait";
@@ -24,6 +26,10 @@ import styles from "./scene-stage.module.css";
  * tire de la scene revenue, s'y dessine quand il est la ; puis la couleur
  * revient, lue a chaque image sur la scene vivante : la fin tombe sur la 3D
  * qui reprend, sans saut.
+ *
+ * LE CERF CALE (31/12, lib/trait/calage) : a l'aller, les passes disent ou
+ * est le cerf 3D ; la planche y pose le sien tant que le passage dure, et le
+ * passage fini, l'emmene a sa place.
  *
  * DEPUIS LE TEXTE (`depuisPapier`, 30/12) : le meme retour, parti d'une
  * feuille vide. La page devient papier tout de suite ; quand la scene, qui se
@@ -245,8 +251,10 @@ export default function PassageAuTrait({
       const p = { ...phasesDuTrait(t), retrait: phasesDuTrait(Math.max(t, horlogeRetrait / DUREE_TRAIT)).retrait };
       el.dataset.phase = p.bu > 0 ? "encre" : p.retrait < 1 ? "retrait" : "trait";
       dessiner(p);
-      if (t >= 1) finir();
-      else image = requestAnimationFrame(boucle);
+      if (t >= 1) {
+        lacherLeCalage(maintenant);
+        finir();
+      } else image = requestAnimationFrame(boucle);
     };
 
     // Apres la premiere image peinte : les passes (rendues tout de suite, lues
@@ -258,6 +266,7 @@ export default function PassageAuTrait({
         .then((r) => {
           if (arrete || el.dataset.trait) return;
           if (!r?.encre) return poserTrait("sans");
+          if (sens === "aller" && r.passes.cerf) poserLeCalage(r.passes.cerf, vuDeFace(r.passes.cerf));
           gl.activeTexture(gl.TEXTURE1);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.ALPHA, r.passes.largeur, r.passes.hauteur, 0, gl.ALPHA, gl.UNSIGNED_BYTE, r.encre);
           let n = 0;
@@ -285,6 +294,7 @@ export default function PassageAuTrait({
     return () => {
       arrete = true;
       cancelAnimationFrame(image);
+      lacherLeCalage(performance.now());
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, [finir, sens, depuisPapier]);

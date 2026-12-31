@@ -14,6 +14,7 @@ import {
   type WebGLRenderer,
 } from "three";
 import type { RootState } from "@react-three/fiber";
+import { boiteDuCerf, couleurDuCerf, type Boite } from "@/lib/trait/calage";
 import type { Passes } from "@/lib/trait/pinceau";
 
 /**
@@ -86,6 +87,13 @@ function ranger(scene: Scene): Rangees {
   return r;
 }
 
+/** Le cerf : un maillage sous un objet `stag*`, hors du double du monde d'en bas (sous le sol). */
+function estDuCerf(o: Object3D, b: Box3): boolean {
+  if (b.max.y < -1) return false;
+  for (let p: Object3D | null = o; p; p = p.parent) if (/^stag/i.test(p.name)) return true;
+  return false;
+}
+
 const coteDe = (o: Mesh): Side => (Array.isArray(o.material) ? o.material[0]?.side : o.material.side) ?? 0;
 
 let cibleChauffe: WebGLRenderTarget | null = null;
@@ -131,7 +139,10 @@ function retourner(px: Uint8Array, l: number, h: number): Uint8Array {
   return out;
 }
 
-export async function rendrePasses(largeurMax: number = 1440): Promise<Passes | null> {
+/** Les passes, et le cerf 3D a l'ecran (pixels CSS) s'il est dans l'image : le calage de la planche (lib/trait/calage). */
+export type PassesEtCerf = Passes & { cerf: Boite | null };
+
+export async function rendrePasses(largeurMax: number = 1440): Promise<PassesEtCerf | null> {
   const etat = lireLaScene?.();
   if (!etat) return null;
   const { gl, scene, camera } = etat;
@@ -153,6 +164,7 @@ export async function rendrePasses(largeurMax: number = 1440): Promise<Passes | 
   const loin = brouillard(camera);
   const remis: [Mesh, Mesh["material"]][] = [];
   let lectures: Promise<Uint8Array | undefined>[] = [];
+  let seul: Promise<Uint8Array | undefined> = Promise.resolve(undefined);
 
   // Le rendu est immediat ; la lecture part dans un tampon et revient plus tard.
   const rendre = (materiau: Material | null, f: Fog | null): Promise<Uint8Array> => {
@@ -172,18 +184,31 @@ export async function rendrePasses(largeurMax: number = 1440): Promise<Passes | 
     montrer(caches, false);
     montrer(herbes, false);
     lectures.push(rendre(m.normales, null), rendre(m.loin, loin));
-    // Une couleur par objet ; les decors plats prennent celle du sol. Les
+    // Une couleur par objet ; les decors plats prennent celle du sol, le cerf
+    // les siennes, que rien d'autre ne prend (il se retrouve dans l'image). Les
     // materiaux d'identifiant sont des copies de ceux de la chauffe : meme
     // programme, seule la couleur change.
+    const autres: Mesh[] = [];
     surfaces.forEach((o, i) => {
       const b = new Box3().setFromObject(o);
       const plat = o.name === "ground" || b.max.y - b.min.y < 0.08;
       const id = materiauId(coteDe(o)).clone();
-      id.color = plat ? new Color(0.5, 0.12, 0.1) : new Color().setHSL((i * 0.618034) % 1, 0.95, 0.25 + 0.5 * ((i * 0.371) % 1));
+      const [r, v, bl] = couleurDuCerf(i).map((c) => c / 255);
+      const cerf = estDuCerf(o, b);
+      if (!cerf) autres.push(o);
+      id.color = cerf ? new Color(r, v, bl) : plat ? new Color(0.5, 0.12, 0.1) : new Color().setHSL((i * 0.618034) % 1, 0.95, 0.25 + 0.5 * ((i * 0.371) % 1));
       remis.push([o, o.material]);
       o.material = id;
     });
     lectures.push(rendre(null, null));
+    // Le cerf seul, rien devant lui : sa silhouette entiere, meme la ou des
+    // fleurs ou la pierre le cachent (le Nord en gros plan) ; c'est le cerf
+    // entier que la planche cale, pas sa part visible.
+    if (autres.length < surfaces.length) {
+      montrer(autres, false);
+      seul = rendre(null, null);
+      montrer(autres, true);
+    }
     remis.forEach(([o, mat]) => {
       (o.material as Material).dispose();
       o.material = mat;
@@ -211,7 +236,13 @@ export async function rendrePasses(largeurMax: number = 1440): Promise<Passes | 
   try {
     const [n, p, ids, herbe] = await Promise.all(lectures);
     if (!n || !p || !ids) return null;
-    return { largeur, hauteur, ids, profondeur: p, normales: n, herbe };
+    // Rendu lineaire, sans lissage : les couleurs du cerf restent les siennes.
+    // Le calage ne coute jamais le trait : une lecture manquee, pas de calage.
+    const cerfSeul = await seul.catch(() => undefined);
+    const b = cerfSeul ? boiteDuCerf(cerfSeul, largeur, hauteur) : null;
+    const ecran = gl.domElement.getBoundingClientRect();
+    const cerf = b && { x: ecran.left + b.x / k, y: ecran.top + b.y / k, w: b.w / k, h: b.h / k };
+    return { largeur, hauteur, ids, profondeur: p, normales: n, herbe, cerf };
   } catch {
     return null;
   }

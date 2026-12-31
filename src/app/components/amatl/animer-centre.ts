@@ -1,5 +1,6 @@
 import { BRAS, cadrageCentre, colonneCentre, partitionCentre, STATIONS } from "@/lib/amatl/centre";
 import { borne, echelleCartouche, placeCartouche } from "@/lib/amatl/moteur";
+import { creerCalage } from "./calage-planche";
 import { creerFace, creerSouffle } from "./face";
 import { Peinture } from "./peinture";
 
@@ -32,6 +33,7 @@ export function animerCentre(cadre: HTMLElement, svg: SVGSVGElement, entrees: En
     svg.querySelectorAll<SVGElement>(`#am-${id} use[data-p]`).forEach((u) => u.setAttribute("visibility", u.dataset.p === pose ? "visible" : "hidden"));
   const peinture = new Peinture(svg, entrees.reduit);
   const face = creerFace(cadre, entrees.nuit, entrees.reduit);
+  const calage = creerCalage(svg);
   const cartouches = [...svg.querySelectorAll<SVGGElement>(".etiquette")].map((el) => ({ el, cx: +el.dataset.cx!, cy: +el.dataset.cy!, w: +el.dataset.w! }));
   let dernier = "";
   const souffle = creerSouffle({ debout: "regard", broute: "debout" }, entrees.calme, () => (dernier = ""));
@@ -55,7 +57,7 @@ export function animerCentre(cadre: HTMLElement, svg: SVGSVGElement, entrees: En
     const t = borne(entrees.progres());
     const w = cadre.clientWidth;
     const h = Math.max(1, cadre.clientHeight);
-    const cle = `${t.toFixed(4)}|${w}|${h}|${face.nuitK().toFixed(3)}|${souffle.cle()}`;
+    const cle = `${t.toFixed(4)}|${w}|${h}|${face.nuitK().toFixed(3)}|${souffle.cle()}|${calage.cle()}`;
     if (cle === dernier) return;
     dernier = cle;
     poser(t, w, h);
@@ -104,7 +106,7 @@ export function animerCentre(cadre: HTMLElement, svg: SVGSVGElement, entrees: En
     }
 
     e.mais.forEach((m, j) => montrer(`mais${j + 1}`, m));
-    montrer("cerf", souffle.pose(e.cerf));
+    montrer("cerf", calage.pose() ?? souffle.pose(e.cerf));
     $("cerf-g")?.setAttribute("transform", `translate(${e.x} 0)`);
     feuVisible = e.feu;
     montrer("feu", feuVisible ? feuPose : "rien");
@@ -115,6 +117,7 @@ export function animerCentre(cadre: HTMLElement, svg: SVGSVGElement, entrees: En
     peinture.peindre("feu", e.feu);
     peinture.peindre("herbe", e.herbe);
     peinture.peindre("cerf", true);
+    calage.poser();
   }
 
   raf = requestAnimationFrame(image);
