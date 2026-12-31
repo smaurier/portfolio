@@ -3202,6 +3202,22 @@ html:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard {
   background-repeat: repeat, no-repeat;
   background-blend-mode: screen, normal;
 }
+/* SUR LA PLANCHE, UNE CARTE COUVRE LE DESSIN (31/12/2026, #281). Constat
+   d'audit : au telephone, a l'Ouest, les cartes de verre laissaient voir le
+   soleil et le cerf dessines derriere le texte. Le verre va a la scene, qu'on
+   devine floue dessous ; la planche a un trait net, qui se lit a travers.
+   Le jour, chaque carte y est deja une feuille (0,86) : la nuit, la pierre
+   prend la meme epaisseur, et garde sa nappe. La scene garde son verre.
+   Oracle : tests/e2e/planche-sous-les-cartes.spec.ts. */
+html[data-couche="amatl"]:not([data-theme="light"]) body.nahual-lab-reveal main[data-direction] .contentPage > :is(p, .projetsSommaire),
+html[data-couche="amatl"]:not([data-theme="light"]) .cantar {
+  background-color: rgba(var(--panel-rgb), 0.86);
+}
+html[data-couche="amatl"]:not([data-theme="light"]) body.nahual-lab-reveal .serviceCard {
+  background-image:
+    var(--poli-obsidienne-doux, var(--poli-obsidienne, none)),
+    linear-gradient(135deg, rgba(13, 12, 17, 0.86), rgba(13, 12, 17, 0.9));
+}
 html:not([data-theme="light"]) [data-scene-overlay] [class*="block"]:not([data-bloc="hero"]),
 html:not([data-theme="light"]) [data-scene-overlay] [class*="chapter"]:not(p),
 html:not([data-theme="light"]) .cantar,
